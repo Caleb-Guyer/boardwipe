@@ -1506,6 +1506,186 @@ dialog:has(.solution-list) .dialog-head {
   color: var(--ink);
 }
 
+.custom-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: -6px 0 14px;
+}
+
+#custom-share-status {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+dialog:has(.board-builder) {
+  width: min(580px,calc(100% - 28px));
+}
+
+.board-builder {
+  display: grid;
+  gap: 11px;
+}
+
+.builder-tools {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 4px 9px;
+}
+
+.builder-tools label {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  font-size: .85rem;
+}
+
+.builder-tools select,.builder-shuffle {
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: .91rem;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background-color: var(--paper);
+}
+
+.builder-tools select:focus-visible {
+  outline: 3px solid #116967;
+  outline-offset: 3px;
+}
+
+.builder-shuffle:hover {
+  background: #f8e6ab;
+}
+
+#panel-content .builder-instruction {
+  margin: 0;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.builder-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+#builder-count {
+  font: 700 .83rem/1.35 var(--mono);
+}
+
+.builder-clear {
+  min-height: 32px;
+  padding: 3px 1px;
+  font-weight: 650;
+  font-size: .83rem;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.builder-clues {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 5px;
+  max-height: clamp(150px,42dvh,380px);
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f2f0e5;
+}
+
+.builder-clue {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 8px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border: 1px solid #a5a593;
+  border-radius: 4px;
+  background: #fffdf3;
+  font-size: .84rem;
+  font-weight: 620;
+  line-height: 1.2;
+}
+
+.builder-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 13px;
+  height: 13px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+
+.builder-clue[aria-pressed="true"] {
+  border-color: #648061;
+  background: #d9eacb;
+}
+
+.builder-clue[aria-pressed="true"] .builder-check {
+  color: #fffdf3;
+  border-color: #31513a;
+  background-color: #31513a;
+}
+
+.builder-clue[aria-pressed="true"] .builder-check::before {
+  content: "✓";
+  font: bold 10px/1 system-ui,sans-serif;
+}
+
+.builder-clue:enabled:hover {
+  border-color: var(--ink);
+}
+
+.board-builder button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+#builder-play:disabled {
+  background: #e7e4d5;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+@media (min-width:851px) and (max-width:1020px), (min-width:431px) and (max-width:550px) {
+  .mast-inner .nav-button:not(#build-board) span:not(.icon) {
+    display: none;
+  }
+  .mast-inner nav {
+    gap: 10px;
+  }
+}
+
+@media (max-width:380px) {
+  .mast-inner {
+    column-gap: 4px;
+  }
+  .mast-inner nav {
+    gap: 1px;
+  }
+  .mast-inner .nav-button {
+    padding-inline: 4px;
+  }
+  dialog:has(.board-builder) {
+    padding: 15px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1521,6 +1701,7 @@ dialog:has(.solution-list) .dialog-head {
         <button class="new-board-button" id="new-board" type="button" hidden>New board</button>
       </div>
       <nav aria-label="Game tools">
+        <button class="nav-button" id="build-board" type="button" aria-label="Build a board" title="Build a board" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="pencil"></span><span>Build a board</span></button>
         <button class="nav-button" id="help-button" type="button" aria-label="How to play"><span class="icon" data-icon="help"></span><span>How to play</span></button>
         <button class="nav-button" id="stats-button" type="button" aria-label="Your stats"><span class="icon" data-icon="stats"></span><span>Stats</span></button>
       </nav>
@@ -1537,6 +1718,10 @@ dialog:has(.solution-list) .dialog-head {
     </section>
     <div class="notice" id="notice" hidden></div>
     <noscript><p class="notice">Turn on JavaScript in your browser to play Boardwipe.</p></noscript>
+    <div class="custom-tools" id="custom-tools" hidden>
+      <button class="triple-invite" id="custom-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy board link</button>
+      <span class="feedback" id="custom-share-status" role="status"></span>
+    </div>
     <section class="triple-bar" id="triple-bar" aria-label="Daily Triple progress" hidden>
       <div class="triple-progress">
         <span class="triple-label" aria-hidden="true">Rounds</span>
@@ -61044,6 +61229,13 @@ SOFTWARE.
   const categoryLayoutsV3 = {sports: 8, movies: 6, games: 3, animals: 20, states: 12, elements: 12};
   const versionedPools = {4: "games", 5: "movies", 6: "sports", 7: "animals"};
 
+  function themeForEdition(theme, version) {
+    if (theme.id === "movies" && version >= 5) return movieThemeV5(theme);
+    if (theme.id === "sports" && version >= 6) return sportThemeV6(theme);
+    if (theme.id === "animals" && version >= 7) return globalThis.BWAnimalEcology?.forTheme(theme) || null;
+    return theme;
+  }
+
   function parseRoundCode(code) {
     if (typeof code !== "string" || code.length > 20) return null;
     const prefix = /^v([4-7])-/.exec(code);
@@ -61070,13 +61262,12 @@ SOFTWARE.
     const base = {id: "u-" + code, seed, theme, pool};
     if (parsed.version) {
       base.version = parsed.version;
+      base.theme = themeForEdition(theme, parsed.version);
+      if (!base.theme) return null;
       if (themeId === "games") return generateGameLayout(base, draw);
-      if (themeId === "movies" && parsed.version >= 5) return generateMovieLayout({...base, theme: movieThemeV5(theme)}, draw);
-      if (themeId === "sports" && parsed.version >= 6) return generateSportsLayout({...base, theme: sportThemeV6(theme)}, draw);
-      if (themeId === "animals" && parsed.version === 7) {
-        const enriched = globalThis.BWAnimalEcology?.forTheme(theme);
-        return enriched ? generateAnimalLayout({...base, theme: enriched}, draw) : null;
-      }
+      if (themeId === "movies" && parsed.version >= 5) return generateMovieLayout(base, draw);
+      if (themeId === "sports" && parsed.version >= 6) return generateSportsLayout(base, draw);
+      if (themeId === "animals" && parsed.version === 7) return generateAnimalLayout(base, draw);
     }
     return generateLayout(base, draw, categoryLayoutsV3[themeId]);
   }
@@ -61327,7 +61518,9 @@ SOFTWARE.
         }
         return answer;
       });
-      movieThemesV5.set(theme, {...theme, answers});
+      const result = {...theme, answers};
+      movieThemesV5.set(theme, result);
+      movieThemesV5.set(result, result);
     }
     return movieThemesV5.get(theme);
   }
@@ -61565,6 +61758,7 @@ SOFTWARE.
     });
     const result = {...theme, answers: answers.concat(formats)};
     sportThemesV6.set(theme, result);
+    sportThemesV6.set(result, result);
     return result;
   }
 
@@ -61743,14 +61937,19 @@ SOFTWARE.
     return fingerprint([payload, board.theme.id, ...board.clues].join("|"));
   }
 
+  function challengeIdentity(board) {
+    if (board.mode === "custom") return ["c1", board.code];
+    if (board.pool) return [String(board.version ?? 3), board.id.slice(2)];
+    if (Number.isInteger(board.seed)) return ["2", board.seed.toString(36)];
+    return ["1", board.id.replace(/-/g, "")];
+  }
+
   function encodeChallenge(board, history) {
     const progress = summarize(board, history);
     if (!progress.won) return "";
     const { collisionIds } = shareIndex(board.theme);
     const ids = progress.rows.map(row => collisionIds.get(row.name) || fingerprint(shareName(row.name)));
-    const identity = board.pool ? [String(board.version ?? 3), board.id.slice(2)] : Number.isInteger(board.seed)
-      ? ["2", board.seed.toString(36)] : ["1", board.id.replace(/-/g, "")];
-    const payload = [...identity, ids.join("-")].join(".");
+    const payload = [...challengeIdentity(board), ids.join("-")].join(".");
     const token = payload + "." + checksum(board, payload);
     return token.length <= MAX_CHALLENGE_LENGTH ? token : "";
   }
@@ -61771,6 +61970,8 @@ SOFTWARE.
     } else if (version === "3" || Object.hasOwn(versionedPools, version)) {
       const parsed = parseRoundCode(identity);
       if (parsed?.pool && version === String(parsed.version ?? 3)) board = roundForCode(identity, themes);
+    } else if (version === "c1") {
+      board = globalThis.BWCustom?.decode(identity, themes);
     }
     if (!board || checksum(board, parts.slice(0, 3).join(".")) !== check) return null;
     const ids = encoded.split("-");
@@ -61788,7 +61989,7 @@ SOFTWARE.
   }
 
   globalThis.BoardwipeEngine = Object.freeze({
-    boardFor, unlimitedBoard, parseRoundCode, roundForCode, normalize, matchAnswer, summarize,
+    boardFor, unlimitedBoard, parseRoundCode, roundForCode, themeForEdition, normalize, matchAnswer, summarize,
     applyGuess, bestPossible, bestSolution, encodeChallenge, decodeChallenge
   });
 })();
@@ -61913,6 +62114,7 @@ SOFTWARE.
 
   // All drawings share a 24-unit grid. A tiny stroke with round caps makes an eye or dot.
   const drawings = {
+    pencil: "M4 15.8l-1 5.1 5.1-1L20.3 7.7a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0z M14.6 5.4l4 4 M4 15.8l4.1 4.1",
     triple: "M2.2 8.6l9.8-5.2 9.8 5.2-9.8 5.2z M2.2 12.3l9.8 5.2 9.8-5.2 M2.2 16.1l9.8 5.2 9.8-5.2",
     aCarnivore: "M3.2 14l2.7-1.1 8-7.4c-.5-1.5.3-3.1 1.9-3.2 1.4-.1 2.4.8 2.4 2.1 1.6-.1 2.7.9 2.6 2.4-.1 1.6-1.6 2.5-3.1 2.1l-8.4 7.4-.4 2.1c-.3 2.1-2.9 2.9-4.1 1.4-.5-.6-.6-1.2-.5-1.9-1.5.1-2.5-1-2.4-2.2.1-.8.5-1.3 1.3-1.7z",
     aHerbivore: "M3.1 19.9c3.3-1.8 6.1-4.8 8.8-8.3 M6.8 16.6C2.2 9.7 10.1 6.1 20.7 3.2c-.1 8.8-5.5 17.2-13.9 13.4z M8.5 15.4l6.9-6.8 M11.5 12.5l.1-3.1 M12.2 12l3 .1",
@@ -62310,6 +62512,201 @@ SOFTWARE.
   "use strict";
 
   const engine = globalThis.BoardwipeEngine;
+  const playable = new WeakMap();
+  const boards = new WeakSet();
+  const noTags = Object.freeze([]);
+  const validKey = /^[A-Za-z][A-Za-z0-9]{0,31}$/;
+  const maximumCodeLength = 1 + 10 * 33;
+
+  function themeFor(theme) {
+    if (!theme || typeof theme.id !== "string" || !validKey.test(theme.id) ||
+        !Array.isArray(theme.answers) || !theme.clues || typeof theme.clues !== "object") return null;
+    // V1 custom links use the catalogs that introduced animal ecology and sport formats.
+    return engine.themeForEdition(theme, 7);
+  }
+
+  function playableTags(theme) {
+    theme = themeFor(theme);
+    if (!theme) return noTags;
+    if (!playable.has(theme)) {
+      const catalog = Object.keys(theme.clues).filter(key => validKey.test(key) &&
+        typeof theme.clues[key] === "string" && theme.clues[key].trim().length > 0);
+      const missing = new Set(catalog);
+      for (const answer of theme.answers) {
+        if (!answer.tags.some(tag => missing.has(tag)) || engine.matchAnswer(theme, answer.name) !== answer) continue;
+        if (answer.name.length > 160 && !answer.aliases?.some(alias => alias.length <= 160 &&
+            engine.matchAnswer(theme, alias) === answer)) continue;
+        for (const tag of answer.tags) missing.delete(tag);
+        if (!missing.size) break;
+      }
+      playable.set(theme, Object.freeze(catalog.filter(key => !missing.has(key))));
+    }
+    return playable.get(theme);
+  }
+
+  function create(theme, tags) {
+    if (!Array.isArray(tags) || tags.length !== 9 || new Set(tags).size !== 9) return null;
+    theme = themeFor(theme);
+    if (!theme) return null;
+    const available = playableTags(theme);
+    for (const tag of tags) if (!available.includes(tag)) return null;
+    // Stable catalog keys preserve tile order even if the picker is reordered later.
+    const code = ["1", theme.id, ...tags].join("-");
+    const board = Object.freeze({id: "custom-" + code, mode: "custom", code, theme, clues: Object.freeze([...tags])});
+    boards.add(board);
+    return board;
+  }
+
+  function decode(code, themes) {
+    if (typeof code !== "string" || code.length > maximumCodeLength || !Array.isArray(themes)) return null;
+    const [version, category, ...tags] = code.split("-");
+    if (version !== "1" || tags.length !== 9 || !validKey.test(category) || !tags.every(tag => validKey.test(tag))) return null;
+    return create(themes.find(theme => theme?.id === category), tags);
+  }
+
+  function encodeScore(board, history) {
+    if (!boards.has(board) || !Array.isArray(history) || !history.length ||
+        history.length > 2100 || engine.summarize(board, history).moves !== history.length) return "";
+    const challenge = engine.encodeChallenge(board, history);
+    // The route already carries the board code. Its identity remains part of the checksum.
+    return challenge.split(".").slice(2).join(".");
+  }
+
+  function decodeScore(board, token) {
+    if (!boards.has(board) || typeof token !== "string" || token.length > 4200) return null;
+    const challenge = engine.decodeChallenge("c1." + board.code + "." + token, [board.theme]);
+    return challenge && {...challenge, board};
+  }
+
+  globalThis.BWCustom = Object.freeze({themeFor, playableTags, create, decode, encodeScore, decodeScore});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  function node(tag, className, text) {
+    const result = document.createElement(tag);
+    if (className) result.className = className;
+    if (text) result.textContent = text;
+    return result;
+  }
+
+  function button(id, className, label) {
+    const result = node("button", className, label);
+    result.id = id;
+    result.type = "button";
+    return result;
+  }
+
+  function open({themes, board, openPanel, start, deal}) {
+    const custom = globalThis.BWCustom;
+    let theme = custom.themeFor(board.theme);
+    let slots = [...board.clues];
+
+    openPanel("Build a board", content => {
+      const editor = node("div", "board-builder");
+      const tools = node("div", "builder-tools");
+      const categoryLabel = node("label", "", "Category");
+      categoryLabel.setAttribute("for", "builder-category");
+      const category = node("select");
+      category.id = "builder-category";
+      for (const item of themes) {
+        const option = node("option", "", item.title);
+        option.value = item.id;
+        category.append(option);
+      }
+      category.value = theme.id;
+      const shuffle = button("builder-shuffle", "builder-shuffle", "Shuffle clues");
+      tools.append(categoryLabel, category, shuffle);
+
+      const instruction = node("p", "builder-instruction", "Pick nine clues. To swap one, uncheck it and choose a replacement.");
+      const summary = node("div", "builder-summary");
+      const count = node("span");
+      count.id = "builder-count";
+      count.setAttribute("role", "status");
+      const clear = button("builder-clear", "builder-clear", "Clear selection");
+      summary.append(count, clear);
+
+      const list = node("div", "builder-clues");
+      list.id = "builder-clues";
+      list.setAttribute("role", "group");
+      list.setAttribute("aria-label", "Choose your board clues");
+      const play = button("builder-play", "primary", "Play this board");
+      editor.append(tools, instruction, summary, list, play);
+      content.append(editor);
+
+      const choices = new Map();
+      function updateSelection() {
+        const selected = new Set(slots.filter(Boolean));
+        count.textContent = selected.size + " of 9 selected";
+        clear.disabled = selected.size === 0;
+        play.disabled = selected.size !== 9;
+        for (const [tag, choice] of choices) {
+          const picked = selected.has(tag);
+          choice.setAttribute("aria-pressed", String(picked));
+          choice.disabled = !picked && selected.size === 9;
+        }
+      }
+
+      function drawChoices() {
+        choices.clear();
+        const remaining = custom.playableTags(theme).filter(tag => !slots.includes(tag));
+        remaining.sort((a, b) => theme.clues[a].localeCompare(theme.clues[b]));
+        for (const tag of [...slots, ...remaining]) {
+          const choice = button("builder-clue-" + tag, "builder-clue");
+          const check = node("span", "builder-check");
+          check.setAttribute("aria-hidden", "true");
+          choice.append(check, document.createTextNode(theme.clues[tag]));
+          choice.addEventListener("click", () => {
+            const index = slots.indexOf(tag);
+            if (index >= 0) slots[index] = null;
+            else {
+              const empty = slots.indexOf(null);
+              if (empty < 0) return;
+              slots[empty] = tag;
+            }
+            updateSelection();
+          });
+          choices.set(tag, choice);
+        }
+        list.replaceChildren(...choices.values());
+        list.scrollTop = 0;
+        updateSelection();
+      }
+
+      category.addEventListener("change", () => {
+        theme = custom.themeFor(themes.find(item => item.id === category.value));
+        slots = [...deal(theme)];
+        drawChoices();
+      });
+      shuffle.addEventListener("click", () => {
+        slots = [...deal(theme)];
+        drawChoices();
+      });
+      clear.addEventListener("click", () => {
+        slots.fill(null);
+        updateSelection();
+        choices.values().next().value?.focus();
+      });
+      play.addEventListener("click", () => {
+        const result = custom.create(theme, slots);
+        if (result) start(result);
+      });
+      drawChoices();
+    });
+  }
+
+  globalThis.BWBuilder = Object.freeze({open});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const engine = globalThis.BoardwipeEngine;
   const themes = [globalThis.BWSports, globalThis.BWMovies, globalThis.BWGames, globalThis.BWAnimals, ...globalThis.BWThemes];
   const prefix = "boardwipe.v1.";
   const lastUnlimitedKey = "boardwipe.unlimited.active.v1";
@@ -62357,7 +62754,7 @@ SOFTWARE.
   let triple;
   let tripleRound = 0;
   let tripleRival;
-  let invalidTripleScore = false;
+  let invalidSharedScore = false;
   let history = [];
   let progress;
   let routeHash;
@@ -62407,7 +62804,23 @@ SOFTWARE.
     navigate("u=" + (recentCode() ?? freshCode()));
   }
 
+  function showBuilder(trigger = $("build-board")) {
+    globalThis.BWBuilder.open({
+      themes, board,
+      openPanel: (title, build) => openPanel(title, build, trigger),
+      deal: theme => engine.roundForCode(freshCode(theme.id), themes).clues,
+      start: custom => {
+        navigate("custom=" + custom.code);
+        $("theme-title").focus();
+      }
+    });
+  }
+
   function playNextBoard() {
+    if (board.mode === "custom") {
+      showBuilder($("play-more"));
+      return;
+    }
     if (triple) {
       if (!progress.won) return;
       if (tripleRound < triple.boards.length - 1) {
@@ -62446,15 +62859,16 @@ SOFTWARE.
   }
 
   function updateNotice() {
+    const custom = board.mode === "custom";
     const unlimited = !triple && board.seed !== undefined;
-    const oldDay = !unlimited && (triple ? tripleDate() : board.id) !== today();
-    $("today-link").hidden = !oldDay && !unlimited;
+    const oldDay = !custom && !unlimited && (triple ? tripleDate() : board.id) !== today();
+    $("today-link").hidden = !oldDay && !unlimited && !custom;
     $("today-link").setAttribute("href", triple ? "#triple" : "./index.html");
     $("today-link").textContent = triple ? "Play today’s Triple" : "Play today’s board";
-    $("daily-note").hidden = (oldDay || unlimited) && !tabOnly;
+    $("daily-note").hidden = (oldDay || unlimited || custom) && !tabOnly;
     $("daily-note").textContent = tabOnly ? "Progress saved for this tab" : "New board every day";
     let message = "";
-    if (triple && invalidTripleScore) message = "This shared score couldn’t be verified. You can still play all three boards.";
+    if (invalidSharedScore) message = triple ? "This shared score couldn’t be verified. You can still play all three boards." : "This shared score couldn’t be verified. You can still play this custom board.";
     else if (tripleRival && !tripleProgress().every(round => round.won)) message = "A friend sent you a score to beat. Finish all three rounds to compare.";
     else if (friend) message = "Your friend wiped this board in " + guesses(friend.score) + ". Can you beat it?";
     else if (invalidLink) message = "This board link is incomplete. You can play today’s board here.";
@@ -62685,8 +63099,9 @@ SOFTWARE.
       content.append(rules,
         element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
         element("p", "", "In Daily Triple, everyone plays the same three boards for that date. The fewest total guesses wins. Copy an invite to play together, or share your score after round three."),
+        element("p", "", "Build a board lets you pick nine clues from one category. Copy the board link to invite a classmate, or finish it first and share your score."),
         element("p", "modal-note", "Each new answer uses one guess, even if it clears no new tiles. Clear typos are corrected on submit. Repeats and unrecognized guesses cost nothing."));
-      if (board.theme.id === "sports" && board.version >= 6) {
+      if (board.theme.id === "sports" && (board.version >= 6 || board.mode === "custom")) {
         const sportsRules = element("details", "modal-note");
         sportsRules.append(element("summary", "", "Sports clue rules"),
           element("p", "", "A sport can count as both team and individual. Doubles, relays and events with a team score count as team events. An individual event gives one athlete a result of their own."),
@@ -62694,7 +63109,7 @@ SOFTWARE.
           element("p", "", "The Olympic tile counts medal events from past senior Olympics and events confirmed for Los Angeles 2028. The Paralympic tile follows the same rule for the Paralympic Games."));
         content.append(sportsRules);
       }
-      if (board.theme.id === "animals" && board.version >= 7) {
+      if (board.theme.id === "animals" && (board.version >= 7 || board.mode === "custom")) {
         const animalRules = element("details", "modal-note");
         animalRules.append(element("summary", "", "Animal clue rules"),
           element("p", "", "Diet follows what an adult usually eats in the wild. An insectivore mainly eats insects. A species name can be more precise than a group name."),
@@ -62814,6 +63229,11 @@ SOFTWARE.
     return copyGameLink("triple=" + triple.date, "triple-share-status", "Invite copied. It opens these same three boards.", "Copy your invite", "Daily Triple invite");
   }
 
+  function shareCustomInvite() {
+    if (board.mode !== "custom") return;
+    return copyGameLink("custom=" + board.code, "custom-share-status", "Board link copied.", "Copy your board link", "Custom board link");
+  }
+
   function share() {
     if (!progress.won) return;
     if (triple) {
@@ -62826,12 +63246,14 @@ SOFTWARE.
       }
       return copyGameLink("triple=" + triple.date + "&score=" + token, "share-status", "Score link copied. Your friend can compare after round three.", "Copy your Triple score", "Daily Triple score link");
     }
-    const token = engine.encodeChallenge(board, history);
+    const custom = board.mode === "custom";
+    const token = custom ? globalThis.BWCustom.encodeScore(board, history) : engine.encodeChallenge(board, history);
     if (!token) {
       $("share-status").textContent = "This guess log is too long for a challenge link.";
       return;
     }
-    return copyGameLink("c=" + token, "share-status", "Link copied. Your guesses stay hidden until your friend finishes.", "Copy your challenge", "Challenge link");
+    const hash = custom ? "custom=" + board.code + "&score=" + token : "c=" + token;
+    return copyGameLink(hash, "share-status", "Link copied. Your guesses stay hidden until your friend finishes.", "Copy your challenge", "Challenge link");
   }
 
   document.querySelectorAll("[data-icon]").forEach(node => {
@@ -62841,6 +63263,8 @@ SOFTWARE.
   $("guess-form").addEventListener("submit", submit);
   $("best-possible").addEventListener("click", showBestSolution);
   $("share-button").addEventListener("click", share);
+  $("build-board").addEventListener("click", () => showBuilder());
+  $("custom-invite").addEventListener("click", shareCustomInvite);
   $("triple-invite").addEventListener("click", shareTripleInvite);
   $("triple-mode").addEventListener("click", () => {
     if (!triple || tripleDate() !== today()) navigate("triple=" + today().replace(/-/g,""));
@@ -62908,21 +63332,36 @@ SOFTWARE.
       navigate("triple=" + today().replace(/-/g,""), true);
       return;
     }
+    if (routeHash === "#build") {
+      navigate("", true);
+      showBuilder();
+      return;
+    }
     const params = new URLSearchParams(routeHash.slice(1));
     const date = params.get("triple");
     triple = date !== null ? BoardwipeTriple.get(date, themes) : null;
     tripleRival = null;
-    invalidTripleScore = false;
+    invalidSharedScore = false;
+    const score = params.get("score");
     if (triple) {
-      const token = params.get("score");
-      if (token !== null) {
-        tripleRival = BoardwipeTriple.decodeScore(triple, token);
-        invalidTripleScore = !tripleRival;
+      if (score !== null) {
+        tripleRival = BoardwipeTriple.decodeScore(triple, score);
+        invalidSharedScore = !tripleRival;
       }
       friend = null;
       invalidLink = false;
       tripleRound = firstUnfinished(tripleProgress());
       board = triple.boards[tripleRound];
+      presentBoard();
+      return;
+    }
+    const customCode = params.get("custom");
+    if (customCode !== null) {
+      const custom = globalThis.BWCustom.decode(customCode, themes);
+      invalidLink = !custom;
+      friend = custom && score !== null ? globalThis.BWCustom.decodeScore(custom, score) : null;
+      invalidSharedScore = Boolean(custom) && score !== null && !friend;
+      board = custom || engine.boardFor(today(), themes);
       presentBoard();
       return;
     }
@@ -62942,12 +63381,15 @@ SOFTWARE.
   }
 
   function presentBoard() {
+    const custom = board.mode === "custom";
     const unlimited = !triple && board.seed !== undefined;
     history = readHistory(board.id);
     $("guess").value = "";
     announce("");
     $("share-status").textContent = "";
     $("triple-share-status").textContent = "";
+    $("custom-share-status").textContent = "";
+    $("custom-tools").hidden = !custom;
     if ($("panel").open) {
       returnFocus = $("theme-title");
       closePanel();
@@ -62963,8 +63405,8 @@ SOFTWARE.
       picker.addEventListener("click", showCategories);
       $("theme-title").replaceChildren(picker);
     }
-    $("mode-label").textContent = triple ? "Daily Triple · Round " + (tripleRound + 1) + " of 3" : friend ? "Friend challenge" : unlimited ? "Unlimited" : "Daily board";
-    const daily = !triple && !unlimited;
+    $("mode-label").textContent = triple ? "Daily Triple · Round " + (tripleRound + 1) + " of 3" : custom ? "Custom board" : friend ? "Friend challenge" : unlimited ? "Unlimited" : "Daily board";
+    const daily = !triple && !unlimited && !custom;
     $("board-number").hidden = !daily;
     $("board-number").textContent = daily ? "Nº " + String(board.number).padStart(3, "0") : "";
     $("daily-mode").setAttribute("aria-pressed", String(daily));
@@ -62974,19 +63416,19 @@ SOFTWARE.
     $("triple-results").hidden = true;
     $("board-goal").textContent = triple ? "Clear three boards in the fewest total guesses." : "Clear all 9 clues in as few guesses as possible.";
     $("share-button").hidden = Boolean(triple);
-    $("share-label").textContent = triple ? "Share Triple score" : "Copy challenge link";
+    $("share-label").textContent = triple ? "Share Triple score" : custom ? "Share your score" : "Copy challenge link";
     $("win-title").textContent = "Board wiped!";
-    $("play-more").textContent = triple && tripleRound < 2 ? "Next round" : unlimited ? "Play next board" : "Play Unlimited";
+    $("play-more").textContent = triple && tripleRound < 2 ? "Next round" : custom ? "Build another board" : unlimited ? "Play next board" : "Play Unlimited";
     $("play-more").classList.toggle("primary", Boolean(triple) && tripleRound < 2);
     const date = triple ? tripleDate() : board.id;
-    $("board-date").textContent = unlimited ? "Board " + board.id.slice(2).toUpperCase() : boardDateText(date);
-    if (unlimited) $("board-date").removeAttribute("datetime");
+    $("board-date").textContent = custom ? "Custom board" : unlimited ? "Board " + board.id.slice(2).toUpperCase() : boardDateText(date);
+    if (unlimited || custom) $("board-date").removeAttribute("datetime");
     else $("board-date").dateTime = date;
-    globalThis.BoardwipeIcons.paint($("footer-icon"), unlimited ? "grid" : "calendar");
+    globalThis.BoardwipeIcons.paint($("footer-icon"), custom ? "pencil" : unlimited ? "grid" : "calendar");
     const article = /^[aeiou]/i.test(board.theme.singular) ? "an" : "a";
     $("input-label").textContent = "Name " + article + " " + board.theme.singular + " that fits a clue.";
     $("guess").placeholder = "Type " + article + " " + board.theme.singular + "…";
-    document.title = board.theme.title + (triple ? " · Daily Triple" : unlimited ? " · Unlimited" : "") + " · Boardwipe";
+    document.title = board.theme.title + (triple ? " · Daily Triple" : custom ? " · Custom board" : unlimited ? " · Unlimited" : "") + " · Boardwipe";
     updateNotice();
     render();
   }
