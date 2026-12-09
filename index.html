@@ -648,6 +648,36 @@ h2 {
   height: 30px;
 }
 
+.clue-info {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #475043;
+}
+
+.clue-info > span {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 700 12px/1 Georgia,serif;
+}
+
+.clue-info:hover > span,.clue-info:focus-visible > span {
+  color: var(--ink);
+  background: var(--paper);
+}
+
 .tile-name {
   font-weight: 730;
   font-size: 1.02rem;
@@ -1284,6 +1314,14 @@ dialog:has(.solution-list) .dialog-head {
   .tile .clue-icon {
     width: 25px;
     height: 25px;
+  }
+  .clue-info {
+    width: 28px;
+    height: 28px;
+  }
+  .clue-info > span {
+    width: 15px;
+    height: 15px;
   }
   .tile-name {
     font-size: .86rem;
@@ -62196,6 +62234,81 @@ SOFTWARE.
 (() => {
   "use strict";
 
+  function entry(term, meaning) {
+    return Object.freeze({term, meaning});
+  }
+
+  const atomicNumber = entry("Atomic number", "The number of protons in the center of one atom of an element.");
+  const tableGroup = entry("Periodic table group", "A group is a vertical column on the periodic table. The columns are numbered from 1 on the left to 18 on the right.");
+
+  // Selected references for terminology. Lookups work entirely offline.
+  // https://australian.museum/learn/animals/mammals/mammals-mammalia/
+  // https://australian.museum/learn/animals/molluscs/
+  // https://australian.museum/learn/collections/natural-science/marine-invertebrates/marine-invertebrate-collections-taxonomic-groups/
+  // https://goldbook.iupac.org/terms/view/A00499
+  // https://www.bfi.org.uk/lists/10-great-stop-motion-animated-films
+  // https://gameinformer.com/2022/05/13/the-modern-gamers-glossary
+  const definitions = {
+    animals: {
+      marsupial: entry("Marsupial", "A mammal whose young are born very early in their development. They keep growing while nursing, often in a pouch on their mother’s body."),
+      sonar: entry("Echolocation", "The animal makes sounds and listens for echoes. The echoes tell it where things are around it."),
+      mollusk: entry("Mollusk", "A soft-bodied animal with no backbone and a layer of tissue called a mantle. In many mollusks, the mantle makes a shell."),
+      crustacean: entry("Crustacean", "An animal with a hard outer covering and jointed limbs. Most have two pairs of feelers called antennae."),
+      venom: entry("Venomous", "The animal can deliver a toxin into another animal through a bite, sting, or other wound."),
+      aDiurnal: entry("Diurnal", "The animal is usually active during daylight."),
+      aNocturnal: entry("Nocturnal", "The animal is usually active at night."),
+      aArboreal: entry("Arboreal", "The animal spends much of its time in trees, where it may feed, travel, or rest."),
+      aInsectivore: entry("Insectivore", "Insects make up most of the animal’s usual diet as an adult."),
+      aTundra: entry("Tundra", "A cold, mostly treeless habitat with a short growing season. It occurs in the far north and high on mountains."),
+    },
+    states: {
+      corners: entry("Four Corners", "The one spot in the United States where the borders of four states meet."),
+      newEngland: entry("New England", "A region made up of six states in the northeastern United States."),
+    },
+    elements: {
+      even: atomicNumber,
+      odd: atomicNumber,
+      heavy: entry("Proton", "A tiny particle with a positive charge found in the center of an atom. The number of protons tells you which element it is."),
+      alkali: entry("Alkali metal", "A metal in the first column of the periodic table. Its atoms have one outer electron that they readily give up."),
+      alkaline: tableGroup,
+      halogen: tableGroup,
+      group18: tableGroup,
+    },
+    sports: {
+      sRelay: entry("Relay", "A race divided into parts called legs. Teammates take turns racing those legs."),
+      sWeightClass: entry("Weight class", "A division that groups competitors by body weight. Some team events use the combined weight of the team."),
+      sMixed: entry("Mixed team event", "Women and men compete together on the same team for a shared result."),
+      sContact: entry("Body contact", "The rules allow players to make deliberate physical contact with opponents during normal play."),
+    },
+    movies: {
+      stopMotion: entry("Stop-motion", "Animators photograph objects, moving them a little between pictures. Playing the pictures in order makes the objects look like they move on their own."),
+      williams: entry("Film score", "The music a composer writes to accompany a movie’s scenes."),
+      songOscar: entry("Best Original Song", "An Academy Award for a song whose words and music were written for that movie."),
+    },
+    games: {
+      gRoguelike: entry("Roguelike or roguelite", "You make repeated attempts called runs. Challenges usually change between runs, and in a roguelite you can often keep some upgrades."),
+      gMetroidvania: entry("Metroidvania", "You explore a connected world and gain abilities or tools that open paths you couldn’t reach before."),
+      gPlatform: entry("Platformer", "Moving between platforms and past obstacles, often by timing jumps, is a main part of the game."),
+      gArcade: entry("Arcade original", "The game first came out on an arcade machine."),
+      gSandbox: entry("Sandbox game", "The game gives you a world and tools to set your own goals and experiment."),
+      gCoop: entry("Co-op mode", "Two or more players work together toward the same goal."),
+    },
+  };
+
+  function get(themeId, tag) {
+    if (!Object.hasOwn(definitions, themeId)) return null;
+    const theme = definitions[themeId];
+    return Object.hasOwn(theme, tag) ? theme[tag] : null;
+  }
+
+  globalThis.BWClueDefinitions = Object.freeze({get});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
   const engine = globalThis.BoardwipeEngine;
   const themes = [globalThis.BWSports, globalThis.BWMovies, globalThis.BWGames, globalThis.BWAnimals, ...globalThis.BWThemes];
   const prefix = "boardwipe.v1.";
@@ -62352,17 +62465,35 @@ SOFTWARE.
 
   function drawTiles(newClues) {
     const tiles = board.clues.map(tag => {
+      const label = board.theme.clues[tag];
       const row = progress.rows.find(move => move.gained.includes(tag));
       const tile = element("li", "tile" + (row ? " cleared" : "") + (newClues.includes(tag) ? " pop" : ""));
       const icon = element("span", "icon clue-icon");
       icon.setAttribute("aria-hidden", "true");
       globalThis.BoardwipeIcons.paint(icon, tag, board.theme.id);
-      tile.append(icon, element("span", "tile-name", board.theme.clues[tag]));
+      tile.append(icon, element("span", "tile-name", label));
+      const definition = globalThis.BWClueDefinitions.get(board.theme.id, tag);
+      if (definition) {
+        const button = element("button", "clue-info");
+        button.type = "button";
+        button.id = "clue-info-" + tag;
+        button.setAttribute("aria-label", "Definition for " + label);
+        button.setAttribute("aria-haspopup", "dialog");
+        button.setAttribute("aria-controls", "panel");
+        const symbol = element("span", "", "i");
+        symbol.setAttribute("aria-hidden", "true");
+        button.append(symbol);
+        button.addEventListener("click", () => openPanel(definition.term, content => {
+          content.append(element("p", "clue-definition", definition.meaning));
+          $("panel").setAttribute("aria-describedby", "panel-content");
+        }, button));
+        tile.append(button);
+      }
       if (row) {
         const check = element("span", "tile-check", "✓");
         check.setAttribute("aria-hidden", "true");
         tile.append(check, element("span", "tile-credit", row.name));
-        tile.setAttribute("aria-label", board.theme.clues[tag] + ", cleared by " + row.name);
+        tile.setAttribute("aria-label", label + ", cleared by " + row.name);
       }
       return tile;
     });
@@ -62502,8 +62633,9 @@ SOFTWARE.
     }
   }
 
-  function openPanel(title, build) {
-    returnFocus = document.activeElement;
+  function openPanel(title, build, trigger = document.activeElement) {
+    returnFocus = trigger;
+    $("panel").removeAttribute("aria-describedby");
     $("panel-title").textContent = title;
     $("panel-content").replaceChildren();
     build($("panel-content"));
@@ -62731,6 +62863,7 @@ SOFTWARE.
     if ($("panel").open) return;
     if ($("panel-content").querySelector(".solution-list")) $("panel-content").replaceChildren();
     if (returnFocus === $("best-possible") && $("best-possible").hidden) $("theme-title").focus();
+    else if (returnFocus?.classList.contains("clue-info")) ($(returnFocus.id) || $("theme-title")).focus();
     else if (returnFocus) returnFocus.focus();
   });
   window.addEventListener("storage", event => {
