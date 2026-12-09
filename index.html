@@ -747,6 +747,64 @@ form .primary {
   font-weight: 700;
 }
 
+.solution-trigger {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #244e38;
+  font: inherit;
+  font-weight: 700;
+  padding: 3px 0;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.solution-trigger:hover {
+  text-decoration-thickness: 2px;
+}
+
+.solution-list {
+  padding-left: 1.65em;
+  margin: 0;
+}
+
+.solution-list > li {
+  margin-top: 12px;
+  padding-left: 3px;
+}
+
+.solution-list > li::marker {
+  font-weight: 700;
+}
+
+.solution-name {
+  overflow-wrap: anywhere;
+}
+
+.solution-clues {
+  list-style: none;
+  padding: 0;
+  margin: 3px 0;
+}
+
+.solution-clues li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.solution-clues .icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+#panel-content .solution-overlap {
+  color: var(--muted);
+  font-size: .84rem;
+  margin: 3px 0 0;
+}
+
 .notice {
   margin: -8px 0 20px;
   padding: 11px 15px;
@@ -800,6 +858,13 @@ dialog::backdrop {
   padding-bottom: 12px;
   border-bottom: 1.5px solid var(--ink);
   margin-bottom: 15px;
+}
+
+dialog:has(.solution-list) .dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fffdf3;
 }
 
 .dialog-head h2 {
@@ -1198,7 +1263,7 @@ dialog::backdrop {
         <section class="finish-card" id="finish-card" hidden aria-labelledby="win-title">
           <div class="win-mark"><span class="icon" data-icon="flag"></span></div>
           <h2 id="win-title" tabindex="-1">Board wiped!</h2>
-          <p id="win-detail"></p>
+          <p id="win-detail"><span id="win-summary"></span> <button class="solution-trigger" id="best-possible" type="button" aria-haspopup="dialog" aria-controls="panel" hidden>Best possible</button></p>
           <p class="result-comparison" id="comparison" hidden></p>
           <button class="primary" id="share-button" type="button"><span class="icon" data-icon="link"></span>Copy challenge link</button>
           <p id="share-status" class="feedback" role="status"></p>
@@ -8648,257 +8713,327 @@ dialog::backdrop {
     lift: "Lifts weights",
     target: "Aims at target circles",
     jump: "Jumps for distance",
-    bar: "Jumps over a raised bar"
+    bar: "Jumps over a raised bar",
+    sTeam: "Has a team event",
+    sIndividual: "Has an individual event",
+    sContact: "Allows body contact",
+    sOlympic: "Olympic medal sport",
+    sParalympic: "Paralympic medal sport",
+    sRelay: "Has a relay race",
+    sMixed: "Has a mixed team event",
+    sTimed: "Fastest time can win",
+    sEndurance: "Has a race of 10 km or more",
+    sWeightClass: "Has weight classes",
+    sMotor: "Races motorized vehicles",
+    sIndoorCourt: "Plays on an indoor court",
+    sOutdoorField: "Plays on an outdoor field",
+    sBeach: "Competes on sand",
+    sMountain: "Competes on mountain terrain",
+    sOnFoot: "Includes a footrace",
+    sGoal: "Scores through a goal",
+    sStriking: "Punches or kicks opponents"
   };
 
   // Official distinctions keep a strung racket separate from a solid paddle
   // and a canoe paddle separate from a rower's fixed oar.
   // https://usapickleball.org/what-is-pickleball/
   // https://www.canoeicf.com/canoe-sprint
+  // A named sport may qualify through an established competitive format.
+  // Pairs, crews, relays and events with an actual team result count as teams.
+  // A national medal tally alone does not. Mixed refers to a recognized mixed
+  // team event. Open individual events, with men and women competing against
+  // one another, do not count as mixed teams. Contact must be allowed as part
+  // of regular play, including legal challenges in a playing wheelchair.
+  // Goals have an opposing goal opening: posts, frame, net or underwater goal.
+  // Elevated hoops and kicks over a crossbar alone do not count.
+  // Olympic and Paralympic refer to senior medal events through 2026 and
+  // confirmed LA28 events. Demonstrations and Youth-only events are excluded.
+  // https://la28.org/en/games-plan/olympics.html
+  // https://www.olympedia.org/sports
+  // https://www.paralympic.org/sports
+  // https://www.paralympic.org/results/historical
+  // https://www.theifab.com/laws/latest/fouls-and-misconduct/
+  // https://official.nba.com/rule-no-12-fouls-and-penalties/
+  // https://www.world.rugby/the-game/laws/home
+  // https://worldathletics.org/disciplines
+  // https://www.fei.org/history/olympic-games/1920-antwerp-belgium
+  // https://www.olympedia.org/results/70112
+  // https://www.olympedia.org/editions/2/sports/PEL
+  // https://www.uci.org/discipline/track/5bBV0EMQvb3ZiTcXbKFLJz?lang=en&tab=discover
+  // https://usavolleyball.org/play/rules-of-volleyball/
+  // https://www.pdga.com/2022amworlds/mixed-doubles-format
+  // https://www.ringette.ca/discover/come-try-ringette/participate/
   const rows = [
-    ["Soccer", "ball keeper", ["Association football", "Futbol"]],
-    ["Futsal", "ball keeper", ["Indoor futsal"]],
-    ["American football", "ball", ["Football", "Gridiron", "Tackle football"]],
-    ["Flag football", "ball"],
-    ["Canadian football", "ball"],
-    ["Australian rules football", "ball", ["Aussie rules", "Australian football"]],
-    ["Gaelic football", "ball keeper"],
-    ["Rugby", "ball", ["Rugby union", "Rugby league", "Rugby sevens"]],
-    ["Basketball", "ball hoop", ["Hoops", "3x3 basketball"]],
-    ["Wheelchair basketball", "ball hoop wheels"],
-    ["Wheelchair rugby", "ball wheels", ["Quad rugby"]],
-    ["Netball", "ball hoop keeper"],
-    ["Korfball", "ball hoop"],
-    ["Handball", "ball keeper", ["Team handball", "Olympic handball"]],
-    ["Wall handball", "ball", ["American handball", "Four-wall handball"]],
-    ["Field hockey", "ball keeper stick"],
-    ["Ice hockey", "keeper stick ice skates", ["Hockey"]],
-    ["Sled hockey", "keeper stick ice", ["Sledge hockey", "Para ice hockey"]],
-    ["Inline hockey", "keeper stick wheels skates", ["Inline roller hockey"]],
-    ["Rink hockey", "ball keeper stick wheels skates", ["Quad hockey", "Quad roller hockey"]],
-    ["Floorball", "ball keeper stick"],
-    ["Floor hockey", "keeper stick"],
-    ["Bandy", "ball keeper stick ice skates"],
-    ["Lacrosse", "ball keeper", ["Box lacrosse", "Field lacrosse"]],
-    ["Hurling", "ball keeper bat"],
-    ["Baseball", "ball bat bases", ["Hardball"]],
-    ["Softball", "ball bat bases", ["Fastpitch", "Fastpitch softball", "Slowpitch softball"]],
-    ["Kickball", "ball bases"],
-    ["Rounders", "ball bat bases"],
-    ["Cricket", "ball bat", ["Test cricket", "Twenty20"]],
-    ["Wiffle ball", "ball bat bases"],
-    ["Volleyball", "ball overNet", ["Indoor volleyball"]],
-    ["Beach volleyball", "ball overNet", ["Sand volleyball"]],
-    ["Sitting volleyball", "ball overNet"],
-    ["Footvolley", "ball overNet"],
-    ["Sepak takraw", "ball overNet", ["Kick volleyball"]],
-    ["Tennis", "ball overNet strings doubles", ["Lawn tennis"]],
-    ["Wheelchair tennis", "ball overNet strings doubles wheels"],
-    ["Badminton", "overNet strings doubles", ["Badmington"]],
-    ["Squash", "ball strings doubles"],
-    ["Racquetball", "ball strings doubles"],
-    ["Pickleball", "ball overNet paddle doubles"],
-    ["Padel", "ball overNet paddle doubles", ["Padel tennis"]],
-    ["Platform tennis", "ball overNet paddle doubles"],
-    ["Table tennis", "ball overNet paddle doubles table bat", ["Ping pong"]],
-    ["Billiards", "ball table", ["Cue sports"]],
-    ["Pool", "ball table", ["Pocket billiards", "Eight ball", "Nine ball"]],
-    ["Snooker", "ball table"],
-    ["Air hockey", "table paddle"],
-    ["Foosball", "ball table keeper", ["Table football", "Table soccer"]],
-    ["Bowling", "ball", ["Ten-pin bowling", "Tenpin", "Duckpin bowling", "Candlepin bowling"]],
-    ["Golf", "ball"], ["Miniature golf", "ball", ["Mini golf", "Putt putt"]],
-    ["Bocce", "ball"], ["Lawn bowls", "ball", ["Bowls"]], ["Pétanque", "ball", ["Boules"]],
-    ["Dodgeball", "ball"], ["Tetherball", "ball"],
-    ["Ultimate", "disc", ["Ultimate frisbee", "Ultimate disc"]],
-    ["Disc golf", "disc", ["Frisbee golf", "Frolf"]],
-    ["Freestyle disc", "disc judged", ["Freestyle frisbee"]],
-    ["Polo", "ball horse", ["Horse polo"]],
-    ["Horse racing", "horse race", ["Thoroughbred racing", "Flat racing"]],
-    ["Barrel racing", "horse race"],
-    ["Dressage", "horse judged", ["Freestyle dressage"]],
-    ["Show jumping", "horse bar", ["Stadium jumping"]],
-    ["Water polo", "ball keeper water pool"],
-    ["Underwater hockey", "stick water pool", ["Octopush"]],
-    ["Canoe polo", "ball keeper water pool boat paddle", ["Kayak polo"]],
-    ["Swimming", "water pool race lanes", ["Competitive swimming", "Lap swimming", "Freestyle swimming"]],
-    ["Open water swimming", "water race", ["Marathon swimming"]],
-    ["Artistic swimming", "water pool judged", ["Synchronized swimming", "Synchronised swimming", "Synchro swimming"]],
-    ["Diving", "water pool judged", ["Springboard diving", "Platform diving", "Synchronized diving"]],
-    ["Rowing", "water boat race lanes", ["Crew", "Sculling"]],
-    ["Canoeing", "water boat paddle race lanes", ["Canoe sprint", "Canoe racing"]],
-    ["Kayaking", "water boat paddle race lanes", ["Kayak sprint", "Kayak racing"]],
-    ["Canoe slalom", "water boat paddle race", ["Kayak slalom", "Whitewater slalom"]],
-    ["Dragon boat racing", "water boat paddle race lanes", ["Dragon boating"]],
-    ["Sailing", "water boat race", ["Sailboat racing", "Yacht racing"]],
-    ["Raft racing", "water boat paddle race", ["Competitive rafting", "Whitewater rafting"]],
-    ["Surfing", "water board judged", ["Shortboard surfing", "Longboard surfing"]],
-    ["Windsurfing", "water board race judged", ["Sailboarding"]],
-    ["Kiteboarding", "water board race judged", ["Kitesurfing"]],
-    ["Wakeboarding", "water board judged"],
-    ["Stand-up paddleboarding", "water paddle board race", ["SUP", "Paddleboarding", "SUP racing"]],
-    ["Water skiing", "water skis judged jump"],
-    ["Triathlon", "water wheels bicycle race", ["Sprint triathlon", "Ironman"]],
-    ["Aquathlon", "water race", ["Aquathon"]],
-    ["Duathlon", "wheels bicycle race"],
-    ["Cycling", "wheels bicycle race", ["Bicycle racing", "Bike racing"]],
-    ["Road cycling", "wheels bicycle race", ["Road biking"]],
-    ["Track cycling", "wheels bicycle race", ["Velodrome cycling"]],
-    ["Mountain biking", "wheels bicycle race", ["MTB", "Mountain bike racing"]],
-    ["BMX racing", "wheels bicycle race", ["BMX", "Bicycle motocross"]],
-    ["BMX freestyle", "wheels bicycle judged", ["Freestyle BMX"]],
-    ["Cyclocross", "wheels bicycle race"],
-    ["Cycle ball", "wheels bicycle ball keeper", ["Radball"]],
-    ["Wheelchair racing", "wheels race lanes", ["Wheelchair track racing"]],
-    ["Skateboarding", "board wheels judged race"],
-    ["Street skateboarding", "board wheels judged"],
-    ["Downhill skateboarding", "board wheels race", ["Skateboard racing"]],
-    ["Roller derby", "skates wheels"],
-    ["Inline speed skating", "skates wheels race", ["Roller speed skating"]],
-    ["Artistic roller skating", "skates wheels judged", ["Roller figure skating"]],
-    ["Figure skating", "skates ice judged", ["Pairs skating", "Ice dancing", "Ice dance"]],
-    ["Speed skating", "skates ice race lanes", ["Long track speed skating"]],
-    ["Short track speed skating", "skates ice race", ["Short track"]],
-    ["Curling", "ice target"], ["Wheelchair curling", "ice target wheels"],
-    ["Snowboarding", "snow board race judged"],
-    ["Snowboard cross", "snow board race", ["Boardercross"]],
-    ["Snowboard halfpipe", "snow board judged"],
-    ["Alpine skiing", "snow skis race", ["Skiing", "Downhill skiing", "Slalom skiing"]],
-    ["Cross-country skiing", "snow skis race", ["XC skiing", "Nordic skiing"]],
-    ["Freestyle skiing", "snow skis judged race", ["Freeskiing"]],
-    ["Ski cross", "snow skis race"],
-    ["Ski jumping", "snow skis judged jump"],
-    ["Biathlon", "snow skis race target", ["Winter biathlon"]],
-    ["Nordic combined", "snow skis race judged jump"],
-    ["Ski mountaineering", "snow skis race", ["Skimo"]],
-    ["Luge", "ice sled race"], ["Skeleton", "ice sled race"],
-    ["Bobsled", "ice sled race", ["Bobsleigh", "Bobsledding"]],
-    ["Dog sled racing", "snow sled race", ["Dogsledding", "Sled dog racing", "Mushing"]],
-    ["Track and field", "race lanes distance jump bar", ["Athletics", "Track"]],
-    ["Running", "race lanes"],
-    ["Sprinting", "race lanes", ["100-meter dash", "100 metres", "Sprints"]],
-    ["Hurdles", "race lanes bar", ["Hurdling", "110m hurdles", "100m hurdles", "400m hurdles"]],
-    ["Relay racing", "race lanes", ["Track relay", "4x100m relay", "Relay"]],
-    ["Cross-country running", "race", ["Cross country", "XC running"]],
-    ["Marathon running", "race", ["Marathon", "Road running"]],
-    ["Race walking", "race"],
-    ["Discus throw", "distance", ["Discus"]],
-    ["Javelin throw", "distance", ["Javelin"]],
-    ["Shot put", "distance ball"], ["Hammer throw", "distance ball"],
-    ["Long jump", "jump", ["Broad jump"]], ["Triple jump", "jump"],
-    ["High jump", "bar"], ["Pole vault", "bar", ["Pole vaulting"]],
-    ["Gymnastics", "judged", ["Artistic gymnastics", "Acrobatic gymnastics"]],
-    ["Rhythmic gymnastics", "judged ball"],
-    ["Trampolining", "judged", ["Trampoline gymnastics", "Trampoline"]],
-    ["Cheerleading", "judged", ["Competitive cheer", "Cheer"]],
-    ["Weightlifting", "lift", ["Olympic lifting", "Olympic weightlifting"]],
-    ["Powerlifting", "lift"], ["Strongman", "lift", ["Strongwoman", "Strongman competition"]],
-    ["Boxing", "combat punching", ["Amateur boxing"]],
-    ["Kickboxing", "combat punching"], ["Muay Thai", "combat punching", ["Thai boxing"]],
-    ["Mixed martial arts", "combat punching", ["MMA"]],
-    ["Wrestling", "combat", ["Greco-Roman wrestling", "Freestyle wrestling", "Folkstyle wrestling"]],
-    ["Sumo", "combat", ["Sumo wrestling"]], ["Judo", "combat"],
-    ["Karate", "combat punching judged", ["Kumite", "Kata"]],
-    ["Taekwondo", "combat punching judged", ["TKD"]], ["Fencing", "combat"],
-    ["Brazilian jiu-jitsu", "combat", ["BJJ", "Brazilian jujitsu"]],
-    ["Archery", "target", ["Target archery"]], ["Darts", "target"],
-    ["Target shooting", "target", ["Air rifle", "Air pistol", "Sport shooting"]],
-    ["Auto racing", "wheels race", ["Motorsport racing", "Car racing", "Formula One", "F1", "NASCAR"]],
-    ["Kart racing", "wheels race", ["Go-karting", "Karting"]], ["Motocross", "wheels race"],
+    ["Soccer", "ball keeper sTeam sContact sOlympic sParalympic sOutdoorField sGoal", ["Association football", "Futbol"]],
+    ["Futsal", "ball keeper sTeam sContact sIndoorCourt sGoal", ["Indoor futsal"]],
+    ["American football", "ball sTeam sContact sOutdoorField", ["Football", "Gridiron", "Tackle football"]],
+    ["Flag football", "ball sTeam sOlympic sMixed sOutdoorField"],
+    ["Canadian football", "ball sTeam sContact sOutdoorField"],
+    ["Australian rules football", "ball sTeam sContact sOutdoorField sGoal", ["Aussie rules", "Australian football"]],
+    ["Gaelic football", "ball keeper sTeam sContact sOutdoorField sGoal"],
+    ["Rugby", "ball sTeam sContact sOlympic sOutdoorField", ["Rugby union", "Rugby league", "Rugby sevens"]],
+    ["Basketball", "ball hoop sTeam sContact sOlympic sParalympic sIndoorCourt", ["Hoops", "3x3 basketball"]],
+    ["Wheelchair basketball", "ball hoop wheels sTeam sParalympic sIndoorCourt"],
+    ["Wheelchair rugby", "ball wheels sTeam sContact sParalympic sMixed sIndoorCourt", ["Quad rugby"]],
+    ["Netball", "ball hoop keeper sTeam sIndoorCourt"],
+    ["Korfball", "ball hoop sTeam sMixed sIndoorCourt sOutdoorField"],
+    ["Handball", "ball keeper sTeam sContact sOlympic sIndoorCourt sGoal", ["Team handball", "Olympic handball"]],
+    ["Wall handball", "ball sTeam sIndividual sIndoorCourt", ["American handball", "Four-wall handball"]],
+    ["Field hockey", "ball keeper stick sTeam sOlympic sOutdoorField sGoal"],
+    ["Ice hockey", "keeper stick ice skates sTeam sContact sOlympic sGoal", ["Hockey"]],
+    ["Sled hockey", "keeper stick ice sTeam sContact sParalympic sGoal", ["Sledge hockey", "Para ice hockey"]],
+    ["Inline hockey", "keeper stick wheels skates sTeam sContact sGoal", ["Inline roller hockey"]],
+    ["Rink hockey", "ball keeper stick wheels skates sTeam sGoal", ["Quad hockey", "Quad roller hockey"]],
+    ["Floorball", "ball keeper stick sTeam sContact sIndoorCourt sGoal"],
+    ["Floor hockey", "keeper stick sTeam sIndoorCourt sGoal"],
+    ["Bandy", "ball keeper stick ice skates sTeam sContact sGoal"],
+    ["Lacrosse", "ball keeper sTeam sContact sOlympic sOutdoorField sGoal", ["Box lacrosse", "Field lacrosse"]],
+    ["Hurling", "ball keeper bat sTeam sContact sOutdoorField sGoal"],
+    ["Baseball", "ball bat bases sTeam sContact sOlympic sOutdoorField", ["Hardball"]],
+    ["Softball", "ball bat bases sTeam sContact sOlympic sMixed sOutdoorField", ["Fastpitch", "Fastpitch softball", "Slowpitch softball"]],
+    ["Kickball", "ball bases sTeam sOutdoorField"],
+    ["Rounders", "ball bat bases sTeam sOutdoorField"],
+    ["Cricket", "ball bat sTeam sOlympic sOutdoorField", ["Test cricket", "Twenty20"]],
+    ["Wiffle ball", "ball bat bases sTeam sOutdoorField"],
+    ["Volleyball", "ball overNet sTeam sOlympic sParalympic sMixed sIndoorCourt", ["Indoor volleyball"]],
+    ["Beach volleyball", "ball overNet sTeam sOlympic sMixed sBeach", ["Sand volleyball"]],
+    ["Sitting volleyball", "ball overNet sTeam sParalympic sIndoorCourt"],
+    ["Footvolley", "ball overNet sTeam sMixed sBeach"],
+    ["Sepak takraw", "ball overNet sTeam sIndoorCourt", ["Kick volleyball"]],
+    ["Tennis", "ball overNet strings doubles sTeam sIndividual sOlympic sParalympic sMixed sIndoorCourt", ["Lawn tennis"]],
+    ["Wheelchair tennis", "ball overNet strings doubles wheels sTeam sIndividual sParalympic sMixed sIndoorCourt"],
+    ["Badminton", "overNet strings doubles sTeam sIndividual sOlympic sParalympic sMixed sIndoorCourt", ["Badmington"]],
+    ["Squash", "ball strings doubles sTeam sIndividual sOlympic sMixed sIndoorCourt"],
+    ["Racquetball", "ball strings doubles sTeam sIndividual sMixed sIndoorCourt"],
+    ["Pickleball", "ball overNet paddle doubles sTeam sIndividual sMixed sIndoorCourt"],
+    ["Padel", "ball overNet paddle doubles sTeam sIndividual sMixed sIndoorCourt", ["Padel tennis"]],
+    ["Platform tennis", "ball overNet paddle doubles sTeam sIndividual"],
+    ["Table tennis", "ball overNet paddle doubles table bat sTeam sIndividual sOlympic sParalympic sMixed sIndoorCourt", ["Ping pong"]],
+    ["Billiards", "ball table sTeam sIndividual sMixed", ["Cue sports"]],
+    ["Pool", "ball table sTeam sIndividual sMixed", ["Pocket billiards", "Eight ball", "Nine ball"]],
+    ["Snooker", "ball table sTeam sIndividual sParalympic sMixed"],
+    ["Air hockey", "table paddle sTeam sIndividual sGoal"],
+    ["Foosball", "ball table keeper sTeam sIndividual sMixed sGoal", ["Table football", "Table soccer"]],
+    ["Bowling", "ball sTeam sIndividual sMixed", ["Ten-pin bowling", "Tenpin", "Duckpin bowling", "Candlepin bowling"]],
+    ["Golf", "ball sTeam sIndividual sOlympic sMixed"], ["Miniature golf", "ball sTeam sIndividual sMixed", ["Mini golf", "Putt putt"]],
+    ["Bocce", "ball sTeam sIndividual sMixed"], ["Lawn bowls", "ball sTeam sIndividual sParalympic sMixed", ["Bowls"]], ["Pétanque", "ball sTeam sIndividual sMixed", ["Boules"]],
+    ["Dodgeball", "ball sTeam sMixed sIndoorCourt sOutdoorField"], ["Tetherball", "ball sIndividual"],
+    ["Ultimate", "disc sTeam sMixed sOutdoorField sBeach", ["Ultimate frisbee", "Ultimate disc"]],
+    ["Disc golf", "disc sTeam sIndividual sMixed", ["Frisbee golf", "Frolf"]],
+    ["Freestyle disc", "disc judged sTeam sIndividual sMixed", ["Freestyle frisbee"]],
+    ["Polo", "ball horse sTeam sContact sOlympic sMixed sOutdoorField sGoal", ["Horse polo"]],
+    ["Horse racing", "horse race sTeam sIndividual sTimed", ["Thoroughbred racing", "Flat racing"]],
+    ["Barrel racing", "horse race sIndividual sTimed"],
+    ["Dressage", "horse judged sTeam sIndividual sOlympic sParalympic sMixed", ["Freestyle dressage"]],
+    ["Show jumping", "horse bar sTeam sIndividual sOlympic sMixed sTimed", ["Stadium jumping"]],
+    ["Water polo", "ball keeper water pool sTeam sContact sOlympic sGoal"],
+    ["Underwater hockey", "stick water pool sTeam sGoal", ["Octopush"]],
+    ["Canoe polo", "ball keeper water pool boat paddle sTeam sContact sMixed sGoal", ["Kayak polo"]],
+    ["Swimming", "water pool race lanes sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance", ["Competitive swimming", "Lap swimming", "Freestyle swimming"]],
+    ["Open water swimming", "water race sTeam sIndividual sOlympic sRelay sMixed sTimed sEndurance", ["Marathon swimming"]],
+    ["Artistic swimming", "water pool judged sTeam sIndividual sOlympic sMixed", ["Synchronized swimming", "Synchronised swimming", "Synchro swimming"]],
+    ["Diving", "water pool judged sTeam sIndividual sOlympic sMixed", ["Springboard diving", "Platform diving", "Synchronized diving"]],
+    ["Rowing", "water boat race lanes sTeam sIndividual sOlympic sParalympic sMixed sTimed sEndurance sWeightClass", ["Crew", "Sculling"]],
+    ["Canoeing", "water boat paddle race lanes sTeam sIndividual sOlympic sParalympic sMixed sTimed sEndurance", ["Canoe sprint", "Canoe racing"]],
+    ["Kayaking", "water boat paddle race lanes sTeam sIndividual sOlympic sParalympic sMixed sTimed sEndurance", ["Kayak sprint", "Kayak racing"]],
+    ["Canoe slalom", "water boat paddle race sTeam sIndividual sOlympic sMixed sTimed", ["Kayak slalom", "Whitewater slalom"]],
+    ["Dragon boat racing", "water boat paddle race lanes sTeam sMixed sTimed sEndurance", ["Dragon boating"]],
+    ["Sailing", "water boat race sTeam sIndividual sOlympic sParalympic sMixed sTimed sEndurance", ["Sailboat racing", "Yacht racing"]],
+    ["Raft racing", "water boat paddle race sTeam sMixed sTimed sEndurance", ["Competitive rafting", "Whitewater rafting"]],
+    ["Surfing", "water board judged sTeam sIndividual sOlympic", ["Shortboard surfing", "Longboard surfing"]],
+    ["Windsurfing", "water board race judged sTeam sIndividual sOlympic sTimed sEndurance", ["Sailboarding"]],
+    ["Kiteboarding", "water board race judged sTeam sIndividual sOlympic sTimed sEndurance", ["Kitesurfing"]],
+    ["Wakeboarding", "water board judged sTeam sIndividual"],
+    ["Stand-up paddleboarding", "water paddle board race sTeam sIndividual sRelay sMixed sTimed sEndurance", ["SUP", "Paddleboarding", "SUP racing"]],
+    ["Water skiing", "water skis judged jump sTeam sIndividual"],
+    ["Triathlon", "water wheels bicycle race sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance sOnFoot", ["Sprint triathlon", "Ironman"]],
+    ["Aquathlon", "water race sTeam sIndividual sRelay sMixed sTimed sEndurance sOnFoot", ["Aquathon"]],
+    ["Duathlon", "wheels bicycle race sTeam sIndividual sRelay sMixed sTimed sEndurance sOnFoot"],
+    ["Cycling", "wheels bicycle race sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance sMountain", ["Bicycle racing", "Bike racing"]],
+    ["Road cycling", "wheels bicycle race sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance sMountain", ["Road biking"]],
+    ["Track cycling", "wheels bicycle race sTeam sIndividual sOlympic sParalympic sRelay sTimed sEndurance", ["Velodrome cycling"]],
+    ["Mountain biking", "wheels bicycle race sTeam sIndividual sOlympic sRelay sMixed sTimed sEndurance sMountain", ["MTB", "Mountain bike racing"]],
+    ["BMX racing", "wheels bicycle race sTeam sIndividual sOlympic sTimed", ["BMX", "Bicycle motocross"]],
+    ["BMX freestyle", "wheels bicycle judged sIndividual sOlympic", ["Freestyle BMX"]],
+    ["Cyclocross", "wheels bicycle race sTeam sIndividual sRelay sMixed sTimed sEndurance"],
+    ["Cycle ball", "wheels bicycle ball keeper sTeam sMixed sIndoorCourt sGoal", ["Radball"]],
+    ["Wheelchair racing", "wheels race lanes sTeam sIndividual sParalympic sRelay sTimed sEndurance", ["Wheelchair track racing"]],
+    ["Skateboarding", "board wheels judged race sIndividual sOlympic sTimed sEndurance"],
+    ["Street skateboarding", "board wheels judged sIndividual sOlympic"],
+    ["Downhill skateboarding", "board wheels race sIndividual sTimed", ["Skateboard racing"]],
+    ["Roller derby", "skates wheels sTeam sContact"],
+    ["Inline speed skating", "skates wheels race sTeam sIndividual sRelay sTimed sEndurance", ["Roller speed skating"]],
+    ["Artistic roller skating", "skates wheels judged sTeam sIndividual sMixed", ["Roller figure skating"]],
+    ["Figure skating", "skates ice judged sTeam sIndividual sOlympic sMixed", ["Pairs skating", "Ice dancing", "Ice dance"]],
+    ["Speed skating", "skates ice race lanes sTeam sIndividual sOlympic sRelay sTimed sEndurance", ["Long track speed skating"]],
+    ["Short track speed skating", "skates ice race sTeam sIndividual sOlympic sRelay sMixed sTimed", ["Short track"]],
+    ["Curling", "ice target sTeam sOlympic sMixed"], ["Wheelchair curling", "ice target wheels sTeam sParalympic sMixed"],
+    ["Snowboarding", "snow board race judged sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sMountain"],
+    ["Snowboard cross", "snow board race sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sMountain", ["Boardercross"]],
+    ["Snowboard halfpipe", "snow board judged sIndividual sOlympic sMountain"],
+    ["Alpine skiing", "snow skis race sTeam sIndividual sOlympic sParalympic sMixed sTimed sMountain", ["Skiing", "Downhill skiing", "Slalom skiing"]],
+    ["Cross-country skiing", "snow skis race sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance sMountain", ["XC skiing", "Nordic skiing"]],
+    ["Freestyle skiing", "snow skis judged race sTeam sIndividual sOlympic sMixed sTimed sMountain", ["Freeskiing"]],
+    ["Ski cross", "snow skis race sTeam sIndividual sOlympic sMixed sTimed sMountain"],
+    ["Ski jumping", "snow skis judged jump sTeam sIndividual sOlympic sMixed sMountain"],
+    ["Biathlon", "snow skis race target sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance sMountain", ["Winter biathlon"]],
+    ["Nordic combined", "snow skis race judged jump sTeam sIndividual sOlympic sRelay sMixed sTimed sEndurance sMountain"],
+    ["Ski mountaineering", "snow skis race sTeam sIndividual sOlympic sRelay sMixed sTimed sEndurance sMountain", ["Skimo"]],
+    ["Luge", "ice sled race sTeam sIndividual sOlympic sRelay sMixed sTimed sMountain"], ["Skeleton", "ice sled race sTeam sIndividual sOlympic sMixed sTimed"],
+    ["Bobsled", "ice sled race sTeam sIndividual sOlympic sTimed", ["Bobsleigh", "Bobsledding"]],
+    ["Dog sled racing", "snow sled race sTeam sIndividual sTimed sEndurance sMountain", ["Dogsledding", "Sled dog racing", "Mushing"]],
+    ["Track and field", "race lanes distance jump bar sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance sOnFoot", ["Athletics", "Track"]],
+    ["Running", "race lanes sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance sOnFoot"],
+    ["Sprinting", "race lanes sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sOnFoot", ["100-meter dash", "100 metres", "Sprints"]],
+    ["Hurdles", "race lanes bar sTeam sIndividual sOlympic sRelay sTimed sOnFoot", ["Hurdling", "110m hurdles", "100m hurdles", "400m hurdles"]],
+    ["Relay racing", "race lanes sTeam sOlympic sParalympic sRelay sMixed sTimed sOnFoot", ["Track relay", "4x100m relay", "Relay"]],
+    ["Cross-country running", "race sTeam sIndividual sOlympic sRelay sMixed sTimed sEndurance sOnFoot", ["Cross country", "XC running"]],
+    ["Marathon running", "race sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance sOnFoot", ["Marathon", "Road running"]],
+    ["Race walking", "race sTeam sIndividual sOlympic sRelay sMixed sTimed sEndurance sOnFoot"],
+    ["Discus throw", "distance sIndividual sOlympic sParalympic", ["Discus"]],
+    ["Javelin throw", "distance sIndividual sOlympic sParalympic", ["Javelin"]],
+    ["Shot put", "distance ball sIndividual sOlympic sParalympic"], ["Hammer throw", "distance ball sIndividual sOlympic"],
+    ["Long jump", "jump sIndividual sOlympic sParalympic", ["Broad jump"]], ["Triple jump", "jump sIndividual sOlympic sParalympic"],
+    ["High jump", "bar sIndividual sOlympic sParalympic"], ["Pole vault", "bar sIndividual sOlympic", ["Pole vaulting"]],
+    ["Gymnastics", "judged sTeam sIndividual sOlympic sMixed", ["Artistic gymnastics", "Acrobatic gymnastics"]],
+    ["Rhythmic gymnastics", "judged ball sTeam sIndividual sOlympic sMixed"],
+    ["Trampolining", "judged sTeam sIndividual sOlympic sMixed", ["Trampoline gymnastics", "Trampoline"]],
+    ["Cheerleading", "judged sTeam sIndividual sMixed", ["Competitive cheer", "Cheer"]],
+    ["Weightlifting", "lift sTeam sIndividual sOlympic sParalympic sWeightClass", ["Olympic lifting", "Olympic weightlifting"]],
+    ["Powerlifting", "lift sTeam sIndividual sParalympic sWeightClass"], ["Strongman", "lift sTeam sIndividual sWeightClass", ["Strongwoman", "Strongman competition"]],
+    ["Boxing", "combat punching sTeam sIndividual sContact sOlympic sWeightClass sStriking", ["Amateur boxing"]],
+    ["Kickboxing", "combat punching sTeam sIndividual sContact sWeightClass sStriking"], ["Muay Thai", "combat punching sTeam sIndividual sContact sWeightClass sStriking", ["Thai boxing"]],
+    ["Mixed martial arts", "combat punching sTeam sIndividual sContact sWeightClass sStriking", ["MMA"]],
+    ["Wrestling", "combat sTeam sIndividual sContact sOlympic sParalympic sWeightClass", ["Greco-Roman wrestling", "Freestyle wrestling", "Folkstyle wrestling"]],
+    ["Sumo", "combat sTeam sIndividual sContact sWeightClass", ["Sumo wrestling"]], ["Judo", "combat sTeam sIndividual sContact sOlympic sParalympic sMixed sWeightClass"],
+    ["Karate", "combat punching judged sTeam sIndividual sContact sOlympic sMixed sWeightClass sStriking", ["Kumite", "Kata"]],
+    ["Taekwondo", "combat punching judged sTeam sIndividual sContact sOlympic sParalympic sWeightClass sStriking", ["TKD"]], ["Fencing", "combat sTeam sIndividual sOlympic sParalympic sMixed"],
+    ["Brazilian jiu-jitsu", "combat sTeam sIndividual sContact sWeightClass", ["BJJ", "Brazilian jujitsu"]],
+    ["Archery", "target sTeam sIndividual sOlympic sParalympic sMixed", ["Target archery"]], ["Darts", "target sTeam sIndividual sMixed"],
+    ["Target shooting", "target sTeam sIndividual sOlympic sParalympic sMixed", ["Air rifle", "Air pistol", "Sport shooting"]],
+    ["Auto racing", "wheels race sTeam sIndividual sTimed sEndurance sMotor", ["Motorsport racing", "Car racing", "Formula One", "F1", "NASCAR"]],
+    ["Kart racing", "wheels race sTeam sIndividual sTimed sEndurance sMotor", ["Go-karting", "Karting"]], ["Motocross", "wheels race sTeam sIndividual sTimed sEndurance sMotor"],
     // Disciplines and events from federation rulebooks and the World Games program.
     // https://www.theworldgames.org/sports | https://www.canoeicf.com/disciplines
-    ["Beach soccer", "ball keeper", ["Beach football"]], ["Indoor soccer", "ball keeper", ["Arena soccer"]],
-    ["Blind football", "ball keeper", ["Blind soccer", "Five-a-side blind football"]],
-    ["Amputee football", "ball keeper"], ["Powerchair football", "ball keeper wheels", ["Power soccer"]],
-    ["Walking football", "ball keeper"], ["Touch rugby", "ball", ["Touch football (rugby)"]],
-    ["Tag rugby", "ball"], ["Wheelchair rugby league", "ball wheels"], ["Beach rugby", "ball"],
-    ["Arena football", "ball"], ["Six-man football", "ball"], ["Wheelchair American football", "ball wheels"],
-    ["Camogie", "ball bat keeper"], ["Shinty", "ball keeper"], ["Gaelic handball", "ball"],
-    ["Beach handball", "ball keeper"], ["Beach netball", "ball hoop"], ["Fast5 netball", "ball hoop keeper"],
-    ["Goalball", "ball"], ["Torball", "ball"], ["Kin-ball", "ball"], ["Four square", "ball", ["Foursquare"]],
-    ["Roundnet", "ball", ["Spikeball"]], ["Teqball", "ball table overNet"],
-    ["Bossaball", "ball overNet"], ["Snow volleyball", "ball overNet"],
-    ["Beach tennis", "ball paddle doubles overNet"], ["Soft tennis", "ball strings doubles overNet"],
-    ["Real tennis", "ball strings doubles overNet", ["Court tennis"]],
-    ["Racketlon", "ball paddle strings table overNet doubles"],
-    ["Crossminton", "strings doubles", ["Speed badminton"]], ["Tamburello", "ball"],
-    ["Basque pelota", "ball"], ["Jai alai", "ball", ["Cesta punta"]],
-    ["Tchoukball", "ball"], ["Pesäpallo", "ball bat bases", ["Finnish baseball"]],
-    ["Baseball5", "ball bases", ["Baseball five"]], ["Tee-ball", "ball bat bases", ["T-ball"]],
-    ["Stickball", "ball bat bases"], ["Over-the-line", "ball bat"], ["Blind cricket", "ball bat"],
-    ["Indoor cricket", "ball bat"], ["Street cricket", "ball bat"], ["Beach cricket", "ball bat"],
-    ["Footgolf", "ball"], ["Speed golf", "ball race"], ["Carom billiards", "ball table", ["Carambole billiards"]],
-    ["English billiards", "ball table"], ["Blackball", "ball table"], ["Pyramid billiards", "ball table", ["Russian billiards"]],
-    ["Five-pin bowling", "ball"], ["Boccia", "ball"], ["Croquet", "ball"], ["Gateball", "ball"],
-    ["Broomball", "ball keeper ice"], ["Ringette", "keeper ice skates"], ["Underwater rugby", "ball water pool"],
-    ["Underwater target shooting", "water pool target"], ["Finswimming", "water pool race lanes"],
-    ["Lifesaving sport", "water pool race lanes", ["Surf lifesaving", "Lifesaving"]],
-    ["Ice swimming", "water race"], ["Winter swimming", "water race"], ["Butterfly swimming", "water pool race lanes", ["Butterfly stroke"]],
-    ["Backstroke", "water pool race lanes"], ["Breaststroke", "water pool race lanes"],
-    ["Individual medley", "water pool race lanes", ["Medley swimming"]],
-    ["High diving", "water judged"], ["Cliff diving", "water judged"],
-    ["Canoe marathon", "water boat paddle race"], ["Wildwater canoeing", "water boat paddle race", ["Wildwater racing"]],
-    ["Canoe freestyle", "water boat paddle judged", ["Playboating"]], ["Paracanoe", "water boat paddle race lanes"],
-    ["Surfski racing", "water boat paddle race", ["Canoe ocean racing"]],
-    ["Kayak cross", "water boat paddle race", ["Extreme canoe slalom"]], ["Outrigger canoe racing", "water boat paddle race", ["Va'a racing"]],
-    ["Coastal rowing", "water boat race"], ["Indoor rowing", "race", ["Erg racing"]], ["Para rowing", "water boat lanes race"],
-    ["Powerboat racing", "water boat race", ["Motorboat racing"]], ["Jet ski racing", "water race", ["Personal watercraft racing"]],
-    ["Bodyboarding", "water board judged"], ["Bodysurfing", "water judged"], ["Wakesurfing", "water board judged"],
-    ["Cable wakeboarding", "water board judged"], ["Barefoot water skiing", "water judged jump"],
-    ["Skimboarding", "water board judged"], ["Surf kayaking", "water boat paddle judged"],
-    ["Sport climbing", "race", ["Rock climbing", "Competitive climbing"]], ["Speed climbing", "race"],
-    ["Parkour", "race judged", ["Competitive parkour"]], ["Obstacle course racing", "race", ["OCR", "Spartan race"]],
-    ["Trail running", "race"], ["Ultramarathon", "race", ["Ultra running"]], ["Half marathon", "race"],
-    ["Fell running", "race"], ["Skyrunning", "race"], ["Mountain running", "race"],
-    ["Orienteering", "race", ["Foot orienteering"]], ["Ski orienteering", "skis snow race"],
-    ["Mountain bike orienteering", "bicycle wheels race"], ["Tower running", "race", ["Stair racing"]],
-    ["Steeplechase running", "water race", ["Track steeplechase", "3000m steeplechase"]],
-    ["Decathlon", "lanes race distance jump bar"], ["Heptathlon", "lanes race distance jump bar"],
-    ["Modern pentathlon", "water pool lanes combat race target"], ["Cross triathlon", "water wheels bicycle race"],
-    ["Ironman 70.3", "water wheels bicycle race", ["Half Ironman"]], ["Winter triathlon", "snow skis wheels bicycle race"],
-    ["Bikepacking racing", "wheels bicycle race"], ["Gravel cycling", "wheels bicycle race"], ["Cycle speedway", "wheels bicycle race"],
-    ["Keirin", "wheels bicycle race"], ["Individual pursuit", "wheels bicycle race"], ["Team pursuit cycling", "wheels bicycle race"],
-    ["Omnium", "wheels bicycle race"], ["Madison cycling", "wheels bicycle race"], ["Cycling time trial", "wheels bicycle race"],
-    ["Downhill mountain biking", "wheels bicycle race", ["Downhill MTB"]], ["Enduro mountain biking", "wheels bicycle race"],
-    ["Handcycling", "wheels race"], ["Para-cycling", "wheels race"], ["Bicycle polo", "ball wheels bicycle", ["Bike polo"]],
-    ["Artistic cycling", "bicycle wheels judged"], ["Roller freestyle", "wheels skates judged", ["Aggressive inline skating"]],
-    ["Freestyle slalom skating", "wheels skates judged"], ["Inline downhill", "wheels skates race"],
-    ["Street luge", "wheels board race"], ["Mountainboarding", "board wheels race judged"], ["Scooter freestyle", "wheels judged", ["Freestyle scootering"]],
-    ["Roller skiing", "wheels skis race"], ["Ice cross downhill", "ice skates race", ["Ice cross"]],
-    ["Ice speedway", "ice wheels race"], ["Snowmobile racing", "snow race", ["Snocross"]],
-    ["Snowboard slopestyle", "snow board judged"], ["Snowboard big air", "snow board judged"],
-    ["Parallel giant slalom snowboarding", "snow board race"], ["Ski halfpipe", "snow skis judged"], ["Ski slopestyle", "snow skis judged"],
-    ["Aerial skiing", "snow skis judged"], ["Mogul skiing", "snow skis judged"], ["Telemark skiing", "snow skis race"],
-    ["Speed skiing", "snow skis race"], ["Giant slalom skiing", "snow skis race"], ["Super-G", "snow skis race", ["Super giant slalom"]],
-    ["Para alpine skiing", "snow skis race"], ["Para snowboard", "snow board race"], ["Ice stock sport", "ice", ["Eisstock"]],
-    ["Endurance riding", "horse race", ["Equestrian endurance"]], ["Harness racing", "horse wheels race"],
-    ["Equestrian vaulting", "horse judged"], ["Eventing", "horse judged bar"], ["Reining", "horse judged"],
-    ["Steeplechase horse racing", "horse race", ["National Hunt steeplechase"]], ["Mounted archery", "horse target", ["Horseback archery"]],
-    ["Horseball", "horse ball hoop"], ["Polocrosse", "horse ball"], ["Skijoring", "skis snow race horse"],
-    ["Sambo", "combat"], ["Sanda", "combat punching", ["Sanshou"]], ["Savate", "combat punching", ["French boxing"]],
-    ["Kendo", "combat"], ["Wushu", "combat judged"], ["Aikido", "combat"], ["Hapkido", "combat"], ["Belt wrestling", "combat"],
-    ["Beach wrestling", "combat"], ["Submission grappling", "combat", ["Submission wrestling"]], ["Lethwei", "combat"],
-    ["Pankration", "combat"], ["Arm wrestling", "combat table", ["Armwrestling"]],
-    ["Breaking", "judged", ["Breakdancing"]], ["Ballroom dancing", "judged", ["Ballroom dance"]],
-    ["Dancesport", "judged"], ["Aerobic gymnastics", "judged"], ["Tumbling", "judged", ["Power tumbling"]],
-    ["Double mini-trampoline", "judged"], ["Baton twirling", "judged"], ["Jump rope", "judged race", ["Rope skipping"]],
-    ["Freestyle football", "ball judged", ["Freestyle soccer"]], ["Freestyle motocross", "wheels judged"], ["Trials riding", "wheels bicycle", ["Bike trials"]],
-    ["Drag racing", "wheels lanes race"], ["Rallying", "wheels race", ["Rally racing"]], ["Rallycross", "wheels race"],
-    ["Motorcycle speedway", "wheels race"], ["Supercross", "wheels race"], ["Supermoto", "wheels race"],
-    ["Stock car racing", "wheels race"], ["Touring car racing", "wheels race"], ["Sports car racing", "wheels race"],
-    ["Formula E", "wheels race"], ["IndyCar racing", "wheels race", ["IndyCar"]], ["MotoGP", "wheels race", ["Grand Prix motorcycle racing"]],
-    ["Drone racing", "race", ["FPV racing"]], ["Paragliding racing", "race"], ["Glider aerobatics", "judged"],
-    ["Field archery", "target"], ["Flight archery", "distance"], ["Ski archery", "skis snow target race"],
-    ["Axe throwing", "target"], ["Caber toss", "judged"], ["Weight throw", "distance"],
-    ["Kettlebell sport", "lift", ["Girevoy sport"]], ["Para powerlifting", "lift"],
+    ["Beach soccer", "ball keeper sTeam sContact sBeach sGoal", ["Beach football"]], ["Indoor soccer", "ball keeper sTeam sContact sIndoorCourt sGoal", ["Arena soccer"]],
+    ["Blind football", "ball keeper sTeam sContact sParalympic sIndoorCourt sOutdoorField sGoal", ["Blind soccer", "Five-a-side blind football"]],
+    ["Amputee football", "ball keeper sTeam sOutdoorField sGoal"], ["Powerchair football", "ball keeper wheels sTeam sIndoorCourt sGoal", ["Power soccer"]],
+    ["Walking football", "ball keeper sTeam sOutdoorField sGoal"], ["Touch rugby", "ball sTeam sContact sMixed sOutdoorField", ["Touch football (rugby)"]],
+    ["Tag rugby", "ball sTeam sMixed sOutdoorField"], ["Wheelchair rugby league", "ball wheels sTeam sContact sMixed"], ["Beach rugby", "ball sTeam sContact sBeach"],
+    ["Arena football", "ball sTeam sContact"], ["Six-man football", "ball sTeam sContact sOutdoorField"], ["Wheelchair American football", "ball wheels sTeam"],
+    ["Camogie", "ball bat keeper sTeam sContact sOutdoorField sGoal"], ["Shinty", "ball keeper sTeam sContact sOutdoorField sGoal"], ["Gaelic handball", "ball sTeam sIndividual sIndoorCourt"],
+    ["Beach handball", "ball keeper sTeam sContact sBeach sGoal"], ["Beach netball", "ball hoop sTeam sMixed sBeach"], ["Fast5 netball", "ball hoop keeper sTeam sMixed sIndoorCourt"],
+    ["Goalball", "ball sTeam sParalympic sIndoorCourt sGoal"], ["Torball", "ball sTeam sIndoorCourt sGoal"], ["Kin-ball", "ball sTeam sMixed sIndoorCourt"], ["Four square", "ball sTeam sIndividual sIndoorCourt", ["Foursquare"]],
+    ["Roundnet", "ball sTeam sMixed sIndoorCourt sOutdoorField sBeach", ["Spikeball"]], ["Teqball", "ball table overNet sTeam sIndividual sMixed sIndoorCourt"],
+    ["Bossaball", "ball overNet sTeam"], ["Snow volleyball", "ball overNet sTeam sMixed"],
+    ["Beach tennis", "ball paddle doubles overNet sTeam sIndividual sMixed sBeach"], ["Soft tennis", "ball strings doubles overNet sTeam sIndividual sMixed sIndoorCourt"],
+    ["Real tennis", "ball strings doubles overNet sTeam sIndividual sOlympic sIndoorCourt", ["Court tennis"]],
+    ["Racketlon", "ball paddle strings table overNet doubles sTeam sIndividual sMixed sIndoorCourt"],
+    ["Crossminton", "strings doubles sTeam sIndividual sMixed sIndoorCourt sOutdoorField", ["Speed badminton"]], ["Tamburello", "ball sTeam sIndividual sIndoorCourt sOutdoorField"],
+    ["Basque pelota", "ball sTeam sIndividual sOlympic sIndoorCourt"], ["Jai alai", "ball sTeam sIndividual sOlympic sIndoorCourt", ["Cesta punta"]],
+    ["Tchoukball", "ball sTeam sMixed sIndoorCourt sOutdoorField"], ["Pesäpallo", "ball bat bases sTeam sOutdoorField", ["Finnish baseball"]],
+    ["Baseball5", "ball bases sTeam sMixed sIndoorCourt sOutdoorField", ["Baseball five"]], ["Tee-ball", "ball bat bases sTeam sOutdoorField", ["T-ball"]],
+    ["Stickball", "ball bat bases sTeam sOutdoorField"], ["Over-the-line", "ball bat sTeam sBeach"], ["Blind cricket", "ball bat sTeam sMixed sOutdoorField"],
+    ["Indoor cricket", "ball bat sTeam sMixed sIndoorCourt"], ["Street cricket", "ball bat sTeam sOutdoorField"], ["Beach cricket", "ball bat sTeam sBeach"],
+    ["Footgolf", "ball sTeam sIndividual"], ["Speed golf", "ball race sIndividual sTimed"], ["Carom billiards", "ball table sTeam sIndividual sMixed", ["Carambole billiards"]],
+    ["English billiards", "ball table sTeam sIndividual"], ["Blackball", "ball table sTeam sIndividual"], ["Pyramid billiards", "ball table sTeam sIndividual", ["Russian billiards"]],
+    ["Five-pin bowling", "ball sTeam sIndividual sMixed"], ["Boccia", "ball sTeam sIndividual sParalympic sMixed"], ["Croquet", "ball sTeam sIndividual sOlympic sMixed"], ["Gateball", "ball sTeam sMixed sOutdoorField"],
+    ["Broomball", "ball keeper ice sTeam sContact sGoal"], ["Ringette", "keeper ice skates sTeam sGoal"], ["Underwater rugby", "ball water pool sTeam sContact sGoal"],
+    ["Underwater target shooting", "water pool target sIndividual"], ["Finswimming", "water pool race lanes sTeam sIndividual sRelay sMixed sTimed sEndurance"],
+    ["Lifesaving sport", "water pool race lanes sTeam sIndividual sRelay sMixed sTimed sEndurance sBeach sOnFoot", ["Surf lifesaving", "Lifesaving"]],
+    ["Ice swimming", "water race sTeam sIndividual sRelay sMixed sTimed"], ["Winter swimming", "water race sTeam sIndividual sRelay sMixed sTimed"], ["Butterfly swimming", "water pool race lanes sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed", ["Butterfly stroke"]],
+    ["Backstroke", "water pool race lanes sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed"], ["Breaststroke", "water pool race lanes sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed"],
+    ["Individual medley", "water pool race lanes sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed", ["Medley swimming"]],
+    ["High diving", "water judged sIndividual"], ["Cliff diving", "water judged sIndividual"],
+    ["Canoe marathon", "water boat paddle race sTeam sIndividual sRelay sMixed sTimed sEndurance"], ["Wildwater canoeing", "water boat paddle race sTeam sIndividual sRelay sTimed", ["Wildwater racing"]],
+    ["Canoe freestyle", "water boat paddle judged sIndividual", ["Playboating"]], ["Paracanoe", "water boat paddle race lanes sIndividual sParalympic sTimed"],
+    ["Surfski racing", "water boat paddle race sTeam sIndividual sTimed sEndurance", ["Canoe ocean racing"]],
+    ["Kayak cross", "water boat paddle race sIndividual sOlympic sTimed", ["Extreme canoe slalom"]], ["Outrigger canoe racing", "water boat paddle race sTeam sIndividual sRelay sMixed sTimed sEndurance", ["Va'a racing"]],
+    ["Coastal rowing", "water boat race sTeam sIndividual sOlympic sRelay sMixed sTimed sEndurance sBeach sOnFoot"], ["Indoor rowing", "race sTeam sIndividual sRelay sMixed sTimed sEndurance sWeightClass", ["Erg racing"]], ["Para rowing", "water boat lanes race sTeam sIndividual sParalympic sMixed sTimed"],
+    ["Powerboat racing", "water boat race sTeam sIndividual sOlympic sMixed sTimed sEndurance sMotor", ["Motorboat racing"]], ["Jet ski racing", "water race sIndividual sTimed sEndurance sMotor", ["Personal watercraft racing"]],
+    ["Bodyboarding", "water board judged sIndividual"], ["Bodysurfing", "water judged sIndividual"], ["Wakesurfing", "water board judged sIndividual"],
+    ["Cable wakeboarding", "water board judged sIndividual"], ["Barefoot water skiing", "water judged jump sIndividual"],
+    ["Skimboarding", "water board judged sIndividual"], ["Surf kayaking", "water boat paddle judged sIndividual"],
+    ["Sport climbing", "race sTeam sIndividual sOlympic sParalympic sTimed", ["Rock climbing", "Competitive climbing"]], ["Speed climbing", "race sTeam sIndividual sOlympic sRelay sMixed sTimed"],
+    ["Parkour", "race judged sIndividual sTimed sOnFoot", ["Competitive parkour"]], ["Obstacle course racing", "race sTeam sIndividual sRelay sMixed sTimed sEndurance sMountain sOnFoot", ["OCR", "Spartan race"]],
+    ["Trail running", "race sTeam sIndividual sRelay sMixed sTimed sEndurance sMountain sOnFoot"], ["Ultramarathon", "race sTeam sIndividual sRelay sTimed sEndurance sMountain sOnFoot", ["Ultra running"]], ["Half marathon", "race sTeam sIndividual sRelay sMixed sTimed sEndurance sMountain sOnFoot"],
+    ["Fell running", "race sTeam sIndividual sRelay sTimed sEndurance sMountain sOnFoot"], ["Skyrunning", "race sTeam sIndividual sRelay sTimed sEndurance sMountain sOnFoot"], ["Mountain running", "race sTeam sIndividual sRelay sTimed sEndurance sMountain sOnFoot"],
+    ["Orienteering", "race sTeam sIndividual sRelay sMixed sTimed sEndurance sOnFoot", ["Foot orienteering"]], ["Ski orienteering", "skis snow race sTeam sIndividual sRelay sMixed sTimed sEndurance sMountain"],
+    ["Mountain bike orienteering", "bicycle wheels race sTeam sIndividual sRelay sMixed sTimed sEndurance sMountain"], ["Tower running", "race sTeam sIndividual sRelay sTimed sOnFoot", ["Stair racing"]],
+    ["Steeplechase running", "water race sIndividual sOlympic sTimed sOnFoot", ["Track steeplechase", "3000m steeplechase"]],
+    ["Decathlon", "lanes race distance jump bar sTeam sIndividual sOlympic sOnFoot"], ["Heptathlon", "lanes race distance jump bar sTeam sIndividual sOlympic sOnFoot"],
+    ["Modern pentathlon", "water pool lanes combat race target sTeam sIndividual sOlympic sRelay sMixed sTimed sOnFoot"], ["Cross triathlon", "water wheels bicycle race sTeam sIndividual sRelay sMixed sTimed sEndurance sMountain sOnFoot"],
+    ["Ironman 70.3", "water wheels bicycle race sTeam sIndividual sRelay sMixed sTimed sEndurance sOnFoot", ["Half Ironman"]], ["Winter triathlon", "snow skis wheels bicycle race sTeam sIndividual sRelay sMixed sTimed sEndurance sMountain sOnFoot"],
+    ["Bikepacking racing", "wheels bicycle race sIndividual sTimed sEndurance sMountain"], ["Gravel cycling", "wheels bicycle race sTeam sIndividual sRelay sMixed sTimed sEndurance sMountain"], ["Cycle speedway", "wheels bicycle race sTeam sIndividual sTimed"],
+    ["Keirin", "wheels bicycle race sIndividual sOlympic sTimed"], ["Individual pursuit", "wheels bicycle race sIndividual sOlympic sParalympic sTimed"], ["Team pursuit cycling", "wheels bicycle race sTeam sOlympic sTimed"],
+    ["Omnium", "wheels bicycle race sIndividual sOlympic sTimed sEndurance"], ["Madison cycling", "wheels bicycle race sTeam sOlympic sRelay sEndurance"], ["Cycling time trial", "wheels bicycle race sTeam sIndividual sOlympic sParalympic sRelay sMixed sTimed sEndurance"],
+    ["Downhill mountain biking", "wheels bicycle race sIndividual sTimed sMountain", ["Downhill MTB"]], ["Enduro mountain biking", "wheels bicycle race sIndividual sTimed sEndurance sMountain"],
+    ["Handcycling", "wheels race sTeam sIndividual sParalympic sRelay sTimed sEndurance"], ["Para-cycling", "wheels race sTeam sIndividual sParalympic sRelay sMixed sTimed sEndurance"], ["Bicycle polo", "ball wheels bicycle sTeam sIndoorCourt sOutdoorField sGoal", ["Bike polo"]],
+    ["Artistic cycling", "bicycle wheels judged sTeam sIndividual sMixed"], ["Roller freestyle", "wheels skates judged sIndividual", ["Aggressive inline skating"]],
+    ["Freestyle slalom skating", "wheels skates judged sTeam sIndividual sTimed"], ["Inline downhill", "wheels skates race sIndividual sTimed"],
+    ["Street luge", "wheels board race sIndividual sTimed"], ["Mountainboarding", "board wheels race judged sIndividual sTimed sMountain"], ["Scooter freestyle", "wheels judged sIndividual", ["Freestyle scootering"]],
+    ["Roller skiing", "wheels skis race sTeam sIndividual sRelay sMixed sTimed sEndurance"], ["Ice cross downhill", "ice skates race sIndividual sTimed", ["Ice cross"]],
+    ["Ice speedway", "ice wheels race sIndividual sTimed sMotor"], ["Snowmobile racing", "snow race sIndividual sTimed sEndurance sMotor", ["Snocross"]],
+    ["Snowboard slopestyle", "snow board judged sTeam sIndividual sOlympic sMountain"], ["Snowboard big air", "snow board judged sIndividual sOlympic sMountain"],
+    ["Parallel giant slalom snowboarding", "snow board race sTeam sIndividual sOlympic sMixed sTimed sMountain"], ["Ski halfpipe", "snow skis judged sIndividual sOlympic sMountain"], ["Ski slopestyle", "snow skis judged sIndividual sOlympic sMountain"],
+    ["Aerial skiing", "snow skis judged sTeam sIndividual sOlympic sMixed sMountain"], ["Mogul skiing", "snow skis judged sTeam sIndividual sOlympic sMountain"], ["Telemark skiing", "snow skis race sTeam sIndividual sRelay sTimed sMountain"],
+    ["Speed skiing", "snow skis race sIndividual sTimed sMountain"], ["Giant slalom skiing", "snow skis race sIndividual sOlympic sParalympic sTimed sMountain"], ["Super-G", "snow skis race sTeam sIndividual sOlympic sParalympic sTimed sMountain", ["Super giant slalom"]],
+    ["Para alpine skiing", "snow skis race sTeam sIndividual sParalympic sTimed sMountain"], ["Para snowboard", "snow board race sIndividual sParalympic sTimed sMountain"], ["Ice stock sport", "ice sTeam sIndividual", ["Eisstock"]],
+    ["Endurance riding", "horse race sTeam sIndividual sMixed sTimed sEndurance sMountain", ["Equestrian endurance"]], ["Harness racing", "horse wheels race sTeam sIndividual sTimed"],
+    ["Equestrian vaulting", "horse judged sTeam sIndividual sOlympic sMixed"], ["Eventing", "horse judged bar sTeam sIndividual sOlympic sMixed sTimed"], ["Reining", "horse judged sTeam sIndividual"],
+    ["Steeplechase horse racing", "horse race sIndividual sTimed", ["National Hunt steeplechase"]], ["Mounted archery", "horse target sTeam sIndividual", ["Horseback archery"]],
+    ["Horseball", "horse ball hoop sTeam sOutdoorField sGoal"], ["Polocrosse", "horse ball sTeam sOutdoorField sGoal"], ["Skijoring", "skis snow race horse sTeam sIndividual sTimed sEndurance sMountain"],
+    ["Sambo", "combat sTeam sIndividual sContact sWeightClass"], ["Sanda", "combat punching sIndividual sContact sWeightClass sStriking", ["Sanshou"]], ["Savate", "combat punching sTeam sIndividual sContact sWeightClass sStriking", ["French boxing"]],
+    ["Kendo", "combat sTeam sIndividual sContact"], ["Wushu", "combat judged sTeam sIndividual sContact sStriking"], ["Aikido", "combat sIndividual sContact"], ["Hapkido", "combat sTeam sIndividual sContact sWeightClass sStriking"], ["Belt wrestling", "combat sTeam sIndividual sContact sWeightClass"],
+    ["Beach wrestling", "combat sTeam sIndividual sContact sWeightClass sBeach"], ["Submission grappling", "combat sIndividual sContact sWeightClass", ["Submission wrestling"]], ["Lethwei", "combat sIndividual sContact sWeightClass sStriking"],
+    ["Pankration", "combat sIndividual sContact sWeightClass sStriking"], ["Arm wrestling", "combat table sIndividual sContact sWeightClass", ["Armwrestling"]],
+    ["Breaking", "judged sTeam sIndividual sOlympic", ["Breakdancing"]], ["Ballroom dancing", "judged sTeam sIndividual sMixed", ["Ballroom dance"]],
+    ["Dancesport", "judged sTeam sIndividual sMixed"], ["Aerobic gymnastics", "judged sTeam sIndividual sMixed"], ["Tumbling", "judged sTeam sIndividual sOlympic", ["Power tumbling"]],
+    ["Double mini-trampoline", "judged sTeam sIndividual"], ["Baton twirling", "judged sTeam sIndividual sMixed"], ["Jump rope", "judged race sTeam sIndividual sRelay sMixed", ["Rope skipping"]],
+    ["Freestyle football", "ball judged sTeam sIndividual", ["Freestyle soccer"]], ["Freestyle motocross", "wheels judged sIndividual"], ["Trials riding", "wheels bicycle sTeam sIndividual", ["Bike trials"]],
+    ["Drag racing", "wheels lanes race sTeam sIndividual sTimed sMotor"], ["Rallying", "wheels race sTeam sIndividual sTimed sEndurance sMotor", ["Rally racing"]], ["Rallycross", "wheels race sTeam sIndividual sTimed sEndurance sMotor"],
+    ["Motorcycle speedway", "wheels race sTeam sIndividual sTimed sMotor"], ["Supercross", "wheels race sIndividual sTimed sEndurance sMotor"], ["Supermoto", "wheels race sIndividual sTimed sEndurance sMotor"],
+    ["Stock car racing", "wheels race sTeam sIndividual sTimed sEndurance sMotor"], ["Touring car racing", "wheels race sTeam sIndividual sTimed sEndurance sMotor"], ["Sports car racing", "wheels race sTeam sIndividual sTimed sEndurance sMotor"],
+    ["Formula E", "wheels race sTeam sIndividual sTimed sEndurance sMotor"], ["IndyCar racing", "wheels race sTeam sIndividual sTimed sEndurance sMotor", ["IndyCar"]], ["MotoGP", "wheels race sTeam sIndividual sTimed sEndurance sMotor", ["Grand Prix motorcycle racing"]],
+    ["Drone racing", "race sTeam sIndividual sRelay sMixed sTimed sMotor", ["FPV racing"]], ["Paragliding racing", "race sTeam sIndividual sTimed sEndurance sMountain"], ["Glider aerobatics", "judged sTeam sIndividual"],
+    ["Field archery", "target sTeam sIndividual sMixed"], ["Flight archery", "distance sTeam sIndividual"], ["Ski archery", "skis snow target race sTeam sIndividual sRelay sTimed sEndurance sMountain"],
+    ["Axe throwing", "target sTeam sIndividual"], ["Caber toss", "judged sIndividual"], ["Weight throw", "distance sIndividual sOlympic"],
+    ["Kettlebell sport", "lift sTeam sIndividual sWeightClass", ["Girevoy sport"]], ["Para powerlifting", "lift sTeam sIndividual sParalympic sWeightClass"],
     // These are valid guesses even on a board where none of the nine traits applies.
-    ["Cornhole", "", ["Bean bag toss"]], ["Horseshoes", ""], ["Tug of war", "", ["Tug-o-war"]],
-    ["Bouldering", ""], ["Lead climbing", ""], ["Chess", ""], ["Kabaddi", ""], ["Esports", "", ["Electronic sports"]]
+    ["Cornhole", "sTeam sIndividual sMixed", ["Bean bag toss"]], ["Horseshoes", "sTeam sIndividual"], ["Tug of war", "sTeam sOlympic sMixed sWeightClass sOutdoorField", ["Tug-o-war"]],
+    ["Bouldering", "sTeam sIndividual sOlympic"], ["Lead climbing", "sTeam sIndividual sOlympic sParalympic"], ["Chess", "sTeam sIndividual sMixed"], ["Kabaddi", "sTeam sContact sIndoorCourt sOutdoorField"], ["Esports", "sTeam sIndividual sMixed", ["Electronic sports"]]
   ];
 
   globalThis.BWSports = {
     id: "sports", title: "Sports", singular: "sport", clues,
     answers: rows.map(([name, traits, aliases = []]) => ({ name, aliases, tags: traits ? traits.split(" ") : [] })),
+    // More precise spellings are resolved independently in newer Sports boards.
+    // Previous shared boards retain each original spelling and the initial score.
+    formatVariants: [
+      {name: "Rugby league", aliases: ["Rugby league football", "Rugby league 13s"], base: "Rugby", add: [], remove: ["sOlympic"]},
+      {name: "Rugby sevens", aliases: ["Rugby 7s", "Sevens rugby"], base: "Rugby", add: [], remove: []},
+      {name: "Rugby union", aliases: ["Fifteen-a-side rugby", "Rugby fifteens"], base: "Rugby", add: [], remove: []},
+      {name: "Test cricket", aliases: ["Test match cricket"], base: "Cricket", add: [], remove: ["sOlympic"]},
+      {name: "Twenty20 cricket", aliases: ["Twenty20", "T20", "T20 cricket"], base: "Cricket", add: [], remove: []},
+      {name: "Box lacrosse", aliases: ["Indoor lacrosse"], base: "Lacrosse", add: ["sIndoorCourt"], remove: ["sOlympic", "sOutdoorField"]},
+      {name: "Field lacrosse", aliases: [], base: "Lacrosse", add: [], remove: []},
+      {name: "Lacrosse sixes", aliases: ["Sixes lacrosse"], base: "Lacrosse", add: [], remove: []},
+      {name: "Slowpitch softball", aliases: ["Slow pitch softball", "Slowpitch"], base: "Softball", add: [], remove: ["sOlympic"]},
+      {name: "Fastpitch softball", aliases: ["Fastpitch", "Fast pitch softball"], base: "Softball", add: [], remove: []},
+      {name: "Acrobatic gymnastics", aliases: ["Acro gymnastics"], base: "Gymnastics", add: ["sMixed"], remove: ["sOlympic", "sIndividual"]},
+      {name: "Folkstyle wrestling", aliases: ["Collegiate wrestling", "Scholastic wrestling"], base: "Wrestling", add: [], remove: ["sOlympic", "sParalympic"]},
+      {name: "Freestyle wrestling", aliases: [], base: "Wrestling", add: [], remove: []},
+      {name: "Greco-Roman wrestling", aliases: ["Greco Roman"], base: "Wrestling", add: [], remove: ["sParalympic"]},
+      {name: "Pairs skating", aliases: ["Pair skating", "Pairs figure skating"], base: "Figure skating", add: ["sMixed"], remove: ["sIndividual"]},
+      {name: "Synchronized diving", aliases: ["Synchronised diving", "Synchro diving"], base: "Diving", add: ["sMixed"], remove: ["sIndividual"]},
+      {name: "Karate kata", aliases: ["Kata"], base: "Karate", add: [], remove: ["sContact", "sStriking", "sWeightClass"]},
+      {name: "Karate kumite", aliases: ["Kumite"], base: "Karate", add: [], remove: []},
+      {name: "Swimming medley relay", aliases: ["Medley relay", "4x100m medley relay", "Mixed medley relay"], base: "Swimming", add: ["sTeam", "sMixed", "sRelay"], remove: ["sIndividual", "sEndurance"]},
+      {name: "3x3 basketball", aliases: ["3-on-3 basketball", "Three-on-three basketball"], base: "Basketball", add: ["sIndoorCourt"], remove: ["sParalympic"]},
+      {name: "100-metre dash", aliases: ["100-meter dash", "100 metres", "100 meters", "100m sprint", "100m dash"], base: "Sprinting", add: [], remove: ["sTeam", "sRelay", "sMixed"]},
+      {name: "Ironman triathlon", aliases: ["Ironman", "Full Ironman", "Ironman 140.6"], base: "Triathlon", add: [], remove: ["sOlympic", "sParalympic", "sTeam", "sRelay", "sMixed"]},
+      {name: "Sprint-distance triathlon", aliases: ["Sprint triathlon"], base: "Triathlon", add: [], remove: ["sOlympic"]},
+    ],
     boards: [
       "bat overNet keeper wheels pool ball lanes doubles race",
       "snow stick boat ball keeper skates paddle judged race",
@@ -56740,7 +56875,7 @@ SOFTWARE.
   // Version 1 keeps these theme IDs, layout counts and layout order for old links.
   const SCHEDULE = [["animals", 20], ["states", 12], ["elements", 12]];
   const indexes = new WeakMap();
-  const optimalScores = new WeakMap();
+  const optimalCovers = new WeakMap();
 
   function modulo(value, divisor) {
     return ((value % divisor) + divisor) % divisor;
@@ -57085,26 +57220,74 @@ SOFTWARE.
   }
 
   function bestPossible(board) {
-    if (optimalScores.has(board)) return optimalScores.get(board);
-    const best = minimumMoves(board.clues, board.theme.answers);
-    optimalScores.set(board, best);
-    return best;
+    return optimalCover(board).score;
+  }
+
+  function bestSolution(board) {
+    return [...optimalCover(board).names];
+  }
+
+  function optimalCover(board) {
+    if (optimalCovers.has(board)) return optimalCovers.get(board);
+    const size = 1 << board.clues.length;
+    const answers = board.theme.answers;
+    const namesByMask = new Map();
+    // One extra guess always costs more than all catalog-order tie-breaks
+    // combined. Among equally short covers, favor earlier curated answers.
+    const unit = 1 + board.clues.length * answers.length;
+    const trace = {unit, costs: new Float64Array(size), previous: new Uint16Array(size), used: new Uint16Array(size)};
+    answers.forEach((answer, rank) => {
+      const mask = answerMask(board.clues, answer);
+      if (!mask || namesByMask.has(mask) || matchAnswer(board.theme, answer.name) !== answer) return;
+      namesByMask.set(mask, answer.name);
+      trace.costs[mask] = unit + rank;
+    });
+    const score = minimumFromMasks([...namesByMask.keys()], board.clues.length, trace);
+    const selected = [];
+    if (Number.isFinite(score)) {
+      for (let covered = size - 1; covered; covered = trace.previous[covered]) {
+        selected.push(trace.used[covered]);
+      }
+      selected.sort((a, b) => trace.costs[a] - trace.costs[b]);
+    }
+    const cover = {score, names: selected.map(mask => namesByMask.get(mask))};
+    optimalCovers.set(board, cover);
+    return cover;
+  }
+
+  function answerMask(clues, answer) {
+    let mask = 0;
+    for (let i = 0; i < clues.length; i++) {
+      if (answer.tags.includes(clues[i])) mask |= 1 << i;
+    }
+    return mask;
   }
 
   function minimumMoves(clues, answers) {
-    const masks = new Set(answers.map(answer => clues.reduce(
-      (mask, clue, i) => answer.tags.includes(clue) ? mask | (1 << i) : mask, 0)));
+    const masks = new Set(answers.map(answer => answerMask(clues, answer)));
     return minimumFromMasks(masks, clues.length);
   }
 
-  function minimumFromMasks(masks, clueCount) {
+  function minimumFromMasks(masks, clueCount, trace) {
     const ways = Array(1 << clueCount).fill(Infinity);
     ways[0] = 0;
     for (let mask = 0; mask < ways.length; mask++) {
       if (!Number.isFinite(ways[mask])) continue;
-      for (const answer of masks) ways[mask | answer] = Math.min(ways[mask | answer], ways[mask] + 1);
+      if (!trace) {
+        // Seed generation asks only for a count, often dozens of times per board.
+        for (const answer of masks) ways[mask | answer] = Math.min(ways[mask | answer], ways[mask] + 1);
+        continue;
+      }
+      for (const answer of masks) {
+        const next = mask | answer;
+        const cost = ways[mask] + trace.costs[answer];
+        if (cost >= ways[next]) continue;
+        ways[next] = cost;
+        trace.previous[next] = mask;
+        trace.used[next] = answer;
+      }
     }
-    return ways[ways.length - 1];
+    return Math.floor(ways[ways.length - 1] / (trace ? trace.unit : 1));
   }
 
   // Version 2 links identify an Unlimited round by seed. Freeze its scoring reference
@@ -57262,14 +57445,16 @@ SOFTWARE.
 
   const categoryIds = ["sports", "movies", "games", "animals", "states", "elements"];
   const categoryLayoutsV3 = {sports: 8, movies: 6, games: 3, animals: 20, states: 12, elements: 12};
+  const versionedPools = {4: "games", 5: "movies", 6: "sports"};
 
   function parseRoundCode(code) {
     if (typeof code !== "string" || code.length > 20) return null;
-    const version = code.startsWith("v4-") ? 4 : code.startsWith("v5-") ? 5 : 0;
+    const prefix = /^v([4-6])-/.exec(code);
+    const version = prefix ? Number(prefix[1]) : 0;
     const parts = /^(?:([a-z]+)-)?(0|[1-9a-z][a-z0-9]{0,6})$/.exec(version ? code.slice(3) : code);
     if (!parts) return null;
     const [, pool, digits] = parts;
-    if (version && pool !== "mix" && pool !== (version === 4 ? "games" : "movies")) return null;
+    if (version && pool !== "mix" && pool !== versionedPools[version]) return null;
     if (pool && pool !== "mix" && !categoryIds.includes(pool)) return null;
     const seed = parseInt(digits, 36);
     if (seed > 0xffffffff) return null;
@@ -57289,7 +57474,8 @@ SOFTWARE.
     if (parsed.version) {
       base.version = parsed.version;
       if (themeId === "games") return generateGameLayout(base, draw);
-      if (themeId === "movies" && parsed.version === 5) return generateMovieLayout({...base, theme: movieThemeV5(theme)}, draw);
+      if (themeId === "movies" && parsed.version >= 5) return generateMovieLayout({...base, theme: movieThemeV5(theme)}, draw);
+      if (themeId === "sports" && parsed.version === 6) return generateSportsLayout({...base, theme: sportThemeV6(theme)}, draw);
     }
     return generateLayout(base, draw, categoryLayoutsV3[themeId]);
   }
@@ -57732,6 +57918,106 @@ SOFTWARE.
     return ratedLayout(base, draw, movieReferences, () => variedMovieClues(draw, target), target, movieFallbacksV5);
   }
 
+  // V6 pairs sport formats, competition and settings with equipment or scoring
+  // clues. Freeze the pools and coverage so friends always receive the same board.
+  const sportTraits = "sTeam sIndividual sContact sOlympic sParalympic sRelay sMixed sTimed sEndurance sWeightClass sMotor sIndoorCourt sOutdoorField sBeach sMountain sOnFoot sGoal sStriking".split(" ");
+  const specializedSportTraits = "sParalympic sRelay sEndurance sWeightClass sMotor sIndoorCourt sBeach sMountain sGoal sStriking".split(" ");
+  const sportGroups = [
+    ["ball", "bat", "bases", "keeper", "hoop", "stick"],
+    ["overNet", "strings", "paddle", "doubles", "table", "disc"],
+    ["water", "pool", "ice", "snow", "lanes"],
+    ["boat", "horse", "wheels", "bicycle", "board", "skates", "skis", "sled"],
+    ["race", "judged", "combat", "punching", "lift"],
+    ["distance", "target", "jump", "bar"]
+  ];
+  const sportClueConflicts = {
+    sTeam: ["sRelay", "sMixed", "keeper", "bases"], sGoal: ["keeper"],
+    sContact: ["combat", "punching", "sStriking"], sStriking: ["combat", "punching"],
+    sTimed: ["race", "lanes"], sEndurance: ["race"],
+    sMotor: ["horse", "bicycle"], sMountain: ["sIndoorCourt"],
+    sIndoorCourt: ["sOutdoorField", "sBeach"], water: ["pool", "boat"],
+    ice: ["sled"], snow: ["skis"], wheels: ["bicycle"], combat: ["punching"]
+  };
+  const sportThemesV6 = new WeakMap();
+  function sportThemeV6(theme) {
+    if (!theme.formatVariants?.length) return theme;
+    if (sportThemesV6.has(theme)) return sportThemesV6.get(theme);
+    // A legacy umbrella name can include formats with different event rules.
+    // Keep historic aliases on old boards and score explicit formats on V6.
+    const original = new Map(theme.answers.map(answer => [answer.name, answer]));
+    const redirects = new Set();
+    const formats = [];
+    for (const variant of theme.formatVariants) {
+      const base = original.get(variant.base);
+      if (!base) continue;
+      const aliases = variant.aliases || [];
+      for (const name of [variant.name, ...aliases]) redirects.add(normalize(name));
+      const tags = new Set(base.tags);
+      for (const key of variant.remove || []) tags.delete(key);
+      for (const key of variant.add || []) tags.add(key);
+      formats.push({name: variant.name, aliases, tags: [...tags]});
+    }
+    const answers = theme.answers.map(answer => {
+      if (!answer.aliases?.length) return answer;
+      const aliases = answer.aliases.filter(label => !redirects.has(normalize(label)));
+      return aliases.length === answer.aliases.length ? answer : {...answer, aliases};
+    });
+    const result = {...theme, answers: answers.concat(formats)};
+    sportThemesV6.set(theme, result);
+    return result;
+  }
+
+  function variedSportClues(draw, target) {
+    const count = 4 + draw(3);
+    const traits = target === 5 ? specializedSportTraits : sportTraits;
+    const clues = [];
+    function compatible(clue) {
+      return clues.every(other => !sportClueConflicts[clue]?.includes(other)
+        && !sportClueConflicts[other]?.includes(clue));
+    }
+    for (const trait of shuffledTiles(traits, draw)) {
+      if (compatible(trait)) clues.push(trait);
+      if (clues.length === count) break;
+    }
+    for (const group of shuffledTiles(sportGroups, draw)) {
+      const options = group.filter(compatible);
+      if (options.length) clues.push(options[draw(options.length)]);
+      if (clues.length === 9) break;
+    }
+    return clues;
+  }
+
+  const sportCoverageV6 = {
+    columns: "ball bar bases bat bicycle board boat combat disc distance doubles hoop horse ice judged jump keeper lanes lift overNet paddle pool punching race sBeach sContact sEndurance sGoal sIndividual sIndoorCourt sMixed sMotor sMountain sOlympic sOnFoot sOutdoorField sParalympic sRelay sStriking sTeam sTimed sWeightClass skates skis sled snow stick strings table target water wheels",
+    catalog: `zmzui2p 70k8em89 70n0bym9 711zooap 7165iwao 716gfv9d 71aldhq9 74to7hfl 75027z7l 7547r01t 7gef8cg1 7gez8t1l
+      7gpirz0h 7gu8l2ps 7h2u8hdx 7h2u8iyp 7h3482rl 7ksksrv1 7kuspm2p 80by28zl 80opjytc 8c8coow1 8fxj9sld e18hncht
+      e94m3x1c l4acewhs l684l4w2 muepi60w o0uzh8ua z2x1vekg zmzuhog0 102es385c 102x36t8g 12pmn3p1c 13kpdmk5c 1evo4klxc
+      1r9jv3d34 271c99s74 271swim0w 6vh2vn85c cv1qav8qo d4udyt0yo g6c52ir5s g87pvnlkw jal0d71fk p4ztzecxt p5jauwpoh p5v5lkem8
+      qp40r3pq9 qp7ytbtog 1e3f40vz7k 1e3yucbri9 2rywk4foxs 2ryx1v4mwx 2rzwr3s7ih 2sjy6b4q68 45uv5al6v5 5jqsbdkhs0 5jqwmr979c 5zsuxcraww
+      b33jef437k b3akei5kch b3anush6o1 b3aoe7npj4 b3op1kwysg b3oqiuqnnk b3pl3uoshs b3qcqa6qzk b3qcqa6r0g b3qkmpbugw b3qokq875s b3rc8ux0qo
+      b4hnbnqerk b6estnlpmo bs8iujngu8 gnag6cxv9c m676mfdhcg m6e3q2ueq8 m6e3wqlpu9 m6ej786qkx m6eyx96gw1 m6ezfkfmkh m6l4rxj2f4 m6l5rg39r4
+      m6l7rl5p9c m6s4cddz40 m6s5bw0q2o m6s5czwagw m6ur2ytpfk m6uxhtd2q8 m7y85q6lfk m8c8rvqmm8 m8dzy4a7eo mmfe7v668g mww6k4fv9d mww6kof20w
+      nkaxg7f669 rpyqt45hj4 x9xp5cg2ds x9ymovczyo`,
+    familiar: `zmzui2p 70n0bym9 70su3h8h 7165ijnk 74to7hfl 75027z7l 7547r01t 7gu8l2ps 7h3482rl 7ksksrv1 7kuspm2p 7wfjrnr5
+      80by28zl 80opjytc 8fxj9sld e94m3x1c l4acewhs l684ks8y n3bggsg0 o0uzh8ua zmzuhog0 102es385c 102x36t8g 12pmn3p1c
+      13kpdmk5c 1evo4klxc 1r9jv3d34 271c99s74 271swim0w 6vh2vn85c d4udyt0yo fsffq9mgw g6gjs2rk0 jal0d71fk p5jauwpoh qp7ytbtog
+      1e3yucbri9 2rywk4foxs 2ryx1v4mwx 2rzwr3s7ih 2sjy6b4q68 5jqwmr979c 5zsuxcraww b3anush6o1 b3aoe7npj4 b3op1kwysg b3oqiuqnnk b3pl3uoshs
+      b3rc8ux0qo b4hnbnqerk b6estnlpmo gnag6cxv9c m676mfdhcg m6eyx96gw1 m6ezfkfmkh m6l7rl5p9c m6s5bw0q2o m6s5czwagw m6ur2ytpfk m6uxhtd2q8
+      mww6kof20w nkaxg7f669 x9ymovczyo`
+  };
+  const sportFallbacksV6 = [
+    "sTeam sIndividual sContact sOlympic sBeach horse target overNet ice",
+    "water board sGoal ball lift sRelay sStriking sBeach sWeightClass",
+    "bar sTeam sBeach bat sParalympic sMountain paddle sWeightClass lift"
+  ];
+  let sportReferences;
+  function generateSportsLayout(base, draw) {
+    sportReferences ??= coverageReferences(sportCoverageV6);
+    const difficulty = base.seed % 7;
+    const target = difficulty === 6 ? 5 : difficulty <= 1 ? 4 : 3;
+    return ratedLayout(base, draw, sportReferences, () => variedSportClues(draw, target), target, sportFallbacksV6);
+  }
+
   function generateLayout(base, draw, layoutCount) {
     const theme = base.theme;
     const themeId = theme.id;
@@ -57776,7 +58062,7 @@ SOFTWARE.
       const seed = parseInt(identity, 36);
       if (seed.toString(36) !== identity) return null;
       board = unlimitedBoard(seed, themes);
-    } else if (version === "3" || version === "4" || version === "5") {
+    } else if (version === "3" || Object.hasOwn(versionedPools, version)) {
       const parsed = parseRoundCode(identity);
       if (parsed?.pool && version === String(parsed.version ?? 3)) board = roundForCode(identity, themes);
     }
@@ -57797,7 +58083,7 @@ SOFTWARE.
 
   globalThis.BoardwipeEngine = Object.freeze({
     boardFor, unlimitedBoard, parseRoundCode, roundForCode, normalize, matchAnswer, summarize,
-    applyGuess, bestPossible, encodeChallenge, decodeChallenge
+    applyGuess, bestPossible, bestSolution, encodeChallenge, decodeChallenge
   });
 })();
 
@@ -57808,6 +58094,24 @@ SOFTWARE.
 
   // All drawings share a 24-unit grid. A tiny stroke with round caps makes an eye or dot.
   const drawings = {
+    teamJersey: "M7.9 3.3l-4.7 2-1 4.5 3.4 1.4 1.1-2.1v11.1h10.6V9.1l1.1 2.1 3.4-1.4-1-4.5-4.7-2c-.6 1.8-2.1 2.8-4.1 2.8s-3.5-1-4.1-2.8z M9.7 10.4h4.8l-3.3 6.2",
+    soloBib: "M10 5.3a2.5 2.5 0 1 1 5 0 2.5 2.5 0 1 1-5 0z M9.9 9l-3.6 2.3-3.1.1 M11.2 9.6l-1.4 4 3.6 2.4-1 4.7 M12.1 9l3.5 3.3 4.7-.6 M9.9 14.1l-3 3.1-4.2.1 M10.8 9.3l1.6.4",
+    contactClash: "M2.3 9.4l3.5-2.7 4 2.8-2.4 4.1 2.9 3.4-2.6 2.5-4-4.4-.2-2.5 M21.7 9.4l-3.5-2.7-4 2.8 2.4 4.1-2.9 3.4 2.6 2.5 4-4.4.2-2.5 M9.9 4.3l1.4 2.1 M14.3 3.8l-1.2 2.7 M11.4 13.4l1.4-2.8",
+    olympicTorch: "M7.2 12.6h9.6l-1 2.8H8.2z M9.3 15.7l1.8 5.4h1.8l1.8-5.4 M9 12.2c-2.4-2.6-.5-5.8 1.2-7.2.1 1.5.5 2.6 1.2 3.1 1.7-1.6 2-3.4 1.4-5.6 3.5 2.7 5.5 6.5 2.8 9.7 M4.4 8.4l-1.8-1.1 M19.6 8.4l1.8-1.1",
+    paraRacer: "M13.3 4.4a2 2 0 1 1 4 0 2 2 0 1 1-4 0z M12.7 7.3l-3.2 3.1 2.2 2.2 3.7-.4 M13.6 7.9l2 2.3 3-.9 M9.6 11.2a5.1 5.1 0 1 0 3.1 5.6 M4.4 15.9l5-.2 M12.7 14.9l3.3 2.5 2.8-.4 M18 17.6a2 2 0 1 1 4 0 2 2 0 1 1-4 0z",
+    relayBaton: "M8.1 15.4L17.8 3c.7-.8 3 1 2.4 1.8l-9.8 12.4z M15.7 5.7l2.4 1.9 M2.4 15.2l4.1-4.7 2.6-.4 M3.8 20.9l1.8-2 3.6-.1 4.5-4.3c.7-.9-.3-2.5-1.6-1.4l-2.9 2.7",
+    mixedPair: "M2.7 6.2c4.7 0 6.3 1.5 9.3 5.8s4.6 5.8 9 5.8 M17.5 14.7l3.5 3.1-3.5 3 M2.7 17.8c3.9 0 5.5-1.4 7.2-3.7 M14 9.9c2-2.4 3.8-3.7 7-3.7 M17.5 3.2l3.5 3-3.5 3.1",
+    stopwatch: "M12 5.9a7.8 7.8 0 1 1 0 15.6 7.8 7.8 0 0 1 0-15.6z M9.3 2.6h5.4 M12 2.8v2.8 M17.8 6.8l1.8-1.9 M12 13.6l3-3.3 M6.8 13.7h.8 M12 18.1v.8",
+    staminaHeart: "M2.5 9.6c-.9-3.7 1.4-6.5 4.8-6.5 2 0 3.5 1.2 4.7 3 1.2-1.8 2.7-3 4.7-3 3.4 0 5.7 2.8 4.8 6.5-.3 1.4-.8 2.5-1.6 3.7 M18 15.6L12 21l-5.5-4.9 M2.3 13.3h4.6l2.1-3.9 2.8 7 2.2-4.8 1.7 1.7H19",
+    weighInScale: "M5.4 4.6h13.2c1.1 0 1.8.6 2 1.7l1 12.2c.1 1.3-.7 2-2 2H4.4c-1.3 0-2.1-.7-2-2l1-12.2c.2-1.1.9-1.7 2-1.7z M7.4 9.2c1.1-2.7 7.9-2.7 9.2 0l-2.7 2.6h-3.8z M12 10.3l1.6-2 M7.1 14.9v2.5 M16.9 14.9v2.5",
+    engineBlock: "M6 7.2h9.8l2.2 2.5h2.4v6.9H18l-2 2.1H9l-3-3.4H3.6V9.9H6z M8.3 4.1h5.9 M11.2 4.2v2.6 M2 8.6v7.2 M20.5 11.9h1.4 M12 10.1l-1.7 3h3.3l-1.7 3",
+    indoorArena: "M2.2 8.2 12 2.9l9.8 5.3 M4.1 8.4v11.8h15.8V8.4 M6.2 16.9l2-5h7.6l2 5z M7.4 14.3h9.2 M10.5 11.9l-.6 5",
+    pitchCorner: "M4.1 16.4l8.1-3.7 8.6 3.4-9.4 5.2z M12.2 12.7V3.4l6.5 2.4-6.4 2.7 M7.4 14.9q.9 2.7 4.2 3.2 M6.5 18.9l-3.8 1.8",
+    beachParasol: "M3 12.4c-.4-4.8 3.3-8.4 7.4-8.3 4.4 0 7.2 2.9 8.5 6.3-2-.7-3.3-.4-4.7.7-1.6-.9-3-.7-4.6.4-1.9-.8-4-.3-6.6.9z M9.6 4.5c-2 1.6-3.1 4-3.2 6.7 M10.8 4.5c1.6 1.3 2.9 3.4 3.4 6.1 M10.4 11.8l1.8 7 M2.2 20.6c5-.9 9.4-2.8 14.4-1.6l5.2 1.3",
+    mountainRoute: "M1.9 20.1l8.6-15.8 4.4 7.7 2.7-4.8 4.5 12.9z M7.6 9.9l2.4 1.6 1.6-1.4 1.6.8 M10.7 19.5l2.7-3.3-2.2-.4 2.3-2.7",
+    footprints: "M5.7 11.7c-2.9-1.8-3.1-6.1-1.1-7.9 1.5-1.2 3.2-.5 4.3 1.3s1.6 4.1 1.1 5.8l-1 2.4z M6.6 14.3l2.5 1.1-.5 1.2c-.8 1.3-3.1.5-2.8-.9z M14 15.4c-1.1-3 .8-7.1 3.5-7.8 1.9-.4 3 .9 2.7 3-.3 2.2-1.8 4.6-3.6 5.9z M13.9 17.6l2.1 1.3-.8 1.5c-.8 1.3-2.9.3-2.5-1z",
+    scoringGoal: "M10.1 6.1h10.7v11.7h-7.7 M10.1 6.2v6.1 M10.3 6.6l3 2.1h7.1 M13.3 9.1l-.1 4.2 M16.9 9v8.2 M13.3 12.1h7 M5.2 13.7a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 1 1 0-6.6z M8.3 13.3l3-1.5 M9.9 15l3.3-1",
+    sparringKick: "M7.4 4.9a2.1 2.1 0 1 1 4.2 0 2.1 2.1 0 1 1-4.2 0z M9.5 8.9l-2.3 3.4-3.8-.4 M10.6 8.6l1.8 2.4 2.8-.8 M9.7 9l-1.4 5.2 2.4 3.3-.8 3.6 M8.4 14.1l4.9.5 5.9-4.4 M20.5 4.6l-.6 2.7 M22 8l-1.1.4",
     skull: "M6.6 16.2c-2.2-.9-3.3-3-3.3-5.3 0-4.9 3.4-8 8.7-8s8.7 3.1 8.7 8c0 2.3-1.1 4.4-3.3 5.3l-.6 3.8H7.2z M7.1 10.9c1.1-.4 2.6 0 3.2 1.1-.4 1.3-1.7 1.9-3.2 1.5z M16.9 10.9c-1.1-.4-2.6 0-3.2 1.1.4 1.3 1.7 1.9 3.2 1.5z M11 16.5l1-1.4 1 1.4 M10.3 20v-1.6 M13.7 20v-1.6",
     comedyMask: "M3.8 6c2.8.4 5.5-.1 8.2-1.3 2.7 1.2 5.4 1.7 8.2 1.3l-.8 6.2c-.5 4.2-3.2 7.2-7.4 9.2-4.2-2-6.9-5-7.4-9.2z M6.7 10.4q1.4-1.9 3 0 M14.3 10.4q1.5-1.9 3 0 M7.9 13.4q4.2 1.9 8.2 0-1.2 4.4-4.1 4.4t-4.1-4.4z",
     actionBurst: "M5.2 18.7l2.1-5.2-4.9-.9 5.7-3.2-1.2-4.7 5.4 3.4 3.7-5.5-.1 6.1 5.7-1.1-4 5.3 3 2-6.1.9-2.6 5.4-1.6-5.1z",
@@ -57972,6 +58276,11 @@ SOFTWARE.
   // two players here and a repeated letter on a U.S. states board.
   const categoryIcons = {
     sports: {
+      sTeam: "teamJersey", sIndividual: "soloBib", sContact: "contactClash", sOlympic: "olympicTorch",
+      sParalympic: "paraRacer", sRelay: "relayBaton", sMixed: "mixedPair", sTimed: "stopwatch",
+      sEndurance: "staminaHeart", sWeightClass: "weighInScale", sMotor: "engineBlock", sIndoorCourt: "indoorArena",
+      sOutdoorField: "pitchCorner", sBeach: "beachParasol", sMountain: "mountainRoute", sOnFoot: "footprints",
+      sGoal: "scoringGoal", sStriking: "sparringKick",
       ball: "gameBall", bat: "gameBat", bases: "fieldBases", keeper: "goal", hoop: "hoopNet",
       overNet: "courtNet", strings: "racket", paddle: "sportPaddle", doubles: "partners", table: "sportTable",
       stick: "hockeyStick", disc: "flyingDisc", water: "waves", pool: "poolLadder", boat: "sailboat",
@@ -58161,7 +58470,7 @@ SOFTWARE.
     const previous = engine.parseRoundCode(recentCode())?.seed;
     let seed = random;
     while (seed === previous || seed === board?.seed) seed = (seed + 1) >>> 0;
-    const version = pool === "movies" || pool === "mix" ? "v5-" : pool === "games" ? "v4-" : "";
+    const version = {mix: "v6-", sports: "v6-", movies: "v5-", games: "v4-"}[pool] ?? "";
     return version + pool + "-" + seed.toString(36);
   }
 
@@ -58246,10 +58555,12 @@ SOFTWARE.
     $("log-empty").hidden = progress.moves > 0;
     $("guess-card").hidden = progress.won;
     $("finish-card").hidden = !progress.won;
+    $("best-possible").hidden = !progress.won;
     $("new-board").hidden = progress.won || board.seed === undefined;
     $("friend-section").hidden = !progress.won || !friend;
     $("comparison").hidden = !progress.won || !friend;
     if (!progress.won) {
+      if ($("panel").open && $("panel-content").querySelector(".solution-list")) closePanel();
       $("friend-history").replaceChildren();
       $("friend-count").textContent = "";
       $("comparison").textContent = "";
@@ -58257,9 +58568,8 @@ SOFTWARE.
     }
 
     const best = engine.bestPossible(board);
-    $("win-detail").textContent = progress.moves === best
-      ? "All 9 clues in " + guesses(best) + ". A perfect clear!"
-      : "All 9 clues in " + guesses(progress.moves) + ". Best possible: " + guesses(best) + ".";
+    $("win-summary").textContent = "All 9 clues in " + guesses(progress.moves) + "." + (progress.moves === best ? " A perfect clear!" : "");
+    $("best-possible").textContent = "Best possible · " + guesses(best);
     if (friend) {
       const difference = Math.abs(friend.score - progress.moves);
       $("comparison").textContent = difference === 0 ? "You tied your friend."
@@ -58295,7 +58605,7 @@ SOFTWARE.
     render(move.gained);
     const correction = move.correction ? "Autocorrected to " + name + ". " : "";
     if (progress.won) {
-      if (correction) $("win-detail").textContent = correction + $("win-detail").textContent;
+      if (correction) $("win-summary").textContent = correction + $("win-summary").textContent;
       $("win-title").focus();
     } else {
       const outcome = move.gained.length ? "cleared " + plural(move.gained.length, "tile") + "."
@@ -58318,6 +58628,34 @@ SOFTWARE.
     $("panel").close();
   }
 
+  function showBestSolution() {
+    if (!progress.won) return;
+    const solution = engine.bestSolution(board);
+    openPanel("Best possible", content => {
+      content.append(element("p", "", "One way to clear all nine clues in " + guesses(solution.length) + "."));
+      const list = element("ol", "solution-list");
+      for (const row of engine.summarize(board, solution).rows) {
+        const step = element("li");
+        step.append(element("strong", "solution-name", row.name));
+        const clues = element("ul", "solution-clues");
+        for (const tag of row.gained) {
+          const clue = element("li");
+          const icon = element("span", "icon");
+          icon.setAttribute("aria-hidden", "true");
+          globalThis.BoardwipeIcons.paint(icon, tag, board.theme.id);
+          clue.append(icon, element("span", "solution-clue", board.theme.clues[tag]));
+          clues.append(clue);
+        }
+        step.append(clues);
+        const answer = engine.matchAnswer(board.theme, row.name);
+        const overlap = board.clues.filter(tag => answer.tags.includes(tag) && !row.gained.includes(tag));
+        if (overlap.length) step.append(element("p", "solution-overlap", "Also fits " + overlap.map(tag => board.theme.clues[tag]).join(" · ")));
+        list.append(step);
+      }
+      content.append(list);
+    });
+  }
+
   function showHelp() {
     openPanel("How to play", content => {
       const rules = element("ol", "rules");
@@ -58329,6 +58667,14 @@ SOFTWARE.
       content.append(rules,
         element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
         element("p", "modal-note", "Each new answer uses one guess, even if it clears no new tiles. Clear typos are corrected on submit. Repeats and unrecognized guesses cost nothing."));
+      if (board.theme.id === "sports" && board.version >= 6) {
+        const sportsRules = element("details", "modal-note");
+        sportsRules.append(element("summary", "", "Sports clue rules"),
+          element("p", "", "A sport can count as both team and individual. Doubles, relays and events with a team score count as team events. An individual event gives one athlete a result of their own."),
+          element("p", "", "For contact, the rules must allow deliberate body contact with an opponent during play."),
+          element("p", "", "The Olympic tile counts medal events from past senior Olympics and events confirmed for Los Angeles 2028. The Paralympic tile follows the same rule for the Paralympic Games."));
+        content.append(sportsRules);
+      }
       const credits = element("details", "modal-note");
       const mammals = element("a", "", "Mammal Diversity Database v2.5");
       mammals.href = "https://doi.org/10.5281/zenodo.21654811";
@@ -58440,6 +58786,7 @@ SOFTWARE.
     globalThis.BoardwipeIcons.paint(node, node.dataset.icon);
   });
   $("guess-form").addEventListener("submit", submit);
+  $("best-possible").addEventListener("click", showBestSolution);
   $("share-button").addEventListener("click", share);
   $("daily-mode").addEventListener("click", () => navigate(""));
   $("unlimited-mode").addEventListener("click", () => {
@@ -58455,7 +58802,12 @@ SOFTWARE.
     const bounds = $("panel").getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePanel();
   });
-  $("panel").addEventListener("close", () => { if (returnFocus) returnFocus.focus(); });
+  $("panel").addEventListener("close", () => {
+    if ($("panel").open) return;
+    if ($("panel-content").querySelector(".solution-list")) $("panel-content").replaceChildren();
+    if (returnFocus === $("best-possible") && $("best-possible").hidden) $("theme-title").focus();
+    else if (returnFocus) returnFocus.focus();
+  });
   window.addEventListener("storage", event => {
     if (event.key === null) {
       memory.clear();
@@ -58505,7 +58857,10 @@ SOFTWARE.
     $("guess").value = "";
     announce("");
     $("share-status").textContent = "";
-    if ($("panel").open) closePanel();
+    if ($("panel").open) {
+      returnFocus = $("theme-title");
+      closePanel();
+    }
     $("theme-title").textContent = board.theme.title;
     if (unlimited) {
       const picker = element("button", "category-title", board.theme.title);
