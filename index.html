@@ -2350,7 +2350,7 @@ dialog::backdrop {
     romanNumbers.set("X".repeat(Math.floor(value / 10)) + romanUnits[value % 10], String(value));
   }
 
-  function spellingForm(input) {
+  function spellingForm(input, theme) {
     const numbers = [];
     const title = input.replace(/[a-z]+|[0-9]+/gi, word => {
       const number = /^\d/.test(word) ? word : romanNumbers.get(word.toUpperCase());
@@ -2358,7 +2358,11 @@ dialog::backdrop {
       numbers.push(number);
       return number;
     });
-    return { text: normalize(title), numbers: numbers.join("/") };
+    if (theme.id === "games" || theme.id === "movies") {
+      const edition = input.match(/\b([a-z])[\s.!?]*$/i)?.[1].toUpperCase();
+      if (edition && !romanNumbers.has(edition)) numbers.push("letter-" + edition);
+    }
+    return { text: normalize(title), identifiers: numbers.join("/") };
   }
 
   function indexFor(theme) {
@@ -2383,10 +2387,10 @@ dialog::backdrop {
       const seen = new Set();
       for (const label of [answer.name, ...(answer.aliases || [])]) {
         // Initialisms such as FFVII identify specific titles and only match exactly.
-        if (label !== answer.name && /^[A-Z]{2,8}$/.test(label)) continue;
+        if (label !== answer.name && /^(?=.*[A-Z])[A-Z0-9]{2,8}$/.test(label)) continue;
         if (byName.get(normalize(label)) !== answer) continue;
-        const form = spellingForm(label);
-        const key = form.text + "|" + form.numbers;
+        const form = spellingForm(label, theme);
+        const key = form.text + "|" + form.identifiers;
         if (seen.has(key)) continue;
         seen.add(key);
         spellings.push({ ...form, answer });
@@ -2428,15 +2432,15 @@ dialog::backdrop {
 
   function correctSpelling(theme, input) {
     if (typeof input !== "string" || input.length > 80) return null;
-    const {text: typed, numbers} = spellingForm(input);
+    const {text: typed, identifiers} = spellingForm(input, theme);
     if (typed.length < 4) return null;
     const limit = typed.length >= 8 ? 2 : 1;
     let closest = limit + 1;
     let winner = null;
-    for (const {text: spelling, answer, numbers: candidateNumbers} of indexFor(theme).spellings) {
+    for (const {text: spelling, answer, identifiers: candidateIds} of indexFor(theme).spellings) {
       // Preserve sequel and episode numbers even when one title uses Roman numerals.
       if (spelling.length < 4 || Math.abs(typed.length - spelling.length) > limit ||
-          candidateNumbers !== numbers) continue;
+          candidateIds !== identifiers) continue;
       const distance = spellingDistance(typed, spelling, Math.min(limit, closest));
       if (distance > limit || distance > closest) continue;
       if (distance < closest) {
