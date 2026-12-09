@@ -229,12 +229,12 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   font: 700 1.18rem/1 system-ui,sans-serif;
 }
 
-.mode-button .triple-mark {
+.mode-button .triple-mark,.mode-button .duel-mark {
   width: 17px;
   height: 17px;
 }
 
-.mode-button[aria-pressed="true"] .triple-mark {
+.mode-button[aria-pressed="true"] .triple-mark,.mode-button[aria-pressed="true"] .duel-mark {
   filter: brightness(0) invert(1);
 }
 
@@ -1542,7 +1542,7 @@ dialog:has(.board-builder) {
   font-size: .85rem;
 }
 
-.builder-tools select,.builder-shuffle {
+.builder-tools select,.builder-shuffle,.duel-setup select {
   min-width: 0;
   min-height: 38px;
   padding: 6px 10px;
@@ -1556,7 +1556,7 @@ dialog:has(.board-builder) {
   background-color: var(--paper);
 }
 
-.builder-tools select:focus-visible {
+.builder-tools select:focus-visible,.duel-setup select:focus-visible {
   outline: 3px solid #116967;
   outline-offset: 3px;
 }
@@ -1686,6 +1686,116 @@ dialog:has(.board-builder) {
   }
 }
 
+.duel-rules {
+  margin: 0 0 16px;
+}
+
+.duel-setup {
+  display: grid;
+  gap: 7px;
+}
+
+.duel-setup label {
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.duel-setup select {
+  width: 100%;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.duel-setup .play-more-button {
+  margin-top: 0;
+}
+
+.duel-p1 {
+  --duel-paper: #cae5f3;
+  --duel-ink: #214765;
+}
+
+.duel-p2 {
+  --duel-paper: #ffd5b2;
+  --duel-ink: #763b21;
+}
+
+#duel-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 8px 10px;
+  background: #fffdf3;
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+}
+
+.duel-side {
+  display: inline-flex;
+  align-items: baseline;
+  justify-self: start;
+  gap: 9px;
+  padding: 4px 9px;
+  border: 1px solid var(--duel-ink);
+  border-radius: 5px;
+  color: var(--duel-ink);
+  background: var(--duel-paper);
+}
+
+.duel-side:last-child {
+  justify-self: end;
+}
+
+.duel-name {
+  font: 700 .83rem/1.1 var(--mono);
+}
+
+.duel-score {
+  font: 900 1.2rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+.duel-turn {
+  color: var(--duel-ink);
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tile.cleared.duel-p1,.tile.cleared.duel-p2 {
+  color: var(--duel-ink);
+  border-color: var(--duel-ink);
+  background: var(--duel-paper);
+}
+
+.duel-p1 .tile-check,.duel-p2 .tile-check {
+  background-color: var(--duel-ink);
+}
+
+@media(max-width:430px) {
+  .mode-button {
+    padding-inline: 5px;
+    gap: 3px;
+    font-size: .82rem;
+  }
+  #duel-bar {
+    gap: 5px;
+    padding: 7px;
+    margin-bottom: 13px;
+  }
+}
+
+@media(max-width:350px) {
+  .mode-button {
+    padding-inline: 3px;
+  }
+  .mode-button .duel-mark {
+    display: none;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1697,6 +1807,7 @@ dialog:has(.board-builder) {
           <button class="mode-button" id="daily-mode" type="button" aria-pressed="true">Daily</button>
           <button class="mode-button" id="unlimited-mode" type="button" aria-pressed="false"><span class="infinity-mark" aria-hidden="true">∞</span>Unlimited</button>
           <button class="mode-button" id="triple-mode" type="button" aria-pressed="false"><span class="icon triple-mark" data-icon="triple" aria-hidden="true"></span>Daily Triple</button>
+          <button class="mode-button" id="duel-mode" type="button" aria-pressed="false" aria-label="Tile Duel" aria-haspopup="dialog" aria-controls="panel"><span class="icon duel-mark" data-icon="versus" aria-hidden="true"></span>Duel</button>
         </div>
         <button class="new-board-button" id="new-board" type="button" hidden>New board</button>
       </div>
@@ -1718,6 +1829,7 @@ dialog:has(.board-builder) {
     </section>
     <div class="notice" id="notice" hidden></div>
     <noscript><p class="notice">Turn on JavaScript in your browser to play Boardwipe.</p></noscript>
+    <section id="duel-bar" aria-label="Tile Duel scoreboard" hidden></section>
     <div class="custom-tools" id="custom-tools" hidden>
       <button class="triple-invite" id="custom-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy board link</button>
       <span class="feedback" id="custom-share-status" role="status"></span>
@@ -62707,9 +62819,183 @@ SOFTWARE.
   "use strict";
 
   const engine = globalThis.BoardwipeEngine;
+  const maxMatchId = 0xffffffff;
+
+  function randomId() {
+    if (globalThis.crypto?.getRandomValues) return globalThis.crypto.getRandomValues(new Uint32Array(1))[0];
+    return Math.floor(Math.random() * (maxMatchId + 1));
+  }
+
+  function readId(value) {
+    if (typeof value === "string") {
+      if (value.length > 7) return null;
+      const number = parseInt(value, 36);
+      if (number.toString(36) !== value) return null;
+      value = number;
+    }
+    return Number.isInteger(value) && value >= 0 && value <= maxMatchId ? value : null;
+  }
+
+  // The source keeps its own edition and answer bank. The duel's ID gives
+  // its alternating guesses a separate save, even on the same nine clues.
+  function create(source, starter = 0, matchId = randomId()) {
+    const id = readId(matchId);
+    if (id === null || (starter !== 0 && starter !== 1) || typeof source?.id !== "string" ||
+        !source.theme?.clues || !Array.isArray(source.clues) || source.clues.length !== 9 ||
+        new Set(source.clues).size !== 9 || !source.clues.every(tag => Object.hasOwn(source.theme.clues, tag))) return null;
+
+    let kind, sourceCode;
+    if (source.mode === "custom") {
+      kind = "c";
+      sourceCode = source.code;
+      if (sourceCode !== ["1", source.theme.id, ...source.clues].join("-") || source.id !== "custom-" + sourceCode) return null;
+    } else if (source.id.startsWith("u-")) {
+      kind = "u";
+      sourceCode = source.id.slice(2);
+      if (engine.parseRoundCode(sourceCode)?.seed !== source.seed || !Number.isInteger(source.seed)) return null;
+    } else {
+      kind = "d";
+      sourceCode = source.id;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(sourceCode) || !Number.isInteger(source.number)) return null;
+    }
+    const code = ["1", starter, id.toString(36), kind, sourceCode].join(".");
+    if (code.length > 350 || /[^a-zA-Z0-9.-]/.test(code)) return null;
+    return Object.freeze({
+      id: "duel-" + code, code, mode: "duel", starter, matchId: id,
+      source, theme: source.theme, clues: Object.freeze([...source.clues])
+    });
+  }
+
+  function decode(code, themes) {
+    if (typeof code !== "string" || code.length > 350 || /[^a-zA-Z0-9.-]/.test(code) ||
+        !Array.isArray(themes) || !themes.every(theme => theme?.clues && Array.isArray(theme.answers) && Array.isArray(theme.boards))) return null;
+    const parts = code.split(".");
+    if (parts.length !== 5) return null;
+    const [version, seat, match, kind, sourceCode] = parts;
+    const matchId = readId(match);
+    if (version !== "1" || (seat !== "0" && seat !== "1") || matchId === null) return null;
+    let source;
+    switch (kind) {
+      case "u": source = engine.roundForCode(sourceCode, themes); break;
+      case "c": source = globalThis.BWCustom.decode(sourceCode, themes); break;
+      case "d": source = engine.boardFor(sourceCode, themes); break;
+      default: return null;
+    }
+    return create(source, Number(seat), matchId);
+  }
+
+  function score(progress, starter = 0) {
+    const scores = [0, 0];
+    const owners = Object.create(null);
+    let nextPlayer = starter;
+    for (const row of progress.rows) {
+      for (const tag of row.gained) owners[tag] = nextPlayer;
+      scores[nextPlayer] += row.gained.length;
+      nextPlayer = 1 - nextPlayer;
+    }
+    const winner = progress.won ? (scores[0] > scores[1] ? 0 : 1) : null;
+    return {scores, owners, nextPlayer, winner};
+  }
+
+  globalThis.BWDuel = Object.freeze({create, decode, score});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function setup({themes, board, openPanel, start, resume}) {
+    openPanel("Tile Duel", content => {
+      const rules = element("p", "duel-rules", "Share one device and take turns. Each new answer ends your turn, even if it scores zero. You earn one point per tile you claim. When all nine are claimed, the higher score wins.");
+      const setup = element("div", "duel-setup");
+      const label = element("label", "", "Choose a board");
+      label.setAttribute("for", "duel-category");
+      const category = element("select");
+      category.id = "duel-category";
+      const options = [
+        {id: "mix", title: "Shuffle all categories"},
+        {id: "current", title: "This board · " + board.theme.title},
+        ...themes
+      ];
+      for (const item of options) {
+        const option = element("option", "", item.title);
+        option.value = item.id;
+        category.append(option);
+      }
+      category.value = board.mode === "custom" ? "current" : "mix";
+      const play = element("button", "primary", "Start duel");
+      play.id = "duel-start";
+      play.type = "button";
+      play.addEventListener("click", () => start(category.value));
+      setup.append(label, category, play);
+      if (resume) {
+        const resumeButton = element("button", "play-more-button", "Resume last duel");
+        resumeButton.id = "duel-resume";
+        resumeButton.type = "button";
+        resumeButton.addEventListener("click", resume);
+        setup.append(resumeButton);
+      }
+      content.append(rules, setup);
+    });
+  }
+
+  function scoreCard(seat) {
+    const side = element("div", "duel-side duel-p" + seat);
+    side.id = "duel-seat-" + seat;
+    side.setAttribute("role", "group");
+    const name = element("span", "duel-name", "P" + seat);
+    name.setAttribute("aria-hidden", "true");
+    const score = element("strong", "duel-score");
+    score.id = "duel-score-" + seat;
+    score.setAttribute("aria-hidden", "true");
+    side.append(name, score);
+    return side;
+  }
+
+  function render(board, progress, result) {
+    const bar = document.getElementById("duel-bar");
+    bar.setAttribute("aria-label", board.theme.title + " duel score");
+    let turn = document.getElementById("duel-turn");
+    if (!turn) {
+      turn = element("strong", "duel-turn");
+      turn.id = "duel-turn";
+      turn.setAttribute("role", "status");
+      turn.setAttribute("aria-atomic", "true");
+      bar.replaceChildren(scoreCard(1), turn, scoreCard(2));
+    }
+    result.scores.forEach((points, index) => {
+      const seat = index + 1;
+      const side = document.getElementById("duel-seat-" + seat);
+      side.setAttribute("aria-label", "Player " + seat + ", " + points + (points === 1 ? " point" : " points"));
+      document.getElementById("duel-score-" + seat).textContent = points;
+    });
+    const current = progress.won ? result.winner : result.nextPlayer;
+    turn.className = "duel-turn duel-p" + (current + 1);
+    const message = "Player " + (current + 1) + (progress.won ? " wins!" : "’s turn");
+    if (turn.textContent !== message) turn.textContent = message;
+  }
+
+  globalThis.BWDuelUI = Object.freeze({setup, render});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const engine = globalThis.BoardwipeEngine;
   const themes = [globalThis.BWSports, globalThis.BWMovies, globalThis.BWGames, globalThis.BWAnimals, ...globalThis.BWThemes];
   const prefix = "boardwipe.v1.";
   const lastUnlimitedKey = "boardwipe.unlimited.active.v1";
+  const lastDuelKey = "boardwipe.duel.active.v1";
   const memory = new Map();
   const $ = id => document.getElementById(id);
   const element = (tag, className, text) => {
@@ -62760,6 +63046,7 @@ SOFTWARE.
   let routeHash;
   let invalidLink = false;
   let lastUnlimitedCode = null;
+  let lastDuelCode = null;
   let tabOnly = false;
   let returnFocus = null;
 
@@ -62783,7 +63070,7 @@ SOFTWARE.
       : Math.floor(Math.random() * 0x100000000);
     const previous = engine.parseRoundCode(recentCode())?.seed;
     let seed = random;
-    while (seed === previous || seed === board?.seed) seed = (seed + 1) >>> 0;
+    while (seed === previous || seed === board?.seed || seed === board?.source?.seed) seed = (seed + 1) >>> 0;
     const version = {mix: "v7-", animals: "v7-", sports: "v6-", movies: "v5-", games: "v4-"}[pool] ?? "";
     return version + pool + "-" + seed.toString(36);
   }
@@ -62804,6 +63091,45 @@ SOFTWARE.
     navigate("u=" + (recentCode() ?? freshCode()));
   }
 
+  function startDuel(source, starter = 0) {
+    const duel = globalThis.BWDuel.create(source, starter);
+    navigate("duel=" + duel.code);
+    $("theme-title").focus();
+  }
+
+  function showDuelSetup() {
+    let previousCode = lastDuelCode;
+    try { previousCode = localStorage.getItem(lastDuelKey) || previousCode; }
+    catch { /* Matches can still be resumed in this tab. */ }
+    const previous = previousCode && previousCode !== board.code ? globalThis.BWDuel.decode(previousCode, themes) : null;
+    const resumable = previous && !engine.summarize(previous, readHistory(previous.id)).won;
+    globalThis.BWDuelUI.setup({
+      themes, board,
+      openPanel: (title, build) => openPanel(title, build, $("duel-mode")),
+      resume: resumable ? () => {
+        navigate("duel=" + previous.code);
+        $("theme-title").focus();
+      } : null,
+      start: selection => {
+        if (selection !== "current") {
+          startDuel(engine.roundForCode(freshCode(selection), themes));
+          return;
+        }
+        const source = triple ? engine.roundForCode(board.soloId.slice(2), themes) : board.source || board;
+        startDuel(source);
+      }
+    });
+  }
+
+  function rematchDuel() {
+    let next = engine.roundForCode(freshCode(board.theme.id), themes);
+    if (board.clues.every(tag => next.clues.includes(tag))) {
+      const replacement = globalThis.BWCustom.playableTags(next.theme).find(tag => !next.clues.includes(tag));
+      next = globalThis.BWCustom.create(next.theme, [...next.clues.slice(0, -1), replacement]);
+    }
+    startDuel(next, 1 - board.starter);
+  }
+
   function showBuilder(trigger = $("build-board")) {
     globalThis.BWBuilder.open({
       themes, board,
@@ -62817,6 +63143,10 @@ SOFTWARE.
   }
 
   function playNextBoard() {
+    if (board.mode === "duel") {
+      rematchDuel();
+      return;
+    }
     if (board.mode === "custom") {
       showBuilder($("play-more"));
       return;
@@ -62859,13 +63189,13 @@ SOFTWARE.
   }
 
   function updateNotice() {
-    const custom = board.mode === "custom";
     const unlimited = !triple && board.seed !== undefined;
-    const oldDay = !custom && !unlimited && (triple ? tripleDate() : board.id) !== today();
-    $("today-link").hidden = !oldDay && !unlimited && !custom;
+    const undated = unlimited || board.mode === "custom" || board.mode === "duel";
+    const oldDay = !undated && (triple ? tripleDate() : board.id) !== today();
+    $("today-link").hidden = !oldDay && !undated;
     $("today-link").setAttribute("href", triple ? "#triple" : "./index.html");
     $("today-link").textContent = triple ? "Play today’s Triple" : "Play today’s board";
-    $("daily-note").hidden = (oldDay || unlimited || custom) && !tabOnly;
+    $("daily-note").hidden = (oldDay || undated) && !tabOnly;
     $("daily-note").textContent = tabOnly ? "Progress saved for this tab" : "New board every day";
     let message = "";
     if (invalidSharedScore) message = triple ? "This shared score couldn’t be verified. You can still play all three boards." : "This shared score couldn’t be verified. You can still play this custom board.";
@@ -62877,7 +63207,7 @@ SOFTWARE.
     $("notice").hidden = !message;
   }
 
-  function drawTiles(newClues) {
+  function drawTiles(newClues, duelResult) {
     const tiles = board.clues.map(tag => {
       const label = board.theme.clues[tag];
       const row = progress.rows.find(move => move.gained.includes(tag));
@@ -62906,8 +63236,10 @@ SOFTWARE.
       if (row) {
         const check = element("span", "tile-check", "✓");
         check.setAttribute("aria-hidden", "true");
-        tile.append(check, element("span", "tile-credit", row.name));
-        tile.setAttribute("aria-label", label + ", cleared by " + row.name);
+        const player = duelResult ? duelResult.owners[tag] + 1 : null;
+        if (player) tile.classList.add("duel-p" + player);
+        tile.append(check, element("span", "tile-credit", player ? "P" + player + " · " + row.name : row.name));
+        tile.setAttribute("aria-label", player ? label + ", claimed by Player " + player + " with " + row.name : label + ", cleared by " + row.name);
       }
       return tile;
     });
@@ -62917,12 +63249,13 @@ SOFTWARE.
       element("i", index < progress.cleared.length ? "on" : "")));
   }
 
-  function drawLog(target, rows) {
-    const items = rows.map(row => {
+  function drawLog(target, rows, starter) {
+    const items = rows.map((row, index) => {
       const item = element("li");
       const cleared = row.gained.length;
+      const owner = starter === undefined ? "" : "P" + ((starter + index) % 2 + 1) + " · ";
       item.append(element("span", "move-name", row.name),
-        element("span", "move-result" + (cleared ? "" : " miss"), cleared ? "+" + plural(cleared, "tile") : "0 tiles"));
+        element("span", "move-result" + (cleared ? "" : " miss"), owner + (cleared ? "+" + plural(cleared, "tile") : "0 tiles")));
       return item;
     });
     target.replaceChildren(...items);
@@ -62975,8 +63308,11 @@ SOFTWARE.
 
   function render(newClues = []) {
     progress = engine.summarize(board, history);
-    drawTiles(newClues);
-    drawLog($("history"), progress.rows);
+    const duelResult = board.mode === "duel" ? globalThis.BWDuel.score(progress, board.starter) : null;
+    if (duelResult) globalThis.BWDuelUI.render(board, progress, duelResult);
+    $("guess-heading").textContent = duelResult ? "Player " + (duelResult.nextPlayer + 1) + "’s guess" : "Your guess";
+    drawTiles(newClues, duelResult);
+    drawLog($("history"), progress.rows, board.starter);
     $("log-count").textContent = progress.moves;
     $("log-empty").hidden = progress.moves > 0;
     $("guess-card").hidden = progress.won;
@@ -63000,6 +63336,11 @@ SOFTWARE.
     const best = engine.bestPossible(board);
     $("win-summary").textContent = "All 9 clues in " + guesses(progress.moves) + "." + (progress.moves === best ? " A perfect clear!" : "");
     $("best-possible").textContent = "Best possible · " + guesses(best);
+    if (duelResult) {
+      const winner = duelResult.winner;
+      $("win-title").textContent = "Player " + (winner + 1) + " wins!";
+      $("win-summary").textContent = "Final score " + duelResult.scores[winner] + "–" + duelResult.scores[1 - winner] + ".";
+    }
     if (triple) renderTriple();
     if (friend) {
       const difference = Math.abs(friend.score - progress.moves);
@@ -63022,7 +63363,7 @@ SOFTWARE.
     const move = engine.applyGuess(board, history, input.value);
     if (move.status === "unknown" || move.status === "duplicate") {
       const message = move.status === "unknown" ? "Guess not recognized. Check the spelling and try again."
-        : "You’ve already played that answer.";
+        : board.mode === "duel" ? "That answer has already been played. It’s still your turn." : "You’ve already played that answer.";
       announce((move.correction ? "Autocorrected to " + move.correction + ". " : "") + message, true);
       input.focus();
       input.select();
@@ -63090,18 +63431,22 @@ SOFTWARE.
 
   function showHelp() {
     openPanel("How to play", content => {
+      const duel = board.mode === "duel";
       const rules = element("ol", "rules");
       for (const text of [
         "Read the nine clues. Type one answer from the board’s theme.",
-        "Every clue that fits your answer clears at once. Look for overlaps to save guesses.",
-        "Clear all nine tiles, then send a friend your challenge link. The lower score wins."
+        duel ? "Take turns on one device. Each new tile your answer claims is worth one point." : "Every clue that fits your answer clears at once. Look for overlaps to save guesses.",
+        duel ? "Finish all nine tiles. The player who claimed more wins." : "Clear all nine tiles, then send a friend your challenge link. The lower score wins."
       ]) rules.append(element("li", "", text));
-      content.append(rules,
+      content.append(rules);
+      if (duel) content.append(element("p", "modal-note", "A new answer uses your turn, even if it earns zero points. Repeated or unrecognized guesses let you try again. Choose Rematch after the last tile and the other player goes first."));
+      else content.append(
         element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
         element("p", "", "In Daily Triple, everyone plays the same three boards for that date. The fewest total guesses wins. Copy an invite to play together, or share your score after round three."),
         element("p", "", "Build a board lets you pick nine clues from one category. Copy the board link to invite a classmate, or finish it first and share your score."),
         element("p", "modal-note", "Each new answer uses one guess, even if it clears no new tiles. Clear typos are corrected on submit. Repeats and unrecognized guesses cost nothing."));
-      if (board.theme.id === "sports" && (board.version >= 6 || board.mode === "custom")) {
+      const source = board.source || board;
+      if (source.theme.id === "sports" && (source.version >= 6 || source.mode === "custom")) {
         const sportsRules = element("details", "modal-note");
         sportsRules.append(element("summary", "", "Sports clue rules"),
           element("p", "", "A sport can count as both team and individual. Doubles, relays and events with a team score count as team events. An individual event gives one athlete a result of their own."),
@@ -63109,7 +63454,7 @@ SOFTWARE.
           element("p", "", "The Olympic tile counts medal events from past senior Olympics and events confirmed for Los Angeles 2028. The Paralympic tile follows the same rule for the Paralympic Games."));
         content.append(sportsRules);
       }
-      if (board.theme.id === "animals" && (board.version >= 7 || board.mode === "custom")) {
+      if (source.theme.id === "animals" && (source.version >= 7 || source.mode === "custom")) {
         const animalRules = element("details", "modal-note");
         animalRules.append(element("summary", "", "Animal clue rules"),
           element("p", "", "Diet follows what an adult usually eats in the wild. An insectivore mainly eats insects. A species name can be more precise than a group name."),
@@ -63235,7 +63580,7 @@ SOFTWARE.
   }
 
   function share() {
-    if (!progress.won) return;
+    if (!progress.won || board.mode === "duel") return;
     if (triple) {
       if (!tripleProgress().every(round => round.won)) return;
       const token = BoardwipeTriple.encodeScore(triple, triple.boards.map(round => readHistory(round.id)));
@@ -63266,6 +63611,7 @@ SOFTWARE.
   $("build-board").addEventListener("click", () => showBuilder());
   $("custom-invite").addEventListener("click", shareCustomInvite);
   $("triple-invite").addEventListener("click", shareTripleInvite);
+  $("duel-mode").addEventListener("click", showDuelSetup);
   $("triple-mode").addEventListener("click", () => {
     if (!triple || tripleDate() !== today()) navigate("triple=" + today().replace(/-/g,""));
   });
@@ -63294,6 +63640,10 @@ SOFTWARE.
     if (event.key === null) {
       memory.clear();
       lastUnlimitedCode = null;
+      lastDuelCode = null;
+    } else if (event.key === lastDuelKey) {
+      lastDuelCode = event.newValue;
+      return;
     } else if (event.key === lastUnlimitedKey) {
       lastUnlimitedCode = engine.parseRoundCode(event.newValue) ? event.newValue : null;
       return;
@@ -63337,11 +63687,31 @@ SOFTWARE.
       showBuilder();
       return;
     }
+    if (routeHash === "#duel") {
+      navigate("", true);
+      showDuelSetup();
+      return;
+    }
     const params = new URLSearchParams(routeHash.slice(1));
     const date = params.get("triple");
     triple = date !== null ? BoardwipeTriple.get(date, themes) : null;
     tripleRival = null;
     invalidSharedScore = false;
+    const duelCode = params.get("duel");
+    if (duelCode !== null) {
+      const duel = globalThis.BWDuel.decode(duelCode, themes);
+      triple = null;
+      friend = null;
+      invalidLink = !duel;
+      board = duel || engine.boardFor(today(), themes);
+      if (duel) {
+        lastDuelCode = duel.code;
+        try { localStorage.setItem(lastDuelKey, duel.code); }
+        catch { tabOnly = true; }
+      }
+      presentBoard();
+      return;
+    }
     const score = params.get("score");
     if (triple) {
       if (score !== null) {
@@ -63382,6 +63752,7 @@ SOFTWARE.
 
   function presentBoard() {
     const custom = board.mode === "custom";
+    const duel = board.mode === "duel";
     const unlimited = !triple && board.seed !== undefined;
     history = readHistory(board.id);
     $("guess").value = "";
@@ -63390,6 +63761,8 @@ SOFTWARE.
     $("triple-share-status").textContent = "";
     $("custom-share-status").textContent = "";
     $("custom-tools").hidden = !custom;
+    $("duel-bar").hidden = !duel;
+    if (!duel) $("duel-bar").replaceChildren();
     if ($("panel").open) {
       returnFocus = $("theme-title");
       closePanel();
@@ -63405,30 +63778,38 @@ SOFTWARE.
       picker.addEventListener("click", showCategories);
       $("theme-title").replaceChildren(picker);
     }
-    $("mode-label").textContent = triple ? "Daily Triple · Round " + (tripleRound + 1) + " of 3" : custom ? "Custom board" : friend ? "Friend challenge" : unlimited ? "Unlimited" : "Daily board";
-    const daily = !triple && !unlimited && !custom;
+    let modeLabel = "Daily board";
+    if (duel) modeLabel = "Tile Duel";
+    else if (triple) modeLabel = "Daily Triple · Round " + (tripleRound + 1) + " of 3";
+    else if (custom) modeLabel = "Custom board";
+    else if (friend) modeLabel = "Friend challenge";
+    else if (unlimited) modeLabel = "Unlimited";
+    $("mode-label").textContent = modeLabel;
+    const daily = !triple && !unlimited && !custom && !duel;
     $("board-number").hidden = !daily;
     $("board-number").textContent = daily ? "Nº " + String(board.number).padStart(3, "0") : "";
     $("daily-mode").setAttribute("aria-pressed", String(daily));
     $("unlimited-mode").setAttribute("aria-pressed", String(unlimited));
     $("triple-mode").setAttribute("aria-pressed", String(Boolean(triple)));
+    $("duel-mode").setAttribute("aria-pressed", String(duel));
     $("triple-bar").hidden = !triple;
     $("triple-results").hidden = true;
-    $("board-goal").textContent = triple ? "Clear three boards in the fewest total guesses." : "Clear all 9 clues in as few guesses as possible.";
-    $("share-button").hidden = Boolean(triple);
+    $("board-goal").textContent = duel ? "Take turns. Claim more of the nine tiles to win." : triple ? "Clear three boards in the fewest total guesses." : "Clear all 9 clues in as few guesses as possible.";
+    $("share-button").hidden = Boolean(triple) || duel;
     $("share-label").textContent = triple ? "Share Triple score" : custom ? "Share your score" : "Copy challenge link";
     $("win-title").textContent = "Board wiped!";
-    $("play-more").textContent = triple && tripleRound < 2 ? "Next round" : custom ? "Build another board" : unlimited ? "Play next board" : "Play Unlimited";
-    $("play-more").classList.toggle("primary", Boolean(triple) && tripleRound < 2);
+    $("play-more").textContent = duel ? "Rematch" : triple && tripleRound < 2 ? "Next round" : custom ? "Build another board" : unlimited ? "Play next board" : "Play Unlimited";
+    $("play-more").classList.toggle("primary", duel || (Boolean(triple) && tripleRound < 2));
     const date = triple ? tripleDate() : board.id;
-    $("board-date").textContent = custom ? "Custom board" : unlimited ? "Board " + board.id.slice(2).toUpperCase() : boardDateText(date);
-    if (unlimited || custom) $("board-date").removeAttribute("datetime");
+    $("board-date").textContent = duel ? "Two players · One device" : custom ? "Custom board" : unlimited ? "Board " + board.id.slice(2).toUpperCase() : boardDateText(date);
+    if (unlimited || custom || duel) $("board-date").removeAttribute("datetime");
     else $("board-date").dateTime = date;
-    globalThis.BoardwipeIcons.paint($("footer-icon"), custom ? "pencil" : unlimited ? "grid" : "calendar");
+    globalThis.BoardwipeIcons.paint($("footer-icon"), duel ? "versus" : custom ? "pencil" : unlimited ? "grid" : "calendar");
     const article = /^[aeiou]/i.test(board.theme.singular) ? "an" : "a";
     $("input-label").textContent = "Name " + article + " " + board.theme.singular + " that fits a clue.";
     $("guess").placeholder = "Type " + article + " " + board.theme.singular + "…";
-    document.title = board.theme.title + (triple ? " · Daily Triple" : custom ? " · Custom board" : unlimited ? " · Unlimited" : "") + " · Boardwipe";
+    const titleMode = triple ? "Daily Triple" : unlimited ? "Unlimited" : (duel || custom) ? modeLabel : "";
+    document.title = [board.theme.title, titleMode, "Boardwipe"].filter(Boolean).join(" · ");
     updateNotice();
     render();
   }
