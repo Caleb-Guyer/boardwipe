@@ -1542,7 +1542,7 @@ dialog:has(.board-builder) {
   font-size: .85rem;
 }
 
-.builder-tools select,.builder-shuffle,.duel-setup select {
+.builder-tools select,.builder-shuffle,.duel-setup select,.group-setup select {
   min-width: 0;
   min-height: 38px;
   padding: 6px 10px;
@@ -1556,7 +1556,7 @@ dialog:has(.board-builder) {
   background-color: var(--paper);
 }
 
-.builder-tools select:focus-visible,.duel-setup select:focus-visible {
+.builder-tools select:focus-visible,.duel-setup select:focus-visible,.group-setup select:focus-visible,.group-table:focus-visible {
   outline: 3px solid #116967;
   outline-offset: 3px;
 }
@@ -1686,27 +1686,27 @@ dialog:has(.board-builder) {
   }
 }
 
-.duel-rules {
+.duel-rules,.group-intro {
   margin: 0 0 16px;
 }
 
-.duel-setup {
+.duel-setup,.group-setup {
   display: grid;
   gap: 7px;
 }
 
-.duel-setup label {
+.duel-setup label,.group-setup label {
   font-size: .9rem;
   font-weight: 700;
 }
 
-.duel-setup select {
+.duel-setup select,.group-setup select {
   width: 100%;
   font-size: 1rem;
   margin-bottom: 5px;
 }
 
-.duel-setup .play-more-button {
+.duel-setup .play-more-button,.group-setup .play-more-button {
   margin-top: 0;
 }
 
@@ -1796,6 +1796,129 @@ dialog:has(.board-builder) {
   }
 }
 
+#group-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  margin: -6px 0 14px;
+}
+
+#group-share-status {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#board-footer {
+  flex-wrap: wrap;
+}
+
+#group-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--ink);
+  border-radius: 5px;
+  color: var(--ink);
+  background: #fff2ce;
+  font-family: inherit;
+  font-size: .81rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#group-launch:hover {
+  background: #f8e6ab;
+}
+
+.group-table {
+  max-height: min(42dvh,340px);
+  overflow-y: auto;
+}
+
+.group-columns {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0,1fr) 4.3rem;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 6px;
+}
+
+.group-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fffdf3;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+  font: 600 .77rem/1.3 var(--mono);
+}
+
+.group-head span:last-child,.group-score {
+  text-align: right;
+}
+
+.group-ranks {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.group-ranks li {
+  border-bottom: 1px solid var(--line);
+}
+
+.group-rank,.group-score {
+  font: 700 .94rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-player {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.group-self {
+  background: #e5edd7;
+}
+
+.group-you {
+  margin-inline-start: 6px;
+  color: #35543b;
+  font-size: .76rem;
+  font-weight: 750;
+}
+
+.group-entry {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: stretch;
+  gap: 7px;
+  margin: 13px 0 0;
+}
+
+.group-entry label {
+  grid-column: 1/-1;
+  margin: 0;
+  font-weight: 650;
+}
+
+.group-entry .primary {
+  margin: 0;
+  padding-inline: 10px;
+}
+
+.group-copy {
+  margin-top: 13px;
+}
+
+.group-empty,.group-share-hint {
+  margin: 8px 0 0;
+}
+
 </style>
 </head>
 <body>
@@ -1830,8 +1953,14 @@ dialog:has(.board-builder) {
     <div class="notice" id="notice" hidden></div>
     <noscript><p class="notice">Turn on JavaScript in your browser to play Boardwipe.</p></noscript>
     <section id="duel-bar" aria-label="Tile Duel scoreboard" hidden></section>
+    <div id="group-tools" aria-label="Group challenge" role="group" hidden>
+      <button class="triple-invite" id="group-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy invite</button>
+      <button class="triple-invite" id="group-standings" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Standings</button>
+      <span class="feedback" id="group-share-status" role="status"></span>
+    </div>
     <div class="custom-tools" id="custom-tools" hidden>
       <button class="triple-invite" id="custom-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy board link</button>
+      <button class="triple-invite" id="custom-group" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Group challenge</button>
       <span class="feedback" id="custom-share-status" role="status"></span>
     </div>
     <section class="triple-bar" id="triple-bar" aria-label="Daily Triple progress" hidden>
@@ -1889,7 +2018,7 @@ dialog:has(.board-builder) {
         </section>
       </aside>
     </div>
-    <footer id="board-footer"><div><span class="icon" id="footer-icon" data-icon="calendar"></span><time id="board-date"></time></div><a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note">New board every day</span></footer>
+    <footer id="board-footer"><div><span class="icon" id="footer-icon" data-icon="calendar"></span><time id="board-date"></time></div><button id="group-launch" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Group challenge</button><a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note">New board every day</span></footer>
   </main>
   <dialog id="panel" aria-labelledby="panel-title">
     <div class="dialog-head"><h2 id="panel-title"></h2><button type="button" class="close-button" id="close-panel" aria-label="Close dialog"><span class="icon" data-icon="close"></span></button></div>
@@ -62056,14 +62185,20 @@ SOFTWARE.
     return ["1", board.id.replace(/-/g, "")];
   }
 
-  function encodeChallenge(board, history) {
+  function encodeBoardScore(board, history, scope) {
     const progress = summarize(board, history);
     if (!progress.won) return "";
     const { collisionIds } = shareIndex(board.theme);
     const ids = progress.rows.map(row => collisionIds.get(row.name) || fingerprint(shareName(row.name)));
-    const payload = [...challengeIdentity(board), ids.join("-")].join(".");
-    const token = payload + "." + checksum(board, payload);
-    return token.length <= MAX_CHALLENGE_LENGTH ? token : "";
+    const encoded = ids.join("-");
+    const token = encoded + "." + checksum(board, scope + "." + encoded);
+    return scope.length + 1 + token.length <= MAX_CHALLENGE_LENGTH ? token : "";
+  }
+
+  function encodeChallenge(board, history) {
+    const scope = challengeIdentity(board).join(".");
+    const score = encodeBoardScore(board, history, scope);
+    return score ? scope + "." + score : "";
   }
 
   function decodeChallenge(token, themes) {
@@ -62085,7 +62220,15 @@ SOFTWARE.
     } else if (version === "c1") {
       board = globalThis.BWCustom?.decode(identity, themes);
     }
-    if (!board || checksum(board, parts.slice(0, 3).join(".")) !== check) return null;
+    return board ? decodeBoardScore(board, encoded + "." + check, version + "." + identity) : null;
+  }
+
+  function decodeBoardScore(board, token, scope) {
+    if (typeof token !== "string" || scope.length + 1 + token.length > MAX_CHALLENGE_LENGTH) return null;
+    const parts = token.split(".");
+    if (parts.length !== 2) return null;
+    const [encoded, check] = parts;
+    if (!/^[a-z0-9-]+$/.test(encoded) || checksum(board, scope + "." + encoded) !== check) return null;
     const ids = encoded.split("-");
     if (ids.length > board.theme.answers.length || new Set(ids).size !== ids.length) return null;
     const { byId } = shareIndex(board.theme);
@@ -62102,7 +62245,7 @@ SOFTWARE.
 
   globalThis.BoardwipeEngine = Object.freeze({
     boardFor, unlimitedBoard, parseRoundCode, roundForCode, themeForEdition, normalize, matchAnswer, summarize,
-    applyGuess, bestPossible, bestSolution, encodeChallenge, decodeChallenge
+    applyGuess, bestPossible, bestSolution, encodeChallenge, decodeChallenge, encodeBoardScore, decodeBoardScore
   });
 })();
 
@@ -62992,6 +63135,412 @@ SOFTWARE.
   "use strict";
 
   const engine = globalThis.BoardwipeEngine;
+  const maxEntries = 32;
+  const maxTokenLength = 24000;
+  const playerIdPattern = /^[0-9a-f]{12}$/;
+  const verified = new WeakMap();
+
+  // Groups and duels share the same edition-pinned board references. A group
+  // has no starting seat and has its own save and score-proof identities.
+  function groupFromDuel(duel) {
+    if (!duel) return null;
+    const code = "1." + duel.code.slice("1.0.".length);
+    return Object.freeze({
+      id: "group-" + code, code, mode: "group", matchId: duel.matchId,
+      source: duel.source, theme: duel.theme, clues: duel.clues
+    });
+  }
+
+  function create(source, matchId) {
+    return groupFromDuel(globalThis.BWDuel.create(source, 0, matchId));
+  }
+
+  function decode(code, themes) {
+    if (typeof code !== "string" || !code.startsWith("1.") || code.length > 350) return null;
+    return groupFromDuel(globalThis.BWDuel.decode("1.0." + code.slice(2), themes));
+  }
+
+  function cleanName(value) {
+    if (typeof value !== "string" || value.length > 80 ||
+        /[\p{C}\p{Zl}\p{Zp}\p{Default_Ignorable_Code_Point}]/u.test(value)) return null;
+    const name = value.normalize("NFC").replace(/\p{Zs}+/gu, " ").trim();
+    return [...name].length <= 20 && /[\p{L}\p{N}\p{P}\p{S}]/u.test(name) ? name : null;
+  }
+
+  function encodeName(name) {
+    const bytes = new TextEncoder().encode(name);
+    return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeName(text) {
+    if (!/^[A-Za-z0-9_-]{1,107}$/.test(text)) return null;
+    try {
+      const bytes = Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), char => char.charCodeAt(0));
+      const name = new TextDecoder("utf-8", {fatal: true}).decode(bytes);
+      return cleanName(name) === name && encodeName(name) === text ? name : null;
+    } catch { return null; }
+  }
+
+  function scope(board, playerId, encodedName) {
+    return ["group", board.code, playerId, encodedName].join(".");
+  }
+
+  function entry(board, playerId, name, encodedName, score, token) {
+    const result = Object.freeze({playerId, name, score, token});
+    verified.set(result, {code: board.code, record: [playerId, encodedName, token].join(".")});
+    return result;
+  }
+
+  function makeEntry(board, playerId, nickname, history) {
+    const name = cleanName(nickname);
+    if (board?.mode !== "group" || !name || typeof playerId !== "string" || !playerIdPattern.test(playerId) ||
+        !Array.isArray(history) || !history.length || history.length > 2100) return null;
+    const progress = engine.summarize(board, history);
+    if (!progress.won || progress.moves !== history.length) return null;
+    const encodedName = encodeName(name);
+    const token = engine.encodeBoardScore(board, history, scope(board, playerId, encodedName));
+    return token ? entry(board, playerId, name, encodedName, progress.moves, token) : null;
+  }
+
+  function compareText(left, right) {
+    return left < right ? -1 : left > right ? 1 : 0;
+  }
+
+  function compare(left, right) {
+    return left.score - right.score || compareText(left.name, right.name) ||
+      compareText(left.playerId, right.playerId) || compareText(left.token, right.token);
+  }
+
+  function merge(first, second) {
+    if (!Array.isArray(first) || !Array.isArray(second) || first.length > maxEntries || second.length > maxEntries) return null;
+    const players = new Map();
+    let code;
+    for (const item of [...first, ...second]) {
+      const proof = verified.get(item);
+      if (!proof || (code !== undefined && proof.code !== code)) return null;
+      code = proof.code;
+      const previous = players.get(item.playerId);
+      if (!previous || compare(item, previous) < 0) players.set(item.playerId, item);
+    }
+    if (players.size > maxEntries) return null;
+    const results = [...players.values()].sort(compare);
+    const size = results.reduce((sum, item) => sum + 1 + verified.get(item).record.length, 1);
+    return size <= maxTokenLength ? results : null;
+  }
+
+  function encode(board, entries) {
+    if (board?.mode !== "group") return null;
+    const sorted = merge(entries, []);
+    if (!sorted || sorted.some(item => verified.get(item).code !== board.code)) return null;
+    return ["1", ...sorted.map(item => verified.get(item).record)].join("~");
+  }
+
+  function decodeEntries(board, token) {
+    if (board?.mode !== "group" || typeof token !== "string" || token.length > maxTokenLength) return null;
+    const [version, ...records] = token.split("~");
+    if (version !== "1" || records.length > maxEntries) return null;
+    const players = new Set();
+    const entries = [];
+    for (const record of records) {
+      const parts = record.split(".");
+      if (parts.length !== 4) return null;
+      const [playerId, encodedName, ids, check] = parts;
+      if (!playerIdPattern.test(playerId) || players.has(playerId)) return null;
+      const name = decodeName(encodedName);
+      if (!name) return null;
+      const scoreToken = ids + "." + check;
+      const result = engine.decodeBoardScore(board, scoreToken, scope(board, playerId, encodedName));
+      if (!result) return null;
+      players.add(playerId);
+      entries.push(entry(board, playerId, name, encodedName, result.score, scoreToken));
+    }
+    return entries.sort(compare);
+  }
+
+  globalThis.BWGroup = Object.freeze({create, decode, cleanName, makeEntry, encode, decodeEntries, merge, maxEntries, maxTokenLength});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const lastKey = "boardwipe.groups.latest.v1";
+  const unsaved = new Map();
+
+  function read(key) {
+    if (unsaved.has(key)) return unsaved.get(key);
+    try { return localStorage.getItem(key); }
+    catch { return null; }
+  }
+
+  function write(key, value, onStorageFailure) {
+    try {
+      localStorage.setItem(key, value);
+      unsaved.delete(key);
+    } catch {
+      unsaved.set(key, value);
+      onStorageFailure();
+    }
+  }
+
+  function playerId() {
+    const words = new Uint32Array(2);
+    if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(words);
+    else for (let i = 0; i < words.length; i++) words[i] = Math.floor(Math.random() * 0x100000000);
+    return Array.from(words, word => word.toString(16).padStart(8, "0")).join("").slice(0, 12);
+  }
+
+  function open(board, onStorageFailure) {
+    const group = globalThis.BWGroup;
+    const prefix = "boardwipe.groups.v1." + board.code + ".";
+    const scorePrefix = prefix + "score.";
+    const cache = new Map();
+    let entries = [];
+    let warning = "";
+
+    // Keep each player's result under a separate key. Independently opened
+    // result links can then contribute to the same standings from different tabs.
+    function refresh() {
+      const keys = new Set(unsaved.keys());
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key?.startsWith(scorePrefix)) keys.add(key);
+        }
+      } catch { /* The tab still has its unsaved results. */ }
+      const found = [];
+      for (const key of keys) {
+        if (!key.startsWith(scorePrefix)) continue;
+        const token = read(key);
+        let known = cache.get(key);
+        if (!known || known.token !== token) {
+          const decoded = group.decodeEntries(board, token);
+          const entry = decoded?.length === 1 ? decoded[0] : null;
+          known = {token, entry};
+          cache.set(key, known);
+        }
+        if (known.entry && scorePrefix + known.entry.playerId === key) found.push(known.entry);
+      }
+      warning = "";
+      entries = group.merge([], found);
+      if (!entries) {
+        // Two tabs can receive different results at the capacity boundary.
+        // Keep their records and show the same shareable leaders in either tab.
+        entries = [];
+        found.sort((a, b) => a.score - b.score || (a.playerId < b.playerId ? -1 : 1));
+        for (const entry of found) {
+          const next = group.merge(entries, [entry]);
+          if (next) entries = next;
+        }
+        warning = "More results arrived than one link can hold. These standings show the highest-ranked results that fit.";
+      }
+      return entries;
+    }
+
+    function record(incoming) {
+      const current = refresh();
+      if (warning) return warning;
+      const combined = group.merge(current, incoming);
+      if (!combined) {
+        const players = new Set([...current, ...incoming].map(entry => entry.playerId));
+        return players.size > group.maxEntries ? "A group can hold up to " + group.maxEntries + " players." : "These standings are too long for one result link.";
+      }
+      const old = new Map(current.map(entry => [entry.playerId, entry.token]));
+      for (const entry of combined) {
+        if (old.get(entry.playerId) === entry.token) continue;
+        const key = scorePrefix + entry.playerId;
+        const token = group.encode(board, [entry]);
+        write(key, token, onStorageFailure);
+        cache.set(key, {token, entry});
+      }
+      entries = combined;
+      return null;
+    }
+
+    let id;
+    function currentPlayer() {
+      const saved = read(prefix + "player");
+      if (/^[0-9a-f]{12}$/.test(saved || "")) id = saved;
+      else {
+        id ||= playerId();
+        write(prefix + "player", id, onStorageFailure);
+      }
+      return id;
+    }
+    write(lastKey, board.code, onStorageFailure);
+    refresh();
+    return {currentPlayer, getEntries: () => entries, warning: () => warning, refresh, record, scorePrefix};
+  }
+
+  function storageChanged(key) {
+    if (key === null) unsaved.clear();
+    else unsaved.delete(key);
+  }
+
+  globalThis.BWGroupSession = Object.freeze({open, last: () => read(lastKey), storageChanged});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(id, className, label) {
+    const node = element("button", className, label);
+    node.id = id;
+    node.type = "button";
+    return node;
+  }
+
+  function setup({themes, board, openPanel, start, resume}) {
+    openPanel("Group challenge", content => {
+      const intro = element("p", "group-intro", "Send one board to the group. Everyone plays on their own device and sends back a standings link. Open the returned links to combine the scores. Fewest guesses wins.");
+      const controls = element("div", "group-setup");
+      const category = element("select");
+      category.id = "group-category";
+      const label = element("label", "", "Choose a board");
+      label.setAttribute("for", category.id);
+      for (const item of [
+        {id: "mix", title: "Shuffle all categories"},
+        {id: "current", title: "This board · " + board.theme.title},
+        ...themes
+      ]) {
+        const option = element("option", "", item.title);
+        option.value = item.id;
+        category.append(option);
+      }
+      category.value = board.mode === "custom" ? "current" : "mix";
+      const play = button("group-start", "primary", "Start group challenge");
+      play.addEventListener("click", () => start(category.value));
+      controls.append(label, category, play);
+      if (resume) {
+        const last = button("group-resume", "play-more-button", "Reopen last group");
+        last.addEventListener("click", resume);
+        controls.append(last);
+      }
+      content.append(intro, controls);
+    });
+  }
+
+  function standings({getEntries, currentPlayer, won, openPanel, submit, share}) {
+    let refresh;
+    openPanel("Group standings", content => {
+      const table = element("div", "group-table");
+      const header = element("div", "group-columns group-head");
+      header.setAttribute("aria-hidden", "true");
+      header.append(element("span", "", "Rank"), element("span", "", "Player"), element("span", "", "Guesses"));
+      const list = element("ol", "group-ranks");
+      list.id = "group-ranks";
+      list.setAttribute("aria-label", "Players ranked by fewest guesses");
+      list.setAttribute("role", "list");
+      table.append(header, list);
+      const empty = element("p", "group-empty");
+      const form = element("form", "group-entry");
+      form.id = "group-entry";
+      const label = element("label", "", "Nickname (1–20 characters)");
+      label.setAttribute("for", "group-name");
+      const input = element("input");
+      input.id = "group-name";
+      input.type = "text";
+      input.setAttribute("autocomplete", "off");
+      input.setAttribute("dir", "auto");
+      const add = button("group-add", "primary", "Add my score");
+      add.type = "submit";
+      form.append(label, input, add);
+      const copy = button("group-copy", "primary", "Copy standings");
+      const shareHint = element("p", "modal-note group-share-hint");
+      const status = element("p", "feedback");
+      status.id = "group-panel-status";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-atomic", "true");
+      content.append(table, empty, form, copy, shareHint, status);
+
+      refresh = () => {
+        if (!content.contains(list)) return;
+        const entries = getEntries();
+        const playerId = currentPlayer();
+        let previousScore, rank;
+        list.replaceChildren(...entries.map((entry, index) => {
+          if (entry.score !== previousScore) rank = index + 1;
+          previousScore = entry.score;
+          const row = element("li", "group-columns");
+          row.setAttribute("value", String(rank));
+          const you = entry.playerId === playerId;
+          const player = element("span", "group-player");
+          player.append(element("bdi", "group-name", entry.name));
+          if (you) {
+            row.classList.add("group-self");
+            player.append(element("span", "group-you", "You"));
+          }
+          row.setAttribute("aria-label", "Rank " + rank + ", " + entry.name + (you ? ", you" : "") + ", " + entry.score + (entry.score === 1 ? " guess" : " guesses"));
+          row.append(element("span", "group-rank", rank), player, element("span", "group-score", entry.score));
+          return row;
+        }));
+        const finished = typeof won === "function" ? won() : won;
+        const hasScores = entries.length > 0;
+        table.hidden = !hasScores;
+        table.tabIndex = entries.length > 6 ? 0 : -1;
+        empty.hidden = hasScores;
+        empty.textContent = finished ? "Be the first to add a score." : "No scores yet. Finish this board to add your score.";
+        form.hidden = !finished || entries.some(entry => entry.playerId === playerId);
+        copy.hidden = !hasScores;
+        shareHint.hidden = !hasScores || Boolean(status.textContent);
+        shareHint.textContent = finished ? "Send this link back to the group. Open returned links to add their scores to your standings." : "Finish this board to add your score. Open returned links to combine scores on this device.";
+        copy.className = form.hidden ? "primary group-copy" : "play-more-button group-copy";
+      };
+      function addScore(event) {
+        event.preventDefault();
+        if (form.hidden) return;
+        const error = submit(input.value);
+        status.classList.toggle("error", Boolean(error));
+        if (error) {
+          input.setAttribute("aria-invalid", "true");
+          input.setAttribute("aria-describedby", status.id);
+          status.textContent = error;
+          input.focus();
+          return;
+        }
+        refresh();
+        shareHint.hidden = true;
+        status.textContent = "Score added. Copy standings and send the link back to your group.";
+        copy.focus();
+      }
+      add.addEventListener("click", addScore);
+      form.addEventListener("submit", addScore);
+      input.addEventListener("input", () => {
+        if (!input.hasAttribute("aria-invalid")) return;
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+        status.classList.remove("error");
+        status.textContent = "";
+      });
+      copy.addEventListener("click", () => {
+        shareHint.hidden = true;
+        status.classList.remove("error");
+        return share();
+      });
+      refresh();
+    });
+    return refresh;
+  }
+
+  globalThis.BWGroupUI = Object.freeze({setup, standings});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const engine = globalThis.BoardwipeEngine;
   const themes = [globalThis.BWSports, globalThis.BWMovies, globalThis.BWGames, globalThis.BWAnimals, ...globalThis.BWThemes];
   const prefix = "boardwipe.v1.";
   const lastUnlimitedKey = "boardwipe.unlimited.active.v1";
@@ -63041,6 +63590,9 @@ SOFTWARE.
   let tripleRound = 0;
   let tripleRival;
   let invalidSharedScore = false;
+  let groupSession = null;
+  let groupNotice = "";
+  let refreshStandings = null;
   let history = [];
   let progress;
   let routeHash;
@@ -63091,6 +63643,56 @@ SOFTWARE.
     navigate("u=" + (recentCode() ?? freshCode()));
   }
 
+  function currentSource() {
+    return triple ? engine.roundForCode(board.soloId.slice(2), themes) : board.source || board;
+  }
+
+  function showGroupSetup(trigger = $("group-launch")) {
+    const last = globalThis.BWGroupSession.last();
+    const previous = last && last !== board.code ? globalThis.BWGroup.decode(last, themes) : null;
+    function enter(code) {
+      navigate("group=" + code);
+      $("theme-title").focus();
+    }
+    globalThis.BWGroupUI.setup({
+      themes, board,
+      openPanel: (title, build) => openPanel(title, build, trigger),
+      start: selection => {
+        const source = selection === "current" ? currentSource() : engine.roundForCode(freshCode(selection), themes);
+        enter(globalThis.BWGroup.create(source).code);
+      },
+      resume: previous ? () => enter(previous.code) : null
+    });
+  }
+
+  function updateGroupControls() {
+    const entries = groupSession.getEntries();
+    const playerId = groupSession.currentPlayer();
+    $("share-label").textContent = entries.some(entry => entry.playerId === playerId) ? "View standings" : "Add your score";
+    if ($("panel").open && $("group-ranks") && refreshStandings) refreshStandings();
+  }
+
+  function showGroupStandings(trigger = $("group-standings")) {
+    if (!groupSession) return;
+    groupSession.refresh();
+    refreshStandings = globalThis.BWGroupUI.standings({
+      getEntries: groupSession.getEntries, currentPlayer: groupSession.currentPlayer, won: () => progress.won,
+      openPanel: (title, build) => openPanel(title, build, trigger),
+      submit: name => {
+        if (!progress.won) return "Finish this board to add your score.";
+        const entry = globalThis.BWGroup.makeEntry(board, groupSession.currentPlayer(), name, history);
+        if (!entry) return globalThis.BWGroup.cleanName(name) ? "This guess log is too long to share." : "Choose a nickname of 1–20 visible characters.";
+        const error = groupSession.record([entry]);
+        if (!error) $("share-label").textContent = "View standings";
+        return error;
+      },
+      share: () => {
+        const token = globalThis.BWGroup.encode(board, groupSession.refresh());
+        return copyGameLink("group=" + board.code + "&scores=" + token, "group-panel-status", "Standings copied. Send the link back to your group.", "Copy standings", "Group standings link");
+      }
+    });
+  }
+
   function startDuel(source, starter = 0) {
     const duel = globalThis.BWDuel.create(source, starter);
     navigate("duel=" + duel.code);
@@ -63115,8 +63717,7 @@ SOFTWARE.
           startDuel(engine.roundForCode(freshCode(selection), themes));
           return;
         }
-        const source = triple ? engine.roundForCode(board.soloId.slice(2), themes) : board.source || board;
-        startDuel(source);
+        startDuel(currentSource());
       }
     });
   }
@@ -63143,6 +63744,10 @@ SOFTWARE.
   }
 
   function playNextBoard() {
+    if (groupSession) {
+      showGroupSetup($("play-more"));
+      return;
+    }
     if (board.mode === "duel") {
       rematchDuel();
       return;
@@ -63190,7 +63795,7 @@ SOFTWARE.
 
   function updateNotice() {
     const unlimited = !triple && board.seed !== undefined;
-    const undated = unlimited || board.mode === "custom" || board.mode === "duel";
+    const undated = unlimited || Boolean(board.mode);
     const oldDay = !undated && (triple ? tripleDate() : board.id) !== today();
     $("today-link").hidden = !oldDay && !undated;
     $("today-link").setAttribute("href", triple ? "#triple" : "./index.html");
@@ -63198,7 +63803,8 @@ SOFTWARE.
     $("daily-note").hidden = (oldDay || undated) && !tabOnly;
     $("daily-note").textContent = tabOnly ? "Progress saved for this tab" : "New board every day";
     let message = "";
-    if (invalidSharedScore) message = triple ? "This shared score couldn’t be verified. You can still play all three boards." : "This shared score couldn’t be verified. You can still play this custom board.";
+    if (groupNotice || groupSession?.warning()) message = groupNotice || groupSession.warning();
+    else if (invalidSharedScore) message = triple ? "This shared score couldn’t be verified. You can still play all three boards." : "This shared score couldn’t be verified. You can still play this custom board.";
     else if (tripleRival && !tripleProgress().every(round => round.won)) message = "A friend sent you a score to beat. Finish all three rounds to compare.";
     else if (friend) message = "Your friend wiped this board in " + guesses(friend.score) + ". Can you beat it?";
     else if (invalidLink) message = "This board link is incomplete. You can play today’s board here.";
@@ -63308,6 +63914,7 @@ SOFTWARE.
 
   function render(newClues = []) {
     progress = engine.summarize(board, history);
+    if (groupSession) updateGroupControls();
     const duelResult = board.mode === "duel" ? globalThis.BWDuel.score(progress, board.starter) : null;
     if (duelResult) globalThis.BWDuelUI.render(board, progress, duelResult);
     $("guess-heading").textContent = duelResult ? "Player " + (duelResult.nextPlayer + 1) + "’s guess" : "Your guess";
@@ -63389,12 +63996,13 @@ SOFTWARE.
   }
 
   function openPanel(title, build, trigger = document.activeElement) {
+    refreshStandings = null;
     returnFocus = trigger;
     $("panel").removeAttribute("aria-describedby");
     $("panel-title").textContent = title;
     $("panel-content").replaceChildren();
     build($("panel-content"));
-    $("panel").showModal();
+    if (!$("panel").open) $("panel").showModal();
   }
 
   function closePanel() {
@@ -63436,10 +64044,11 @@ SOFTWARE.
       for (const text of [
         "Read the nine clues. Type one answer from the board’s theme.",
         duel ? "Take turns on one device. Each new tile your answer claims is worth one point." : "Every clue that fits your answer clears at once. Look for overlaps to save guesses.",
-        duel ? "Finish all nine tiles. The player who claimed more wins." : "Clear all nine tiles, then send a friend your challenge link. The lower score wins."
+        duel ? "Finish all nine tiles. The player who claimed more wins." : groupSession ? "Clear all nine tiles in as few guesses as possible, then add your score to the standings." : "Clear all nine tiles, then send a friend your challenge link. The lower score wins."
       ]) rules.append(element("li", "", text));
       content.append(rules);
       if (duel) content.append(element("p", "modal-note", "A new answer uses your turn, even if it earns zero points. Repeated or unrecognized guesses let you try again. Choose Rematch after the last tile and the other player goes first."));
+      else if (groupSession) content.append(element("p", "modal-note", "Copy the invite so everyone starts on the same board. After finishing, add your nickname and send back a standings link. Open each returned link in the same browser, then copy the combined standings for the group."));
       else content.append(
         element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
         element("p", "", "In Daily Triple, everyone plays the same three boards for that date. The fewest total guesses wins. Copy an invite to play together, or share your score after round three."),
@@ -63543,6 +64152,8 @@ SOFTWARE.
   async function copyGameLink(hash, statusId, success, title, fieldLabel) {
     const sharedRoute = location.href;
     const sharedBoard = board;
+    const status = $(statusId);
+    const inPanel = $("panel").open && $("panel-content").contains(status);
     const url = new URL(location.href);
     if (url.protocol !== "https:" && url.protocol !== "http:") {
       $(statusId).textContent = "Open the game at its GitHub Pages address to share a playable link.";
@@ -63552,20 +64163,22 @@ SOFTWARE.
     url.hash = hash;
     try {
       await navigator.clipboard.writeText(url.href);
-      if (board === sharedBoard && location.href === sharedRoute) $(statusId).textContent = success;
+      if (board === sharedBoard && location.href === sharedRoute && $(statusId) === status) status.textContent = success;
     } catch {
-      if (board !== sharedBoard || location.href !== sharedRoute) return;
-      openPanel(title, content => {
-        content.append(element("p", "", "Copy this link and send it to a friend."));
-        const field = element("input", "share-fallback");
-        field.id = "share-field";
-        field.setAttribute("aria-label", fieldLabel);
-        field.readOnly = true;
-        field.value = url.href;
-        content.append(field);
-      });
-      $("share-field").focus();
-      $("share-field").select();
+      if (board !== sharedBoard || location.href !== sharedRoute || $(statusId) !== status || (inPanel && !$("panel").open)) return;
+      const field = element("input", "share-fallback");
+      field.id = "share-field";
+      field.setAttribute("aria-label", fieldLabel);
+      field.readOnly = true;
+      field.value = url.href;
+      if (inPanel) {
+        status.textContent = "Select and copy this link.";
+        status.append(field);
+      } else {
+        openPanel(title, content => content.append(element("p", "", "Copy this link and send it to a friend."), field));
+      }
+      field.focus();
+      field.select();
     }
   }
 
@@ -63581,6 +64194,10 @@ SOFTWARE.
 
   function share() {
     if (!progress.won || board.mode === "duel") return;
+    if (groupSession) {
+      showGroupStandings($("share-button"));
+      return;
+    }
     if (triple) {
       if (!tripleProgress().every(round => round.won)) return;
       const token = BoardwipeTriple.encodeScore(triple, triple.boards.map(round => readHistory(round.id)));
@@ -63610,6 +64227,12 @@ SOFTWARE.
   $("share-button").addEventListener("click", share);
   $("build-board").addEventListener("click", () => showBuilder());
   $("custom-invite").addEventListener("click", shareCustomInvite);
+  $("group-launch").addEventListener("click", () => showGroupSetup());
+  $("custom-group").addEventListener("click", () => showGroupSetup($("custom-group")));
+  $("group-standings").addEventListener("click", () => showGroupStandings());
+  $("group-invite").addEventListener("click", () => {
+    if (groupSession) return copyGameLink("group=" + board.code, "group-share-status", "Invite copied. Send it to your group.", "Copy group invite", "Group invite link");
+  });
   $("triple-invite").addEventListener("click", shareTripleInvite);
   $("duel-mode").addEventListener("click", showDuelSetup);
   $("triple-mode").addEventListener("click", () => {
@@ -63637,6 +64260,13 @@ SOFTWARE.
     else if (returnFocus) returnFocus.focus();
   });
   window.addEventListener("storage", event => {
+    globalThis.BWGroupSession.storageChanged(event.key);
+    if (groupSession && (event.key === null || event.key.startsWith(groupSession.scorePrefix))) {
+      groupSession.refresh();
+      updateGroupControls();
+      updateNotice();
+      if (event.key !== null) return;
+    }
     if (event.key === null) {
       memory.clear();
       lastUnlimitedCode = null;
@@ -63692,11 +64322,40 @@ SOFTWARE.
       showDuelSetup();
       return;
     }
+    if (routeHash === "#group") {
+      navigate("", true);
+      showGroupSetup();
+      return;
+    }
     const params = new URLSearchParams(routeHash.slice(1));
     const date = params.get("triple");
     triple = date !== null ? BoardwipeTriple.get(date, themes) : null;
     tripleRival = null;
     invalidSharedScore = false;
+    groupSession = null;
+    groupNotice = "";
+    const groupCode = params.get("group");
+    if (groupCode !== null) {
+      const group = globalThis.BWGroup.decode(groupCode, themes);
+      const scores = params.get("scores");
+      triple = null;
+      friend = null;
+      invalidLink = !group;
+      board = group || engine.boardFor(today(), themes);
+      if (group) {
+        groupSession = globalThis.BWGroupSession.open(group, () => {
+          tabOnly = true;
+          updateNotice();
+        });
+        if (scores !== null) {
+          const incoming = globalThis.BWGroup.decodeEntries(group, scores);
+          groupNotice = incoming ? groupSession.record(incoming) || "" : "These standings couldn’t be verified. You can still play this group board.";
+        }
+      }
+      presentBoard();
+      if (group && scores !== null && !groupNotice) showGroupStandings();
+      return;
+    }
     const duelCode = params.get("duel");
     if (duelCode !== null) {
       const duel = globalThis.BWDuel.decode(duelCode, themes);
@@ -63761,6 +64420,8 @@ SOFTWARE.
     $("triple-share-status").textContent = "";
     $("custom-share-status").textContent = "";
     $("custom-tools").hidden = !custom;
+    $("group-tools").hidden = !groupSession;
+    $("group-share-status").textContent = "";
     $("duel-bar").hidden = !duel;
     if (!duel) $("duel-bar").replaceChildren();
     if ($("panel").open) {
@@ -63779,13 +64440,14 @@ SOFTWARE.
       $("theme-title").replaceChildren(picker);
     }
     let modeLabel = "Daily board";
-    if (duel) modeLabel = "Tile Duel";
+    if (groupSession) modeLabel = "Group challenge";
+    else if (duel) modeLabel = "Tile Duel";
     else if (triple) modeLabel = "Daily Triple · Round " + (tripleRound + 1) + " of 3";
     else if (custom) modeLabel = "Custom board";
     else if (friend) modeLabel = "Friend challenge";
     else if (unlimited) modeLabel = "Unlimited";
     $("mode-label").textContent = modeLabel;
-    const daily = !triple && !unlimited && !custom && !duel;
+    const daily = !triple && !unlimited && !board.mode;
     $("board-number").hidden = !daily;
     $("board-number").textContent = daily ? "Nº " + String(board.number).padStart(3, "0") : "";
     $("daily-mode").setAttribute("aria-pressed", String(daily));
@@ -63794,21 +64456,21 @@ SOFTWARE.
     $("duel-mode").setAttribute("aria-pressed", String(duel));
     $("triple-bar").hidden = !triple;
     $("triple-results").hidden = true;
-    $("board-goal").textContent = duel ? "Take turns. Claim more of the nine tiles to win." : triple ? "Clear three boards in the fewest total guesses." : "Clear all 9 clues in as few guesses as possible.";
+    $("board-goal").textContent = groupSession ? "Everyone plays these nine clues. Fewest guesses wins." : duel ? "Take turns. Claim more of the nine tiles to win." : triple ? "Clear three boards in the fewest total guesses." : "Clear all 9 clues in as few guesses as possible.";
     $("share-button").hidden = Boolean(triple) || duel;
     $("share-label").textContent = triple ? "Share Triple score" : custom ? "Share your score" : "Copy challenge link";
     $("win-title").textContent = "Board wiped!";
-    $("play-more").textContent = duel ? "Rematch" : triple && tripleRound < 2 ? "Next round" : custom ? "Build another board" : unlimited ? "Play next board" : "Play Unlimited";
+    $("play-more").textContent = groupSession ? "Start another group" : duel ? "Rematch" : triple && tripleRound < 2 ? "Next round" : custom ? "Build another board" : unlimited ? "Play next board" : "Play Unlimited";
     $("play-more").classList.toggle("primary", duel || (Boolean(triple) && tripleRound < 2));
     const date = triple ? tripleDate() : board.id;
-    $("board-date").textContent = duel ? "Two players · One device" : custom ? "Custom board" : unlimited ? "Board " + board.id.slice(2).toUpperCase() : boardDateText(date);
-    if (unlimited || custom || duel) $("board-date").removeAttribute("datetime");
+    $("board-date").textContent = groupSession ? board.theme.title : duel ? "Two players · One device" : custom ? "Custom board" : unlimited ? "Board " + board.id.slice(2).toUpperCase() : boardDateText(date);
+    if (unlimited || board.mode) $("board-date").removeAttribute("datetime");
     else $("board-date").dateTime = date;
-    globalThis.BoardwipeIcons.paint($("footer-icon"), duel ? "versus" : custom ? "pencil" : unlimited ? "grid" : "calendar");
+    globalThis.BoardwipeIcons.paint($("footer-icon"), groupSession ? "trophy" : duel ? "versus" : custom ? "pencil" : unlimited ? "grid" : "calendar");
     const article = /^[aeiou]/i.test(board.theme.singular) ? "an" : "a";
     $("input-label").textContent = "Name " + article + " " + board.theme.singular + " that fits a clue.";
     $("guess").placeholder = "Type " + article + " " + board.theme.singular + "…";
-    const titleMode = triple ? "Daily Triple" : unlimited ? "Unlimited" : (duel || custom) ? modeLabel : "";
+    const titleMode = triple ? "Daily Triple" : unlimited ? "Unlimited" : board.mode ? modeLabel : "";
     document.title = [board.theme.title, titleMode, "Boardwipe"].filter(Boolean).join(" · ");
     updateNotice();
     render();
