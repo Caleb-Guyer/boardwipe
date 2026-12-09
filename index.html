@@ -283,10 +283,13 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 4px;
 }
 
-.nav-button,.text-button {
+.nav-button {
+  min-width: 36px;
+  min-height: 36px;
+  justify-content: center;
   background: transparent;
   border: 0;
   display: inline-flex;
@@ -297,7 +300,7 @@ nav {
   padding: 7px 2px;
 }
 
-.nav-button:hover,.text-button:hover,footer a:hover {
+.nav-button:hover,footer a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -322,9 +325,9 @@ nav {
   isolation: isolate;
   overflow: hidden;
   display: flex;
-  min-height: 182px;
-  margin: 30px 0 26px;
-  padding: 26px 35px 27px;
+  min-height: 146px;
+  margin: 24px 0 22px;
+  padding: 18px 28px;
   border: 2px solid var(--ink);
   border-radius: 12px;
   background: #ff784b;
@@ -437,11 +440,6 @@ h2 {
   gap: 9px;
 }
 
-.title-icon {
-  width: 21px;
-  height: 21px;
-}
-
 .progress-label {
   display: flex;
   align-items: center;
@@ -449,24 +447,7 @@ h2 {
   font: 700 .76rem/1.3 var(--mono);
 }
 
-.meter {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
-.meter i {
-  width: 5px;
-  height: 12px;
-  background: #e6e5d9;
-  border-radius: 1px;
-}
-
-.meter i.on {
-  background: #3f7657;
-}
-
-.board,.history,.words {
+.board,.history {
   padding: 0;
   list-style: none;
   margin: 0;
@@ -484,7 +465,7 @@ h2 {
   border: 1.7px solid var(--ink);
   border-radius: 9px;
   box-shadow: 1px 2px 0 #36362f;
-  min-height: 112px;
+  min-height: 94px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -514,11 +495,6 @@ h2 {
   --tile: #f7dacc;
 }
 
-.tile .clue-icon {
-  width: 30px;
-  height: 30px;
-}
-
 .tile-name {
   font-weight: 730;
   font-size: 1.02rem;
@@ -532,11 +508,6 @@ h2 {
   border-color: #2a543c;
   color: #253e2e;
   gap: 3px;
-}
-
-.tile.cleared .clue-icon {
-  width: 24px;
-  height: 24px;
 }
 
 .tile-check {
@@ -579,20 +550,12 @@ h2 {
 }
 
 .guess-card,.finish-card {
-  padding: 21px 21px 15px;
+  padding: 20px;
   box-shadow: 2px 3px 0 var(--ink);
 }
 
 .guess-card h2,.finish-card h2 {
   font-size: 1.6rem;
-}
-
-form label {
-  display: block;
-  font-size: .93rem;
-  line-height: 1.5;
-  color: var(--muted);
-  margin: 6px 0 13px;
 }
 
 input {
@@ -640,24 +603,6 @@ form .primary {
   margin-top: 9px;
 }
 
-.primary .icon {
-  width: 17px;
-  height: 17px;
-}
-
-.word-list {
-  margin-top: 14px;
-  font-size: .84rem;
-  color: var(--muted);
-  font-weight: 620;
-  padding: 3px 0;
-}
-
-.word-list .icon {
-  width: 16px;
-  height: 16px;
-}
-
 .feedback {
   font-size: .9rem;
   line-height: 1.43;
@@ -691,14 +636,6 @@ form .primary {
   min-width: 23px;
   text-align: center;
   padding: 3px 5px;
-}
-
-.log-empty {
-  margin: 13px 0 5px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--line);
-  font-size: .9rem;
-  color: var(--muted);
 }
 
 .history li {
@@ -782,17 +719,6 @@ footer {
   font: 550 .76rem/1.4 var(--mono);
 }
 
-footer div {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-footer .icon {
-  width: 16px;
-  height: 16px;
-}
-
 dialog {
   width: min(440px,calc(100% - 28px));
   max-height: calc(100dvh - 36px);
@@ -874,42 +800,84 @@ dialog::backdrop {
   margin-top: 14px;
 }
 
-.search-label {
-  display: block;
-  font-weight: 650;
-  margin: 0 0 7px;
+.share-fallback {
+  margin-top: 12px;
 }
 
-.words {
-  max-height: min(45vh,320px);
-  overflow-y: auto;
-  margin-top: 10px;
+#guess-form {
+  margin-top: 12px;
 }
 
-.words li {
-  border-bottom: 1px dashed var(--line);
-}
-
-.words button {
-  display: block;
-  width: 100%;
-  padding: 8px 3px;
+.category-title {
+  display: inline-flex;
+  align-items: center;
+  gap: .22em;
+  padding: 0;
   border: 0;
   background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
   text-align: left;
 }
 
-.words button:hover,.words button:focus-visible {
-  background: #f9e8ba;
+.category-title::after {
+  content: "";
+  width: .2em;
+  height: .2em;
+  border: solid currentColor;
+  border-width: 0 .065em .065em 0;
+  transform: translateY(-.08em) rotate(45deg);
+  flex-shrink: 0;
 }
 
-.words .no-matches {
-  padding: 12px 0;
-  color: var(--muted);
+.category-title:hover {
+  text-decoration: underline;
+  text-underline-offset: .13em;
+  text-decoration-thickness: .045em;
 }
 
-.share-fallback {
-  margin-top: 12px;
+.category-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.category-option {
+  padding: 11px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background: var(--paper);
+  font-weight: 650;
+}
+
+.category-option:first-child {
+  grid-column: 1 / -1;
+}
+
+.category-option[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.category-option:hover {
+  background: #f8e6ab;
+  color: var(--ink);
+}
+
+#guess-log {
+  background: transparent;
+  border: 0;
+  padding: 0 2px;
+}
+
+#guess-log summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 6px 0;
+}
+
+#guess-log .count {
+  margin-left: 5px;
 }
 
 @media(min-width:1500px) {
@@ -917,10 +885,10 @@ dialog::backdrop {
     max-width: 1120px;
   }
   .hero {
-    min-height: 196px;
+    min-height: 156px;
   }
   .tile {
-    min-height: 126px;
+    min-height: 103px;
   }
 }
 
@@ -933,11 +901,11 @@ dialog::backdrop {
     gap: 18px;
   }
   .hero {
-    padding: 24px;
-    min-height: 163px;
+    padding: 18px 24px;
+    min-height: 138px;
   }
   .tile {
-    min-height: 106px;
+    min-height: 93px;
     padding-inline: 5px;
   }
   .tile-name {
@@ -948,9 +916,6 @@ dialog::backdrop {
   }
   .progress-label {
     gap: 6px;
-  }
-  .meter {
-    display: none;
   }
 }
 
@@ -1001,7 +966,7 @@ dialog::backdrop {
   }
   .hero {
     margin: 17px 0 19px;
-    min-height: 122px;
+    min-height: 112px;
     padding: 15px;
     border-radius: 8px;
   }
@@ -1048,24 +1013,16 @@ dialog::backdrop {
     gap: 7px;
   }
   .tile {
-    min-height: 83px;
+    min-height: 72px;
     gap: 5px;
     padding: 7px 4px;
     border-radius: 6px;
-  }
-  .tile .clue-icon {
-    width: 25px;
-    height: 25px;
   }
   .tile-name {
     font-size: .86rem;
   }
   .tile-credit {
     font-size: .65rem;
-  }
-  .tile.cleared .clue-icon {
-    width: 20px;
-    height: 20px;
   }
   .tile-check {
     top: 4px;
@@ -1089,17 +1046,9 @@ dialog::backdrop {
     grid-template-columns: minmax(0,1fr) auto;
     gap: 6px;
   }
-  form label {
-    grid-column: 1/-1;
-    margin: 4px 0 2px;
-    font-size: .85rem;
-  }
   form .primary {
     margin: 0;
     padding-inline: 12px;
-  }
-  .word-list {
-    margin-top: 10px;
   }
   .log-section {
     margin-top: 12px;
@@ -1111,9 +1060,6 @@ dialog::backdrop {
 }
 
 @media(max-width:380px) {
-  .nav-button span:not(.icon) {
-    display: none;
-  }
   .nav-button {
     padding: 7px;
   }
@@ -1124,7 +1070,7 @@ dialog::backdrop {
     font-size: .81rem;
   }
   .tile {
-    min-height: 82px;
+    min-height: 70px;
   }
   .progress-label {
     font-size: .67rem;
@@ -1155,15 +1101,15 @@ dialog::backdrop {
         <button class="new-board-button" id="new-board" type="button" hidden>New board</button>
       </div>
       <nav aria-label="Game tools">
-        <button class="nav-button" id="help-button" type="button" aria-label="How to play"><span class="icon" data-icon="help"></span><span>How to play</span></button>
-        <button class="nav-button" id="stats-button" type="button" aria-label="Your stats"><span class="icon" data-icon="stats"></span><span>Stats</span></button>
+        <button class="nav-button" id="help-button" type="button" title="How to play" aria-label="How to play"><span class="icon" data-icon="help"></span></button>
+        <button class="nav-button" id="stats-button" type="button" title="Your stats" aria-label="Your stats"><span class="icon" data-icon="stats"></span></button>
       </nav>
     </div>
   </header>
   <main class="shell">
     <section class="hero" aria-labelledby="theme-title">
       <div class="hero-copy">
-        <div class="edition"><span class="edition-label" id="mode-label">Daily board</span><span class="edition-number" id="board-number"></span></div>
+        <div class="edition" id="edition"><span class="edition-label" id="mode-label">Daily board</span><span class="edition-number" id="board-number"></span></div>
         <h1 id="theme-title" tabindex="-1">Boardwipe</h1>
         <p>Clear all 9 clues in as few guesses as possible.</p>
       </div>
@@ -1174,21 +1120,19 @@ dialog::backdrop {
     <div class="game-columns">
       <section class="board-section" aria-labelledby="board-heading">
         <div class="section-head">
-          <h2 id="board-heading"><span class="icon title-icon" data-icon="grid"></span>Clue board</h2>
-          <div class="progress-label"><span id="progress-text">0 / 9 cleared</span><span class="meter" id="meter" aria-hidden="true"></span></div>
+          <h2 id="board-heading">Clues</h2>
+          <span class="progress-label" id="progress-text">0 / 9 cleared</span>
         </div>
         <ul class="board" id="tiles" aria-label="Nine clue tiles"></ul>
       </section>
       <aside class="sidebar" aria-label="Your game">
         <section class="guess-card" id="guess-card" aria-labelledby="guess-heading">
-          <h2 id="guess-heading">Your guess</h2>
+          <h2 id="guess-heading"><label for="guess">Your guess</label></h2>
           <form id="guess-form" autocomplete="off">
-            <label id="input-label" for="guess">Name an answer that fits a clue.</label>
-            <input type="text" id="guess" maxlength="80" placeholder="Type an answer…" autocapitalize="words" spellcheck="false" required>
-            <button class="primary" type="submit">Play guess<span class="icon" data-icon="enter"></span></button>
+            <input type="text" id="guess" maxlength="80" placeholder="Type an answer…" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" required>
+            <button class="primary" type="submit">Play guess</button>
           </form>
           <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
-          <button class="text-button word-list" id="words-button" type="button"><span class="icon" data-icon="book"></span>Browse accepted answers</button>
         </section>
         <section class="finish-card" id="finish-card" hidden aria-labelledby="win-title">
           <div class="win-mark"><span class="icon" data-icon="flag"></span></div>
@@ -1199,18 +1143,17 @@ dialog::backdrop {
           <p id="share-status" class="feedback" role="status"></p>
           <button class="play-more-button" id="play-more" type="button">Play Unlimited</button>
         </section>
-        <section class="log-section" aria-labelledby="log-heading">
-          <div class="log-head"><h2 id="log-heading">Guess log</h2><span id="log-count" class="count">0</span></div>
-          <p class="log-empty" id="log-empty">Your guesses will appear here.</p>
+        <details class="log-section" id="guess-log" hidden>
+          <summary>Your guesses <span id="log-count" class="count">0</span></summary>
           <ol id="history" class="history"></ol>
-        </section>
+        </details>
         <section class="log-section" id="friend-section" hidden aria-labelledby="friend-heading">
           <div class="log-head"><h2 id="friend-heading">Friend’s guesses</h2><span id="friend-count" class="count"></span></div>
           <ol id="friend-history" class="history"></ol>
         </section>
       </aside>
     </div>
-    <footer><div><span class="icon" id="footer-icon" data-icon="calendar"></span><time id="board-date"></time></div><a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note">New board every day</span></footer>
+    <footer id="board-footer"><time id="board-date"></time><a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note" hidden>Progress saved for this tab</span></footer>
   </main>
   <dialog id="panel" aria-labelledby="panel-title">
     <div class="dialog-head"><h2 id="panel-title"></h2><button type="button" class="close-button" id="close-panel" aria-label="Close dialog"><span class="icon" data-icon="close"></span></button></div>
@@ -1662,6 +1605,702 @@ dialog::backdrop {
 (() => {
   "use strict";
 
+  // A sport can qualify through an established competitive discipline, such as
+  // downhill skateboarding for racing or snowboard halfpipe for judged runs.
+  const clues = {
+    ball: "Uses a ball",
+    bat: "Swings a bat",
+    bases: "Runners round bases",
+    keeper: "Has a goalkeeper",
+    hoop: "Shoots through a hoop",
+    overNet: "Plays over a net",
+    strings: "Uses a strung racket",
+    paddle: "Uses a paddle",
+    doubles: "Has racket or paddle doubles",
+    table: "Played on a table",
+    stick: "Uses a hockey stick",
+    disc: "Uses a flying disc",
+    water: "In or on water",
+    pool: "Competes in a pool",
+    boat: "Competes in a boat",
+    horse: "Rides a horse",
+    wheels: "Competes on wheels",
+    bicycle: "Rides a bicycle",
+    board: "Rides a board",
+    skates: "Wears skates",
+    ice: "Competes on ice",
+    snow: "Competes on snow",
+    skis: "Uses skis",
+    sled: "Races a sled",
+    race: "Races to a finish",
+    lanes: "Races in lanes",
+    judged: "Judges score a performance",
+    combat: "A combat sport",
+    punching: "Punches with gloves",
+    distance: "Throws for distance",
+    lift: "Lifts weights",
+    target: "Aims at target circles",
+    jump: "Jumps for distance",
+    bar: "Jumps over a raised bar"
+  };
+
+  // Official distinctions keep a strung racket separate from a solid paddle
+  // and a canoe paddle separate from a rower's fixed oar.
+  // https://usapickleball.org/what-is-pickleball/
+  // https://www.canoeicf.com/canoe-sprint
+  const rows = [
+    ["Soccer", "ball keeper", ["Association football", "Futbol"]],
+    ["Futsal", "ball keeper", ["Indoor futsal"]],
+    ["American football", "ball", ["Football", "Gridiron", "Tackle football"]],
+    ["Flag football", "ball"],
+    ["Canadian football", "ball"],
+    ["Australian rules football", "ball", ["Aussie rules", "Australian football"]],
+    ["Gaelic football", "ball keeper"],
+    ["Rugby", "ball", ["Rugby union", "Rugby league", "Rugby sevens"]],
+    ["Basketball", "ball hoop", ["Hoops", "3x3 basketball"]],
+    ["Wheelchair basketball", "ball hoop wheels"],
+    ["Wheelchair rugby", "ball wheels", ["Quad rugby"]],
+    ["Netball", "ball hoop keeper"],
+    ["Korfball", "ball hoop"],
+    ["Handball", "ball keeper", ["Team handball", "Olympic handball"]],
+    ["Wall handball", "ball", ["American handball", "Four-wall handball"]],
+    ["Field hockey", "ball keeper stick"],
+    ["Ice hockey", "keeper stick ice skates", ["Hockey"]],
+    ["Sled hockey", "keeper stick ice", ["Sledge hockey", "Para ice hockey"]],
+    ["Inline hockey", "keeper stick wheels skates", ["Inline roller hockey"]],
+    ["Rink hockey", "ball keeper stick wheels skates", ["Quad hockey", "Quad roller hockey"]],
+    ["Floorball", "ball keeper stick"],
+    ["Floor hockey", "keeper stick"],
+    ["Bandy", "ball keeper stick ice skates"],
+    ["Lacrosse", "ball keeper", ["Box lacrosse", "Field lacrosse"]],
+    ["Hurling", "ball keeper bat"],
+    ["Baseball", "ball bat bases", ["Hardball"]],
+    ["Softball", "ball bat bases", ["Fastpitch", "Fastpitch softball", "Slowpitch softball"]],
+    ["Kickball", "ball bases"],
+    ["Rounders", "ball bat bases"],
+    ["Cricket", "ball bat", ["Test cricket", "Twenty20"]],
+    ["Wiffle ball", "ball bat bases"],
+    ["Volleyball", "ball overNet", ["Indoor volleyball"]],
+    ["Beach volleyball", "ball overNet", ["Sand volleyball"]],
+    ["Sitting volleyball", "ball overNet"],
+    ["Footvolley", "ball overNet"],
+    ["Sepak takraw", "ball overNet", ["Kick volleyball"]],
+    ["Tennis", "ball overNet strings doubles", ["Lawn tennis"]],
+    ["Wheelchair tennis", "ball overNet strings doubles wheels"],
+    ["Badminton", "overNet strings doubles", ["Badmington"]],
+    ["Squash", "ball strings doubles"],
+    ["Racquetball", "ball strings doubles"],
+    ["Pickleball", "ball overNet paddle doubles"],
+    ["Padel", "ball overNet paddle doubles", ["Padel tennis"]],
+    ["Platform tennis", "ball overNet paddle doubles"],
+    ["Table tennis", "ball overNet paddle doubles table bat", ["Ping pong"]],
+    ["Billiards", "ball table", ["Cue sports"]],
+    ["Pool", "ball table", ["Pocket billiards", "Eight ball", "Nine ball"]],
+    ["Snooker", "ball table"],
+    ["Air hockey", "table paddle"],
+    ["Foosball", "ball table keeper", ["Table football", "Table soccer"]],
+    ["Bowling", "ball", ["Ten-pin bowling", "Tenpin", "Duckpin bowling", "Candlepin bowling"]],
+    ["Golf", "ball"], ["Miniature golf", "ball", ["Mini golf", "Putt putt"]],
+    ["Bocce", "ball"], ["Lawn bowls", "ball", ["Bowls"]], ["Pétanque", "ball", ["Boules"]],
+    ["Dodgeball", "ball"], ["Tetherball", "ball"],
+    ["Ultimate", "disc", ["Ultimate frisbee", "Ultimate disc"]],
+    ["Disc golf", "disc", ["Frisbee golf", "Frolf"]],
+    ["Freestyle disc", "disc judged", ["Freestyle frisbee"]],
+    ["Polo", "ball horse", ["Horse polo"]],
+    ["Horse racing", "horse race", ["Thoroughbred racing", "Flat racing"]],
+    ["Barrel racing", "horse race"],
+    ["Dressage", "horse judged", ["Freestyle dressage"]],
+    ["Show jumping", "horse bar", ["Stadium jumping"]],
+    ["Water polo", "ball keeper water pool"],
+    ["Underwater hockey", "stick water pool", ["Octopush"]],
+    ["Canoe polo", "ball keeper water pool boat paddle", ["Kayak polo"]],
+    ["Swimming", "water pool race lanes", ["Competitive swimming", "Lap swimming", "Freestyle swimming"]],
+    ["Open water swimming", "water race", ["Marathon swimming"]],
+    ["Artistic swimming", "water pool judged", ["Synchronized swimming", "Synchronised swimming", "Synchro swimming"]],
+    ["Diving", "water pool judged", ["Springboard diving", "Platform diving", "Synchronized diving"]],
+    ["Rowing", "water boat race lanes", ["Crew", "Sculling"]],
+    ["Canoeing", "water boat paddle race lanes", ["Canoe sprint", "Canoe racing"]],
+    ["Kayaking", "water boat paddle race lanes", ["Kayak sprint", "Kayak racing"]],
+    ["Canoe slalom", "water boat paddle race", ["Kayak slalom", "Whitewater slalom"]],
+    ["Dragon boat racing", "water boat paddle race lanes", ["Dragon boating"]],
+    ["Sailing", "water boat race", ["Sailboat racing", "Yacht racing"]],
+    ["Raft racing", "water boat paddle race", ["Competitive rafting", "Whitewater rafting"]],
+    ["Surfing", "water board judged", ["Shortboard surfing", "Longboard surfing"]],
+    ["Windsurfing", "water board race judged", ["Sailboarding"]],
+    ["Kiteboarding", "water board race judged", ["Kitesurfing"]],
+    ["Wakeboarding", "water board judged"],
+    ["Stand-up paddleboarding", "water paddle board race", ["SUP", "Paddleboarding", "SUP racing"]],
+    ["Water skiing", "water skis judged jump"],
+    ["Triathlon", "water wheels bicycle race", ["Sprint triathlon", "Ironman"]],
+    ["Aquathlon", "water race", ["Aquathon"]],
+    ["Duathlon", "wheels bicycle race"],
+    ["Cycling", "wheels bicycle race", ["Bicycle racing", "Bike racing"]],
+    ["Road cycling", "wheels bicycle race", ["Road biking"]],
+    ["Track cycling", "wheels bicycle race", ["Velodrome cycling"]],
+    ["Mountain biking", "wheels bicycle race", ["MTB", "Mountain bike racing"]],
+    ["BMX racing", "wheels bicycle race", ["BMX", "Bicycle motocross"]],
+    ["BMX freestyle", "wheels bicycle judged", ["Freestyle BMX"]],
+    ["Cyclocross", "wheels bicycle race"],
+    ["Cycle ball", "wheels bicycle ball keeper", ["Radball"]],
+    ["Wheelchair racing", "wheels race lanes", ["Wheelchair track racing"]],
+    ["Skateboarding", "board wheels judged race"],
+    ["Street skateboarding", "board wheels judged"],
+    ["Downhill skateboarding", "board wheels race", ["Skateboard racing"]],
+    ["Roller derby", "skates wheels"],
+    ["Inline speed skating", "skates wheels race", ["Roller speed skating"]],
+    ["Artistic roller skating", "skates wheels judged", ["Roller figure skating"]],
+    ["Figure skating", "skates ice judged", ["Pairs skating", "Ice dancing", "Ice dance"]],
+    ["Speed skating", "skates ice race lanes", ["Long track speed skating"]],
+    ["Short track speed skating", "skates ice race", ["Short track"]],
+    ["Curling", "ice target"], ["Wheelchair curling", "ice target wheels"],
+    ["Snowboarding", "snow board race judged"],
+    ["Snowboard cross", "snow board race", ["Boardercross"]],
+    ["Snowboard halfpipe", "snow board judged"],
+    ["Alpine skiing", "snow skis race", ["Skiing", "Downhill skiing", "Slalom skiing"]],
+    ["Cross-country skiing", "snow skis race", ["XC skiing", "Nordic skiing"]],
+    ["Freestyle skiing", "snow skis judged race", ["Freeskiing"]],
+    ["Ski cross", "snow skis race"],
+    ["Ski jumping", "snow skis judged jump"],
+    ["Biathlon", "snow skis race target", ["Winter biathlon"]],
+    ["Nordic combined", "snow skis race judged jump"],
+    ["Ski mountaineering", "snow skis race", ["Skimo"]],
+    ["Luge", "ice sled race"], ["Skeleton", "ice sled race"],
+    ["Bobsled", "ice sled race", ["Bobsleigh", "Bobsledding"]],
+    ["Dog sled racing", "snow sled race", ["Dogsledding", "Sled dog racing", "Mushing"]],
+    ["Track and field", "race lanes distance jump bar", ["Athletics", "Track"]],
+    ["Running", "race lanes"],
+    ["Sprinting", "race lanes", ["100-meter dash", "100 metres", "Sprints"]],
+    ["Hurdles", "race lanes bar", ["Hurdling", "110m hurdles", "100m hurdles", "400m hurdles"]],
+    ["Relay racing", "race lanes", ["Track relay", "4x100m relay", "Relay"]],
+    ["Cross-country running", "race", ["Cross country", "XC running"]],
+    ["Marathon running", "race", ["Marathon", "Road running"]],
+    ["Race walking", "race"],
+    ["Discus throw", "distance", ["Discus"]],
+    ["Javelin throw", "distance", ["Javelin"]],
+    ["Shot put", "distance ball"], ["Hammer throw", "distance ball"],
+    ["Long jump", "jump", ["Broad jump"]], ["Triple jump", "jump"],
+    ["High jump", "bar"], ["Pole vault", "bar", ["Pole vaulting"]],
+    ["Gymnastics", "judged", ["Artistic gymnastics", "Acrobatic gymnastics"]],
+    ["Rhythmic gymnastics", "judged ball"],
+    ["Trampolining", "judged", ["Trampoline gymnastics", "Trampoline"]],
+    ["Cheerleading", "judged", ["Competitive cheer", "Cheer"]],
+    ["Weightlifting", "lift", ["Olympic lifting", "Olympic weightlifting"]],
+    ["Powerlifting", "lift"], ["Strongman", "lift", ["Strongwoman", "Strongman competition"]],
+    ["Boxing", "combat punching", ["Amateur boxing"]],
+    ["Kickboxing", "combat punching"], ["Muay Thai", "combat punching", ["Thai boxing"]],
+    ["Mixed martial arts", "combat punching", ["MMA"]],
+    ["Wrestling", "combat", ["Greco-Roman wrestling", "Freestyle wrestling", "Folkstyle wrestling"]],
+    ["Sumo", "combat", ["Sumo wrestling"]], ["Judo", "combat"],
+    ["Karate", "combat punching judged", ["Kumite", "Kata"]],
+    ["Taekwondo", "combat punching judged", ["TKD"]], ["Fencing", "combat"],
+    ["Brazilian jiu-jitsu", "combat", ["BJJ", "Brazilian jujitsu"]],
+    ["Archery", "target", ["Target archery"]], ["Darts", "target"],
+    ["Target shooting", "target", ["Air rifle", "Air pistol", "Sport shooting"]],
+    ["Auto racing", "wheels race", ["Motorsport racing", "Car racing", "Formula One", "F1", "NASCAR"]],
+    ["Kart racing", "wheels race", ["Go-karting", "Karting"]], ["Motocross", "wheels race"]
+  ];
+
+  globalThis.BWSports = {
+    id: "sports", title: "Sports", singular: "sport", clues,
+    answers: rows.map(([name, traits, aliases = []]) => ({ name, aliases, tags: traits.split(" ") })),
+    boards: [
+      "bat overNet keeper wheels pool ball lanes doubles race",
+      "snow stick boat ball keeper skates paddle judged race",
+      "ice table judged hoop punching wheels overNet combat ball",
+      "stick target skis keeper snow horse race ball ice",
+      "strings paddle water wheels doubles race board overNet lanes",
+      "lift distance bat bases sled snow ball race ice",
+      "paddle hoop keeper overNet horse boat water wheels ball",
+      "table target disc sled race snow judged ice ball"
+    ].map(row => row.split(" "))
+  };
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const clues = {
+    animated: "An animated feature",
+    pixar: "Made by Pixar",
+    disneyAnimation: "Disney Animation film",
+    dreamworks: "DreamWorks Animation film",
+    ghibli: "A Studio Ghibli film",
+    illumination: "Made by Illumination",
+    stopMotion: "Uses stop-motion as its main style",
+    animationOscar: "Won Best Animated Feature",
+    songOscar: "Won Best Original Song",
+    miyazaki: "Directed by Hayao Miyazaki",
+    bird: "Directed by Brad Bird",
+    spielberg: "Directed by Steven Spielberg",
+    williams: "Score by John Williams",
+    starWars: "A Star Wars film",
+    potter: "A Harry Potter film",
+    middleEarth: "Set in Middle-earth",
+    shrek: "Set in Shrek’s universe",
+    mcu: "In the Marvel Cinematic Universe",
+    jurassic: "A Jurassic Park or World film",
+    dahl: "Adapts a Roald Dahl book",
+    seuss: "Adapts a Dr. Seuss book",
+    gameAdaptation: "Based on a video game",
+    pre1980: "Released before 1980",
+    eighties: "Released in the 1980s",
+    nineties: "Released in the 1990s",
+    aughts: "Released in the 2000s",
+    tens: "Released in the 2010s",
+    twenties: "Released in the 2020s",
+    noSpaces: "No spaces in its title",
+    startsThe: "Title starts with “The”",
+    hasDigit: "Title includes a digit (0–9)",
+  };
+
+  const answers = [];
+  const decades = ["eighties", "nineties", "aughts", "tens", "twenties"];
+  const roman = {2:"II", 3:"III", 4:"IV", 5:"V"};
+
+  // Each row gives the English release title, first release year, individual
+  // traits and optional alternative titles. Title clues use the displayed title.
+  function addFilms(shared, rows) {
+    for (const [name, year, extra = "", alternative = []] of rows) {
+      const tags = (shared + " " + extra).trim().split(/\s+/).filter(Boolean);
+      tags.push(year < 1980 ? "pre1980" : decades[Math.floor((year - 1980) / 10)]);
+      if (!name.includes(" ")) tags.push("noSpaces");
+      if (name.startsWith("The ")) tags.push("startsThe");
+      if (/\d/.test(name)) tags.push("hasDigit");
+      const aliases = new Set(alternative);
+      const short = name.replace(/^(The|An|A) /, "");
+      if (short !== name) aliases.add(short);
+      const numeral = name.match(/ ([2-5])$/);
+      if (numeral) aliases.add(name.slice(0, -1) + roman[numeral[1]]);
+      aliases.add(name + " " + year);
+      if (short !== name) aliases.add(short + " " + year);
+      answers.push({name, aliases: [...aliases], tags});
+    }
+  }
+
+  // Film credits and release catalogs: pixar.com/feature-films,
+  // disneyanimation.com/films, dreamworks.com/movies and gkids.com/films-series.
+  // Award tags refer to wins in the named Academy Award category.
+  // awardsdatabase.oscars.org and oscars.org/oscars/ceremonies/2026
+  addFilms("animated pixar", [
+    ["Toy Story", 1995, "", ["Toy Story 1"]],
+    ["A Bug's Life", 1998],
+    ["Toy Story 2", 1999],
+    ["Monsters, Inc.", 2001, "songOscar", ["Monsters Incorporated"]],
+    ["Finding Nemo", 2003, "animationOscar"],
+    ["The Incredibles", 2004, "animationOscar bird"],
+    ["Cars", 2006, "", ["Cars 1"]],
+    ["Ratatouille", 2007, "animationOscar bird"],
+    ["WALL-E", 2008, "animationOscar"],
+    ["Up", 2009, "animationOscar"],
+    ["Toy Story 3", 2010, "animationOscar songOscar"],
+    ["Cars 2", 2011],
+    ["Brave", 2012, "animationOscar"],
+    ["Monsters University", 2013, "", ["Monsters Inc 2"]],
+    ["Inside Out", 2015, "animationOscar"],
+    ["The Good Dinosaur", 2015],
+    ["Finding Dory", 2016, "", ["Finding Nemo 2"]],
+    ["Cars 3", 2017],
+    ["Coco", 2017, "animationOscar songOscar"],
+    ["Incredibles 2", 2018, "bird", ["The Incredibles 2"]],
+    ["Toy Story 4", 2019, "animationOscar"],
+    ["Onward", 2020], ["Soul", 2020, "animationOscar"], ["Luca", 2021],
+    ["Turning Red", 2022], ["Lightyear", 2022], ["Elemental", 2023],
+    ["Inside Out 2", 2024], ["Elio", 2025], ["Hoppers", 2026], ["Toy Story 5", 2026],
+  ]);
+
+  addFilms("animated disneyAnimation", [
+    ["Snow White and the Seven Dwarfs", 1937, "", ["Snow White", "Snow White and the Seven Dwarves"]],
+    ["Pinocchio", 1940, "songOscar"], ["Fantasia", 1940], ["Dumbo", 1941], ["Bambi", 1942],
+    ["Cinderella", 1950], ["Alice in Wonderland", 1951], ["Peter Pan", 1953],
+    ["Lady and the Tramp", 1955], ["Sleeping Beauty", 1959],
+    ["One Hundred and One Dalmatians", 1961, "", ["101 Dalmatians", "One Hundred One Dalmatians"]],
+    ["The Jungle Book", 1967], ["The Aristocats", 1970], ["Robin Hood", 1973],
+    ["The Fox and the Hound", 1981], ["The Great Mouse Detective", 1986],
+    ["The Little Mermaid", 1989, "songOscar"], ["Beauty and the Beast", 1991, "songOscar"],
+    ["Aladdin", 1992, "songOscar"], ["The Lion King", 1994, "songOscar"],
+    ["Pocahontas", 1995, "songOscar"], ["The Hunchback of Notre Dame", 1996],
+    ["Hercules", 1997], ["Mulan", 1998], ["Tarzan", 1999, "songOscar"],
+    ["The Emperor's New Groove", 2000], ["Atlantis: The Lost Empire", 2001, "", ["Atlantis"]],
+    ["Lilo & Stitch", 2002], ["Treasure Planet", 2002], ["Brother Bear", 2003],
+    ["Chicken Little", 2005], ["Meet the Robinsons", 2007], ["Bolt", 2008],
+    ["The Princess and the Frog", 2009], ["Tangled", 2010], ["Wreck-It Ralph", 2012],
+    ["Frozen", 2013, "animationOscar songOscar"], ["Big Hero 6", 2014, "animationOscar", ["Big Hero Six"]],
+    ["Zootopia", 2016, "animationOscar", ["Zootropolis", "Zoomania"]], ["Moana", 2016, "", ["Vaiana"]],
+    ["Ralph Breaks the Internet", 2018, "", ["Wreck-It Ralph 2"]], ["Frozen 2", 2019],
+    ["Raya and the Last Dragon", 2021], ["Encanto", 2021, "animationOscar"],
+    ["Strange World", 2022], ["Wish", 2023], ["Moana 2", 2024, "", ["Vaiana 2"]],
+    ["Zootopia 2", 2025, "", ["Zootropolis 2", "Zoomania 2"]],
+  ]);
+
+  addFilms("animated dreamworks", [
+    ["Antz", 1998], ["The Prince of Egypt", 1998, "songOscar"], ["The Road to El Dorado", 2000],
+    ["Chicken Run", 2000, "stopMotion"], ["Shrek", 2001, "animationOscar shrek", ["Shrek 1"]],
+    ["Spirit: Stallion of the Cimarron", 2002, "", ["Spirit"]], ["Shrek 2", 2004, "shrek"],
+    ["Shark Tale", 2004], ["Madagascar", 2005],
+    ["Wallace & Gromit: The Curse of the Were-Rabbit", 2005, "animationOscar stopMotion",
+      ["The Curse of the Were-Rabbit", "Wallace and Gromit in The Curse of the Were-Rabbit"]],
+    ["Over the Hedge", 2006], ["Flushed Away", 2006], ["Shrek the Third", 2007, "shrek", ["Shrek 3"]],
+    ["Bee Movie", 2007, "", ["The Bee Movie"]], ["Kung Fu Panda", 2008],
+    ["Madagascar: Escape 2 Africa", 2008, "", ["Madagascar 2"]],
+    ["Monsters vs. Aliens", 2009], ["How to Train Your Dragon", 2010, "", ["HTTYD", "HTTYD 1"]],
+    ["Shrek Forever After", 2010, "shrek", ["Shrek 4", "Shrek: The Final Chapter"]],
+    ["Megamind", 2010], ["Kung Fu Panda 2", 2011], ["Puss in Boots", 2011, "shrek"],
+    ["Madagascar 3: Europe's Most Wanted", 2012, "", ["Madagascar 3"]],
+    ["Rise of the Guardians", 2012], ["The Croods", 2013], ["Turbo", 2013],
+    ["How to Train Your Dragon 2", 2014, "", ["HTTYD 2"]], ["Penguins of Madagascar", 2014],
+    ["Home", 2015], ["Kung Fu Panda 3", 2016], ["Trolls", 2016], ["The Boss Baby", 2017],
+    ["Captain Underpants: The First Epic Movie", 2017, "", ["Captain Underpants"]],
+    ["How to Train Your Dragon: The Hidden World", 2019, "", ["How to Train Your Dragon 3", "HTTYD 3", "The Hidden World"]],
+    ["Trolls World Tour", 2020, "", ["Trolls 2"]], ["The Croods: A New Age", 2020, "", ["The Croods 2"]],
+    ["The Bad Guys", 2022], ["Puss in Boots: The Last Wish", 2022, "shrek", ["Puss in Boots 2", "The Last Wish"]],
+    ["Trolls Band Together", 2023, "", ["Trolls 3"]], ["Kung Fu Panda 4", 2024],
+    ["The Wild Robot", 2024], ["Dog Man", 2025], ["The Bad Guys 2", 2025],
+  ]);
+
+  addFilms("animated illumination", [
+    ["Despicable Me", 2010], ["The Lorax", 2012, "seuss", ["Dr. Seuss' The Lorax"]],
+    ["Despicable Me 2", 2013], ["Minions", 2015], ["The Secret Life of Pets", 2016],
+    ["Sing", 2016], ["Despicable Me 3", 2017], ["The Grinch", 2018, "seuss", ["Dr. Seuss' The Grinch"]],
+    ["The Secret Life of Pets 2", 2019], ["Sing 2", 2021],
+    ["Minions: The Rise of Gru", 2022, "", ["Minions 2", "The Rise of Gru"]],
+    ["The Super Mario Bros. Movie", 2023, "gameAdaptation", ["Super Mario Brothers Movie", "Super Mario Bros", "Mario Movie"]],
+    ["Migration", 2023], ["Despicable Me 4", 2024],
+  ]);
+
+  addFilms("animated ghibli", [
+    ["Castle in the Sky", 1986, "miyazaki", ["Laputa: Castle in the Sky"]],
+    ["My Neighbor Totoro", 1988, "miyazaki", ["Totoro", "My Neighbour Totoro"]],
+    ["Kiki's Delivery Service", 1989, "miyazaki"], ["Porco Rosso", 1992, "miyazaki"],
+    ["Whisper of the Heart", 1995], ["Princess Mononoke", 1997, "miyazaki"],
+    ["Spirited Away", 2001, "animationOscar miyazaki"], ["The Cat Returns", 2002],
+    ["Howl's Moving Castle", 2004, "miyazaki"], ["Ponyo", 2008, "miyazaki"],
+    ["The Secret World of Arrietty", 2010, "", ["Arrietty"]],
+    ["The Wind Rises", 2013, "miyazaki"], ["When Marnie Was There", 2014],
+    ["The Boy and the Heron", 2023, "miyazaki animationOscar", ["How Do You Live"]],
+  ]);
+
+  addFilms("animated stopMotion", [
+    ["The Nightmare Before Christmas", 1993, "", ["Tim Burton's The Nightmare Before Christmas"]],
+    ["Corpse Bride", 2005], ["Coraline", 2009], ["Fantastic Mr. Fox", 2009, "dahl"],
+    ["ParaNorman", 2012], ["Frankenweenie", 2012], ["The Boxtrolls", 2014],
+    ["Shaun the Sheep Movie", 2015, "", ["Shaun the Sheep"]],
+    ["Kubo and the Two Strings", 2016, "", ["Kubo"]],
+    ["Isle of Dogs", 2018], ["Missing Link", 2019], ["Guillermo del Toro's Pinocchio", 2022, "animationOscar", ["Pinocchio 2022 stop motion", "Del Toro's Pinocchio"]],
+    ["Chicken Run: Dawn of the Nugget", 2023, "", ["Chicken Run 2", "Dawn of the Nugget"]],
+    ["Wallace & Gromit: Vengeance Most Fowl", 2024, "", ["Vengeance Most Fowl"]],
+  ]);
+
+  addFilms("animated", [
+    ["The Iron Giant", 1999, "bird"], ["Ice Age", 2002], ["Robots", 2005], ["Happy Feet", 2006, "animationOscar"],
+    ["Horton Hears a Who!", 2008, "seuss", ["Dr. Seuss' Horton Hears a Who"]],
+    ["Cloudy with a Chance of Meatballs", 2009], ["The Secret of Kells", 2009],
+    ["Rango", 2011, "animationOscar"], ["Rio", 2011], ["The Adventures of Tintin", 2011, "spielberg williams", ["Tintin", "The Adventures of Tintin: The Secret of the Unicorn"]],
+    ["Hotel Transylvania", 2012], ["The Lego Movie", 2014], ["Song of the Sea", 2014], ["Rio 2", 2014],
+    ["The Angry Birds Movie", 2016, "gameAdaptation", ["Angry Birds", "Angry Birds Movie"]],
+    ["The Lego Batman Movie", 2017, "", ["Lego Batman"]], ["Spider-Man: Into the Spider-Verse", 2018, "animationOscar", ["Into the Spider-Verse", "Spider-Verse", "ITSV"]],
+    ["The Lego Movie 2: The Second Part", 2019, "", ["The Lego Movie 2"]],
+    ["The Angry Birds Movie 2", 2019, "gameAdaptation", ["Angry Birds 2"]], ["Wolfwalkers", 2020],
+    ["The Mitchells vs. the Machines", 2021], ["Spider-Man: Across the Spider-Verse", 2023, "", ["Across the Spider-Verse", "ATSV"]],
+    ["Boy and the World", 2013, "", ["The Boy and the World", "O Menino e o Mundo"]],
+    ["Flow", 2024, "animationOscar"], ["KPop Demon Hunters", 2025, "animationOscar songOscar"],
+  ]);
+
+  addFilms("potter", [
+    ["Harry Potter and the Sorcerer's Stone", 2001, "williams", ["Harry Potter", "Harry Potter 1", "HP1", "Harry Potter and the Philosopher's Stone", "Sorcerer's Stone", "Philosopher's Stone"]],
+    ["Harry Potter and the Chamber of Secrets", 2002, "williams", ["Harry Potter 2", "HP2", "Chamber of Secrets"]],
+    ["Harry Potter and the Prisoner of Azkaban", 2004, "williams", ["Harry Potter 3", "HP3", "Prisoner of Azkaban"]],
+    ["Harry Potter and the Goblet of Fire", 2005, "", ["Harry Potter 4", "HP4", "Goblet of Fire"]],
+    ["Harry Potter and the Order of the Phoenix", 2007, "", ["Harry Potter 5", "HP5", "Order of the Phoenix"]],
+    ["Harry Potter and the Half-Blood Prince", 2009, "", ["Harry Potter 6", "HP6", "Half-Blood Prince"]],
+    ["Harry Potter and the Deathly Hallows: Part 1", 2010, "", ["Harry Potter 7", "HP7", "Deathly Hallows Part 1", "Deathly Hallows 1"]],
+    ["Harry Potter and the Deathly Hallows: Part 2", 2011, "", ["Harry Potter 8", "HP8", "Deathly Hallows Part 2", "Deathly Hallows 2"]],
+  ]);
+
+  addFilms("starWars williams", [
+    ["Star Wars: Episode IV – A New Hope", 1977, "", ["Star Wars", "A New Hope", "Star Wars 4", "Star Wars Episode 4", "Star Wars: A New Hope"]],
+    ["Star Wars: Episode V – The Empire Strikes Back", 1980, "", ["The Empire Strikes Back", "Empire Strikes Back", "Star Wars 5", "Star Wars Episode 5"]],
+    ["Star Wars: Episode VI – Return of the Jedi", 1983, "", ["Return of the Jedi", "Star Wars 6", "Star Wars Episode 6"]],
+    ["Star Wars: Episode I – The Phantom Menace", 1999, "", ["The Phantom Menace", "Phantom Menace", "Star Wars 1", "Star Wars Episode 1"]],
+    ["Star Wars: Episode II – Attack of the Clones", 2002, "", ["Attack of the Clones", "Star Wars 2", "Star Wars Episode 2"]],
+    ["Star Wars: Episode III – Revenge of the Sith", 2005, "", ["Revenge of the Sith", "Star Wars 3", "Star Wars Episode 3"]],
+    ["Star Wars: The Force Awakens", 2015, "", ["The Force Awakens", "Star Wars 7", "Star Wars Episode VII"]],
+    ["Star Wars: The Last Jedi", 2017, "", ["The Last Jedi", "Star Wars 8", "Star Wars Episode VIII"]],
+    ["Star Wars: The Rise of Skywalker", 2019, "", ["The Rise of Skywalker", "Star Wars 9", "Star Wars Episode IX"]],
+  ]);
+
+  addFilms("middleEarth", [
+    ["The Lord of the Rings: The Fellowship of the Ring", 2001, "", ["The Fellowship of the Ring", "Fellowship of the Ring", "Lord of the Rings 1", "LOTR 1"]],
+    ["The Lord of the Rings: The Two Towers", 2002, "", ["The Two Towers", "Two Towers", "Lord of the Rings 2", "LOTR 2"]],
+    ["The Lord of the Rings: The Return of the King", 2003, "songOscar", ["The Return of the King", "Return of the King", "Lord of the Rings 3", "LOTR 3"]],
+    ["The Hobbit: An Unexpected Journey", 2012, "", ["An Unexpected Journey", "The Hobbit 1", "Hobbit 1"]],
+    ["The Hobbit: The Desolation of Smaug", 2013, "", ["The Desolation of Smaug", "Desolation of Smaug", "The Hobbit 2", "Hobbit 2"]],
+    ["The Hobbit: The Battle of the Five Armies", 2014, "", ["The Battle of the Five Armies", "Battle of the Five Armies", "The Hobbit 3", "Hobbit 3"]],
+  ]);
+
+  addFilms("jurassic", [
+    ["Jurassic Park", 1993, "spielberg williams"],
+    ["The Lost World: Jurassic Park", 1997, "spielberg williams", ["The Lost World", "Jurassic Park 2"]],
+    ["Jurassic Park III", 2001, "", ["Jurassic Park 3"]],
+    ["Jurassic World", 2015], ["Jurassic World: Fallen Kingdom", 2018, "", ["Fallen Kingdom", "Jurassic World 2"]],
+    ["Jurassic World Dominion", 2022, "", ["Jurassic World 3"]], ["Jurassic World Rebirth", 2025, "", ["Jurassic World 4"]],
+  ]);
+
+  addFilms("mcu", [
+    ["Iron Man", 2008], ["Iron Man 2", 2010], ["Thor", 2011], ["Captain America: The First Avenger", 2011, "", ["The First Avenger"]],
+    ["The Avengers", 2012, "", ["Marvel's The Avengers", "Avengers Assemble"]], ["Iron Man 3", 2013],
+    ["Guardians of the Galaxy", 2014, "", ["GOTG"]], ["Ant-Man", 2015],
+    ["Avengers: Age of Ultron", 2015, "", ["Age of Ultron", "Avengers 2"]],
+    ["Doctor Strange", 2016], ["Spider-Man: Homecoming", 2017], ["Thor: Ragnarok", 2017],
+    ["Black Panther", 2018], ["Avengers: Infinity War", 2018, "", ["Infinity War", "Avengers 3"]],
+    ["Captain Marvel", 2019], ["Avengers: Endgame", 2019, "", ["Endgame", "Avengers 4"]],
+    ["Spider-Man: Far From Home", 2019, "", ["Far From Home"]], ["Spider-Man: No Way Home", 2021, "", ["No Way Home"]],
+    ["Shang-Chi and the Legend of the Ten Rings", 2021, "", ["Shang-Chi"]],
+    ["Black Panther: Wakanda Forever", 2022, "", ["Wakanda Forever", "Black Panther 2"]],
+    ["Guardians of the Galaxy Vol. 3", 2023, "", ["Guardians of the Galaxy 3", "GOTG 3"]],
+  ]);
+
+  // Score credit means the composer of the film score, rather than the creator
+  // of a theme reused in another film. johnwilliams.org/compositions/film
+  addFilms("", [
+    ["The Wizard of Oz", 1939, "songOscar"], ["The Sound of Music", 1965],
+    ["Mary Poppins", 1964, "songOscar"], ["Willy Wonka & the Chocolate Factory", 1971, "dahl", ["Willy Wonka"]],
+    ["Superman", 1978, "williams", ["Superman: The Movie"]],
+    ["Raiders of the Lost Ark", 1981, "spielberg williams", ["Indiana Jones and the Raiders of the Lost Ark", "Indiana Jones 1"]],
+    ["E.T. the Extra-Terrestrial", 1982, "spielberg williams", ["ET"]],
+    ["Indiana Jones and the Temple of Doom", 1984, "spielberg williams", ["Temple of Doom", "Indiana Jones 2"]],
+    ["Back to the Future", 1985, "", ["BTTF"]], ["The Princess Bride", 1987],
+    ["Indiana Jones and the Last Crusade", 1989, "spielberg williams", ["The Last Crusade", "Indiana Jones 3"]],
+    ["Home Alone", 1990, "williams"], ["Hook", 1991, "spielberg williams"],
+    ["Home Alone 2: Lost in New York", 1992, "williams", ["Home Alone 2", "Lost in New York"]],
+    ["Matilda", 1996, "dahl"], ["Holes", 2003], ["The Cat in the Hat", 2003, "seuss", ["Dr. Seuss' The Cat in the Hat"]],
+    ["How the Grinch Stole Christmas", 2000, "seuss", ["Dr. Seuss' How the Grinch Stole Christmas", "The Grinch 2000"]],
+    ["Charlie and the Chocolate Factory", 2005, "dahl"], ["High School Musical", 2006, "", ["HSM"]],
+    ["Indiana Jones and the Kingdom of the Crystal Skull", 2008, "spielberg williams", ["Kingdom of the Crystal Skull", "Indiana Jones 4"]],
+    ["The Muppets", 2011, "songOscar"], ["Mission: Impossible – Ghost Protocol", 2011, "bird", ["Ghost Protocol", "Mission Impossible 4"]],
+    ["Paddington", 2014], ["Tomorrowland", 2015, "bird"], ["The BFG", 2016, "dahl spielberg williams", ["The Big Friendly Giant"]],
+    ["Rogue One: A Star Wars Story", 2016, "starWars", ["Rogue One"]], ["Paddington 2", 2017],
+    ["Solo: A Star Wars Story", 2018, "starWars", ["Solo"]], ["Pokémon Detective Pikachu", 2019, "gameAdaptation", ["Detective Pikachu"]],
+    ["Sonic the Hedgehog", 2020, "gameAdaptation", ["Sonic", "Sonic 1"]],
+    ["Sonic the Hedgehog 2", 2022, "gameAdaptation", ["Sonic 2"]],
+    ["Roald Dahl's Matilda the Musical", 2022, "dahl", ["Matilda the Musical", "Matilda 2022"]],
+    ["Indiana Jones and the Dial of Destiny", 2023, "williams", ["Dial of Destiny", "Indiana Jones 5"]],
+    ["Sonic the Hedgehog 3", 2024, "gameAdaptation", ["Sonic 3"]], ["Paddington in Peru", 2024, "", ["Paddington 3"]],
+    ["A Minecraft Movie", 2025, "gameAdaptation", ["Minecraft"]],
+  ]);
+
+  globalThis.BWMovies = {
+    id: "movies", title: "Movies", singular: "movie", clues, answers,
+    boards: [
+      "pixar dahl williams animated stopMotion aughts noSpaces animationOscar spielberg",
+      "gameAdaptation illumination dreamworks shrek hasDigit songOscar ghibli miyazaki tens",
+      "middleEarth startsThe potter williams nineties animationOscar disneyAnimation noSpaces eighties",
+      "songOscar williams spielberg starWars dahl stopMotion pre1980 animated mcu",
+      "seuss illumination disneyAnimation animated noSpaces animationOscar gameAdaptation twenties jurassic",
+      "mcu eighties potter williams startsThe bird songOscar pixar aughts",
+    ].map(layout => layout.split(" ")),
+  };
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const clues = {
+    g80: "Debuted before 1990", g90: "Debuted in the 1990s", g00: "Debuted in the 2000s",
+    g10: "Debuted in the 2010s", g20: "Debuted in the 2020s",
+    gRace: "A racing game", gSport: "A sports game", gPuzzle: "A puzzle game",
+    gRhythm: "A rhythm game", gPlatform: "A platformer", gRpg: "A role-playing game",
+    gFight: "A fighting game", gArcade: "An arcade original", gRoblox: "A Roblox experience",
+    gMario: "Mario in the title", gZelda: "A Zelda game", gPokemon: "A Pokémon game",
+    gSonic: "Sonic in the title", gLego: "A LEGO game", gDigit: "A digit in the title",
+    gOneWord: "One-word title", gStartsS: "Title starts with S", gSuper: "Super in the title"
+  };
+  const answers = [];
+  function addEra(era, rows) {
+    for (const [name, genres = "", aliases = []] of rows) {
+      const tags = [era, ...genres.split(" ").filter(Boolean)];
+      if (/\bMario\b/i.test(name)) tags.push("gMario");
+      if (/Zelda/i.test(name)) tags.push("gZelda");
+      if (/Pokémon/i.test(name)) tags.push("gPokemon");
+      if (/\bSonic\b/i.test(name)) tags.push("gSonic");
+      if (/^LEGO\b/i.test(name)) tags.push("gLego");
+      if (/\d/.test(name)) tags.push("gDigit");
+      if (!/\s/.test(name)) tags.push("gOneWord");
+      if (/^S/i.test(name)) tags.push("gStartsS");
+      if (/\bSuper\b/i.test(name)) tags.push("gSuper");
+      answers.push({ name, aliases, tags });
+    }
+  }
+
+  // Debut means the original game's first public release anywhere, including early access.
+  // Later regional releases, ports, and remasters do not move an existing title to a new decade.
+  // Nintendo chronology: https://www.nintendo.com/jp/character/mario/en/history/index.html
+  // SEGA's arcade records: https://www.sega.jp/history/arcade/
+  addEra("g80", [
+    ["Pong", "gSport gArcade"], ["Space Invaders", "gArcade"], ["Asteroids", "gArcade"],
+    ["Pac-Man", "gArcade"], ["Ms. Pac-Man", "gArcade"], ["Galaga", "gArcade"],
+    ["Centipede", "gArcade"], ["Dig Dug", "gArcade"], ["Donkey Kong", "gArcade gPlatform"],
+    ["Donkey Kong Jr.", "gArcade gPlatform", ["Donkey Kong Junior"]], ["Frogger", "gArcade"],
+    ["Mario Bros.", "gArcade gPlatform", ["Mario Brothers"]],
+    ["Super Mario Bros.", "gPlatform", ["Super Mario Brothers", "Super Mario Bros 1", "SMB1"]],
+    ["Super Mario Bros. 3", "gPlatform", ["Super Mario Brothers 3", "SMB3"]],
+    ["Super Mario Land", "gPlatform"], ["Tetris", "gPuzzle"], ["Out Run", "gRace gArcade"],
+    ["The Legend of Zelda", "", ["Legend of Zelda", "Zelda 1"]],
+    ["Metroid", "gPlatform"], ["Mega Man", "gPlatform", ["Rockman", "Mega Man 1"]],
+    ["Final Fantasy", "gRpg", ["Final Fantasy 1", "FF1"]],
+    ["Dragon Quest", "gRpg", ["Dragon Warrior", "Dragon Quest 1"]]
+  ]);
+
+  // Pokémon releases: https://corporate.pokemon.co.jp/en/aboutus/history/
+  // Original Sonic games: https://asia.sega.com/SonicOrigins/en/about/
+  addEra("g90", [
+    ["Super Mario World", "gPlatform", ["SMW"]], ["Super Mario 64", "gPlatform", ["SM64"]],
+    ["Super Mario Kart", "gRace"], ["Mario Kart 64", "gRace", ["MK64"]], ["Mario Party"],
+    ["Super Mario RPG: Legend of the Seven Stars", "gRpg", ["Super Mario RPG", "SMRPG"]],
+    ["Mario's Tennis", "gSport", ["Mario Tennis Virtual Boy"]],
+    ["Dr. Mario", "gPuzzle", ["Doctor Mario"]], ["Yoshi's Story", "gPlatform"],
+    ["Super Mario World 2: Yoshi's Island", "gPlatform", ["Yoshi's Island", "SMW2"]],
+    ["Donkey Kong Country", "gPlatform", ["DKC", "DKC1"]],
+    ["Donkey Kong Country 2: Diddy's Kong Quest", "gPlatform", ["Donkey Kong Country 2", "DKC2"]],
+    ["Kirby's Dream Land", "gPlatform"], ["Kirby Super Star", "gPlatform", ["Kirby's Fun Pak"]],
+    ["Sonic the Hedgehog", "gPlatform", ["Sonic 1", "Sonic the Hedgehog 1"]],
+    ["Sonic the Hedgehog 2", "gPlatform", ["Sonic 2"]], ["Sonic CD", "gPlatform"],
+    ["Sonic the Hedgehog 3", "gPlatform", ["Sonic 3"]], ["Sonic & Knuckles", "gPlatform"],
+    ["Sonic Adventure", "gPlatform", ["Sonic Adventure 1"]],
+    ["The Legend of Zelda: A Link to the Past", "", ["A Link to the Past", "ALTTP"]],
+    ["The Legend of Zelda: Ocarina of Time", "", ["Ocarina of Time", "OOT"]],
+    ["The Legend of Zelda: Link's Awakening", "", ["Link's Awakening"]],
+    ["Pokémon Red Version", "gRpg", ["Pokemon Red"]], ["Pokémon Blue Version", "gRpg", ["Pokemon Blue"]],
+    ["Pokémon Gold Version", "gRpg", ["Pokemon Gold"]], ["Pokémon Silver Version", "gRpg", ["Pokemon Silver"]],
+    ["Pokémon Snap"], ["Pokémon Pinball"],
+    ["Chrono Trigger", "gRpg"], ["EarthBound", "gRpg", ["Mother 2"]],
+    ["Final Fantasy VII", "gRpg", ["Final Fantasy 7", "FF7", "FFVII"]],
+    ["Banjo-Kazooie", "gPlatform"], ["Crash Bandicoot", "gPlatform", ["Crash Bandicoot 1"]],
+    ["Spyro the Dragon", "gPlatform", ["Spyro 1"]], ["Rayman", "gPlatform"],
+    ["PaRappa the Rapper", "gRhythm", ["PaRappa"]], ["Dance Dance Revolution", "gRhythm gArcade", ["DDR"]],
+    ["Gran Turismo", "gRace", ["Gran Turismo 1", "GT1"]], ["Daytona USA", "gRace gArcade"],
+    ["F-Zero", "gRace"], ["LEGO Racers", "gRace"], ["Diddy Kong Racing", "gRace"],
+    ["NBA Jam", "gSport gArcade"], ["Tony Hawk's Pro Skater", "gSport", ["THPS", "Tony Hawk Pro Skater"]],
+    ["Street Fighter II", "gFight gArcade", ["Street Fighter 2", "SF2"]],
+    ["Tekken", "gFight gArcade", ["Tekken 1"]], ["Tekken 3", "gFight gArcade"],
+    ["Super Smash Bros.", "gFight", ["Super Smash Brothers", "Smash 64", "Super Smash Bros 64"]],
+    ["Puzzle Bobble", "gPuzzle gArcade", ["Bust-a-Move"]], ["Puyo Puyo", "gPuzzle"],
+    ["Lemmings", "gPuzzle"], ["Myst", "gPuzzle"], ["RollerCoaster Tycoon", "", ["RCT", "RCT1"]],
+    ["Age of Empires", "", ["Age of Empires 1", "AOE1"]]
+  ]);
+
+  // Minecraft Classic was playable in 2009: https://news.xbox.com/en-us/2024/05/17/minecraft-15-years-most-important-moments/
+  addEra("g00", [
+    ["Mario Tennis", "gSport", ["Mario Tennis 64"]],
+    ["Minecraft", "", ["Minecraft Java Edition", "Minecraft Java", "MC"]],
+    ["The Sims", "", ["The Sims 1", "Sims 1"]], ["The Sims 2", "", ["Sims 2"]],
+    ["Spore"], ["Animal Crossing", "", ["Animal Crossing GameCube"]],
+    ["Animal Crossing: Wild World", "", ["Wild World", "ACWW"]],
+    ["Super Mario Sunshine", "gPlatform", ["Mario Sunshine"]],
+    ["New Super Mario Bros.", "gPlatform", ["NSMB", "New Super Mario Bros DS"]],
+    ["Super Mario Galaxy", "gPlatform", ["Mario Galaxy", "Super Mario Galaxy 1"]],
+    ["Mario Kart: Double Dash!!", "gRace", ["Double Dash", "Mario Kart Double Dash"]],
+    ["Mario Kart DS", "gRace", ["MKDS"]], ["Mario Kart Wii", "gRace", ["MKWii"]],
+    ["Paper Mario", "gRpg"], ["Paper Mario: The Thousand-Year Door", "gRpg", ["The Thousand Year Door", "TTYD"]],
+    ["The Legend of Zelda: Majora's Mask", "", ["Majora's Mask", "Majoras Mask"]],
+    ["The Legend of Zelda: The Wind Waker", "", ["The Wind Waker", "Wind Waker"]],
+    ["The Legend of Zelda: Twilight Princess", "", ["Twilight Princess"]],
+    ["Pokémon Puzzle Challenge", "gPuzzle", ["Pokemon Puzzle Challenge GBC"]],
+    ["Pokémon Emerald Version", "gRpg", ["Pokemon Emerald"]], ["Pokémon Platinum Version", "gRpg", ["Pokemon Platinum"]],
+    ["Pokémon Diamond Version", "gRpg", ["Pokemon Diamond"]], ["Pokémon Pearl Version", "gRpg", ["Pokemon Pearl"]],
+    ["Pokémon HeartGold Version", "gRpg", ["Pokemon HeartGold"]], ["Pokémon SoulSilver Version", "gRpg", ["Pokemon SoulSilver"]],
+    ["Sonic Adventure 2", "gPlatform", ["SA2"]], ["Sonic Heroes", "gPlatform"],
+    ["Sonic Rush", "gPlatform"], ["Sonic Riders", "gRace"],
+    ["Guitar Hero", "gRhythm", ["Guitar Hero 1"]], ["Rock Band", "gRhythm", ["Rock Band 1"]],
+    ["Just Dance", "gRhythm", ["Just Dance 1"]], ["osu!", "gRhythm"], ["Rhythm Heaven", "gRhythm", ["Rhythm Paradise"]],
+    ["Wii Sports", "gSport"], ["Wii Sports Resort", "gSport"], ["Skate.", "gSport", ["Skate 1"]],
+    ["Burnout 3: Takedown", "gRace", ["Burnout 3"]], ["Forza Motorsport", "gRace", ["Forza Motorsport 1"]],
+    ["Super Smash Bros. Melee", "gFight", ["Smash Melee", "Melee", "SSBM"]],
+    ["Super Smash Bros. Brawl", "gFight", ["Smash Brawl", "Brawl", "SSBB"]],
+    ["LittleBigPlanet", "gPlatform", ["LBP", "LittleBigPlanet 1"]], ["Cave Story", "gPlatform"],
+    ["Portal", "gPuzzle gPlatform", ["Portal 1"]], ["World of Goo", "gPuzzle"],
+    ["Professor Layton and the Curious Village", "gPuzzle", ["Professor Layton Curious Village", "Curious Village"]],
+    ["Bejeweled", "gPuzzle"], ["Peggle", "gPuzzle"], ["Angry Birds", "gPuzzle"],
+    ["Plants vs. Zombies", "", ["PvZ", "Plants versus Zombies"]], ["Pikmin"], ["Pikmin 2"],
+    ["LEGO Star Wars: The Video Game", "", ["LEGO Star Wars 1"]],
+    ["LEGO Star Wars: The Complete Saga", "", ["LEGO Star Wars TCS", "The Complete Saga"]],
+    ["LEGO Batman: The Videogame", "", ["LEGO Batman", "LEGO Batman 1"]]
+  ]);
+
+  // Roblox experiences: https://about.roblox.com/newsroom/2022/01/year-roblox-2021-data
+  // Geometry Dash's hybrid genre: https://store.steampowered.com/app/322170/Geometry_Dash/
+  addEra("g10", [
+    ["Fortnite", "", ["Fortnite Battle Royale", "Fortnite BR"]], ["Among Us"],
+    ["Terraria"], ["Stardew Valley", "gRpg"], ["Undertale", "gRpg"], ["Deltarune", "gRpg"],
+    ["Rocket League", "gSport", ["RL"]], ["Brawl Stars"], ["Clash of Clans", "", ["CoC"]],
+    ["Clash Royale"], ["Subway Surfers"], ["Temple Run"], ["Fruit Ninja"], ["Flappy Bird"],
+    ["Geometry Dash", "gRhythm gPlatform", ["GD"]], ["Candy Crush Saga", "gPuzzle", ["Candy Crush"]],
+    ["Cut the Rope", "gPuzzle"], ["Monument Valley", "gPuzzle"], ["2048", "gPuzzle"],
+    ["Baba Is You", "gPuzzle"], ["Portal 2", "gPuzzle gPlatform"], ["The Witness", "gPuzzle"],
+    ["Tetris Effect", "gPuzzle"], ["Tetris 99", "gPuzzle"], ["Puyo Puyo Tetris", "gPuzzle"],
+    ["Celeste", "gPlatform"], ["Hollow Knight", "gPlatform"], ["Shovel Knight", "gPlatform"],
+    ["Cuphead", "gPlatform"], ["Super Meat Boy", "gPlatform"], ["Sonic Mania", "gPlatform"],
+    ["Sonic Generations", "gPlatform"], ["Team Sonic Racing", "gRace"],
+    ["Super Mario Galaxy 2", "gPlatform", ["Mario Galaxy 2"]], ["Super Mario 3D World", "gPlatform", ["Mario 3D World"]],
+    ["Super Mario Odyssey", "gPlatform", ["Mario Odyssey", "SMO"]], ["Super Mario Maker", "gPlatform", ["Mario Maker"]],
+    ["Super Mario Maker 2", "gPlatform", ["Mario Maker 2", "SMM2"]],
+    ["Mario Kart 7", "gRace", ["MK7"]], ["Mario Kart 8", "gRace", ["MK8"]],
+    ["Mario Kart 8 Deluxe", "gRace", ["MK8D", "Mario Kart 8 DX"]],
+    ["Super Smash Bros. Ultimate", "gFight", ["Smash Ultimate", "SSBU"]],
+    ["The Legend of Zelda: Skyward Sword", "", ["Skyward Sword"]],
+    ["The Legend of Zelda: Breath of the Wild", "", ["Breath of the Wild", "BOTW"]],
+    ["Pokémon GO"], ["Pokémon Sword", "gRpg"], ["Pokémon Shield", "gRpg"],
+    ["Pokémon X", "gRpg"], ["Pokémon Y", "gRpg"], ["Pokkén Tournament", "gFight gArcade gPokemon"],
+    ["Splatoon"], ["Splatoon 2"], ["ARMS", "gFight"], ["Superliminal", "gPuzzle"],
+    ["Forza Horizon", "gRace", ["FH1"]], ["Forza Horizon 4", "gRace", ["FH4"]],
+    ["Mario Tennis Aces", "gSport"], ["NBA 2K19", "gSport"],
+    ["Beat Saber", "gRhythm"], ["Crypt of the NecroDancer", "gRhythm gRpg"],
+    ["Adopt Me!", "gRoblox gRpg"], ["Blox Fruits", "gRoblox gRpg"],
+    ["Jailbreak", "gRoblox", ["Roblox Jailbreak"]], ["Tower of Hell", "gPlatform gRoblox"],
+    ["Welcome to Bloxburg", "gRoblox gRpg", ["Bloxburg"]],
+    ["LEGO City Undercover"], ["LEGO Worlds"], ["LEGO Marvel Super Heroes", "", ["LEGO Marvel Superheroes"]]
+  ]);
+
+  addEra("g20", [
+    ["Animal Crossing: New Horizons", "", ["New Horizons", "ACNH"]],
+    ["The Legend of Zelda: Tears of the Kingdom", "", ["Tears of the Kingdom", "TOTK"]],
+    ["The Legend of Zelda: Echoes of Wisdom", "", ["Echoes of Wisdom"]],
+    ["Super Mario Bros. Wonder", "gPlatform", ["Mario Wonder", "Super Mario Wonder"]],
+    ["Super Mario Bros. 35", "gPlatform", ["Mario 35"]], ["Mario Golf: Super Rush", "gSport", ["Mario Golf Super Rush"]],
+    ["Mario Kart World", "gRace", ["MK World"]], ["Nintendo Switch Sports", "gSport", ["Switch Sports"]],
+    ["Kirby and the Forgotten Land", "gPlatform", ["Kirby Forgotten Land"]],
+    ["New Pokémon Snap"], ["Pokémon Scarlet", "gRpg"], ["Pokémon Violet", "gRpg"],
+    ["Pokémon Legends: Arceus", "gRpg", ["Legends Arceus", "Pokemon Arceus"]], ["Pokémon UNITE"],
+    ["Splatoon 3"], ["Pikmin 4"], ["Sonic Superstars", "gPlatform"], ["Sonic Frontiers", "gPlatform"],
+    ["Fall Guys", "gPlatform", ["Fall Guys Ultimate Knockout"]],
+    ["It Takes Two", "gPlatform gPuzzle"], ["Astro's Playroom", "gPlatform"], ["Astro Bot", "gPlatform"],
+    ["Minecraft Dungeons", "gRpg"], ["Minecraft Legends"], ["Genshin Impact", "gRpg", ["Genshin"]],
+    ["Honkai: Star Rail", "gRpg", ["Honkai Star Rail", "HSR"]], ["Sea of Stars", "gRpg"],
+    ["Forza Horizon 5", "gRace", ["FH5"]], ["Gran Turismo 7", "gRace", ["GT7"]],
+    ["FIFA 23", "gSport"], ["EA Sports FC 24", "gSport", ["FC 24", "EA FC 24"]],
+    ["Street Fighter 6", "gFight", ["SF6"]], ["Tekken 8", "gFight"],
+    ["Unpacking", "gPuzzle"], ["Puyo Puyo Tetris 2", "gPuzzle"], ["Wordle", "gPuzzle"],
+    ["Friday Night Funkin'", "gRhythm", ["FNF"]], ["Hi-Fi Rush", "gRhythm"],
+    ["Brookhaven RP", "gRoblox gRpg", ["Brookhaven"]], ["Dress to Impress", "gRoblox", ["DTI"]],
+    ["LEGO 2K Drive", "gRace"], ["LEGO Star Wars: The Skywalker Saga", "", ["LEGO Star Wars Skywalker Saga"]]
+  ]);
+
+  const boards = [
+    "gRace g90 gSuper gRpg gPokemon gDigit gPlatform gArcade g10",
+    "gPuzzle g00 gMario gSonic gFight gArcade g20 gDigit gStartsS",
+    "gRhythm gSport gPlatform gRoblox gRace gArcade gOneWord g90 g10"
+  ].map(layout => layout.split(" "));
+  globalThis.BWGames = { id: "games", title: "Video games", singular: "video game", clues, answers, boards };
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
   const DAY = 86_400_000;
   const FIRST_DAY = Date.UTC(2026, 11, 8);
   // Version 1 keeps these theme IDs, layout counts and layout order for old links.
@@ -1705,6 +2344,23 @@ dialog::backdrop {
     return (hash >>> 0).toString(36);
   }
 
+  const romanNumbers = new Map();
+  const romanUnits = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
+  for (let value = 1; value < 40; value++) {
+    romanNumbers.set("X".repeat(Math.floor(value / 10)) + romanUnits[value % 10], String(value));
+  }
+
+  function spellingForm(input) {
+    const numbers = [];
+    const title = input.replace(/[a-z]+|[0-9]+/gi, word => {
+      const number = /^\d/.test(word) ? word : romanNumbers.get(word.toUpperCase());
+      if (number === undefined) return word;
+      numbers.push(number);
+      return number;
+    });
+    return { text: normalize(title), numbers: numbers.join("/") };
+  }
+
   function indexFor(theme) {
     if (indexes.has(theme)) return indexes.get(theme);
     const byName = new Map();
@@ -1722,7 +2378,21 @@ dialog::backdrop {
         if (name && !byName.has(name)) byName.set(name, answer);
       }
     }
-    const index = { byName, byId };
+    const spellings = [];
+    for (const answer of theme.answers) {
+      const seen = new Set();
+      for (const label of [answer.name, ...(answer.aliases || [])]) {
+        // Initialisms such as FFVII identify specific titles and only match exactly.
+        if (label !== answer.name && /^[A-Z]{2,8}$/.test(label)) continue;
+        if (byName.get(normalize(label)) !== answer) continue;
+        const form = spellingForm(label);
+        const key = form.text + "|" + form.numbers;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        spellings.push({ ...form, answer });
+      }
+    }
+    const index = { byName, byId, spellings };
     indexes.set(theme, index);
     return index;
   }
@@ -1730,6 +2400,53 @@ dialog::backdrop {
   function matchAnswer(theme, input) {
     const name = normalize(input);
     return name && indexFor(theme).byName.get(name) || null;
+  }
+
+  // Optimal string alignment counts a swapped pair of adjacent letters as one typo.
+  function spellingDistance(a, b, limit) {
+    const width = b.length + 1;
+    let older = new Uint16Array(width);
+    let previous = Uint16Array.from({ length: width }, (_, i) => i);
+    let current = new Uint16Array(width);
+    for (let i = 1; i <= a.length; i++) {
+      current[0] = i;
+      let minimum = i;
+      for (let j = 1; j < width; j++) {
+        let cost = Math.min(previous[j] + 1, current[j - 1] + 1,
+          previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          cost = Math.min(cost, older[j - 2] + 1);
+        }
+        current[j] = cost;
+        minimum = Math.min(minimum, cost);
+      }
+      if (minimum > limit) return limit + 1;
+      [older, previous, current] = [previous, current, older];
+    }
+    return previous[b.length];
+  }
+
+  function correctSpelling(theme, input) {
+    if (typeof input !== "string" || input.length > 80) return null;
+    const {text: typed, numbers} = spellingForm(input);
+    if (typed.length < 4) return null;
+    const limit = typed.length >= 8 ? 2 : 1;
+    let closest = limit + 1;
+    let winner = null;
+    for (const {text: spelling, answer, numbers: candidateNumbers} of indexFor(theme).spellings) {
+      // Preserve sequel and episode numbers even when one title uses Roman numerals.
+      if (spelling.length < 4 || Math.abs(typed.length - spelling.length) > limit ||
+          candidateNumbers !== numbers) continue;
+      const distance = spellingDistance(typed, spelling, Math.min(limit, closest));
+      if (distance > limit || distance > closest) continue;
+      if (distance < closest) {
+        closest = distance;
+        winner = answer;
+      } else if (answer !== winner) {
+        winner = null;
+      }
+    }
+    return winner;
   }
 
   function summarize(board, history) {
@@ -1759,11 +2476,13 @@ dialog::backdrop {
     const progress = summarize(board, history);
     const result = { history: progress.rows.map(row => row.name), gained: [] };
     if (progress.won) return { ...result, status: "complete" };
-    const answer = matchAnswer(board.theme, input);
+    const exact = matchAnswer(board.theme, input);
+    const answer = exact || correctSpelling(board.theme, input);
     if (!answer) return { ...result, status: "unknown" };
+    if (!exact) result.correction = answer.name;
     if (result.history.includes(answer.name)) return { ...result, status: "duplicate" };
     const gained = board.clues.filter(tag => !progress.cleared.includes(tag) && answer.tags.includes(tag));
-    return { status: gained.length ? "accepted" : "miss", history: [...result.history, answer.name], gained };
+    return { ...result, status: gained.length ? "accepted" : "miss", history: [...result.history, answer.name], gained };
   }
 
   function bestPossible(board) {
@@ -1824,6 +2543,91 @@ dialog::backdrop {
       "halogen odd single vowel", "alkali odd startsC", "even single different", "liquid even heavy different",
       "halogen odd heavy vowel", "gas group18 even heavy endsOn", "alkali odd heavy", "alkaline even heavy",
       "even heavy single vowel", "even heavy startsC", "group18 even heavy endsOn vowel"
+    ],
+    sports: [
+      "ball hoop wheels", "ball hoop keeper", "ball keeper skates stick wheels",
+      "ball ice keeper skates stick", "ball bat keeper", "ball bases bat",
+      "ball doubles overNet strings wheels", "ball bat doubles overNet paddle table", "ball keeper table",
+      "disc judged", "ball horse", "horse race", "horse judged", "bar horse", "pool stick water",
+      "ball boat keeper paddle pool water", "lanes pool race water", "judged pool water",
+      "boat lanes paddle race water", "board judged race water", "board paddle race water",
+      "judged jump skis water", "bicycle race water wheels", "bicycle judged wheels",
+      "ball bicycle keeper wheels", "lanes race wheels", "board judged race wheels", "race skates wheels",
+      "judged skates wheels", "ice judged skates", "ice lanes race skates", "ice target wheels",
+      "board judged race snow", "race skis snow target", "judged jump race skis snow", "ice race sled",
+      "race sled snow", "bar distance jump lanes race", "ball distance", "ball judged", "lift",
+      "combat judged punching"
+    ],
+    movies: [
+      "animated hasDigit nineties pixar", "animated aughts pixar songOscar",
+      "animated animationOscar aughts bird pixar startsThe",
+      "animated animationOscar aughts bird noSpaces pixar",
+      "animated animationOscar hasDigit pixar songOscar tens", "animated pixar startsThe tens",
+      "animated animationOscar noSpaces pixar songOscar tens", "animated bird hasDigit pixar tens",
+      "animated animationOscar noSpaces pixar twenties", "animated hasDigit pixar twenties",
+      "animated disneyAnimation noSpaces pre1980 songOscar", "animated disneyAnimation pre1980 startsThe",
+      "animated disneyAnimation eighties songOscar startsThe",
+      "animated disneyAnimation nineties noSpaces songOscar",
+      "animated disneyAnimation nineties songOscar startsThe", "animated aughts disneyAnimation startsThe",
+      "animated aughts disneyAnimation noSpaces",
+      "animated animationOscar disneyAnimation noSpaces songOscar tens",
+      "animated animationOscar disneyAnimation hasDigit tens",
+      "animated animationOscar disneyAnimation noSpaces twenties",
+      "animated disneyAnimation hasDigit twenties", "animated dreamworks nineties noSpaces",
+      "animated dreamworks nineties songOscar startsThe", "animated aughts dreamworks startsThe",
+      "animated animationOscar aughts dreamworks noSpaces shrek", "animated aughts dreamworks hasDigit shrek",
+      "animated animationOscar aughts dreamworks stopMotion", "animated dreamworks shrek tens",
+      "animated dreamworks noSpaces tens", "animated dreamworks hasDigit tens",
+      "animated dreamworks startsThe tens", "animated dreamworks shrek twenties",
+      "animated dreamworks hasDigit startsThe twenties", "animated illumination seuss startsThe tens",
+      "animated illumination noSpaces tens", "animated hasDigit illumination startsThe tens",
+      "animated hasDigit illumination twenties", "animated gameAdaptation illumination startsThe twenties",
+      "animated illumination noSpaces twenties", "animated eighties ghibli miyazaki",
+      "animated ghibli miyazaki nineties", "animated animationOscar aughts ghibli miyazaki",
+      "animated aughts ghibli startsThe", "animated aughts ghibli miyazaki noSpaces",
+      "animated ghibli miyazaki startsThe tens", "animated animationOscar ghibli miyazaki startsThe twenties",
+      "animated nineties startsThe stopMotion", "animated aughts noSpaces stopMotion",
+      "animated aughts dahl stopMotion", "animated noSpaces stopMotion tens",
+      "animated startsThe stopMotion tens", "animated animationOscar stopMotion twenties",
+      "animated bird nineties startsThe", "animated aughts seuss",
+      "animated spielberg startsThe tens williams", "animated gameAdaptation hasDigit startsThe tens",
+      "animated animationOscar songOscar twenties", "aughts potter williams", "hasDigit potter tens",
+      "pre1980 starWars williams", "eighties starWars williams", "nineties starWars williams",
+      "aughts starWars williams", "starWars tens williams", "aughts middleEarth songOscar startsThe",
+      "middleEarth startsThe tens", "jurassic nineties spielberg startsThe williams", "aughts jurassic",
+      "jurassic tens", "jurassic twenties", "aughts mcu", "hasDigit mcu tens", "mcu noSpaces tens",
+      "mcu startsThe tens", "hasDigit mcu twenties", "pre1980 songOscar startsThe", "dahl pre1980",
+      "noSpaces pre1980 williams", "eighties spielberg williams", "nineties noSpaces spielberg williams",
+      "hasDigit nineties williams", "dahl nineties noSpaces", "aughts seuss startsThe",
+      "aughts spielberg williams", "songOscar startsThe tens", "bird noSpaces tens",
+      "dahl spielberg startsThe tens williams", "gameAdaptation hasDigit twenties", "dahl twenties",
+      "twenties williams"
+    ],
+    games: [
+      "g80 gArcade gOneWord gSport", "g80 gArcade gStartsS", "g80 gArcade gMario gPlatform",
+      "g80 gDigit gMario gPlatform gStartsS gSuper", "g80 gOneWord gPuzzle", "g80 gArcade gRace", "g80 gZelda",
+      "g80 gOneWord gPlatform", "g80 gRpg", "g90 gDigit gMario gPlatform gStartsS gSuper",
+      "g90 gMario gRace gStartsS gSuper", "g90 gDigit gMario gRace", "g90 gMario gRpg gStartsS gSuper",
+      "g90 gMario gSport", "g90 gMario gPuzzle", "g90 gDigit gPlatform gSonic gStartsS", "g90 gZelda",
+      "g90 gPokemon gRpg", "g90 gOneWord gRpg", "g90 gOneWord gPlatform", "g90 gArcade gRhythm",
+      "g90 gArcade gRace", "g90 gOneWord gRace", "g90 gLego gRace", "g90 gArcade gSport",
+      "g90 gArcade gFight gStartsS", "g90 gArcade gFight gOneWord", "g90 gArcade gDigit gFight",
+      "g90 gFight gStartsS gSuper", "g90 gArcade gPuzzle", "g90 gOneWord gPuzzle",
+      "g00 gMario gPlatform gStartsS gSuper", "g00 gMario gRace", "g00 gMario gRpg", "g00 gZelda",
+      "g00 gPokemon gPuzzle", "g00 gPokemon gRpg", "g00 gDigit gPlatform gSonic gStartsS",
+      "g00 gRace gSonic gStartsS", "g00 gOneWord gRhythm", "g00 gOneWord gSport gStartsS", "g00 gDigit gRace",
+      "g00 gFight gStartsS gSuper", "g00 gOneWord gPlatform gPuzzle", "g00 gLego", "g10 gRpg gStartsS",
+      "g10 gOneWord gRpg", "g10 gPlatform gRhythm", "g10 gDigit gOneWord gPuzzle",
+      "g10 gDigit gPlatform gPuzzle", "g10 gOneWord gPlatform", "g10 gPlatform gSonic gStartsS",
+      "g10 gRace gSonic", "g10 gDigit gMario gPlatform gStartsS gSuper", "g10 gDigit gMario gRace",
+      "g10 gFight gStartsS gSuper", "g10 gZelda", "g10 gPokemon gRpg", "g10 gArcade gFight gPokemon",
+      "g10 gFight gOneWord", "g10 gOneWord gPuzzle gStartsS", "g10 gMario gSport", "g10 gDigit gSport",
+      "g10 gRhythm gRpg", "g10 gRoblox gRpg", "g10 gOneWord gRoblox", "g10 gPlatform gRoblox",
+      "g10 gLego gSuper", "g20 gZelda", "g20 gDigit gMario gPlatform gStartsS gSuper",
+      "g20 gMario gSport gSuper", "g20 gMario gRace", "g20 gPokemon gRpg", "g20 gPlatform gSonic gStartsS",
+      "g20 gPlatform gPuzzle", "g20 gRpg gStartsS", "g20 gDigit gSport", "g20 gDigit gFight gStartsS",
+      "g20 gOneWord gPuzzle", "g20 gDigit gPuzzle", "g20 gRhythm", "g20 gRoblox gRpg",
+      "g20 gDigit gLego gRace"
     ]
   };
   const unlimitedReference = new Map();
@@ -1850,7 +2654,36 @@ dialog::backdrop {
     const [themeId, layoutCount] = SCHEDULE[draw(SCHEDULE.length)];
     const theme = themes.find(item => item.id === themeId);
     if (!theme) return null;
-    const base = { id: "u-" + seed.toString(36), seed, theme };
+    return generateLayout({ id: "u-" + seed.toString(36), seed, theme }, draw, layoutCount);
+  }
+
+  const categoryIds = ["sports", "movies", "games", "animals", "states", "elements"];
+
+  function parseRoundCode(code) {
+    if (typeof code !== "string" || code.length > 20) return null;
+    const parts = /^(?:([a-z]+)-)?(0|[1-9a-z][a-z0-9]{0,6})$/.exec(code);
+    if (!parts) return null;
+    const [, pool, digits] = parts;
+    if (pool && pool !== "mix" && !categoryIds.includes(pool)) return null;
+    const seed = parseInt(digits, 36);
+    return seed <= 0xffffffff ? { pool, seed } : null;
+  }
+
+  function roundForCode(code, themes) {
+    const parsed = parseRoundCode(code);
+    if (!parsed) return null;
+    const {pool, seed} = parsed;
+    if (!pool) return unlimitedBoard(seed, themes);
+    const draw = seededDraw(seed);
+    const themeId = pool === "mix" ? categoryIds[draw(categoryIds.length)] : pool;
+    const theme = themes.find(item => item.id === themeId);
+    if (!theme) return null;
+    return generateLayout({id: "u-" + code, seed, theme, pool}, draw, theme.boards.length);
+  }
+
+  function generateLayout(base, draw, layoutCount) {
+    const theme = base.theme;
+    const themeId = theme.id;
     const reference = unlimitedReference.get(themeId);
     for (let attempt = 0; attempt < 24; attempt++) {
       const pool = [...reference.clues];
@@ -1871,7 +2704,8 @@ dialog::backdrop {
     const progress = summarize(board, history);
     if (!progress.won) return "";
     const ids = progress.rows.map(row => fingerprint(normalize(row.name)));
-    const identity = Number.isInteger(board.seed) ? ["2", board.seed.toString(36)] : ["1", board.id.replace(/-/g, "")];
+    const identity = board.pool ? ["3", board.id.slice(2)] : Number.isInteger(board.seed)
+      ? ["2", board.seed.toString(36)] : ["1", board.id.replace(/-/g, "")];
     const payload = [...identity, ids.join("-")].join(".");
     return payload + "." + checksum(board, payload);
   }
@@ -1889,6 +2723,8 @@ dialog::backdrop {
       const seed = parseInt(identity, 36);
       if (seed.toString(36) !== identity) return null;
       board = unlimitedBoard(seed, themes);
+    } else if (version === "3" && parseRoundCode(identity)?.pool) {
+      board = roundForCode(identity, themes);
     }
     if (!board || checksum(board, parts.slice(0, 3).join(".")) !== check) return null;
     const ids = encoded.split("-");
@@ -1906,7 +2742,8 @@ dialog::backdrop {
   }
 
   globalThis.BoardwipeEngine = Object.freeze({
-    boardFor, unlimitedBoard, normalize, matchAnswer, summarize, applyGuess, bestPossible, encodeChallenge, decodeChallenge
+    boardFor, unlimitedBoard, parseRoundCode, roundForCode, normalize, matchAnswer, summarize,
+    applyGuess, bestPossible, encodeChallenge, decodeChallenge
   });
 })();
 
@@ -2047,7 +2884,7 @@ dialog::backdrop {
   "use strict";
 
   const engine = globalThis.BoardwipeEngine;
-  const themes = [globalThis.BWAnimals, ...globalThis.BWThemes];
+  const themes = [globalThis.BWSports, globalThis.BWMovies, globalThis.BWGames, globalThis.BWAnimals, ...globalThis.BWThemes];
   const prefix = "boardwipe.v1.";
   const lastUnlimitedKey = "boardwipe.unlimited.active.v1";
   const memory = new Map();
@@ -2057,12 +2894,6 @@ dialog::backdrop {
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
-  };
-  const icon = (key, extraClass = "") => {
-    const holder = element("span", "icon " + extraClass);
-    holder.setAttribute("aria-hidden", "true");
-    globalThis.BoardwipeIcons.paint(holder, key);
-    return holder;
   };
   const plural = (number, one, many = one + "s") => number + " " + (number === 1 ? one : many);
   const guesses = count => plural(count, "guess", "guesses");
@@ -2101,38 +2932,32 @@ dialog::backdrop {
   let progress;
   let routeHash;
   let invalidLink = false;
-  let lastUnlimitedSeed = null;
+  let lastUnlimitedCode = null;
   let tabOnly = false;
   let returnFocus = null;
 
-  function parseSeed(code) {
-    if (typeof code !== "string" || !/^(0|[1-9a-z][0-9a-z]{0,6})$/.test(code)) return null;
-    const seed = parseInt(code, 36);
-    return seed <= 0xffffffff ? seed : null;
-  }
-
-  function recentSeed() {
+  function recentCode() {
     try {
-      const stored = parseSeed(localStorage.getItem(lastUnlimitedKey));
-      if (stored !== null) return stored;
+      const stored = localStorage.getItem(lastUnlimitedKey);
+      if (engine.parseRoundCode(stored)) return stored;
     } catch { /* The current tab still remembers its last round. */ }
-    return lastUnlimitedSeed;
+    return lastUnlimitedCode;
   }
 
-  function rememberSeed(seed) {
-    lastUnlimitedSeed = seed;
-    try { localStorage.setItem(lastUnlimitedKey, seed.toString(36)); }
+  function rememberCode(code) {
+    lastUnlimitedCode = code;
+    try { localStorage.setItem(lastUnlimitedKey, code); }
     catch { tabOnly = true; }
   }
 
-  function freshSeed() {
+  function freshCode(pool = "mix") {
     const random = globalThis.crypto?.getRandomValues
       ? globalThis.crypto.getRandomValues(new Uint32Array(1))[0]
       : Math.floor(Math.random() * 0x100000000);
-    const previous = recentSeed();
+    const previous = engine.parseRoundCode(recentCode())?.seed;
     let seed = random;
     while (seed === previous || seed === board?.seed) seed = (seed + 1) >>> 0;
-    return seed;
+    return pool + "-" + seed.toString(36);
   }
 
   function navigate(hash, replace = false) {
@@ -2147,13 +2972,12 @@ dialog::backdrop {
     loadRoute(true);
   }
 
-  function enterUnlimited(fresh = false) {
-    const seed = fresh ? freshSeed() : recentSeed() ?? freshSeed();
-    navigate("u=" + seed.toString(36));
+  function enterUnlimited() {
+    navigate("u=" + (recentCode() ?? freshCode()));
   }
 
   function playNextBoard() {
-    enterUnlimited(true);
+    navigate("u=" + freshCode(board.pool));
     $("theme-title").focus();
   }
 
@@ -2165,9 +2989,9 @@ dialog::backdrop {
   function updateNotice() {
     const unlimited = board.seed !== undefined;
     const oldDay = !unlimited && board.id !== today();
-    $("today-link").hidden = !oldDay && !unlimited;
-    $("daily-note").hidden = (oldDay || unlimited) && !tabOnly;
-    $("daily-note").textContent = tabOnly ? "Progress saved for this tab" : "New board every day";
+    $("today-link").hidden = !oldDay;
+    $("daily-note").hidden = !tabOnly;
+    $("board-footer").hidden = unlimited && !tabOnly;
     let message = "";
     if (friend) message = "Your friend wiped this board in " + guesses(friend.score) + ". Can you beat it?";
     else if (invalidLink) message = "This board link is incomplete. You can play today’s board here.";
@@ -2180,7 +3004,7 @@ dialog::backdrop {
     const tiles = board.clues.map(tag => {
       const row = progress.rows.find(move => move.gained.includes(tag));
       const tile = element("li", "tile" + (row ? " cleared" : "") + (newClues.includes(tag) ? " pop" : ""));
-      tile.append(icon(tag, "clue-icon"), element("span", "tile-name", board.theme.clues[tag]));
+      tile.append(element("span", "tile-name", board.theme.clues[tag]));
       if (row) {
         const check = element("span", "tile-check", "✓");
         check.setAttribute("aria-hidden", "true");
@@ -2191,7 +3015,6 @@ dialog::backdrop {
     });
     $("tiles").replaceChildren(...tiles);
     $("progress-text").textContent = progress.cleared.length + " / 9 cleared";
-    $("meter").replaceChildren(...board.clues.map((_, index) => element("i", index < progress.cleared.length ? "on" : "")));
   }
 
   function drawLog(target, rows) {
@@ -2210,7 +3033,7 @@ dialog::backdrop {
     drawTiles(newClues);
     drawLog($("history"), progress.rows);
     $("log-count").textContent = progress.moves;
-    $("log-empty").hidden = progress.moves > 0;
+    $("guess-log").hidden = progress.moves === 0;
     $("guess-card").hidden = progress.won;
     $("finish-card").hidden = !progress.won;
     $("new-board").hidden = progress.won || board.seed === undefined;
@@ -2247,8 +3070,9 @@ dialog::backdrop {
     }
     const move = engine.applyGuess(board, history, input.value);
     if (move.status === "unknown" || move.status === "duplicate") {
-      announce(move.status === "unknown" ? "That answer isn’t in this theme’s list. You can browse accepted answers below."
-        : "You’ve already played that answer. Try another.", true);
+      const message = move.status === "unknown" ? "Guess not recognized. Check the spelling and try again."
+        : "You’ve already played that answer.";
+      announce((move.correction ? "Autocorrected to " + move.correction + ". " : "") + message, true);
       input.focus();
       input.select();
       return;
@@ -2259,11 +3083,15 @@ dialog::backdrop {
     const name = history[history.length - 1];
     input.value = "";
     render(move.gained);
+    const correction = move.correction ? "Autocorrected to " + name + ". " : "";
     if (progress.won) {
+      if (correction) $("win-detail").textContent = correction + $("win-detail").textContent;
       $("win-title").focus();
     } else {
-      announce(move.gained.length ? name + " cleared " + plural(move.gained.length, "tile") + "."
-        : name + " fits none of the remaining clues. One guess used.");
+      const outcome = move.gained.length ? "cleared " + plural(move.gained.length, "tile") + "."
+        : "fits none of the remaining clues.";
+      announce(correction ? correction + (move.gained.length ? plural(move.gained.length, "tile") + " cleared." : "No new tiles.")
+        : name + " " + outcome);
       input.focus();
     }
   }
@@ -2288,45 +3116,28 @@ dialog::backdrop {
         "Every clue that fits your answer clears at once. Look for overlaps to save guesses.",
         "Clear all nine tiles, then send a friend your challenge link. The lower score wins."
       ]) rules.append(element("li", "", text));
-      content.append(rules, element("p", "", "Daily gives everyone the same puzzle. Choose Unlimited to play another board whenever you like."),
-        element("p", "modal-note", "A new accepted answer uses one guess, even if it clears no new tiles. Repeats and unrecognized answers cost nothing. You can browse the word list during play."));
+      content.append(rules, element("p", "modal-note", "In Unlimited, select the category name to change it. Clear typos are corrected on submit. Repeats and unrecognized guesses cost nothing."));
     });
   }
 
-  function showWords() {
-    openPanel("Accepted answers", content => {
-      const search = element("input");
-      search.id = "word-search";
-      search.type = "search";
-      search.placeholder = "Search names or aliases…";
-      search.autocomplete = "off";
-      const label = element("label", "search-label", board.theme.title);
-      label.htmlFor = search.id;
-      const list = element("ul", "words");
-      list.setAttribute("aria-label", "Choose an answer to put in the guess box");
-      const sorted = [...board.theme.answers].sort((a, b) => a.name.localeCompare(b.name));
-      function filter() {
-        const term = engine.normalize(search.value);
-        const matches = sorted.filter(answer => [answer.name, ...answer.aliases].some(value => engine.normalize(value).includes(term)));
-        const items = matches.map(answer => {
-          const item = element("li");
-          const button = element("button", "", answer.name);
-          button.type = "button";
-          button.addEventListener("click", () => {
-            $("guess").value = answer.name;
-            returnFocus = $("guess");
-            closePanel();
-          });
-          item.append(button);
-          return item;
+  function showCategories() {
+    openPanel("Choose a category", content => {
+      const choices = element("div", "category-list");
+      const categories = [{id: "mix", title: "Shuffle all categories"}, ...themes];
+      for (const category of categories) {
+        const option = element("button", "category-option", category.title);
+        option.type = "button";
+        option.id = "pick-" + category.id;
+        option.setAttribute("aria-pressed", String(category.id === (board.pool || "mix")));
+        option.addEventListener("click", () => {
+          returnFocus = $("theme-title");
+          closePanel();
+          navigate("u=" + freshCode(category.id));
         });
-        list.replaceChildren(...(items.length ? items : [element("li", "no-matches", "No matching answers.")]));
+        choices.append(option);
       }
-      search.addEventListener("input", filter);
-      content.append(label, search, list);
-      filter();
+      content.append(choices);
     });
-    $("word-search").focus();
   }
 
   function showStats() {
@@ -2404,7 +3215,6 @@ dialog::backdrop {
   });
   $("new-board").addEventListener("click", playNextBoard);
   $("play-more").addEventListener("click", playNextBoard);
-  $("words-button").addEventListener("click", showWords);
   $("help-button").addEventListener("click", showHelp);
   $("stats-button").addEventListener("click", showStats);
   $("close-panel").addEventListener("click", closePanel);
@@ -2417,9 +3227,9 @@ dialog::backdrop {
   window.addEventListener("storage", event => {
     if (event.key === null) {
       memory.clear();
-      lastUnlimitedSeed = null;
+      lastUnlimitedCode = null;
     } else if (event.key === lastUnlimitedKey) {
-      lastUnlimitedSeed = parseSeed(event.newValue);
+      lastUnlimitedCode = engine.parseRoundCode(event.newValue) ? event.newValue : null;
       return;
     } else if (event.key.startsWith(prefix)) {
       memory.delete(event.key.slice(prefix.length));
@@ -2441,39 +3251,53 @@ dialog::backdrop {
     if (!force && routeHash === location.hash) return;
     routeHash = location.hash;
     if (routeHash === "#unlimited") {
-      navigate("u=" + (recentSeed() ?? freshSeed()).toString(36), true);
+      navigate("u=" + (recentCode() ?? freshCode()), true);
       return;
     }
     const params = new URLSearchParams(routeHash.slice(1));
     const token = params.get("c");
-    const seed = parseSeed(params.get("u"));
+    const category = params.get("category");
+    if (!token && category && themes.some(theme => theme.id === category)) {
+      navigate("u=" + freshCode(category), true);
+      return;
+    }
+    const code = params.get("u");
     friend = token ? engine.decodeChallenge(token, themes) : null;
-    invalidLink = token !== null ? !friend : params.has("u") && seed === null;
-    if (friend) board = friend.board;
-    else if (!invalidLink && seed !== null) board = engine.unlimitedBoard(seed, themes);
-    else board = engine.boardFor(today(), themes);
+    const round = token === null && code !== null ? engine.roundForCode(code, themes) : null;
+    invalidLink = token !== null ? !friend : (code !== null || category !== null) && !round;
+    board = friend?.board || round || engine.boardFor(today(), themes);
 
     const unlimited = board.seed !== undefined;
-    if (unlimited && !friend) rememberSeed(board.seed);
+    if (unlimited && !friend) rememberCode(code);
     history = readHistory(board.id);
     $("guess").value = "";
     announce("");
     $("share-status").textContent = "";
     if ($("panel").open) closePanel();
+    $("guess-log").open = false;
     $("theme-title").textContent = board.theme.title;
+    if (unlimited) {
+      const picker = element("button", "category-title", board.theme.title);
+      picker.type = "button";
+      picker.id = "choose-category";
+      picker.title = "Choose a category";
+      picker.setAttribute("aria-label", "Choose a category. Current board: " + board.theme.title);
+      picker.setAttribute("aria-haspopup", "dialog");
+      picker.addEventListener("click", showCategories);
+      $("theme-title").replaceChildren(picker);
+    }
+    $("edition").hidden = unlimited && !friend;
     $("mode-label").textContent = friend ? "Friend challenge" : unlimited ? "Unlimited" : "Daily board";
     $("board-number").hidden = unlimited;
     $("board-number").textContent = unlimited ? "" : "Nº " + String(board.number).padStart(3, "0");
     $("daily-mode").setAttribute("aria-pressed", String(!unlimited));
     $("unlimited-mode").setAttribute("aria-pressed", String(unlimited));
     $("play-more").textContent = unlimited ? "Play next board" : "Play Unlimited";
-    $("board-date").textContent = unlimited ? "Board " + board.seed.toString(36).toUpperCase() : boardDateText(board.id);
+    $("board-date").hidden = unlimited;
+    $("board-date").textContent = unlimited ? "" : boardDateText(board.id);
     if (unlimited) $("board-date").removeAttribute("datetime");
     else $("board-date").dateTime = board.id;
-    $("footer-icon").replaceChildren();
-    globalThis.BoardwipeIcons.paint($("footer-icon"), unlimited ? "grid" : "calendar");
     const article = /^[aeiou]/i.test(board.theme.singular) ? "an" : "a";
-    $("input-label").textContent = "Name " + article + " " + board.theme.singular + " that fits a clue.";
     $("guess").placeholder = "Type " + article + " " + board.theme.singular + "…";
     document.title = board.theme.title + (unlimited ? " · Unlimited" : "") + " · Boardwipe";
     updateNotice();
