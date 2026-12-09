@@ -283,13 +283,10 @@ button:focus-visible,a:focus-visible,input:focus-visible {
 nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 22px;
 }
 
 .nav-button {
-  min-width: 36px;
-  min-height: 36px;
-  justify-content: center;
   background: transparent;
   border: 0;
   display: inline-flex;
@@ -325,9 +322,9 @@ nav {
   isolation: isolate;
   overflow: hidden;
   display: flex;
-  min-height: 146px;
-  margin: 24px 0 22px;
-  padding: 18px 28px;
+  min-height: 182px;
+  margin: 30px 0 26px;
+  padding: 26px 35px 27px;
   border: 2px solid var(--ink);
   border-radius: 12px;
   background: #ff784b;
@@ -440,11 +437,33 @@ h2 {
   gap: 9px;
 }
 
+.title-icon {
+  width: 21px;
+  height: 21px;
+}
+
 .progress-label {
   display: flex;
   align-items: center;
   gap: 9px;
   font: 700 .76rem/1.3 var(--mono);
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.meter i {
+  width: 5px;
+  height: 12px;
+  background: #e6e5d9;
+  border-radius: 1px;
+}
+
+.meter i.on {
+  background: #3f7657;
 }
 
 .board,.history {
@@ -465,7 +484,7 @@ h2 {
   border: 1.7px solid var(--ink);
   border-radius: 9px;
   box-shadow: 1px 2px 0 #36362f;
-  min-height: 94px;
+  min-height: 112px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -495,6 +514,11 @@ h2 {
   --tile: #f7dacc;
 }
 
+.tile .clue-icon {
+  width: 30px;
+  height: 30px;
+}
+
 .tile-name {
   font-weight: 730;
   font-size: 1.02rem;
@@ -508,6 +532,11 @@ h2 {
   border-color: #2a543c;
   color: #253e2e;
   gap: 3px;
+}
+
+.tile.cleared .clue-icon {
+  width: 24px;
+  height: 24px;
 }
 
 .tile-check {
@@ -550,12 +579,20 @@ h2 {
 }
 
 .guess-card,.finish-card {
-  padding: 20px;
+  padding: 21px 21px 15px;
   box-shadow: 2px 3px 0 var(--ink);
 }
 
 .guess-card h2,.finish-card h2 {
   font-size: 1.6rem;
+}
+
+form label {
+  display: block;
+  font-size: .93rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 6px 0 13px;
 }
 
 input {
@@ -603,6 +640,11 @@ form .primary {
   margin-top: 9px;
 }
 
+.primary .icon {
+  width: 17px;
+  height: 17px;
+}
+
 .feedback {
   font-size: .9rem;
   line-height: 1.43;
@@ -636,6 +678,14 @@ form .primary {
   min-width: 23px;
   text-align: center;
   padding: 3px 5px;
+}
+
+.log-empty {
+  margin: 13px 0 5px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: .9rem;
+  color: var(--muted);
 }
 
 .history li {
@@ -717,6 +767,17 @@ footer {
   gap: 12px;
   color: var(--muted);
   font: 550 .76rem/1.4 var(--mono);
+}
+
+footer div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+footer .icon {
+  width: 16px;
+  height: 16px;
 }
 
 dialog {
@@ -804,8 +865,230 @@ dialog::backdrop {
   margin-top: 12px;
 }
 
-#guess-form {
-  margin-top: 12px;
+@media(min-width:1500px) {
+  .shell {
+    max-width: 1120px;
+  }
+  .hero {
+    min-height: 196px;
+  }
+  .tile {
+    min-height: 126px;
+  }
+}
+
+@media(max-width:850px) {
+  .shell {
+    width: calc(100% - 40px);
+  }
+  .game-columns {
+    grid-template-columns: minmax(0,1.6fr) minmax(238px,1fr);
+    gap: 18px;
+  }
+  .hero {
+    padding: 24px;
+    min-height: 163px;
+  }
+  .tile {
+    min-height: 106px;
+    padding-inline: 5px;
+  }
+  .tile-name {
+    font-size: .95rem;
+  }
+  .guess-card,.finish-card {
+    padding: 16px;
+  }
+  .progress-label {
+    gap: 6px;
+  }
+  .meter {
+    display: none;
+  }
+}
+
+@media(max-width:680px) {
+  .shell {
+    width: calc(100% - 28px);
+    max-width: 520px;
+  }
+  .mast-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand tools" "modes modes";
+    row-gap: 5px;
+    padding-block: 8px;
+  }
+  .mast-inner nav {
+    grid-area: tools;
+  }
+  .mode-bar {
+    grid-area: modes;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .mode-button {
+    min-height: 32px;
+    padding-inline: 14px;
+  }
+  .brand {
+    grid-area: brand;
+    justify-self: start;
+    font-size: 1.42rem;
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 23px;
+    height: 23px;
+  }
+  nav {
+    gap: 12px;
+  }
+  .nav-button {
+    font-size: .81rem;
+    gap: 4px;
+  }
+  .nav-button .icon {
+    width: 17px;
+    height: 17px;
+  }
+  .hero {
+    margin: 17px 0 19px;
+    min-height: 122px;
+    padding: 15px;
+    border-radius: 8px;
+  }
+  .hero-copy {
+    max-width: 75%;
+  }
+  .hero h1 {
+    font-size: clamp(1.95rem,7vw,2.85rem);
+    margin: 8px 0 5px;
+  }
+  .hero p {
+    max-width: 27ch;
+    font-size: .83rem;
+    line-height: 1.3;
+  }
+  .edition {
+    gap: 6px;
+    font-size: .67rem;
+  }
+  .edition-label {
+    padding: 4px 6px;
+  }
+  .edition-number {
+    font-size: .7rem;
+  }
+  .hero-art {
+    width: 28%;
+    right: 0;
+  }
+  .game-columns {
+    display: block;
+  }
+  .section-head {
+    margin-bottom: 8px;
+    min-height: 27px;
+  }
+  .section-head h2 {
+    font-size: 1.2rem;
+  }
+  .progress-label {
+    font-size: .72rem;
+  }
+  .board {
+    gap: 7px;
+  }
+  .tile {
+    min-height: 83px;
+    gap: 5px;
+    padding: 7px 4px;
+    border-radius: 6px;
+  }
+  .tile .clue-icon {
+    width: 25px;
+    height: 25px;
+  }
+  .tile-name {
+    font-size: .86rem;
+  }
+  .tile-credit {
+    font-size: .65rem;
+  }
+  .tile.cleared .clue-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .tile-check {
+    top: 4px;
+    right: 4px;
+    width: 13px;
+    height: 13px;
+    font-size: .57rem;
+    line-height: 13px;
+  }
+  .sidebar {
+    margin-top: 18px;
+  }
+  .guess-card,.finish-card {
+    padding: 14px 15px;
+  }
+  .guess-card h2,.finish-card h2 {
+    font-size: 1.32rem;
+  }
+  #guess-form {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 6px;
+  }
+  form label {
+    grid-column: 1/-1;
+    margin: 4px 0 2px;
+    font-size: .85rem;
+  }
+  form .primary {
+    margin: 0;
+    padding-inline: 12px;
+  }
+  .log-section {
+    margin-top: 12px;
+  }
+  footer {
+    margin: 20px 0 15px;
+    font-size: .68rem;
+  }
+}
+
+@media(max-width:380px) {
+  .nav-button span:not(.icon) {
+    display: none;
+  }
+  .nav-button {
+    padding: 7px;
+  }
+  .hero-art {
+    width: 24%;
+  }
+  .tile-name {
+    font-size: .81rem;
+  }
+  .tile {
+    min-height: 82px;
+  }
+  .progress-label {
+    font-size: .67rem;
+  }
+  .hero-copy {
+    max-width: 78%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation: none!important;
+    transition: none!important;
+  }
 }
 
 .category-title {
@@ -864,229 +1147,6 @@ dialog::backdrop {
   color: var(--ink);
 }
 
-#guess-log {
-  background: transparent;
-  border: 0;
-  padding: 0 2px;
-}
-
-#guess-log summary {
-  cursor: pointer;
-  font-weight: 650;
-  padding: 6px 0;
-}
-
-#guess-log .count {
-  margin-left: 5px;
-}
-
-@media(min-width:1500px) {
-  .shell {
-    max-width: 1120px;
-  }
-  .hero {
-    min-height: 156px;
-  }
-  .tile {
-    min-height: 103px;
-  }
-}
-
-@media(max-width:850px) {
-  .shell {
-    width: calc(100% - 40px);
-  }
-  .game-columns {
-    grid-template-columns: minmax(0,1.6fr) minmax(238px,1fr);
-    gap: 18px;
-  }
-  .hero {
-    padding: 18px 24px;
-    min-height: 138px;
-  }
-  .tile {
-    min-height: 93px;
-    padding-inline: 5px;
-  }
-  .tile-name {
-    font-size: .95rem;
-  }
-  .guess-card,.finish-card {
-    padding: 16px;
-  }
-  .progress-label {
-    gap: 6px;
-  }
-}
-
-@media(max-width:680px) {
-  .shell {
-    width: calc(100% - 28px);
-    max-width: 520px;
-  }
-  .mast-inner {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "brand tools" "modes modes";
-    row-gap: 5px;
-    padding-block: 8px;
-  }
-  .mast-inner nav {
-    grid-area: tools;
-  }
-  .mode-bar {
-    grid-area: modes;
-    justify-content: space-between;
-    gap: 5px;
-  }
-  .mode-button {
-    min-height: 32px;
-    padding-inline: 14px;
-  }
-  .brand {
-    grid-area: brand;
-    justify-self: start;
-    font-size: 1.42rem;
-    gap: 8px;
-  }
-  .brand-mark {
-    width: 23px;
-    height: 23px;
-  }
-  nav {
-    gap: 12px;
-  }
-  .nav-button {
-    font-size: .81rem;
-    gap: 4px;
-  }
-  .nav-button .icon {
-    width: 17px;
-    height: 17px;
-  }
-  .hero {
-    margin: 17px 0 19px;
-    min-height: 112px;
-    padding: 15px;
-    border-radius: 8px;
-  }
-  .hero-copy {
-    max-width: 75%;
-  }
-  .hero h1 {
-    font-size: clamp(1.95rem,7vw,2.85rem);
-    margin: 8px 0 5px;
-  }
-  .hero p {
-    max-width: 27ch;
-    font-size: .83rem;
-    line-height: 1.3;
-  }
-  .edition {
-    gap: 6px;
-    font-size: .67rem;
-  }
-  .edition-label {
-    padding: 4px 6px;
-  }
-  .edition-number {
-    font-size: .7rem;
-  }
-  .hero-art {
-    width: 28%;
-    right: 0;
-  }
-  .game-columns {
-    display: block;
-  }
-  .section-head {
-    margin-bottom: 8px;
-    min-height: 27px;
-  }
-  .section-head h2 {
-    font-size: 1.2rem;
-  }
-  .progress-label {
-    font-size: .72rem;
-  }
-  .board {
-    gap: 7px;
-  }
-  .tile {
-    min-height: 72px;
-    gap: 5px;
-    padding: 7px 4px;
-    border-radius: 6px;
-  }
-  .tile-name {
-    font-size: .86rem;
-  }
-  .tile-credit {
-    font-size: .65rem;
-  }
-  .tile-check {
-    top: 4px;
-    right: 4px;
-    width: 13px;
-    height: 13px;
-    font-size: .57rem;
-    line-height: 13px;
-  }
-  .sidebar {
-    margin-top: 18px;
-  }
-  .guess-card,.finish-card {
-    padding: 14px 15px;
-  }
-  .guess-card h2,.finish-card h2 {
-    font-size: 1.32rem;
-  }
-  #guess-form {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) auto;
-    gap: 6px;
-  }
-  form .primary {
-    margin: 0;
-    padding-inline: 12px;
-  }
-  .log-section {
-    margin-top: 12px;
-  }
-  footer {
-    margin: 20px 0 15px;
-    font-size: .68rem;
-  }
-}
-
-@media(max-width:380px) {
-  .nav-button {
-    padding: 7px;
-  }
-  .hero-art {
-    width: 24%;
-  }
-  .tile-name {
-    font-size: .81rem;
-  }
-  .tile {
-    min-height: 70px;
-  }
-  .progress-label {
-    font-size: .67rem;
-  }
-  .hero-copy {
-    max-width: 78%;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation: none!important;
-    transition: none!important;
-  }
-}
-
 </style>
 </head>
 <body>
@@ -1101,8 +1161,8 @@ dialog::backdrop {
         <button class="new-board-button" id="new-board" type="button" hidden>New board</button>
       </div>
       <nav aria-label="Game tools">
-        <button class="nav-button" id="help-button" type="button" title="How to play" aria-label="How to play"><span class="icon" data-icon="help"></span></button>
-        <button class="nav-button" id="stats-button" type="button" title="Your stats" aria-label="Your stats"><span class="icon" data-icon="stats"></span></button>
+        <button class="nav-button" id="help-button" type="button" aria-label="How to play"><span class="icon" data-icon="help"></span><span>How to play</span></button>
+        <button class="nav-button" id="stats-button" type="button" aria-label="Your stats"><span class="icon" data-icon="stats"></span><span>Stats</span></button>
       </nav>
     </div>
   </header>
@@ -1120,17 +1180,18 @@ dialog::backdrop {
     <div class="game-columns">
       <section class="board-section" aria-labelledby="board-heading">
         <div class="section-head">
-          <h2 id="board-heading">Clues</h2>
-          <span class="progress-label" id="progress-text">0 / 9 cleared</span>
+          <h2 id="board-heading"><span class="icon title-icon" data-icon="grid"></span>Clue board</h2>
+          <div class="progress-label"><span id="progress-text">0 / 9 cleared</span><span class="meter" id="meter" aria-hidden="true"></span></div>
         </div>
         <ul class="board" id="tiles" aria-label="Nine clue tiles"></ul>
       </section>
       <aside class="sidebar" aria-label="Your game">
         <section class="guess-card" id="guess-card" aria-labelledby="guess-heading">
-          <h2 id="guess-heading"><label for="guess">Your guess</label></h2>
+          <h2 id="guess-heading">Your guess</h2>
           <form id="guess-form" autocomplete="off">
+            <label id="input-label" for="guess">Name an answer that fits a clue.</label>
             <input type="text" id="guess" maxlength="80" placeholder="Type an answer…" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" required>
-            <button class="primary" type="submit">Play guess</button>
+            <button class="primary" type="submit">Play guess<span class="icon" data-icon="enter"></span></button>
           </form>
           <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
         </section>
@@ -1143,17 +1204,18 @@ dialog::backdrop {
           <p id="share-status" class="feedback" role="status"></p>
           <button class="play-more-button" id="play-more" type="button">Play Unlimited</button>
         </section>
-        <details class="log-section" id="guess-log" hidden>
-          <summary>Your guesses <span id="log-count" class="count">0</span></summary>
+        <section class="log-section" id="guess-log" aria-labelledby="log-heading">
+          <div class="log-head"><h2 id="log-heading">Guess log</h2><span id="log-count" class="count">0</span></div>
+          <p class="log-empty" id="log-empty">Your guesses will appear here.</p>
           <ol id="history" class="history"></ol>
-        </details>
+        </section>
         <section class="log-section" id="friend-section" hidden aria-labelledby="friend-heading">
           <div class="log-head"><h2 id="friend-heading">Friend’s guesses</h2><span id="friend-count" class="count"></span></div>
           <ol id="friend-history" class="history"></ol>
         </section>
       </aside>
     </div>
-    <footer id="board-footer"><time id="board-date"></time><a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note" hidden>Progress saved for this tab</span></footer>
+    <footer id="board-footer"><div><span class="icon" id="footer-icon" data-icon="calendar"></span><time id="board-date"></time></div><a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note">New board every day</span></footer>
   </main>
   <dialog id="panel" aria-labelledby="panel-title">
     <div class="dialog-head"><h2 id="panel-title"></h2><button type="button" class="close-button" id="close-panel" aria-label="Close dialog"><span class="icon" data-icon="close"></span></button></div>
@@ -2814,7 +2876,68 @@ dialog::backdrop {
     heavy: "M8.8 7.5V6a3.2 3.2 0 0 1 6.4 0v1.5 M6.1 8.1h11.8l3.2 12.1H2.9z M9 14.6h6",
     flask: "M8.6 3h6.8 M10 3.4v6.1l-6.2 9.8c-.7 1.2-.1 2 1.3 2h13.8c1.4 0 2-.8 1.3-2L14 9.5V3.4 M7.4 14.1c2-.4 3.7 1 5.5.8 1.2-.1 2.1-.8 3.5-.6 M10.1 17.8h.1 M14.4 18.8h.1",
     metal: "M5.9 6h11.9l3.9 10.6-4.4 3.1H2.4z M5.9 6l2.3 8.5h12.6 M8.2 14.5l-5.8 5.2",
-    table: "M2.8 5h18.4v14H2.8z M7.4 5v14 M12 5v14 M16.6 5v14 M2.8 12h18.4"
+    table: "M2.8 5h18.4v14H2.8z M7.4 5v14 M12 5v14 M16.6 5v14 M2.8 12h18.4",
+
+    gameBall: "M12 2.8a9.2 9.2 0 1 1 0 18.4 9.2 9.2 0 0 1 0-18.4z M7.6 4c4.6 2.5 7.3 6.1 7.9 9.9.4 2.4-.2 4.7-1.4 6.8 M3.7 15.8c2.1-2.3 4.9-3.9 8.1-4.4 M16.3 7.5l2.4-1.4",
+    gameBat: "M3.3 19.3l6-6 4-6.1c1.3-2.1 2.6-3.7 4.2-4.2 1.5-.5 3 .7 3.2 2.1.2 1.8-1.2 3.3-3.4 4.8l-6.2 4-6 6 M2.4 18.8l2.9 2.9 M14 18.5a2.6 2.6 0 1 1 5.2 0 2.6 2.6 0 0 1-5.2 0z",
+    fieldBases: "M2.6 12L12 2.6l9.4 9.4-9.4 9.4z M4.9 10.2L6.7 12l-1.8 1.8 M10.2 4.9 12 6.7l1.8-1.8 M19.1 10.2 17.3 12l1.8 1.8 M10 17.5h4v1.7L12 21l-2-1.8z",
+    goal: "M3.1 17.6V6.7h12.6v10.9 M15.7 6.7l4.4 2.8 1.1 8.1H3.1l2.7-3.4h12.8 M6.1 7v7 M9.3 7v7 M12.5 7v7 M3.3 10.5h12",
+    hoopNet: "M3.1 3.5h17.8v7.2H3.1z M8.2 7.1h7.6v3.3 M5 11.8h14l-3.2 8.6H8.2z M8 12.1l5.7 8.2 M16 12.1l-5.7 8.2",
+    courtNet: "M2.5 3.5v17 M21.5 3.5v17 M2.8 6c5.7 1.5 12.7 1.5 18.4 0v8.4c-6.1 1.3-12.3 1.3-18.4 0z M7.1 7.2v7.5 M12 7.4v8 M16.9 7.2v7.5 M3.1 10.2c5.8 1.4 12 1.4 17.8 0",
+    racket: "M9.4 7.6c2.9-4.1 7-5.4 9.6-3.8s2.5 5.8-.2 9.2c-2.6 3.3-6.5 4.3-9 2.2S7 10.6 9.4 7.6z M9.4 15.8l-5.3 5.7-1.5-1.3 5.8-5.8 M10.3 8.3l5.4 4.4 M13 5.6l5.2 4.1 M11.5 13.2l5.8-7.4",
+    sportPaddle: "M14.6 3.4c3.6-1.4 6.6.7 6.6 4.5 0 3-1.7 5.4-4.4 7.2l-3.8.6-7.6 5.8-1.9-2.1 7.2-6.3.2-3.8c.8-3.1 1.9-4.8 3.7-5.9z M10.7 13.1l2.2 2.6",
+    partners: "M8.2 4.2a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z M16.2 5.9a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2z M2.6 19.6v-2.4c0-3.1 2.3-5.1 5.6-5.1s5.6 2 5.6 5.1v2.4z M15.5 13c3.8-.4 5.9 2.1 5.9 5.5v1.1h-5.2",
+    sportTable: "M5.3 7.5h14.3l2 8H2.4z M4.1 15.8v4 M19.9 15.8v4 M12.1 5.1v10.2 M10.1 6.9h4 M5.4 11.6h5 M14.5 11.6h4.4",
+    hockeyStick: "M16.5 2.7l2.6.9-5.4 15.2c-.4 1.1-1.1 1.6-2.4 1.6H3l-.2-2.8 8-.4z M16.4 6.5l1.9.7 M18.3 16.9c2.7 0 3.9 1.1 3.3 2.3-.6 1.3-4.7 1.5-5.7.3-1.1-1.3 0-2.6 2.4-2.6z",
+    flyingDisc: "M2.9 14.4c.6-2.6 5.1-5.7 10.3-7 4.8-1.1 7.9-.4 7.9 1.7 0 2.4-4.5 5.5-9.8 7-5.4 1.5-8.9.9-8.4-1.7z M5.2 13.3c2.2-1.9 7.3-4.2 10.1-4.4 M2.8 19.2l3.9-.4",
+    poolLadder: "M8.7 15V5.6a2.7 2.7 0 0 1 5.4 0 M14 14V5.6a2.7 2.7 0 0 1 5.4 0 M9.1 7.9h4.7 M9.1 11h4.7 M2.3 16.9q2.8 2.3 5.4 0 2.8 2.3 5.5 0 2.8 2.3 5.5 0l2.8 1.2 M2.3 20.3q2.8 2.3 5.4 0 2.8 2.3 5.5 0 2.8 2.3 5.5 0",
+    sailboat: "M12.4 2.2V16 M10.2 5.2L4.1 14h6.1z M14.4 6.2l5.5 7.8h-5.5z M2.6 16.8h18.8l-3.7 4H6.2z",
+    wheel: "M12 2.7a9.3 9.3 0 1 1 0 18.6 9.3 9.3 0 0 1 0-18.6z M12 9.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z M12 3.2v6 M4.1 8l5.6 2.8 M4 16l5.7-2.9 M12 14.8v6 M14.3 13.2l5.5 2.7 M14.3 10.7L20 7.9",
+    bike: "M5.1 13.2a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z M18.9 13.2a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z M5.1 16.7l4.3-8.1 3.2 8.1H5.1l10.7-7.8 M7.5 6.8h4.2 M18.9 16.7L15.2 4.5h3",
+    rideBoard: "M3.1 17c4.2-1.3 8.9-6.8 11-9.2 1.7-1.8 4-2.4 6.7-2.1-.1 2.5-.8 4.5-2.8 6.4-3.1 2.9-7.7 7.1-12.4 7.2z M5.1 17.4c4.4-1.7 6.9-4.2 10.8-8",
+    skateBoot: "M4.2 4.1h8.4l.7 5.5c.3 2.2 2.1 3.2 5.5 3.7 2 .3 2.7 1.7 2.2 3.2H3.6z M7 17.1v2.5 M16.5 17.1v2.5 M2.6 20.3h15.8c1.7 0 2.8-.8 3.6-2 M9.9 8h3 M10.5 10.9l3-.4",
+    iceCrystal: "M12 2.6v18.8 M3.9 7.3l16.2 9.4 M3.9 16.7l16.2-9.4 M9.7 4.8 12 7l2.3-2.2 M9.7 19.2 12 17l2.3 2.2 M4.7 10.3l3.1-.8-.8-3.1 M17 17.6l-.8-3.1 3.1-.8 M4.7 13.7l3.1.8-.8 3.1 M17 6.4l-.8 3.1 3.1.8",
+    peaks: "M1.9 19.9 9.6 5.1l4.1 7.6 2.9-6.5 5.6 13.7z M6.4 11.3l2.1 1 1.3-2.1 2.6 1.8 M15.1 9.8l1.4.9 1.4-.9",
+    skisPair: "M3 19.4l11-16.1 2 .5-10.2 16.3c-1.3 2.1-3.8 1.5-4.1.3 M10 20l10.3-16.4 2 .5-9.3 16.4c-1.1 2-3.6 1.9-4.4.4 M10.1 13.3l1.9 1.2 M16.2 13.7l1.9 1.1",
+    sledRunner: "M4.3 10.4h12.3l2.5 3.4H6.8z M7.8 14.2l-1.5 3.5 M15.6 14.2l-1.5 3.5 M2.4 18.1h14.8c3.2 0 4.8-1.9 4.4-4.3 M18 10.6l2-3.8",
+    raceLanes: "M2.4 20.1 8.1 4.2 M8.8 20.1l3.4-15.9 M15.2 20.1l1.1-15.9 M21.5 20.1 20.4 4.2 M6.4 8.7l14.3.1 M4.1 15.5l17 .1",
+    scorePaddle: "M5.1 3.2h13.8l1.2 10.1-3 2.2h-3.6v5.4h-3v-5.4H7l-3.1-2.2z M8.8 10l2 2 4.4-4.8",
+    boxingGlove: "M5.9 14.2c-2.8-2.7-2.9-6.1-.7-8.5 2.4-2.6 6.6-3.2 9.5-1.3 2 1.3 2.8 3.6 2.1 6.1l1.6-1.1c1.7-.7 2.8.9 2.1 2.6l-4.3 4.9-1.6 3.6-7.6-2.2.5-2.7z M7.4 15.6l8.3 2.2",
+    throwArc: "M2.9 18.2h9 M2.9 21h6.2 M6 14.8c1.1-3.6 3.1-6.2 5.9-7.7 M14.6 6.1h2.2 M18.8 6.7l1 .6 M18.1 11.4a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2z",
+    barbell: "M1.9 10.8h3 M5.1 7.4h3v9.2h-3z M8.1 4.9h3v14.2h-3z M11.1 11.7h2 M13.1 4.9h3v14.2h-3z M16.1 7.4h3v9.2h-3z M19.1 10.8h3",
+    bullseye: "M12 2.8a9.2 9.2 0 1 1 0 18.4 9.2 9.2 0 0 1 0-18.4z M12 6.7a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6z M12 10.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z",
+    longJump: "M2.1 19.5h6.6 M15 19.5h6.9 M4.8 15.8c1.9-7.2 7-11.7 11-7.4 M18 10.9l2.3 4.3 M16.1 14.2l4.4 1.6.1-4",
+    highBar: "M4.8 20.5V6 M19.2 20.5V6 M2.2 20.5h5.1 M16.6 20.5h5.1 M3.4 9.3h17.2 M8 6.6c.6-3.9 4.5-5.1 7-2.1",
+
+    flipbook: "M3.3 6.9l12.2-3.5 5.3 13.8-12.5 3.5z M2.1 9.6l4.6 12 M7 9l6.8-1.9 M10.1 13l3.3-2.1 1.9 2.9-3.6 1.1z",
+    filmReel: "M10.4 2.9a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z M10.4 5.2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z M5.5 10.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z M14.7 10.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z M10.2 14.4a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z M14.6 18.7c1.9 2.4 4.7 2.5 7 .5",
+    filmStrip: "M2.4 5.1h19.2v13.8H2.4z M2.9 8.5h18.2 M2.9 15.5h18.2 M9.8 8.6v6.8 M6.7 5.4v2.7 M13.1 5.4v2.7 M18.1 5.4v2.7 M6.7 15.9v2.7 M13.1 15.9v2.7 M18.1 15.9v2.7",
+    clapper: "M3.1 9.3 19.4 3l1.2 3.3L4.3 12.6z M3.9 12.7h16.7v8H3.9z M6.7 7.9l2.4 2.6 M12.5 5.7l2.4 2.5 M7.1 16h5.2",
+    paintBrush: "M9.2 11.9 18.6 3c1.4-.9 2.8.4 2 1.9l-8.5 10.4z M8.7 13.8c-2.6-.1-4.1 1.1-4.2 3.4-.1 1.2-.9 2.3-2 2.8 4.1 1.8 8.9.5 8.6-3.4",
+    filmLight: "M6.4 3.7h9.2l1.8 3.9-1.8 4H6.4L4.1 7.4z M17.3 6.1l3.5-2v7l-3.5-2 M10 11.7v4.4 M6.1 21l3.9-4.9 4 4.9 M9.9 16.3v4.6",
+    puppet: "M4.7 3.1l14.6 2 M8 3.8l-.9 6.1 M16.2 5l.6 4.8 M12.1 7.4a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2z M7.1 10l2 4.3 5.4.6 2.1-5 M11 13v3.7l-3.5 4.1 M12.6 16.7l3.4 4.1",
+    trophy: "M7.2 3.6h9.6v4.3c0 4.2-1.9 6.7-4.8 6.7s-4.8-2.5-4.8-6.7z M7 5.9H3.1c0 3.9 1.4 6.4 5.6 6.7 M17 5.9h3.9c0 3.9-1.4 6.4-5.6 6.7 M12 15v3.4 M8.6 18.8h6.8l1.2 2.1H7.4z",
+    musicNote: "M8.2 16.1V5.7l11.5-2.4v10.9 M8.3 9.4l11.2-2.3 M8.1 16c-.9-.6-2.4-.7-3.7.1-1.6.8-2.2 2.2-1.6 3.3.6 1.2 2.3 1.3 3.9.6 1.3-.6 1.7-1.7 1.5-4z M19.6 14.1c-.9-.6-2.4-.7-3.7.1-1.6.8-2.2 2.2-1.6 3.3.6 1.2 2.3 1.3 3.9.6 1.3-.6 1.7-1.7 1.5-4z",
+    musicMedal: "M6 2.6h3.7l2.2 5.3 2.3-5.3h3.7l-3.7 7.2 M9.8 9.8 6 2.6 M12 9.3a6.1 6.1 0 1 1 0 12.2 6.1 6.1 0 0 1 0-12.2z M12.6 17.2V12.9l2.1.6 M12.6 17.1l-1.7.9",
+    directorSeat: "M5.7 3.5h12.6l-.5 7.1H6.2z M4.4 11.4l2.5 3.2h10.2l2.5-3.2 M5.2 13.4h13.6 M6.8 15l10.6 6 M17.2 15 6.6 21",
+    cineCamera: "M3.3 9.6h12.1v9.2H3.3z M15.7 12.3l5.3-2.6v9.1l-5.3-2.6z M6.7 3.1a2.7 2.7 0 1 1 0 5.4 2.7 2.7 0 0 1 0-5.4z M12.8 2.9a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8z",
+    planet: "M5.9 12.1a6.1 6.1 0 1 1 11.8 2 M16.3 16.4a6.1 6.1 0 0 1-8.7-.4 M5.8 11.3c-2.7 2.1-4.1 3.8-3.3 4.8 1.2 1.7 5.8 1.2 11.4-1.7 5.3-2.6 8.5-5.8 7.5-7.3-.5-.7-1.9-.8-4.1-.4 M19.3 2.6v2.6 M18 3.9h2.6",
+    magicWand: "M3.3 19.1 15 7.5l1.9 1.9L5.2 21z M12.6 10l1.9 1.9 M16.1 2.8v2.7 M14.8 4.2h2.7 M20.1 11.5v3.2 M18.5 13.1h3.2 M6.4 6.1v3 M4.9 7.6h3",
+    swampReeds: "M3.5 18.7q1.9 1.6 4.1 0 2.2 1.6 4.4 0 2.2 1.6 4.4 0 2.1 1.6 4.1 0 M7.4 17.3V7.8 M5.9 7.8V4.6a1.5 1.5 0 0 1 3 0v3.2a1.5 1.5 0 0 1-3 0z M12.4 17.4q-.6-4.8-2.3-6.2 M15.4 17.4q.9-6.7 3.5-9.1 M15.2 17.2q-.1-4.9-1.9-8.1",
+    cape: "M7.3 4.4l3-1.4q1.7 1.8 3.4 0l3 1.4c-.3 6.4 2.5 10.5 4.8 14.1-1.9 1.2-4.1 1.7-6.3.6-2.5 1.3-4.9 1.3-7.4 0-1.9.6-3.6.5-5.3.1C5.8 14.7 7.4 9.8 7.3 4.4z M10 6.6c0 2.5-.4 5.5-1.1 8 M14.1 6.7l1.5 7.9",
+    fossilPrint: "M6 3.8l4.3 5.4L12 2.5l2.2 6.6 4.7-4.9-2.6 8.3c-.4 1.9-1.7 3.1-2.7 4.1l-.6 4.2-3.6-1.7.7-3.8c-.1-1.3-1.2-2-2.2-3.7z",
+    storyPage: "M4.2 3.2h12l3.6 3.6v13.9H4.2z M16.2 3.5v4h3.3 M7.8 10h6.7 M7.8 13.3h8.3 M7.8 16.6h5.3",
+    controller: "M7.2 6.4c2.2-.2 3.1.9 4.8.9s2.6-1.1 4.8-.9c2 .2 2.8 1.6 3.5 4.1l1 5.5c.4 2.4-1.4 3.8-3.1 2.3l-3.2-3h-6l-3.2 3c-1.7 1.5-3.5.1-3.1-2.3l1-5.5c.7-2.5 1.5-3.9 3.5-4.1z M7.3 9v4 M5.3 11h4 M15.4 11.4h.1 M17.6 9.6h.1",
+    jigsaw: "M3.5 6.8h5c-.5-2.3.8-4.2 2.8-4.2s3.3 1.9 2.8 4.2h5.7v5.1c-2.6-.6-4.1.7-4.1 2.5s1.5 3.1 4.1 2.5v3.3H3.5v-5.5c2.1.7 4-.4 4-2.4s-1.9-3.1-4-2.4z",
+    gameSteps: "M2.3 18.6h6.1v3H2.3z M10 13.8h5.5v3H10z M16.7 8.6h5v3h-5z M5.3 15.3c1.4-6.1 4.1-8.7 8.5-9 M11.9 3.9l2.4 2.4-2.4 2.3",
+    dice: "M3.3 6.9 12 2.7l8.7 4.2v10.2L12 21.3l-8.7-4.2z M3.7 7.2l8.3 4.1 8.3-4.1 M12 11.5V21 M11.6 6.8h.2 M6.5 11.3h.1 M9 16.3h.1 M15.2 15.4h.1 M18 12h.1",
+    arcadeCabinet: "M5.5 2.8H18l-1.5 5.1.2 4.8 2.5 2.1v6.4H4.8v-7.3l2.6-2.1.6-4z M8.2 6.3h7.6 M8.5 8.6h5.9v3.2H8z M6.4 15.3h10.7 M9.5 14.1v-1.3 M13.5 14.1h.1",
+    builderCube: "M3.5 7.1 12 3l8.5 4.1v9.8L12 21l-8.5-4.1z M3.8 7.3l8.2 3.9 8.2-3.9 M12 11.3v9.4 M7.4 9.2l8.2-4.1 M16.4 9.2v4.1",
+    cap: "M3 14.4c-.2-5.1 2.4-8.5 7-8.7 4.3-.2 7.2 2.6 7.6 6.3l4 3.6c.4.5.2 1.2-.5 1.3l-4.7.6-4.2-2.7z M3.1 14.4l14.5-2.2 M10.2 6.2c2.3 1.5 3.6 3.8 3.8 6.2",
+    shield: "M3.9 5.5c2.7 0 5.7-1 8.1-2.7 2.4 1.7 5.4 2.7 8.1 2.7v6c0 4.1-3.8 7.3-8.1 9.6-4.3-2.3-8.1-5.5-8.1-9.6z M7.2 8c1.7-.3 3.3-.8 4.8-1.6",
+    creatureCards: "M4.5 3.6l10.1 1.1-.2 2.3 M3.7 3.8 2.3 17.9l3.7.5 M7.7 5.7l12.5 1.5-1.6 13.7-12.5-1.5z M11.3 11.6c.5-1.1 1.4-1.7 2.1-1.6.9.1 1.3 1.1 1.7 2.1l1.2 1.4c.3.8-.5 1.5-1.5 1.3l-1.8-.6-1.5.3c-1 .1-1.5-.8-1.1-1.5z",
+    fastShoe: "M4.2 13.1l2.4-5.5 4.6 2.3 2-1.7c1.1 2.9 3.3 4.6 6 5.1 1.4.2 2.1 1.7 1.8 3.1l-8.6.7-8.7-2.2z M3.2 16.9l9.1 2.2 8.4-.7 M2 6.1h4.7 M2 9.3h2.5",
+    toyBrick: "M2.8 9.4l13.7-4.8 4.7 2.9v8.9L7.5 21l-4.7-2.8z M3.2 9.5l4.3 2.8 13.4-4.7 M7.5 12.3v8.4 M6.3 8.2V6.5l2.4-.8 1.6.8v1.8 M12 6.1V4.4l2.4-.8 1.6.8v1.8"
   };
 
   const equivalents = {
@@ -2822,11 +2945,45 @@ dialog::backdrop {
     colony: "scroll", newest: "star", liquid: "flask", alkali: "metal", alkaline: "metal",
     group18: "table", halogen: "table", period2: "table", period3: "table"
   };
+  // Resolve these clue IDs only within their theme. For example, doubles means
+  // two players here and a repeated letter on a U.S. states board.
+  const categoryIcons = {
+    sports: {
+      ball: "gameBall", bat: "gameBat", bases: "fieldBases", keeper: "goal", hoop: "hoopNet",
+      overNet: "courtNet", strings: "racket", paddle: "sportPaddle", doubles: "partners", table: "sportTable",
+      stick: "hockeyStick", disc: "flyingDisc", water: "waves", pool: "poolLadder", boat: "sailboat",
+      horse: "hooves", wheels: "wheel", bicycle: "bike", board: "rideBoard", skates: "skateBoot",
+      ice: "iceCrystal", snow: "peaks", skis: "skisPair", sled: "sledRunner", race: "flag", lanes: "raceLanes",
+      judged: "scorePaddle", combat: "versus", punching: "boxingGlove", distance: "throwArc",
+      lift: "barbell", target: "bullseye", jump: "longJump", bar: "highBar"
+    },
+    movies: {
+      animated: "filmStrip", pixar: "filmReel", disneyAnimation: "flipbook", dreamworks: "cineCamera",
+      ghibli: "paintBrush", illumination: "filmLight", stopMotion: "puppet", animationOscar: "trophy",
+      songOscar: "musicMedal", miyazaki: "directorSeat", bird: "clapper", spielberg: "cineCamera",
+      williams: "musicNote", starWars: "planet", potter: "magicWand", middleEarth: "peaks", shrek: "swampReeds",
+      mcu: "cape", jurassic: "fossilPrint", dahl: "book", seuss: "storyPage", gameAdaptation: "controller",
+      pre1980: "before80", eighties: "decade80", nineties: "decade90", aughts: "decade00",
+      tens: "decade10", twenties: "decade20", noSpaces: "oneWord", startsThe: "theWord", hasDigit: "digits"
+    },
+    games: {
+      g80: "before90", g90: "decade90", g00: "decade00", g10: "decade10", g20: "decade20",
+      gRace: "flag", gSport: "gameBall", gPuzzle: "jigsaw", gRhythm: "musicNote", gPlatform: "gameSteps",
+      gRpg: "dice", gFight: "versus", gArcade: "arcadeCabinet", gRoblox: "builderCube", gMario: "cap",
+      gZelda: "shield", gPokemon: "creatureCards", gSonic: "fastShoe", gLego: "toyBrick", gDigit: "digits",
+      gOneWord: "oneWord", gStartsS: "letterS", gSuper: "star"
+    }
+  };
+  const decades = {
+    before80: "<80", before90: "<90", decade80: "80s", decade90: "90s",
+    decade00: "00s", decade10: "10s", decade20: "20s"
+  };
   const compassAngles = { west: -90, midwest: -45, south: 180, northeast: 45 };
   const labels = {
     route66: "66", twoWords: "A B", vowel: "Ae", endsA: "a", doubles: "oo",
     short: "<6", mName: "M", newName: "N", first10: "10", even: "2n", odd: "2n+1",
-    single: "H", different: "≠", endsOn: "on", startsC: "C"
+    single: "H", different: "≠", endsOn: "on", startsC: "C",
+    versus: "VS", oneWord: "Abc", theWord: "The", digits: "0–9", letterS: "S"
   };
   const tableHighlights = {
     group18: [16.6, 5, 4.6, 14], halogen: [12, 5, 4.6, 14],
@@ -2838,7 +2995,7 @@ dialog::backdrop {
     ctx.stroke(paths.get(drawing));
   }
 
-  function paint(container, key) {
+  function paint(container, key, themeId) {
     if (!container) return;
     const doc = container.ownerDocument;
     const canvas = doc.createElement("canvas");
@@ -2854,6 +3011,16 @@ dialog::backdrop {
     ctx.lineWidth = 1.55;
     ctx.lineCap = ctx.lineJoin = "round";
 
+    const category = categoryIcons[themeId];
+    if (category && Object.hasOwn(category, key)) key = category[key];
+    if (Object.hasOwn(decades, key)) {
+      stroke(ctx, "M2.8 5.3h18.4v15H2.8z M3 9.1h18 M7.5 2.8v4.1 M16.5 2.8v4.1");
+      ctx.font = "bold 8px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(decades[key], 12, 15, 14.7);
+      return;
+    }
     if (Object.hasOwn(labels, key)) {
       const label = labels[key];
       ctx.font = "bold " + (label.length > 3 ? 8 : label.length > 2 ? 10 : 13) + "px system-ui, sans-serif";
@@ -2993,9 +3160,9 @@ dialog::backdrop {
   function updateNotice() {
     const unlimited = board.seed !== undefined;
     const oldDay = !unlimited && board.id !== today();
-    $("today-link").hidden = !oldDay;
-    $("daily-note").hidden = !tabOnly;
-    $("board-footer").hidden = unlimited && !tabOnly;
+    $("today-link").hidden = !oldDay && !unlimited;
+    $("daily-note").hidden = (oldDay || unlimited) && !tabOnly;
+    $("daily-note").textContent = tabOnly ? "Progress saved for this tab" : "New board every day";
     let message = "";
     if (friend) message = "Your friend wiped this board in " + guesses(friend.score) + ". Can you beat it?";
     else if (invalidLink) message = "This board link is incomplete. You can play today’s board here.";
@@ -3008,7 +3175,10 @@ dialog::backdrop {
     const tiles = board.clues.map(tag => {
       const row = progress.rows.find(move => move.gained.includes(tag));
       const tile = element("li", "tile" + (row ? " cleared" : "") + (newClues.includes(tag) ? " pop" : ""));
-      tile.append(element("span", "tile-name", board.theme.clues[tag]));
+      const icon = element("span", "icon clue-icon");
+      icon.setAttribute("aria-hidden", "true");
+      globalThis.BoardwipeIcons.paint(icon, tag, board.theme.id);
+      tile.append(icon, element("span", "tile-name", board.theme.clues[tag]));
       if (row) {
         const check = element("span", "tile-check", "✓");
         check.setAttribute("aria-hidden", "true");
@@ -3019,6 +3189,8 @@ dialog::backdrop {
     });
     $("tiles").replaceChildren(...tiles);
     $("progress-text").textContent = progress.cleared.length + " / 9 cleared";
+    $("meter").replaceChildren(...board.clues.map((_, index) =>
+      element("i", index < progress.cleared.length ? "on" : "")));
   }
 
   function drawLog(target, rows) {
@@ -3037,7 +3209,7 @@ dialog::backdrop {
     drawTiles(newClues);
     drawLog($("history"), progress.rows);
     $("log-count").textContent = progress.moves;
-    $("guess-log").hidden = progress.moves === 0;
+    $("log-empty").hidden = progress.moves > 0;
     $("guess-card").hidden = progress.won;
     $("finish-card").hidden = !progress.won;
     $("new-board").hidden = progress.won || board.seed === undefined;
@@ -3120,7 +3292,9 @@ dialog::backdrop {
         "Every clue that fits your answer clears at once. Look for overlaps to save guesses.",
         "Clear all nine tiles, then send a friend your challenge link. The lower score wins."
       ]) rules.append(element("li", "", text));
-      content.append(rules, element("p", "modal-note", "In Unlimited, select the category name to change it. Clear typos are corrected on submit. Repeats and unrecognized guesses cost nothing."));
+      content.append(rules,
+        element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
+        element("p", "modal-note", "Each new answer uses one guess, even if it clears no new tiles. Clear typos are corrected on submit. Repeats and unrecognized guesses cost nothing."));
     });
   }
 
@@ -3278,7 +3452,6 @@ dialog::backdrop {
     announce("");
     $("share-status").textContent = "";
     if ($("panel").open) closePanel();
-    $("guess-log").open = false;
     $("theme-title").textContent = board.theme.title;
     if (unlimited) {
       const picker = element("button", "category-title", board.theme.title);
@@ -3290,18 +3463,18 @@ dialog::backdrop {
       picker.addEventListener("click", showCategories);
       $("theme-title").replaceChildren(picker);
     }
-    $("edition").hidden = unlimited && !friend;
     $("mode-label").textContent = friend ? "Friend challenge" : unlimited ? "Unlimited" : "Daily board";
     $("board-number").hidden = unlimited;
     $("board-number").textContent = unlimited ? "" : "Nº " + String(board.number).padStart(3, "0");
     $("daily-mode").setAttribute("aria-pressed", String(!unlimited));
     $("unlimited-mode").setAttribute("aria-pressed", String(unlimited));
     $("play-more").textContent = unlimited ? "Play next board" : "Play Unlimited";
-    $("board-date").hidden = unlimited;
-    $("board-date").textContent = unlimited ? "" : boardDateText(board.id);
+    $("board-date").textContent = unlimited ? "Board " + board.id.slice(2).toUpperCase() : boardDateText(board.id);
     if (unlimited) $("board-date").removeAttribute("datetime");
     else $("board-date").dateTime = board.id;
+    globalThis.BoardwipeIcons.paint($("footer-icon"), unlimited ? "grid" : "calendar");
     const article = /^[aeiou]/i.test(board.theme.singular) ? "an" : "a";
+    $("input-label").textContent = "Name " + article + " " + board.theme.singular + " that fits a clue.";
     $("guess").placeholder = "Type " + article + " " + board.theme.singular + "…";
     document.title = board.theme.title + (unlimited ? " · Unlimited" : "") + " · Boardwipe";
     updateNotice();
