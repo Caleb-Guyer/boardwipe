@@ -63368,9 +63368,24 @@ SOFTWARE.
       }
       return id;
     }
+
+    function publishKey(player) {
+      if (player !== currentPlayer()) return null;
+      const storageKey = prefix + "owner." + player;
+      const existing = read(storageKey);
+      if (/^[0-9a-f]{32}$/.test(existing || "")) return existing;
+      if (!globalThis.crypto?.getRandomValues) return null;
+      const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16));
+      const key = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+      write(storageKey, key, onStorageFailure);
+      return key;
+    }
+
+    const published = () => read(prefix + "published");
+    const savePublished = snapshot => write(prefix + "published", snapshot, onStorageFailure);
     write(lastKey, board.code, onStorageFailure);
     refresh();
-    return {currentPlayer, getEntries: () => entries, warning: () => warning, refresh, record, scorePrefix};
+    return {currentPlayer, publishKey, published, savePublished, getEntries: () => entries, warning: () => warning, refresh, record, scorePrefix};
   }
 
   function storageChanged(key) {
@@ -63379,6 +63394,179 @@ SOFTWARE.
   }
 
   globalThis.BWGroupSession = Object.freeze({open, last: () => read(lastKey), storageChanged});
+})();
+
+</script>
+<script>
+globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.chatgpt.site";
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const pollMs = 12000;
+  const timeoutMs = 9000;
+
+  function endpoint() {
+    if (location.protocol === "file:") return null;
+    try {
+      const origin = new URL(globalThis.BWStandingsOrigin);
+      if (origin.protocol === "https:" && !origin.username && !origin.password && typeof globalThis.fetch === "function") {
+        return new URL("/v1/standings", origin);
+      }
+    } catch { /* An unconfigured standalone build uses result links. */ }
+    return null;
+  }
+
+  function open(board, session, changed) {
+    const url = endpoint();
+    if (!url) return null;
+    url.searchParams.set("group", board.code);
+    const group = globalThis.BWGroup;
+    let snapshot = session.published();
+    let published = group.decodeEntries(board, snapshot) || [];
+    let revision = -1;
+    let state = "loading";
+    let disposed = false;
+    let viewing = false;
+    let posting = false;
+    let reading = null;
+    let writing = null;
+    let timer;
+
+    function cancelTimer() {
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = undefined;
+    }
+
+    function schedule() {
+      cancelTimer();
+      if (!disposed && viewing && !document.hidden && !posting) timer = window.setTimeout(refresh, pollMs);
+    }
+
+    function accept(payload, expected) {
+      const token = payload?.scores;
+      const version = payload?.revision;
+      if (!expected && Number.isSafeInteger(version) && version < revision) return;
+      const entries = group.decodeEntries(board, token);
+      if (!entries) throw new Error("Invalid standings response.");
+      if (expected && !entries.some(row => row.playerId === expected.playerId && row.score <= expected.score)) {
+        throw new Error("The server has not confirmed your score.");
+      }
+      const update = state !== "ready" || snapshot !== token;
+      if (snapshot !== token) session.savePublished(token);
+      published = entries;
+      snapshot = token;
+      if (Number.isSafeInteger(version)) revision = version;
+      state = "ready";
+      if (update) changed();
+    }
+
+    async function request(controller, body) {
+      const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const options = {signal: controller.signal, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer"};
+        if (body) {
+          options.method = "POST";
+          options.headers = {"Content-Type": "application/json"};
+          options.body = JSON.stringify(body);
+        }
+        const response = await globalThis.fetch(url.href, options);
+        if (!response.ok) {
+          const error = new Error("Standings service unavailable.");
+          error.status = response.status;
+          try { error.code = (await response.json()).code; }
+          catch { /* A gateway or captive portal may return plain text. */ }
+          throw error;
+        }
+        return await response.json();
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
+
+    async function refresh() {
+      if (disposed || document.hidden || posting || reading) return;
+      cancelTimer();
+      const controller = new AbortController();
+      reading = controller;
+      try {
+        const data = await request(controller);
+        if (!disposed && reading === controller && !controller.signal.aborted) accept(data);
+      } catch {
+        if (!disposed && reading === controller && state !== "offline") {
+          state = "offline";
+          changed();
+        }
+      } finally {
+        if (reading === controller) {
+          reading = null;
+          schedule();
+        }
+      }
+    }
+
+    function stopRead() {
+      const pending = reading;
+      reading = null;
+      pending?.abort();
+      cancelTimer();
+    }
+
+    function view(active) {
+      viewing = active;
+      if (viewing && !document.hidden) refresh();
+      else stopRead();
+    }
+
+    async function post(entry) {
+      if (disposed || posting) return "A score is already being posted.";
+      const key = session.publishKey(entry.playerId);
+      if (!key) return "This browser can share your score using Copy standings.";
+      stopRead();
+      posting = true;
+      const controller = new AbortController();
+      writing = controller;
+      changed();
+      try {
+        const data = await request(controller, {entry: group.encode(board, [entry]), key});
+        if (disposed || controller.signal.aborted) return "Open standings to check whether your score was posted.";
+        accept(data, entry);
+        return null;
+      } catch (error) {
+        if (disposed) return "Open standings to check whether your score was posted.";
+        if (error.code === "busy") return "Other scores arrived at the same time. Try Post score again.";
+        if (error.code === "group_full") return "This group already has 32 posted players.";
+        if (error.code === "standings_full") return "This group has reached its standings limit.";
+        if (error.code === "origin") return "Open your invite on the Boardwipe GitHub Pages site to post.";
+        if (error.status === 403) return "This browser could not confirm ownership of that player’s score.";
+        if (error.status === 409) return "The group could not accept this score. Check its standings or share a result link.";
+        if (error.status === 400 || error.status === 422) return "The server could not verify this score. You can share a result link.";
+        state = "offline";
+        return "Couldn’t confirm your post. Retry Post score or use Copy standings.";
+      } finally {
+        writing = null;
+        posting = false;
+        if (!disposed) {
+          changed();
+          schedule();
+        }
+      }
+    }
+
+    const hasPublished = id => published.some(row => row.playerId === id);
+    const entries = () => group.merge(published, session.getEntries().filter(row => !hasPublished(row.playerId))) || published;
+
+    function dispose() {
+      disposed = true;
+      stopRead();
+      writing?.abort();
+    }
+    return {view, refresh, post, dispose, entries, hasPublished, state: () => state, posting: () => posting};
+  }
+
+  globalThis.BWGroupLive = Object.freeze({open, enabled: () => Boolean(endpoint())});
 })();
 
 </script>
@@ -63402,7 +63590,10 @@ SOFTWARE.
 
   function setup({themes, board, openPanel, start, resume}) {
     openPanel("Group challenge", content => {
-      const intro = element("p", "group-intro", "Send one board to the group. Everyone plays on their own device and sends back a standings link. Open the returned links to combine the scores. Fewest guesses wins.");
+      const live = globalThis.BWGroupLive?.enabled();
+      const intro = element("p", "group-intro", live
+        ? "Send one invite to the group. Everyone plays on their own device and posts their score to the same leaderboard. Fewest guesses wins."
+        : "Send one board to the group. Everyone plays on their own device and sends back a standings link. Open the returned links to combine the scores. Fewest guesses wins.");
       const controls = element("div", "group-setup");
       const category = element("select");
       category.id = "group-category";
@@ -63430,7 +63621,7 @@ SOFTWARE.
     });
   }
 
-  function standings({getEntries, currentPlayer, won, openPanel, submit, share}) {
+  function standings({getEntries, currentPlayer, won, openPanel, submit, share, live}) {
     let refresh;
     openPanel("Group standings", content => {
       const table = element("div", "group-table");
@@ -63452,7 +63643,8 @@ SOFTWARE.
       input.type = "text";
       input.setAttribute("autocomplete", "off");
       input.setAttribute("dir", "auto");
-      const add = button("group-add", "primary", "Add my score");
+      if (live) input.value = getEntries().find(row => row.playerId === currentPlayer())?.name || "";
+      const add = button("group-add", "primary", live ? "Post score" : "Add my score");
       add.type = "submit";
       form.append(label, input, add);
       const copy = button("group-copy", "primary", "Copy standings");
@@ -63461,27 +63653,36 @@ SOFTWARE.
       status.id = "group-panel-status";
       status.setAttribute("role", "status");
       status.setAttribute("aria-atomic", "true");
+      const connection = element("p", "modal-note");
+      connection.id = "group-live-status";
+      connection.setAttribute("role", "status");
+      if (live) content.append(connection);
       content.append(table, empty, form, copy, shareHint, status);
 
       refresh = () => {
         if (!content.contains(list)) return;
         const entries = getEntries();
         const playerId = currentPlayer();
+        const posted = live ? entries.filter(entry => live.hasPublished(entry.playerId)) : entries;
+        const ordered = live ? posted.concat(entries.filter(entry => !live.hasPublished(entry.playerId))) : entries;
         let previousScore, rank;
-        list.replaceChildren(...entries.map((entry, index) => {
+        list.replaceChildren(...ordered.map((entry, index) => {
           if (entry.score !== previousScore) rank = index + 1;
           previousScore = entry.score;
           const row = element("li", "group-columns");
-          row.setAttribute("value", String(rank));
           const you = entry.playerId === playerId;
           const player = element("span", "group-player");
           player.append(element("bdi", "group-name", entry.name));
+          const savedOnly = live && !live.hasPublished(entry.playerId);
+          const groupRank = savedOnly && posted.length ? null : rank;
+          if (groupRank !== null) row.setAttribute("value", String(groupRank));
+          if (savedOnly) player.append(element("span", "group-local group-you", "On this device"));
           if (you) {
             row.classList.add("group-self");
             player.append(element("span", "group-you", "You"));
           }
-          row.setAttribute("aria-label", "Rank " + rank + ", " + entry.name + (you ? ", you" : "") + ", " + entry.score + (entry.score === 1 ? " guess" : " guesses"));
-          row.append(element("span", "group-rank", rank), player, element("span", "group-score", entry.score));
+          row.setAttribute("aria-label", (groupRank !== null ? "Rank " + groupRank + ", " : "") + entry.name + (you ? ", you" : "") + (savedOnly ? ", on this device only" : "") + ", " + entry.score + (entry.score === 1 ? " guess" : " guesses"));
+          row.append(element("span", "group-rank", groupRank ?? "—"), player, element("span", "group-score", entry.score));
           return row;
         }));
         const finished = typeof won === "function" ? won() : won;
@@ -63490,28 +63691,44 @@ SOFTWARE.
         table.tabIndex = entries.length > 6 ? 0 : -1;
         empty.hidden = hasScores;
         empty.textContent = finished ? "Be the first to add a score." : "No scores yet. Finish this board to add your score.";
-        form.hidden = !finished || entries.some(entry => entry.playerId === playerId);
+        form.hidden = !finished || (live ? live.hasPublished(playerId) : entries.some(entry => entry.playerId === playerId));
+        add.disabled = Boolean(live?.posting());
+        input.readOnly = add.disabled;
+        if (live) {
+          const state = live.state();
+          const message = state === "offline" ? "Live standings are unavailable. Showing results saved on this device."
+            : state === "ready" ? "Posted scores update automatically." : "Checking live standings…";
+          if (connection.textContent !== message) connection.textContent = message;
+        }
         copy.hidden = !hasScores;
-        shareHint.hidden = !hasScores || Boolean(status.textContent);
+        shareHint.hidden = Boolean(live) || !hasScores || Boolean(status.textContent);
         shareHint.textContent = finished ? "Send this link back to the group. Open returned links to add their scores to your standings." : "Finish this board to add your score. Open returned links to combine scores on this device.";
-        copy.className = form.hidden ? "primary group-copy" : "play-more-button group-copy";
+        copy.className = !live && form.hidden ? "primary group-copy" : "play-more-button group-copy";
       };
-      function addScore(event) {
+      async function addScore(event) {
         event.preventDefault();
-        if (form.hidden) return;
-        const error = submit(input.value);
+        if (form.hidden || add.disabled) return;
+        if (live) {
+          status.classList.remove("error");
+          status.textContent = "Posting score…";
+        }
+        const error = await submit(input.value);
+        if (!content.contains(list) || !document.getElementById("panel").open) return;
         status.classList.toggle("error", Boolean(error));
         if (error) {
-          input.setAttribute("aria-invalid", "true");
-          input.setAttribute("aria-describedby", status.id);
+          if (!globalThis.BWGroup.cleanName(input.value)) {
+            input.setAttribute("aria-invalid", "true");
+            input.setAttribute("aria-describedby", status.id);
+            input.focus();
+          } else add.focus();
           status.textContent = error;
-          input.focus();
           return;
         }
         refresh();
         shareHint.hidden = true;
-        status.textContent = "Score added. Copy standings and send the link back to your group.";
-        copy.focus();
+        status.textContent = live ? "Score posted. Your group can see it now." : "Score added. Copy standings and send the link back to your group.";
+        if (live) document.getElementById("close-panel").focus();
+        else copy.focus();
       }
       add.addEventListener("click", addScore);
       form.addEventListener("submit", addScore);
@@ -63591,6 +63808,7 @@ SOFTWARE.
   let tripleRival;
   let invalidSharedScore = false;
   let groupSession = null;
+  let groupLive = null;
   let groupNotice = "";
   let refreshStandings = null;
   let history = [];
@@ -63668,29 +63886,36 @@ SOFTWARE.
   function updateGroupControls() {
     const entries = groupSession.getEntries();
     const playerId = groupSession.currentPlayer();
-    $("share-label").textContent = entries.some(entry => entry.playerId === playerId) ? "View standings" : "Add your score";
+    const posted = groupLive ? groupLive.hasPublished(playerId) : entries.some(entry => entry.playerId === playerId);
+    $("share-label").textContent = posted ? "View standings" : groupLive ? "Post score" : "Add your score";
     if ($("panel").open && $("group-ranks") && refreshStandings) refreshStandings();
   }
 
   function showGroupStandings(trigger = $("group-standings")) {
     if (!groupSession) return;
     groupSession.refresh();
+    const session = groupSession;
+    const live = groupLive;
+    const getEntries = live?.entries || session.getEntries;
     refreshStandings = globalThis.BWGroupUI.standings({
-      getEntries: groupSession.getEntries, currentPlayer: groupSession.currentPlayer, won: () => progress.won,
+      getEntries, currentPlayer: session.currentPlayer, won: () => progress.won, live,
       openPanel: (title, build) => openPanel(title, build, trigger),
       submit: name => {
         if (!progress.won) return "Finish this board to add your score.";
-        const entry = globalThis.BWGroup.makeEntry(board, groupSession.currentPlayer(), name, history);
+        const entry = globalThis.BWGroup.makeEntry(board, session.currentPlayer(), name, history);
         if (!entry) return globalThis.BWGroup.cleanName(name) ? "This guess log is too long to share." : "Choose a nickname of 1–20 visible characters.";
-        const error = groupSession.record([entry]);
+        const error = session.record([entry]);
+        if (live) return live.post(entry).then(problem => problem && error ? problem + " " + error : problem);
         if (!error) $("share-label").textContent = "View standings";
         return error;
       },
       share: () => {
-        const token = globalThis.BWGroup.encode(board, groupSession.refresh());
-        return copyGameLink("group=" + board.code + "&scores=" + token, "group-panel-status", "Standings copied. Send the link back to your group.", "Copy standings", "Group standings link");
+        session.refresh();
+        const token = globalThis.BWGroup.encode(board, getEntries());
+        return copyGameLink("group=" + board.code + "&scores=" + token, "group-panel-status", live ? "Standings snapshot copied." : "Standings copied. Send the link back to your group.", "Copy standings", "Group standings link");
       }
     });
+    live?.view(true);
   }
 
   function startDuel(source, starter = 0) {
@@ -63996,6 +64221,7 @@ SOFTWARE.
   }
 
   function openPanel(title, build, trigger = document.activeElement) {
+    if (refreshStandings) groupLive?.view(false);
     refreshStandings = null;
     returnFocus = trigger;
     $("panel").removeAttribute("aria-describedby");
@@ -64048,7 +64274,9 @@ SOFTWARE.
       ]) rules.append(element("li", "", text));
       content.append(rules);
       if (duel) content.append(element("p", "modal-note", "A new answer uses your turn, even if it earns zero points. Repeated or unrecognized guesses let you try again. Choose Rematch after the last tile and the other player goes first."));
-      else if (groupSession) content.append(element("p", "modal-note", "Copy the invite so everyone starts on the same board. After finishing, add your nickname and send back a standings link. Open each returned link in the same browser, then copy the combined standings for the group."));
+      else if (groupSession) content.append(element("p", "modal-note", groupLive
+        ? "Copy the invite so everyone starts on the same board. Finish the board, choose a nickname and post your score. Open Standings to follow the group."
+        : "Copy the invite so everyone starts on the same board. After finishing, add your nickname and send back a standings link. Open each returned link in the same browser, then copy the combined standings for the group."));
       else content.append(
         element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
         element("p", "", "In Daily Triple, everyone plays the same three boards for that date. The fewest total guesses wins. Copy an invite to play together, or share your score after round three."),
@@ -64254,6 +64482,8 @@ SOFTWARE.
   });
   $("panel").addEventListener("close", () => {
     if ($("panel").open) return;
+    if (refreshStandings) groupLive?.view(false);
+    refreshStandings = null;
     if ($("panel-content").querySelector(".solution-list")) $("panel-content").replaceChildren();
     if (returnFocus === $("best-possible") && $("best-possible").hidden) $("theme-title").focus();
     else if (returnFocus?.classList.contains("clue-info")) ($(returnFocus.id) || $("theme-title")).focus();
@@ -64293,7 +64523,10 @@ SOFTWARE.
     announce("");
     render();
   });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) updateNotice(); });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateNotice();
+    groupLive?.view(!document.hidden && $("panel").open && Boolean(refreshStandings));
+  });
   window.addEventListener("focus", updateNotice);
   window.addEventListener("hashchange", () => loadRoute());
   window.addEventListener("popstate", () => loadRoute());
@@ -64303,6 +64536,8 @@ SOFTWARE.
 
   function loadRoute(force = false) {
     if (!force && routeHash === location.hash) return;
+    groupLive?.dispose();
+    groupLive = null;
     routeHash = location.hash;
     if (routeHash === "#unlimited") {
       navigate("u=" + (recentCode() ?? freshCode()), true);
@@ -64352,8 +64587,15 @@ SOFTWARE.
           groupNotice = incoming ? groupSession.record(incoming) || "" : "These standings couldn’t be verified. You can still play this group board.";
         }
       }
+      if (groupSession) {
+        const active = groupSession;
+        groupLive = globalThis.BWGroupLive?.open(group, active, () => {
+          if (active === groupSession) updateGroupControls();
+        });
+      }
       presentBoard();
       if (group && scores !== null && !groupNotice) showGroupStandings();
+      else groupLive?.refresh();
       return;
     }
     const duelCode = params.get("duel");
