@@ -1814,7 +1814,7 @@ dialog:has(.board-builder) {
   flex-wrap: wrap;
 }
 
-#group-launch {
+#group-launch, #play-options {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1832,6 +1832,54 @@ dialog:has(.board-builder) {
 
 #group-launch:hover {
   background: #f8e6ab;
+}
+
+#play-options {
+  background: var(--paper);
+}
+
+#play-options:hover {
+  background: #edeee4;
+}
+
+.footer-tools {
+  flex-wrap: wrap;
+}
+
+.play-options-list {
+  display: grid;
+}
+
+.play-option {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .85rem 0;
+  cursor: pointer;
+}
+
+.play-option + .play-option {
+  border-top: 1px solid #d9d7c9;
+}
+
+.play-option input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: .15rem 0 0;
+  flex-shrink: 0;
+  accent-color: #276046;
+}
+
+.play-option small {
+  display: block;
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+.large-clues .tile-name {
+  font-size: clamp(1.08rem, 2.3vw, 1.35rem);
 }
 
 .group-table {
@@ -2018,7 +2066,14 @@ dialog:has(.board-builder) {
         </section>
       </aside>
     </div>
-    <footer id="board-footer"><div><span class="icon" id="footer-icon" data-icon="calendar"></span><time id="board-date"></time></div><button id="group-launch" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Group challenge</button><a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note">New board every day</span></footer>
+    <footer id="board-footer">
+      <div><span class="icon" id="footer-icon" data-icon="calendar"></span><time id="board-date"></time></div>
+      <div class="footer-tools">
+        <button id="group-launch" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Group challenge</button>
+        <button id="play-options" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="settings" aria-hidden="true"></span>Play options</button>
+      </div>
+      <a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note">New board every day</span>
+    </footer>
   </main>
   <dialog id="panel" aria-labelledby="panel-title">
     <div class="dialog-head"><h2 id="panel-title"></h2><button type="button" class="close-button" id="close-panel" aria-label="Close dialog"><span class="icon" data-icon="close"></span></button></div>
@@ -60892,6 +60947,1504 @@ SOFTWARE.
 (() => {
   "use strict";
 
+  // The answer pool covers the UN's 193 members and two permanent observer states.
+  // Regions use UN M49. North America includes Northern America, Central America and the Caribbean.
+  // https://www.un.org/en/about-us/member-states
+  // https://www.un.org/en/about-us/non-member-states
+  // https://unstats.un.org/unsd/methodology/m49/overview/
+  const countries = [
+    ["AF", "Afghanistan"], ["AL", "Albania"], ["DZ", "Algeria"], ["AD", "Andorra"], ["AO", "Angola"],
+    ["AG", "Antigua and Barbuda"], ["AR", "Argentina"], ["AM", "Armenia"], ["AU", "Australia"],
+    ["AT", "Austria"], ["AZ", "Azerbaijan"], ["BS", "Bahamas"], ["BH", "Bahrain"], ["BD", "Bangladesh"],
+    ["BB", "Barbados"], ["BY", "Belarus"], ["BE", "Belgium"], ["BZ", "Belize"], ["BJ", "Benin"],
+    ["BT", "Bhutan"], ["BO", "Bolivia"], ["BA", "Bosnia and Herzegovina"], ["BW", "Botswana"],
+    ["BR", "Brazil"], ["BN", "Brunei"], ["BG", "Bulgaria"], ["BF", "Burkina Faso"], ["BI", "Burundi"],
+    ["CV", "Cabo Verde"], ["KH", "Cambodia"], ["CM", "Cameroon"], ["CA", "Canada"],
+    ["CF", "Central African Republic"], ["TD", "Chad"], ["CL", "Chile"], ["CN", "China"],
+    ["CO", "Colombia"], ["KM", "Comoros"], ["CR", "Costa Rica"], ["CI", "Côte d’Ivoire"],
+    ["HR", "Croatia"], ["CU", "Cuba"], ["CY", "Cyprus"], ["CZ", "Czechia"],
+    ["CD", "Democratic Republic of the Congo"], ["DK", "Denmark"], ["DJ", "Djibouti"], ["DM", "Dominica"],
+    ["DO", "Dominican Republic"], ["EC", "Ecuador"], ["EG", "Egypt"], ["SV", "El Salvador"],
+    ["GQ", "Equatorial Guinea"], ["ER", "Eritrea"], ["EE", "Estonia"], ["SZ", "Eswatini"],
+    ["ET", "Ethiopia"], ["FJ", "Fiji"], ["FI", "Finland"], ["FR", "France"], ["GA", "Gabon"],
+    ["GM", "Gambia"], ["GE", "Georgia"], ["DE", "Germany"], ["GH", "Ghana"], ["GR", "Greece"],
+    ["GD", "Grenada"], ["GT", "Guatemala"], ["GN", "Guinea"], ["GW", "Guinea-Bissau"], ["GY", "Guyana"],
+    ["HT", "Haiti"], ["HN", "Honduras"], ["HU", "Hungary"], ["IS", "Iceland"], ["IN", "India"],
+    ["ID", "Indonesia"], ["IR", "Iran"], ["IQ", "Iraq"], ["IE", "Ireland"], ["IL", "Israel"],
+    ["IT", "Italy"], ["JM", "Jamaica"], ["JP", "Japan"], ["JO", "Jordan"], ["KZ", "Kazakhstan"],
+    ["KE", "Kenya"], ["KI", "Kiribati"], ["KW", "Kuwait"], ["KG", "Kyrgyzstan"], ["LA", "Laos"],
+    ["LV", "Latvia"], ["LB", "Lebanon"], ["LS", "Lesotho"], ["LR", "Liberia"], ["LY", "Libya"],
+    ["LI", "Liechtenstein"], ["LT", "Lithuania"], ["LU", "Luxembourg"], ["MG", "Madagascar"],
+    ["MW", "Malawi"], ["MY", "Malaysia"], ["MV", "Maldives"], ["ML", "Mali"], ["MT", "Malta"],
+    ["MH", "Marshall Islands"], ["MR", "Mauritania"], ["MU", "Mauritius"], ["MX", "Mexico"],
+    ["FM", "Micronesia"], ["MD", "Moldova"], ["MC", "Monaco"], ["MN", "Mongolia"], ["ME", "Montenegro"],
+    ["MA", "Morocco"], ["MZ", "Mozambique"], ["MM", "Myanmar"], ["NA", "Namibia"], ["NR", "Nauru"],
+    ["NP", "Nepal"], ["NL", "Netherlands"], ["NZ", "New Zealand"], ["NI", "Nicaragua"], ["NE", "Niger"],
+    ["NG", "Nigeria"], ["KP", "North Korea"], ["MK", "North Macedonia"], ["NO", "Norway"], ["OM", "Oman"],
+    ["PK", "Pakistan"], ["PW", "Palau"], ["PS", "Palestine"], ["PA", "Panama"], ["PG", "Papua New Guinea"],
+    ["PY", "Paraguay"], ["PE", "Peru"], ["PH", "Philippines"], ["PL", "Poland"], ["PT", "Portugal"],
+    ["QA", "Qatar"], ["CG", "Republic of the Congo"], ["RO", "Romania"], ["RU", "Russia"],
+    ["RW", "Rwanda"], ["KN", "Saint Kitts and Nevis"], ["LC", "Saint Lucia"],
+    ["VC", "Saint Vincent and the Grenadines"], ["WS", "Samoa"], ["SM", "San Marino"],
+    ["ST", "São Tomé and Príncipe"], ["SA", "Saudi Arabia"], ["SN", "Senegal"], ["RS", "Serbia"],
+    ["SC", "Seychelles"], ["SL", "Sierra Leone"], ["SG", "Singapore"], ["SK", "Slovakia"],
+    ["SI", "Slovenia"], ["SB", "Solomon Islands"], ["SO", "Somalia"], ["ZA", "South Africa"],
+    ["KR", "South Korea"], ["SS", "South Sudan"], ["ES", "Spain"], ["LK", "Sri Lanka"], ["SD", "Sudan"],
+    ["SR", "Suriname"], ["SE", "Sweden"], ["CH", "Switzerland"], ["SY", "Syria"], ["TJ", "Tajikistan"],
+    ["TZ", "Tanzania"], ["TH", "Thailand"], ["TL", "Timor-Leste"], ["TG", "Togo"], ["TO", "Tonga"],
+    ["TT", "Trinidad and Tobago"], ["TN", "Tunisia"], ["TR", "Türkiye"], ["TM", "Turkmenistan"],
+    ["TV", "Tuvalu"], ["UG", "Uganda"], ["UA", "Ukraine"], ["AE", "United Arab Emirates"],
+    ["GB", "United Kingdom"], ["US", "United States"], ["UY", "Uruguay"], ["UZ", "Uzbekistan"],
+    ["VU", "Vanuatu"], ["VA", "Vatican City"], ["VE", "Venezuela"], ["VN", "Vietnam"], ["YE", "Yemen"],
+    ["ZM", "Zambia"], ["ZW", "Zimbabwe"],
+  ];
+
+  // Display names determine spelling clues. Alternate names still play the same country.
+  // Qualify both Congos and both Koreas so an underspecified guess cannot choose one.
+  const aliases = {
+    BS: ["The Bahamas"], BO: ["Plurinational State of Bolivia"], BA: ["Bosnia", "Bosnia Herzegovina"],
+    BN: ["Brunei Darussalam"], CV: ["Cape Verde"], KH: ["Kingdom of Cambodia"], CF: ["CAR"],
+    CN: ["People's Republic of China", "PRC"], CI: ["Ivory Coast"], CZ: ["Czech Republic"],
+    CD: ["DRC", "DR Congo", "Congo Kinshasa", "Democratic Republic of Congo", "Democratic Congo"],
+    DO: ["Dominican Rep"], SZ: ["Swaziland"], GM: ["The Gambia"], IR: ["Islamic Republic of Iran"],
+    IE: ["Republic of Ireland", "Éire"], LA: ["Lao PDR", "Lao People's Democratic Republic"],
+    FM: ["Federated States of Micronesia", "FSM"], MD: ["Republic of Moldova"], MM: ["Burma"],
+    NR: ["Naoero"], NL: ["The Netherlands", "Kingdom of the Netherlands", "Holland"],
+    NZ: ["Aotearoa", "NZ"], KP: ["DPRK", "Democratic People's Republic of Korea"],
+    MK: ["Macedonia", "Republic of North Macedonia"], PS: ["State of Palestine"], PG: ["PNG"],
+    PH: ["The Philippines"], CG: ["Republic of Congo", "Congo Brazzaville", "Congo Republic"],
+    RU: ["Russian Federation"], KN: ["St Kitts and Nevis", "St Kitts Nevis", "Saint Kitts Nevis"],
+    LC: ["St Lucia"],
+    VC: ["St Vincent and the Grenadines", "St Vincent and Grenadines", "Saint Vincent and Grenadines"],
+    WS: ["Independent State of Samoa"], ST: ["Sao Tome e Principe"],
+    SA: ["Kingdom of Saudi Arabia", "KSA"], KR: ["Republic of Korea", "ROK"], SY: ["Syrian Arab Republic"],
+    TZ: ["United Republic of Tanzania"], TL: ["East Timor"], TT: ["Trinidad Tobago"], TR: ["Turkey"],
+    AE: ["UAE"], GB: ["UK", "Britain", "United Kingdom of Great Britain and Northern Ireland"],
+    US: ["US", "USA", "United States of America"], VA: ["Holy See", "Vatican", "Vatican City State"],
+    VE: ["Bolivarian Republic of Venezuela"],
+  };
+
+  const clues = {
+    ctAfrica: "In Africa", ctAsia: "In Asia", ctEurope: "In Europe",
+    ctNorthAm: "In North America", ctSouthAm: "In South America", ctOceania: "In Oceania",
+    ctWestAfrica: "In West Africa", ctCaribbean: "In the Caribbean", ctSEAsia: "In Southeast Asia",
+    ctLandlocked: "Landlocked", ctBlackSea: "On the Black Sea", ctBaltic: "On the Baltic Sea",
+    ctEquator: "Equator crosses its land", ctAndes: "Contains part of the Andes",
+    ctDanube: "On the Danube River", ctMekong: "On the Mekong River",
+    ctBrazil: "Shares land border with Brazil", ctChina: "Shares land border with China",
+    ctAlps: "Contains part of the Alps", ctNordic: "Nordic cross on its flag",
+    ctUnion: "Union Jack in flag corner", ctSCross: "Southern Cross on its flag",
+    ctVowel: "Name starts with a vowel", ctEndsA: "Name ends in A",
+    ctShort: "Name under 6 letters", ctWords: "Space in its name",
+    ctStan: "Name ends in -stan", ctDouble: "Name has a double letter"
+  };
+
+  const icons = {
+    ctAfrica: "map", ctAsia: "explorerCompass", ctEurope: "compass", ctNorthAm: "worldTrail",
+    ctSouthAm: "south", ctOceania: "aOcean", ctWestAfrica: "west", ctCaribbean: "sailboat",
+    ctSEAsia: "map", ctLandlocked: "corners", ctBlackSea: "aCoast", ctBaltic: "waves",
+    ctEquator: "planet", ctAndes: "peaks", ctDanube: "river", ctMekong: "aFreshwater",
+    ctBrazil: "jigsaw", ctChina: "jigsaw", ctAlps: "mountainRoute", ctNordic: "flag",
+    ctUnion: "flag", ctSCross: "star", ctVowel: "vowel", ctEndsA: "endsA",
+    ctShort: "short", ctWords: "twoWords", ctStan: "pencil", ctDouble: "doubles"
+  };
+  const region = {term: "United Nations regions", meaning: "The board uses the UN's geographic regions. A country that spans continents gets one home region for these clues."};
+  const river = {term: "River course", meaning: "The main river runs through the country or forms part of its border."};
+  const definitions = {
+    ctAsia: region, ctEurope: region,
+    ctNorthAm: {term: "North America", meaning: "This region includes the northern mainland, Central America and the Caribbean."},
+    ctOceania: {term: "Oceania", meaning: "A region of the central and southwestern Pacific that includes a continental landmass and many island groups."},
+    ctCaribbean: {term: "Caribbean", meaning: "This clue uses the Caribbean island region in the United Nations classification."},
+    ctLandlocked: {term: "Landlocked", meaning: "The country has no coastline on the open ocean or a sea connected to it. It can still border a lake or an inland sea."},
+    ctEquator: {term: "Equator", meaning: "The equator is the line at zero degrees latitude. It must cross the country's land, including any islands."},
+    ctAndes: {term: "Andes", meaning: "The Andes are the mountain chain along the western side of South America."},
+    ctDanube: river, ctMekong: river,
+    ctBrazil: {term: "Land border", meaning: "Any shared land boundary counts, including one in an overseas part of a country."},
+    ctAlps: {term: "Alps", meaning: "The Alps are a mountain range in central Europe."},
+    ctNordic: {term: "Nordic cross", meaning: "This cross reaches all four edges of the flag. Its vertical bar sits closer to the flagpole."},
+    ctUnion: {term: "Union Jack", meaning: "The Union Jack is the British flag. Look for a small version in the upper corner nearest the flagpole."},
+    ctSCross: {term: "Southern Cross", meaning: "A constellation whose stars form a cross-shaped arrangement."},
+    ctShort: {term: "Country name", meaning: "Count letters in the name the game displays. Spaces and punctuation do not count."}
+  };
+
+  // River, mountain, sea and flag references for the memberships below.
+  // https://www.mrcmekong.org/mekong-river-basin/
+  // https://www.danubecommission.org/uploads/doc/Presentations/2017/EG_SEC_20170215_Kalmar.pdf
+  // https://iam-andes.org/?lang=en
+  // https://www.alpconv.org/en/home/convention/
+  // https://stateofthebalticsea.helcom.fi/findings/activities/economic-impacts/
+  // https://www.blacksea-commission.org/_convention.html
+  // https://www.timeanddate.com/geography/equator.html
+  // https://www.norden.org/en/information/nordic-flags
+  // https://teara.govt.nz/en/diagram/7477/national-flags-featuring-the-southern-cross
+  const memberships = {
+    ctAfrica: "AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG ER ET GA GH GM GN GQ GW KE KM LR " +
+      "LS LY MA MG ML MR MU MW MZ NA NE NG RW SC SD SL SN SO SS ST SZ TD TG TN TZ UG ZA ZM ZW",
+    ctAsia: "AE AF AM AZ BD BH BN BT CN CY GE ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA " +
+      "LB LK MM MN MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR UZ VN YE",
+    ctEurope: "AD AL AT BA BE BG BY CH CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU " +
+      "LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA",
+    ctNorthAm: "AG BB BS BZ CA CR CU DM DO GD GT HN HT JM KN LC MX NI PA SV TT US VC",
+    ctSouthAm: "AR BO BR CL CO EC GY PE PY SR UY VE",
+    ctOceania: "AU FJ FM KI MH NR NZ PG PW SB TO TV VU WS",
+    ctWestAfrica: "BF BJ CI CV GH GM GN GW LR ML MR NE NG SL SN TG",
+    ctCaribbean: "AG BB BS CU DM DO GD HT JM KN LC TT VC",
+    ctSEAsia: "BN ID KH LA MM MY PH SG TH TL VN",
+    ctLandlocked: "BF BI BW CF TD SZ ET LS MW ML NE RW SS UG ZM ZW AF AM AZ BT KZ KG LA MN NP " +
+      "TJ TM UZ AD AT BY CZ HU LI LU MD MK SM RS SK CH VA BO PY",
+    ctBlackSea: "BG GE RO RU TR UA",
+    ctBaltic: "DK EE FI DE LV LT PL RU SE",
+    ctEquator: "BR CO CD CG EC GA ID KE ST SO UG",
+    ctAndes: "AR BO CL CO EC PE VE",
+    ctDanube: "AT BG HR DE HU MD RO RS SK UA",
+    ctMekong: "KH CN LA MM TH VN",
+    ctBrazil: "AR BO CO FR GY PY PE SR UY VE",
+    ctChina: "AF BT IN KZ KP KG LA MM MN NP PK RU TJ VN",
+    ctAlps: "AT FR DE IT LI MC SI CH",
+    ctNordic: "DK FI IS NO SE",
+    ctUnion: "AU FJ NZ TV",
+    ctSCross: "AU BR NZ PG WS",
+  };
+
+  const tagsByCode = new Map(countries.map(([code]) => [code, []]));
+  for (const [tag, codes] of Object.entries(memberships)) {
+    for (const code of codes.split(" ")) tagsByCode.get(code).push(tag);
+  }
+  const answers = countries.map(([code, name]) => {
+    const tags = tagsByCode.get(code);
+    const spelling = name.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    if (/^[aeiou]/.test(spelling)) tags.push("ctVowel");
+    if (spelling.endsWith("a")) tags.push("ctEndsA");
+    if (spelling.replace(/[^a-z]/g, "").length < 6) tags.push("ctShort");
+    if (spelling.includes(" ")) tags.push("ctWords");
+    if (spelling.endsWith("stan")) tags.push("ctStan");
+    if (/([a-z])\1/.test(spelling)) tags.push("ctDouble");
+    return {name, aliases: aliases[code] || [], tags};
+  });
+
+  const boards = [
+    "ctAsia ctMekong ctChina ctShort ctAfrica ctEquator ctEndsA ctEurope ctAlps",
+    "ctNorthAm ctCaribbean ctDouble ctAlps ctEurope ctVowel ctBrazil ctAndes ctEndsA",
+    "ctOceania ctUnion ctSCross ctNordic ctBaltic ctAfrica ctLandlocked ctVowel ctWords",
+    "ctWestAfrica ctShort ctEndsA ctDanube ctBlackSea ctAsia ctStan ctChina ctLandlocked",
+    "ctSouthAm ctEquator ctBrazil ctEurope ctNordic ctBaltic ctSEAsia ctMekong ctDouble",
+    "ctLandlocked ctAndes ctShort ctNorthAm ctCaribbean ctAfrica ctEquator ctAsia ctDouble",
+    "ctEurope ctAlps ctBaltic ctBrazil ctSouthAm ctVowel ctAsia ctMekong ctEndsA",
+    "ctAsia ctSEAsia ctMekong ctEquator ctOceania ctSCross ctWords ctAfrica ctWestAfrica",
+    "ctNordic ctDouble ctEurope ctStan ctChina ctAsia ctAndes ctBrazil ctVowel",
+    "ctBlackSea ctBaltic ctDanube ctNorthAm ctCaribbean ctEndsA ctOceania ctUnion ctShort",
+    "ctAfrica ctWestAfrica ctLandlocked ctSouthAm ctAndes ctShort ctEurope ctAlps ctWords",
+    "ctOceania ctSCross ctUnion ctDanube ctAlps ctLandlocked ctEquator ctAndes ctSouthAm"
+  ].map(layout => layout.split(" "));
+
+  globalThis.BWCountries = {
+    id: "countries", title: "Countries", singular: "country", clues, answers, boards, icons, definitions
+  };
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  // Instrument families and standard playing techniques.
+  // https://philharmonia.co.uk/resources/instruments/
+  // https://www.metmuseum.org/essays/musical-instruments-of-the-indian-subcontinent
+  // https://www.metmuseum.org/art/collection/search/500666
+  // https://www.metmuseum.org/art/collection/search/503055
+  // https://omeka-s.grinnell.edu/s/MusicalInstruments/item/1538
+  // https://omeka-s.grinnell.edu/s/MusicalInstruments/item/2378
+  // https://omeka-s.grinnell.edu/s/MusicalInstruments/page/terms
+  const clues = {
+    muStrings: "Has vibrating strings",
+    muBow: "Played with a bow",
+    muPluck: "Strings are plucked",
+    muFrets: "Has frets",
+    muWind: "Uses the player's breath",
+    muFlute: "Air hits an edge",
+    muReed: "Uses a vibrating reed",
+    muSingleReed: "Melody uses a single reed",
+    muDoubleReed: "Melody uses a double reed",
+    muFreeReed: "Uses free reeds",
+    muLip: "Player buzzes their lips",
+    muValve: "Has brass valves",
+    muBellows: "Player pumps bellows",
+    muDrone: "Has drone strings or pipes",
+    muPercussion: "Percussion instrument",
+    muDrumhead: "Has a drumhead",
+    muHandDrum: "Drummed with bare hands",
+    muMallet: "Played with sticks or mallets",
+    muBars: "Has tuned bars",
+    muShaken: "Played by shaking",
+    muKeyboard: "Piano-style keyboard",
+    muElectric: "Uses an electric signal",
+    muMulti: "Multiword name",
+    muShort: "Name has 5 letters or fewer",
+    muVowel: "Name begins with a vowel",
+    muDouble: "Name has a double letter"
+  };
+
+  const definitions = {
+    muBow: {term: "Bow", meaning: "A player draws the hair of a handheld bow across a string to make it vibrate."},
+    muPluck: {term: "Plucked strings", meaning: "Fingers, a pick or a mechanism pull and release strings. This includes pizzicato, a standard technique on bowed instruments."},
+    muFrets: {term: "Frets", meaning: "Ridges across an instrument's neck mark the places where the player can shorten a string to change its pitch."},
+    muFlute: {term: "Edge tone", meaning: "A stream of air meets a sharp edge and sets the air inside the instrument vibrating. The air can flow across an opening or through a built-in channel."},
+    muReed: {term: "Reed", meaning: "A thin piece of material vibrates as air flows past it. Reeds can be made from cane, metal or other materials."},
+    muSingleReed: {term: "Single reed", meaning: "A single flexible reed vibrates against the mouthpiece to sound the melody."},
+    muDoubleReed: {term: "Double reed", meaning: "Two thin blades vibrate against each other to sound the melody."},
+    muFreeReed: {term: "Free reed", meaning: "Air makes a flexible tongue swing through a narrow opening in a frame."},
+    muLip: {term: "Lip buzzing", meaning: "The player's vibrating lips set the air inside the instrument in motion."},
+    muValve: {term: "Brass valves", meaning: "Pressing or rotating a valve sends the air through a different length of tubing, changing the notes the player can reach."},
+    muBellows: {term: "Bellows", meaning: "The player expands and squeezes an air chamber by hand, arm or foot to drive air into the instrument."},
+    muDrone: {term: "Drone", meaning: "A string or pipe sounds a steady accompanying note while a melody is played."},
+    muPercussion: {term: "Percussion", meaning: "These instruments make sound when they are struck, shaken or scraped. A struck-string instrument also counts here."},
+    muDrumhead: {term: "Drumhead", meaning: "A skin or synthetic membrane is stretched tight so it vibrates when struck."},
+    muMallet: {term: "Mallet or stick", meaning: "The player holds a beater and strikes the instrument. The head can be soft or hard."},
+    muBars: {term: "Tuned bars", meaning: "Each solid bar is tuned to a specific musical note and sounds when struck."},
+    muKeyboard: {term: "Piano-style keyboard", meaning: "A common version of the instrument has rows of long and short keys arranged as on a piano."},
+    muElectric: {term: "Electric signal", meaning: "In its usual form, the instrument generates or picks up an electrical signal as part of making its sound."}
+  };
+
+  // Each specific clue supplies its more general clues. Keep bowing separate
+  // from plucking: some bowed strings also have a standard pizzicato technique.
+  const related = {
+    Bow: ["Strings"], Pluck: ["Strings"], Frets: ["Strings"],
+    SingleReed: ["Reed", "Wind"], DoubleReed: ["Reed"], FreeReed: ["Reed"],
+    Lip: ["Wind"], Valve: ["Lip"],
+    HandDrum: ["Percussion"], Bars: ["Percussion"], Shaken: ["Percussion"]
+  };
+  function instrument(name, properties, aliases = []) {
+    const tags = new Set();
+    function add(property) {
+      const tag = "mu" + property;
+      if (tags.has(tag)) return;
+      tags.add(tag);
+      for (const parent of related[property] || []) add(parent);
+    }
+    for (const property of properties.split(" ")) add(property);
+    const words = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    if (/\s/.test(words)) add("Multi");
+    if (words.replace(/[^a-z]/g, "").length <= 5) add("Short");
+    if (/^[aeiou]/.test(words)) add("Vowel");
+    if (/([a-z])\1/.test(words)) add("Double");
+    return {name, aliases, tags: [...tags]};
+  }
+
+  const answers = [
+    instrument("Violin", "Bow Pluck", ["fiddle"]),
+    instrument("Viola", "Bow Pluck"),
+    instrument("Cello", "Bow Pluck", ["violoncello"]),
+    instrument("Double bass", "Bow Pluck", ["upright bass", "string bass", "contrabass"]),
+    instrument("Erhu", "Bow", ["Chinese two-string fiddle"]),
+    instrument("Sarangi", "Bow"),
+    instrument("Harp", "Pluck", ["pedal harp", "concert harp"]),
+    instrument("Acoustic guitar", "Pluck Frets", ["guitar", "steel-string guitar"]),
+    instrument("Classical guitar", "Pluck Frets", ["nylon-string guitar", "Spanish guitar"]),
+    instrument("Electric guitar", "Pluck Frets Electric"),
+    instrument("Bass guitar", "Pluck Frets Electric", ["electric bass", "electric bass guitar"]),
+    instrument("Mandolin", "Pluck Frets"),
+    instrument("Ukulele", "Pluck Frets", ["uke", "ukelele"]),
+    instrument("Banjo", "Pluck Frets Drumhead Drone", ["five-string banjo", "5 string banjo"]),
+    instrument("Lute", "Pluck Frets"),
+    instrument("Lyre", "Pluck"),
+    instrument("Sitar", "Pluck Frets Drone"),
+    instrument("Oud", "Pluck", ["ud"]),
+    instrument("Balalaika", "Pluck Frets"),
+    instrument("Pipa", "Pluck Frets"),
+    instrument("Shamisen", "Pluck", ["samisen"]),
+    instrument("Koto", "Pluck"),
+    instrument("Guzheng", "Pluck", ["gu zheng", "Chinese zither"]),
+    instrument("Sarod", "Pluck"),
+    instrument("Kora", "Pluck"),
+    instrument("Hammered dulcimer", "Strings Mallet Percussion", ["hammer dulcimer"]),
+    instrument("Mountain dulcimer", "Pluck Frets Drone", ["Appalachian dulcimer", "lap dulcimer"]),
+    instrument("Hurdy-gurdy", "Strings Drone", ["hurdy gurdy", "wheel fiddle"]),
+    instrument("Bouzouki", "Pluck Frets"),
+    instrument("Tanpura", "Pluck Drone", ["tambura", "tampura"]),
+
+    instrument("Flute", "Flute Wind", ["concert flute", "transverse flute"]),
+    instrument("Piccolo", "Flute Wind", ["piccolo flute"]),
+    instrument("Recorder", "Flute Wind", ["block flute"]),
+    instrument("Tin whistle", "Flute Wind", ["penny whistle", "Irish whistle"]),
+    instrument("Fife", "Flute Wind"),
+    instrument("Ocarina", "Flute Wind"),
+    instrument("Pan flute", "Flute Wind", ["panpipes", "pan pipes"]),
+    instrument("Shakuhachi", "Flute Wind"),
+    instrument("Quena", "Flute Wind", ["kena"]),
+    instrument("Dizi", "Flute Wind"),
+    instrument("Clarinet", "SingleReed", ["soprano clarinet"]),
+    instrument("Bass clarinet", "SingleReed"),
+    instrument("Saxophone", "SingleReed", ["sax"]),
+    instrument("Alto saxophone", "SingleReed", ["alto sax"]),
+    instrument("Tenor saxophone", "SingleReed", ["tenor sax"]),
+    instrument("Baritone saxophone", "SingleReed", ["bari sax", "baritone sax"]),
+    instrument("Soprano saxophone", "SingleReed", ["soprano sax"]),
+    instrument("Oboe", "DoubleReed Wind"),
+    instrument("English horn", "DoubleReed Wind", ["cor anglais"]),
+    instrument("Bassoon", "DoubleReed Wind"),
+    instrument("Contrabassoon", "DoubleReed Wind", ["double bassoon"]),
+    instrument("Duduk", "DoubleReed Wind"),
+    instrument("Shehnai", "DoubleReed Wind", ["shahnai"]),
+    instrument("Bagpipes", "DoubleReed Wind Drone", ["Great Highland bagpipes", "Highland pipes", "bagpipe"]),
+    instrument("Uilleann pipes", "DoubleReed Bellows Drone", ["Irish bagpipes", "Irish pipes", "union pipes"]),
+    instrument("Harmonica", "FreeReed Wind", ["mouth organ", "blues harp"]),
+    instrument("Melodica", "FreeReed Wind Keyboard", ["pianica", "melody horn"]),
+    instrument("Sheng", "FreeReed Wind", ["Chinese mouth organ"]),
+    instrument("Accordion", "FreeReed Bellows Keyboard", ["piano accordion"]),
+    instrument("Concertina", "FreeReed Bellows"),
+    instrument("Bandoneon", "FreeReed Bellows"),
+    instrument("Harmonium", "FreeReed Bellows Keyboard", ["reed organ", "pump organ"]),
+    instrument("Kazoo", "Wind"),
+
+    instrument("Trumpet", "Valve"),
+    instrument("Cornet", "Valve"),
+    instrument("Flugelhorn", "Valve", ["fluegelhorn", "flugel horn"]),
+    instrument("French horn", "Valve", ["horn", "orchestral horn"]),
+    instrument("Trombone", "Lip", ["slide trombone"]),
+    instrument("Tuba", "Valve"),
+    instrument("Sousaphone", "Valve"),
+    instrument("Euphonium", "Valve"),
+    instrument("Bugle", "Lip"),
+    instrument("Alphorn", "Lip", ["alpine horn"]),
+    instrument("Didgeridoo", "Lip", ["didjeridu", "didjeridoo", "yidaki"]),
+    instrument("Mellophone", "Valve"),
+
+    instrument("Timpani", "Drumhead Mallet Percussion", ["kettledrums", "kettle drum", "timpano"]),
+    instrument("Snare drum", "Drumhead Mallet Percussion", ["snare", "side drum"]),
+    instrument("Bass drum", "Drumhead Mallet Percussion", ["kick drum"]),
+    instrument("Drum kit", "Drumhead Mallet Percussion", ["drums", "drum set", "trap set"]),
+    instrument("Tom-tom", "Drumhead Mallet Percussion", ["tom tom drum", "tom drum", "toms"]),
+    instrument("Conga", "HandDrum Drumhead", ["congas", "conga drum", "tumbadora"]),
+    instrument("Bongos", "HandDrum Drumhead", ["bongo", "bongo drums"]),
+    instrument("Djembe", "HandDrum Drumhead", ["jembe"]),
+    instrument("Tabla", "HandDrum Drumhead"),
+    instrument("Bodhrán", "Drumhead Mallet HandDrum", ["Irish frame drum"]),
+    instrument("Tambourine", "Drumhead HandDrum Shaken"),
+    instrument("Dhol", "Drumhead Mallet Percussion"),
+    instrument("Taiko", "Drumhead Mallet Percussion", ["taiko drum", "wadaiko"]),
+    instrument("Darbuka", "HandDrum Drumhead", ["doumbek", "dumbek", "darbouka"]),
+    instrument("Cajón", "HandDrum", ["box drum"]),
+    instrument("Marimba", "Bars Mallet"),
+    instrument("Xylophone", "Bars Mallet"),
+    instrument("Vibraphone", "Bars Mallet", ["vibes", "vibraharp"]),
+    instrument("Glockenspiel", "Bars Mallet", ["orchestra bells", "orchestral bells"]),
+    instrument("Balafon", "Bars Mallet", ["balaphone"]),
+    instrument("Triangle", "Percussion Mallet"),
+    instrument("Gong", "Percussion Mallet"),
+    instrument("Cymbals", "Percussion Mallet", ["cymbal", "crash cymbals"]),
+    instrument("Castanets", "Percussion"),
+    instrument("Claves", "Percussion Mallet"),
+    instrument("Maracas", "Shaken", ["maraca", "rumba shakers"]),
+    instrument("Güiro", "Percussion"),
+    instrument("Steelpan", "Percussion Mallet", ["steel drum", "steel pan"]),
+    instrument("Handpan", "HandDrum"),
+    instrument("Tubular bells", "Percussion Mallet", ["orchestral chimes", "chimes"]),
+    instrument("Sleigh bells", "Shaken", ["jingle bells"]),
+    instrument("Egg shaker", "Shaken", ["shaker egg"]),
+    instrument("Cowbell", "Percussion Mallet"),
+
+    instrument("Piano", "Strings Percussion Keyboard", ["pianoforte", "grand piano", "upright piano", "acoustic piano"]),
+    instrument("Harpsichord", "Pluck Keyboard"),
+    instrument("Clavichord", "Strings Percussion Keyboard"),
+    instrument("Celesta", "Bars Keyboard", ["celeste"]),
+    instrument("Pipe organ", "Flute Reed Keyboard", ["organ", "church organ"]),
+    instrument("Digital piano", "Electric Keyboard"),
+    instrument("Electric piano", "Electric Keyboard", ["Rhodes piano", "Wurlitzer electric piano"]),
+    instrument("Electronic keyboard", "Electric Keyboard", ["keyboard", "electric keyboard", "portable keyboard"]),
+    instrument("Synthesizer", "Electric Keyboard", ["synth", "synthesiser", "synth keyboard"]),
+    instrument("Theremin", "Electric", ["thereminvox"]),
+    instrument("Drum machine", "Electric", ["rhythm machine"]),
+    instrument("Keytar", "Electric Keyboard", ["key tar"])
+  ];
+
+  const boards = [
+    ["muBow", "muValve", "muDrumhead", "muStrings", "muWind", "muHandDrum", "muFrets", "muVowel", "muDouble"],
+    ["muPluck", "muFlute", "muReed", "muBellows", "muKeyboard", "muBars", "muMallet", "muShort", "muMulti"],
+    ["muDrone", "muSingleReed", "muShaken", "muWind", "muDrumhead", "muStrings", "muDoubleReed", "muMulti", "muVowel"],
+    ["muBow", "muElectric", "muPercussion", "muKeyboard", "muPluck", "muHandDrum", "muLip", "muDouble", "muShort"],
+    ["muFrets", "muDoubleReed", "muBars", "muMallet", "muStrings", "muBellows", "muFreeReed", "muVowel", "muMulti"],
+    ["muFlute", "muValve", "muReed", "muKeyboard", "muElectric", "muWind", "muDrumhead", "muDouble", "muShort"],
+    ["muStrings", "muFrets", "muPluck", "muElectric", "muBellows", "muFreeReed", "muKeyboard", "muDrumhead", "muShaken"],
+    ["muHandDrum", "muSingleReed", "muStrings", "muValve", "muPercussion", "muFrets", "muBow", "muVowel", "muShort"]
+  ];
+
+  // The fallback keys also supply the game's existing letter-badge artwork.
+  const icons = {
+    muStrings: "stripes", muBow: "relayBaton", muPluck: "musicNote", muFrets: "raceLanes",
+    muWind: "waves", muFlute: "musicNote", muReed: "swampReeds", muSingleReed: "swampReeds",
+    muDoubleReed: "swampReeds", muFreeReed: "swampReeds", muLip: "musicNote", muValve: "controlSliders",
+    muBellows: "waves", muDrone: "musicNote", muPercussion: "musicMedal", muDrumhead: "musicMedal",
+    muHandDrum: "musicMedal", muMallet: "gameBat", muBars: "raceLanes", muShaken: "musicNote",
+    muKeyboard: "stripes", muElectric: "controlSliders", muMulti: "twoWords", muShort: "short",
+    muVowel: "vowel", muDouble: "doubles"
+  };
+  const drawings = {
+    muStrings: "M5 19 16 3 M8 20 19 4 M11 21 22 5 M3 15l9 6 M14 3l8 5",
+    muBow: "M3 20 19 4l2-1 M4 18 18 3 M8 18l3 2 M11 15l3 2",
+    muPluck: "M3 8h9 M3 12h8 M3 16h9 M13 7q4-5 8-1 2 3-3 8-3-1-5-7Z M3 19h14",
+    muFrets: "M4 20 14 3l6 3-9 16Z M6 16l7 4 M8 12l7 4 M11 8l6 4",
+    muWind: "M3 8h10q5 0 4-4-1-2-3-1 M2 12h16q4 0 4 3 0 2-3 2 M5 16h6q4 0 3 4",
+    muFlute: "M2 16 18 4l3 3L5 19Z M7 15l1-1 M10 13l1-1 M13 11l1-1 M16 9l1-1",
+    muReed: "M8 21 9 8q1-7 4-6 3 1 2 7l-2 12Z M10 14l4 .5 M10 17l4 .5",
+    muSingleReed: "M6 21 10 6q2-3 6-3l-3 18Z M10 15l4 .8 M10 17.5l4 .8",
+    muDoubleReed: "M8 20 6 8l4-5 2 12 2-12 4 5-3 12Z M8 16h7 M9 18.5h6",
+    muFreeReed: "M4 5h16v14H4Z M7 9h10v6H7Z M7 12h8",
+    muLip: "M3 12q4 1 7-5 1-2 3 0 2-2 4 1l4 4q-7 1-12 0Z M4 13q8 11 16 1",
+    muValve: "M5 6h4 M11 4h4 M17 7h4 M7 6v5 M13 4v6 M19 7v5 M5 11h4v7H5Z M11 10h4v10h-4Z M17 12h4v6h-4Z M5 16H2 M9 16h2 M15 16h2",
+    muBellows: "M3 7h4v11H3Z M17 4h4v16h-4Z M7 8l2-2 2 2 2-3 2 2 2-2 M7 16l2 2 2-2 2 3 2-2 2 2 M9 6v12 M13 5v14",
+    muDrone: "M3 18h18 M4 13h15 M4 8q2-6 5 0t6 0 6 0",
+    muPercussion: "M3 10q9-4 18 0-9 4-18 0Z M3 10v7q9 5 18 0v-7 M6 12l3 6 3-5 3 5 3-6 M5 3l10 5 M19 2l-7 5",
+    muDrumhead: "M2 11q0-6 10-6t10 6q0 6-10 6T2 11Z M2 11v3q0 6 10 6t10-6v-3 M6 10q1-2 5-2",
+    muHandDrum: "M3 16q6-3 12 0v4q-6 3-12 0Z M9 13l-2-5q0-2 2-1l2 3-1-6q1-2 2 0l2 5-1-7q1-1 2 1l2 6v-5q2-1 2 2l1 5q0 3-2 5",
+    muMallet: "M3 21 15 8 M13 6a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z M9 18l5 4 M4 12l5 4",
+    muBars: "M3 5h4v15H3Z M8 6h4v13H8Z M13 7h4v11h-4Z M18 8h3v9h-3Z",
+    muShaken: "M6 13q-4-1-2-6 2-5 6-3 4 3 1 7-1 2-4 2L4 21l-2-1Z M15 12q-3-3 0-6 4-4 7-1 2 3-1 6-2 2-4 2l-3 8-2-1Z",
+    muKeyboard: "M2 6h20v12H2Z M6 12v6 M10 12v6 M14 12v6 M18 12v6 M5 6h2v6H5Z M9 6h2v6H9Z M17 6h2v6h-2Z",
+    muElectric: "M2 13h4l3-7 4 13 3-10 2 4h4"
+  };
+
+  globalThis.BWInstruments = {id: "instruments", title: "Musical instruments", singular: "musical instrument", clues, answers, boards, definitions, icons, drawings};
+})();
+
+</script>
+<script>
+// Immutable V8 boards. Shared seeds select a layout and shuffle its tile positions.
+globalThis.BWV8Layouts = {
+  countries: [
+    "ctAsia ctMekong ctChina ctShort ctAfrica ctEquator ctEndsA ctEurope ctAlps",
+    "ctNorthAm ctCaribbean ctDouble ctAlps ctEurope ctVowel ctBrazil ctAndes ctEndsA",
+    "ctOceania ctUnion ctSCross ctNordic ctBaltic ctAfrica ctLandlocked ctVowel ctWords",
+    "ctWestAfrica ctShort ctEndsA ctDanube ctBlackSea ctAsia ctStan ctChina ctLandlocked",
+    "ctSouthAm ctEquator ctBrazil ctEurope ctNordic ctBaltic ctSEAsia ctMekong ctDouble",
+    "ctLandlocked ctAndes ctShort ctNorthAm ctCaribbean ctAfrica ctEquator ctAsia ctDouble",
+    "ctEurope ctAlps ctBaltic ctBrazil ctSouthAm ctVowel ctAsia ctMekong ctEndsA",
+    "ctAsia ctSEAsia ctMekong ctEquator ctOceania ctSCross ctWords ctAfrica ctWestAfrica",
+    "ctNordic ctDouble ctEurope ctStan ctChina ctAsia ctAndes ctBrazil ctVowel",
+    "ctBlackSea ctBaltic ctDanube ctNorthAm ctCaribbean ctEndsA ctOceania ctUnion ctShort",
+    "ctAfrica ctWestAfrica ctLandlocked ctSouthAm ctAndes ctShort ctEurope ctAlps ctWords",
+    "ctOceania ctSCross ctUnion ctDanube ctAlps ctLandlocked ctEquator ctAndes ctSouthAm",
+    "ctAfrica ctNorthAm ctWestAfrica ctUnion ctChina ctBlackSea ctSEAsia ctWords ctCaribbean",
+    "ctChina ctNorthAm ctNordic ctOceania ctShort ctVowel ctAndes ctMekong ctEquator",
+    "ctCaribbean ctEndsA ctBlackSea ctBaltic ctSCross ctNordic ctNorthAm ctUnion ctSouthAm",
+    "ctEurope ctEndsA ctUnion ctLandlocked ctCaribbean ctBlackSea ctAndes ctSEAsia ctVowel",
+    "ctShort ctAfrica ctBlackSea ctBaltic ctLandlocked ctBrazil ctMekong ctNordic ctDanube",
+    "ctVowel ctBlackSea ctNorthAm ctWords ctMekong ctChina ctSouthAm ctBaltic ctOceania",
+    "ctAlps ctWestAfrica ctDouble ctEndsA ctSCross ctNorthAm ctAndes ctCaribbean ctEurope",
+    "ctNordic ctSEAsia ctShort ctSCross ctWords ctSouthAm ctMekong ctUnion ctOceania",
+    "ctBrazil ctBaltic ctShort ctEquator ctChina ctNordic ctSouthAm ctMekong ctNorthAm",
+    "ctOceania ctVowel ctMekong ctCaribbean ctAlps ctUnion ctWestAfrica ctChina ctEndsA",
+    "ctStan ctChina ctLandlocked ctSouthAm ctDanube ctNordic ctNorthAm ctEndsA ctBaltic",
+    "ctNorthAm ctUnion ctWords ctWestAfrica ctDouble ctLandlocked ctBlackSea ctSCross ctOceania",
+    "ctAsia ctSCross ctChina ctDouble ctSEAsia ctLandlocked ctAndes ctBaltic ctNordic",
+    "ctAfrica ctNorthAm ctAndes ctVowel ctSEAsia ctMekong ctNordic ctBrazil ctBaltic",
+    "ctEndsA ctSouthAm ctBrazil ctCaribbean ctEquator ctAsia ctWords ctMekong ctAfrica",
+    "ctOceania ctNordic ctChina ctSEAsia ctBaltic ctEndsA ctShort ctSouthAm ctCaribbean",
+    "ctAfrica ctDouble ctStan ctBaltic ctSEAsia ctBlackSea ctDanube ctWestAfrica ctEurope",
+    "ctSCross ctBlackSea ctDouble ctEurope ctBrazil ctChina ctNordic ctShort ctSEAsia",
+    "ctChina ctWords ctEndsA ctSEAsia ctBrazil ctUnion ctEurope ctBaltic ctDanube",
+    "ctStan ctEquator ctSouthAm ctBaltic ctWestAfrica ctWords ctAlps ctAfrica ctCaribbean",
+    "ctMekong ctShort ctCaribbean ctBaltic ctUnion ctVowel ctAfrica ctBlackSea ctChina",
+    "ctBrazil ctNorthAm ctEquator ctUnion ctDouble ctAlps ctDanube ctChina ctVowel",
+    "ctBrazil ctChina ctSouthAm ctMekong ctUnion ctSCross ctShort ctWestAfrica ctBaltic",
+    "ctEquator ctBrazil ctWestAfrica ctSEAsia ctAsia ctAndes ctShort ctSouthAm ctMekong",
+    "ctSEAsia ctSCross ctEndsA ctAfrica ctAsia ctDanube ctBaltic ctEquator ctStan",
+    "ctAndes ctAsia ctAfrica ctStan ctSouthAm ctLandlocked ctMekong ctBaltic ctEquator",
+    "ctWords ctNorthAm ctNordic ctOceania ctAndes ctLandlocked ctAlps ctEurope ctShort",
+    "ctSouthAm ctBrazil ctMekong ctNordic ctUnion ctSCross ctEndsA ctAlps ctBaltic",
+    "ctBrazil ctEndsA ctVowel ctAsia ctChina ctNordic ctSouthAm ctLandlocked ctCaribbean",
+    "ctAndes ctSouthAm ctAsia ctUnion ctBrazil ctDanube ctStan ctMekong ctEquator",
+    "ctDanube ctStan ctLandlocked ctBaltic ctSCross ctMekong ctEquator ctBlackSea ctSouthAm",
+    "ctSouthAm ctOceania ctBrazil ctSCross ctMekong ctBaltic ctLandlocked ctNorthAm ctDouble",
+    "ctLandlocked ctChina ctBaltic ctEndsA ctShort ctEquator ctAlps ctSEAsia ctMekong",
+    "ctWestAfrica ctAfrica ctSCross ctBaltic ctAlps ctAsia ctDouble ctLandlocked ctSEAsia",
+    "ctWestAfrica ctAfrica ctNorthAm ctCaribbean ctBaltic ctSouthAm ctVowel ctBlackSea ctChina",
+    "ctLandlocked ctUnion ctAndes ctSEAsia ctChina ctEquator ctMekong ctAlps ctSCross",
+    "ctBrazil ctUnion ctSEAsia ctSCross ctWords ctNorthAm ctAndes ctWestAfrica ctShort",
+    "ctEurope ctStan ctBaltic ctBrazil ctEndsA ctMekong ctAndes ctNorthAm ctAlps",
+    "ctAlps ctDanube ctChina ctSouthAm ctAndes ctNordic ctSCross ctOceania ctStan",
+    "ctOceania ctNordic ctAndes ctEurope ctChina ctVowel ctSCross ctEndsA ctDanube",
+    "ctNorthAm ctShort ctEurope ctLandlocked ctEquator ctMekong ctSCross ctAlps ctBlackSea",
+    "ctAlps ctEurope ctNorthAm ctAsia ctWords ctChina ctAndes ctStan ctUnion",
+    "ctMekong ctSouthAm ctOceania ctAndes ctBrazil ctDanube ctDouble ctBlackSea ctAfrica",
+    "ctOceania ctMekong ctChina ctShort ctDanube ctNordic ctLandlocked ctAndes ctUnion",
+    "ctEndsA ctAlps ctNordic ctDanube ctMekong ctWords ctSCross ctLandlocked ctBrazil",
+    "ctDanube ctSouthAm ctAsia ctCaribbean ctNorthAm ctSEAsia ctAlps ctWestAfrica ctEquator",
+    "ctEquator ctSEAsia ctAlps ctSouthAm ctVowel ctShort ctCaribbean ctChina ctBaltic",
+    "ctUnion ctEquator ctDouble ctAndes ctBaltic ctWestAfrica ctShort ctSouthAm ctSCross",
+    "ctMekong ctEndsA ctBlackSea ctSCross ctBrazil ctAlps ctStan ctLandlocked ctSEAsia",
+    "ctEndsA ctSEAsia ctNorthAm ctSouthAm ctDouble ctUnion ctBlackSea ctDanube ctAndes",
+    "ctCaribbean ctBrazil ctAlps ctStan ctNorthAm ctWestAfrica ctMekong ctEndsA ctEurope",
+    "ctNordic ctWords ctChina ctSCross ctBaltic ctAsia ctNorthAm ctMekong ctBrazil",
+    "ctNordic ctDanube ctEurope ctSouthAm ctBlackSea ctBrazil ctLandlocked ctSCross ctBaltic",
+    "ctNorthAm ctLandlocked ctEndsA ctOceania ctBlackSea ctVowel ctAlps ctSCross ctSEAsia",
+    "ctShort ctSCross ctEquator ctUnion ctChina ctAsia ctSEAsia ctNordic ctBlackSea",
+    "ctDanube ctEndsA ctAfrica ctAlps ctWestAfrica ctChina ctBaltic ctUnion ctVowel",
+    "ctBaltic ctDouble ctEquator ctNorthAm ctEndsA ctChina ctAfrica ctSCross ctWestAfrica",
+    "ctOceania ctStan ctUnion ctEndsA ctDanube ctAlps ctEurope ctAsia ctNordic",
+    "ctEurope ctChina ctAsia ctUnion ctDouble ctNorthAm ctLandlocked ctWestAfrica ctWords",
+    "ctSouthAm ctSCross ctDanube ctBaltic ctBrazil ctWestAfrica ctSEAsia ctAlps ctAndes",
+    "ctUnion ctBlackSea ctLandlocked ctVowel ctSEAsia ctWords ctBaltic ctAsia ctNordic",
+    "ctSouthAm ctSCross ctEquator ctBaltic ctDouble ctSEAsia ctWords ctOceania ctNorthAm",
+    "ctAndes ctAfrica ctBrazil ctAsia ctUnion ctOceania ctChina ctDouble ctBaltic",
+    "ctBrazil ctNordic ctEurope ctSEAsia ctEquator ctAndes ctVowel ctWords ctBlackSea",
+    "ctBlackSea ctNorthAm ctWestAfrica ctShort ctAlps ctBaltic ctAfrica ctUnion ctLandlocked",
+    "ctCaribbean ctNorthAm ctNordic ctAndes ctSouthAm ctChina ctBlackSea ctUnion ctEquator",
+    "ctDanube ctBrazil ctSEAsia ctMekong ctUnion ctWestAfrica ctWords ctBaltic ctAsia",
+    "ctBrazil ctAsia ctUnion ctSEAsia ctCaribbean ctDanube ctSouthAm ctMekong ctWords",
+    "ctEquator ctAsia ctNordic ctChina ctWestAfrica ctEurope ctVowel ctSouthAm ctAlps",
+    "ctUnion ctDanube ctSCross ctEndsA ctChina ctMekong ctAndes ctAfrica ctWords",
+    "ctVowel ctAfrica ctAsia ctShort ctSEAsia ctAndes ctBlackSea ctChina ctNordic",
+    "ctDouble ctAndes ctBlackSea ctBrazil ctEurope ctUnion ctSouthAm ctEndsA ctWestAfrica",
+    "ctOceania ctWords ctAndes ctDouble ctWestAfrica ctAfrica ctCaribbean ctEurope ctBlackSea",
+    "ctWestAfrica ctDouble ctBlackSea ctEquator ctSEAsia ctAfrica ctOceania ctUnion ctBaltic",
+    "ctBrazil ctEurope ctNorthAm ctAlps ctVowel ctCaribbean ctAfrica ctSCross ctWestAfrica",
+    "ctVowel ctBlackSea ctOceania ctUnion ctLandlocked ctDanube ctMekong ctAfrica ctBaltic",
+    "ctWestAfrica ctDouble ctAsia ctBaltic ctAfrica ctAndes ctStan ctAlps ctEurope",
+    "ctStan ctVowel ctDanube ctOceania ctCaribbean ctSCross ctNorthAm ctNordic ctChina",
+    "ctCaribbean ctBlackSea ctSEAsia ctNorthAm ctAsia ctChina ctUnion ctDouble ctDanube",
+    "ctBlackSea ctEquator ctSouthAm ctSEAsia ctCaribbean ctNorthAm ctAfrica ctBaltic ctChina",
+    "ctAlps ctLandlocked ctSEAsia ctChina ctBrazil ctWestAfrica ctSouthAm ctWords ctBlackSea",
+    "ctBaltic ctUnion ctWestAfrica ctSouthAm ctNordic ctEurope ctAfrica ctDouble ctEndsA",
+    "ctEurope ctCaribbean ctNorthAm ctShort ctBlackSea ctVowel ctAndes ctChina ctDanube",
+    "ctCaribbean ctLandlocked ctSCross ctSEAsia ctEurope ctNorthAm ctBrazil ctMekong ctOceania",
+    "ctBlackSea ctSEAsia ctNorthAm ctStan ctEurope ctVowel ctAfrica ctMekong ctBaltic",
+    "ctSCross ctChina ctUnion ctAsia ctWestAfrica ctEndsA ctBlackSea ctOceania ctDanube",
+    "ctDanube ctWestAfrica ctAndes ctWords ctBlackSea ctOceania ctSEAsia ctShort ctSCross",
+    "ctSouthAm ctSEAsia ctBlackSea ctEurope ctDouble ctMekong ctCaribbean ctUnion ctWords",
+    "ctAsia ctBrazil ctMekong ctBlackSea ctDouble ctUnion ctEurope ctAndes ctStan",
+    "ctAndes ctSCross ctEndsA ctBaltic ctEquator ctAfrica ctSouthAm ctBrazil ctBlackSea",
+    "ctSouthAm ctCaribbean ctSCross ctDanube ctAsia ctBrazil ctDouble ctWords ctBaltic",
+    "ctDanube ctVowel ctSouthAm ctChina ctWords ctUnion ctOceania ctAfrica ctBaltic",
+    "ctSCross ctLandlocked ctAfrica ctUnion ctDanube ctEurope ctDouble ctChina ctMekong",
+    "ctSCross ctAndes ctShort ctAfrica ctNordic ctBrazil ctVowel ctBlackSea ctEurope",
+    "ctWords ctNorthAm ctSouthAm ctLandlocked ctAlps ctEndsA ctAsia ctBlackSea ctSEAsia",
+    "ctEndsA ctNorthAm ctChina ctSEAsia ctSouthAm ctLandlocked ctDanube ctEquator ctDouble",
+    "ctNordic ctBrazil ctCaribbean ctMekong ctSouthAm ctBaltic ctVowel ctChina ctStan",
+    "ctVowel ctCaribbean ctWestAfrica ctAlps ctUnion ctNorthAm ctEndsA ctLandlocked ctEquator",
+    "ctCaribbean ctDanube ctBaltic ctSCross ctAndes ctSouthAm ctBlackSea ctBrazil ctLandlocked",
+    "ctNordic ctEurope ctWords ctOceania ctLandlocked ctMekong ctVowel ctWestAfrica ctSEAsia",
+    "ctWords ctNorthAm ctBrazil ctBaltic ctNordic ctLandlocked ctAndes ctOceania ctSCross",
+    "ctAsia ctShort ctMekong ctAndes ctWords ctOceania ctBlackSea ctChina ctEquator",
+    "ctBlackSea ctBrazil ctEquator ctVowel ctAsia ctNorthAm ctAndes ctUnion ctShort",
+    "ctDouble ctAlps ctCaribbean ctNordic ctLandlocked ctChina ctOceania ctStan ctUnion",
+    "ctLandlocked ctBrazil ctEurope ctAndes ctEndsA ctOceania ctAlps ctCaribbean ctDanube",
+    "ctSCross ctMekong ctUnion ctOceania ctBrazil ctSouthAm ctAlps ctWestAfrica ctWords",
+    "ctNordic ctBrazil ctDouble ctWestAfrica ctAndes ctAfrica ctSouthAm ctAlps ctBlackSea",
+    "ctBaltic ctVowel ctDanube ctBlackSea ctSEAsia ctAlps ctOceania ctAfrica ctEurope",
+    "ctAsia ctEurope ctEquator ctMekong ctDanube ctNordic ctBrazil ctAlps ctAndes",
+    "ctChina ctEndsA ctOceania ctEurope ctSEAsia ctLandlocked ctWords ctAndes ctWestAfrica",
+    "ctOceania ctShort ctCaribbean ctSouthAm ctAndes ctMekong ctEquator ctAsia ctSCross",
+    "ctBlackSea ctSEAsia ctLandlocked ctUnion ctSCross ctSouthAm ctEndsA ctAndes ctDouble",
+    "ctUnion ctSCross ctBlackSea ctVowel ctNordic ctSEAsia ctOceania ctMekong ctAfrica",
+    "ctAlps ctUnion ctSCross ctLandlocked ctEquator ctAfrica ctCaribbean ctVowel ctSouthAm",
+    "ctAlps ctChina ctCaribbean ctEquator ctWords ctSCross ctSouthAm ctBrazil ctBaltic",
+    "ctWords ctSEAsia ctVowel ctSCross ctNorthAm ctCaribbean ctWestAfrica ctBlackSea ctBaltic",
+    "ctStan ctEurope ctAndes ctUnion ctLandlocked ctBaltic ctSouthAm ctNordic ctDanube",
+    "ctSEAsia ctCaribbean ctShort ctBaltic ctBrazil ctChina ctNordic ctLandlocked ctMekong",
+    "ctAsia ctLandlocked ctWords ctSEAsia ctNordic ctNorthAm ctUnion ctAndes ctCaribbean",
+    "ctOceania ctVowel ctMekong ctCaribbean ctShort ctSouthAm ctLandlocked ctEurope ctDanube",
+    "ctAfrica ctShort ctDanube ctCaribbean ctSouthAm ctSCross ctAlps ctBlackSea ctEquator",
+    "ctEquator ctWestAfrica ctDouble ctVowel ctUnion ctSCross ctBlackSea ctEurope ctAlps",
+    "ctLandlocked ctEquator ctDanube ctEndsA ctAndes ctSouthAm ctBaltic ctSEAsia ctAsia",
+    "ctBlackSea ctOceania ctDanube ctSCross ctBaltic ctWestAfrica ctWords ctDouble ctSouthAm",
+    "ctWestAfrica ctAfrica ctNordic ctSCross ctEurope ctAndes ctMekong ctVowel ctShort",
+    "ctAsia ctBlackSea ctChina ctMekong ctSouthAm ctEurope ctNordic ctAndes ctSCross",
+    "ctOceania ctVowel ctNordic ctBlackSea ctEquator ctBaltic ctMekong ctWords ctAfrica",
+    "ctSCross ctNorthAm ctBaltic ctSEAsia ctNordic ctSouthAm ctEurope ctVowel ctCaribbean",
+    "ctEquator ctAfrica ctBaltic ctUnion ctAlps ctOceania ctStan ctMekong ctShort",
+    "ctAfrica ctAndes ctSCross ctBaltic ctLandlocked ctVowel ctBlackSea ctMekong ctUnion",
+    "ctAlps ctCaribbean ctLandlocked ctStan ctNordic ctBlackSea ctBrazil ctChina ctVowel",
+    "ctDanube ctVowel ctAlps ctEquator ctSouthAm ctBlackSea ctNordic ctSEAsia ctDouble",
+    "ctBaltic ctEndsA ctUnion ctAfrica ctSouthAm ctAlps ctShort ctEquator ctSEAsia",
+    "ctNorthAm ctDanube ctMekong ctShort ctEquator ctBlackSea ctBrazil ctAndes ctWestAfrica",
+    "ctWestAfrica ctVowel ctShort ctDanube ctAndes ctEquator ctAsia ctBaltic ctSEAsia",
+    "ctBlackSea ctLandlocked ctSCross ctCaribbean ctDanube ctAlps ctStan ctUnion ctBrazil",
+    "ctShort ctDouble ctNorthAm ctAsia ctAlps ctSEAsia ctDanube ctCaribbean ctUnion",
+    "ctAlps ctUnion ctEquator ctAfrica ctSCross ctWords ctNorthAm ctWestAfrica ctVowel",
+    "ctSouthAm ctDanube ctWords ctBrazil ctWestAfrica ctDouble ctAlps ctNordic ctNorthAm",
+    "ctAlps ctMekong ctChina ctUnion ctEquator ctOceania ctSEAsia ctShort ctSouthAm",
+    "ctEquator ctAlps ctAsia ctUnion ctShort ctChina ctSEAsia ctNordic ctStan",
+    "ctShort ctEquator ctNorthAm ctEndsA ctBrazil ctAfrica ctChina ctLandlocked ctSEAsia",
+    "ctCaribbean ctOceania ctUnion ctAfrica ctEquator ctAndes ctBrazil ctWords ctMekong",
+    "ctAndes ctAfrica ctChina ctEurope ctEndsA ctDanube ctDouble ctUnion ctAlps",
+    "ctOceania ctBlackSea ctDouble ctUnion ctBrazil ctLandlocked ctCaribbean ctNordic ctNorthAm",
+    "ctNordic ctAfrica ctEquator ctChina ctStan ctBlackSea ctBaltic ctSouthAm ctShort",
+    "ctWords ctShort ctSouthAm ctChina ctSEAsia ctLandlocked ctAlps ctUnion ctMekong",
+    "ctAsia ctSCross ctAfrica ctBrazil ctWestAfrica ctMekong ctBlackSea ctDanube ctVowel",
+    "ctMekong ctWords ctDanube ctWestAfrica ctSEAsia ctEndsA ctChina ctBlackSea ctSouthAm",
+    "ctAfrica ctLandlocked ctUnion ctDouble ctCaribbean ctWestAfrica ctNorthAm ctDanube ctBlackSea",
+    "ctStan ctBlackSea ctEndsA ctBaltic ctSEAsia ctOceania ctCaribbean ctAsia ctEquator",
+    "ctNorthAm ctVowel ctEurope ctNordic ctUnion ctLandlocked ctEquator ctMekong ctCaribbean",
+    "ctDouble ctNorthAm ctUnion ctSEAsia ctDanube ctAfrica ctSCross ctAlps ctChina",
+    "ctAlps ctDanube ctCaribbean ctSCross ctEquator ctSEAsia ctSouthAm ctUnion ctAndes",
+    "ctShort ctNordic ctNorthAm ctBaltic ctCaribbean ctAlps ctEquator ctAsia ctAfrica",
+    "ctUnion ctAfrica ctSCross ctVowel ctAsia ctShort ctCaribbean ctNorthAm ctAndes",
+    "ctBaltic ctStan ctBlackSea ctAsia ctSouthAm ctEurope ctLandlocked ctAlps ctEquator",
+    "ctLandlocked ctDanube ctSCross ctWords ctEquator ctEurope ctBrazil ctUnion ctAlps",
+    "ctBlackSea ctWestAfrica ctEurope ctSEAsia ctAlps ctMekong ctVowel ctBrazil ctSCross",
+    "ctStan ctChina ctNorthAm ctEurope ctWestAfrica ctNordic ctVowel ctSCross ctOceania",
+    "ctLandlocked ctChina ctEquator ctWords ctSCross ctBaltic ctStan ctSEAsia ctWestAfrica",
+    "ctEurope ctBrazil ctAsia ctWords ctLandlocked ctMekong ctCaribbean ctAndes ctDanube",
+    "ctWestAfrica ctBlackSea ctUnion ctDanube ctLandlocked ctNordic ctEndsA ctBrazil ctEurope",
+    "ctSEAsia ctUnion ctEndsA ctBrazil ctNorthAm ctSCross ctBaltic ctCaribbean ctMekong",
+    "ctEndsA ctBrazil ctDanube ctAfrica ctSEAsia ctLandlocked ctVowel ctEquator ctAlps",
+    "ctAndes ctMekong ctBaltic ctEndsA ctEquator ctAsia ctNorthAm ctEurope ctAlps",
+    "ctEndsA ctNorthAm ctEquator ctSouthAm ctDanube ctAlps ctBlackSea ctSCross ctWestAfrica",
+    "ctShort ctEquator ctEurope ctEndsA ctAsia ctAlps ctSEAsia ctNordic ctAfrica",
+    "ctSCross ctUnion ctBlackSea ctAfrica ctVowel ctCaribbean ctBrazil ctAsia ctWestAfrica",
+    "ctWestAfrica ctSouthAm ctMekong ctUnion ctAsia ctChina ctAndes ctStan ctDouble",
+    "ctMekong ctCaribbean ctChina ctAfrica ctNorthAm ctWestAfrica ctOceania ctDouble ctDanube",
+    "ctMekong ctWestAfrica ctAndes ctCaribbean ctEquator ctVowel ctBlackSea ctBaltic ctSouthAm",
+    "ctAndes ctWestAfrica ctDanube ctChina ctAlps ctVowel ctSCross ctSouthAm ctSEAsia",
+    "ctEndsA ctBrazil ctSEAsia ctVowel ctBaltic ctBlackSea ctAndes ctLandlocked ctDanube",
+    "ctShort ctEquator ctDanube ctBaltic ctSCross ctNordic ctEurope ctAsia ctChina",
+    "ctOceania ctUnion ctWestAfrica ctAlps ctWords ctSouthAm ctMekong ctSEAsia ctAsia",
+    "ctNorthAm ctAndes ctDanube ctWestAfrica ctChina ctCaribbean ctDouble ctVowel ctSouthAm",
+    "ctOceania ctAlps ctDouble ctSouthAm ctNorthAm ctBrazil ctDanube ctVowel ctCaribbean",
+    "ctUnion ctSCross ctSouthAm ctSEAsia ctBaltic ctChina ctAsia ctEquator ctMekong",
+    "ctShort ctAsia ctAlps ctBaltic ctVowel ctAndes ctSEAsia ctChina ctBlackSea",
+    "ctNordic ctBrazil ctAndes ctSEAsia ctEquator ctEndsA ctLandlocked ctDouble ctCaribbean",
+    "ctLandlocked ctMekong ctAlps ctVowel ctStan ctBrazil ctAsia ctBlackSea ctSCross",
+    "ctChina ctSCross ctAndes ctCaribbean ctOceania ctDanube ctNorthAm ctWords ctBrazil",
+    "ctLandlocked ctBrazil ctEurope ctBlackSea ctVowel ctBaltic ctSCross ctUnion ctMekong",
+    "ctBaltic ctEurope ctAsia ctUnion ctBrazil ctNordic ctSouthAm ctAndes ctLandlocked",
+    "ctDanube ctShort ctCaribbean ctSEAsia ctAsia ctEurope ctMekong ctLandlocked ctStan",
+    "ctUnion ctWords ctWestAfrica ctAfrica ctAlps ctBlackSea ctDouble ctEurope ctMekong",
+    "ctBrazil ctEquator ctUnion ctEurope ctBlackSea ctAlps ctNordic ctSouthAm ctSCross",
+    "ctBaltic ctSouthAm ctShort ctNorthAm ctNordic ctEndsA ctChina ctLandlocked ctAsia",
+    "ctStan ctShort ctEurope ctOceania ctLandlocked ctAndes ctSouthAm ctAlps ctWestAfrica",
+    "ctDanube ctCaribbean ctBlackSea ctAsia ctSouthAm ctVowel ctChina ctShort ctEquator",
+    "ctMekong ctAlps ctChina ctNordic ctEquator ctEurope ctSEAsia ctOceania ctBrazil",
+    "ctAndes ctBlackSea ctEndsA ctChina ctSEAsia ctBrazil ctStan ctEurope ctEquator",
+    "ctEndsA ctWestAfrica ctAndes ctSouthAm ctUnion ctAfrica ctEquator ctVowel ctNordic",
+    "ctWestAfrica ctStan ctAfrica ctEquator ctBaltic ctDanube ctChina ctEurope ctVowel",
+    "ctBaltic ctAfrica ctStan ctShort ctNordic ctMekong ctBlackSea ctSEAsia ctAsia",
+    "ctUnion ctSEAsia ctAsia ctSCross ctOceania ctAndes ctAlps ctCaribbean ctDanube",
+    "ctOceania ctUnion ctEurope ctWestAfrica ctBrazil ctSEAsia ctAlps ctBlackSea ctDanube",
+    "ctEurope ctOceania ctBaltic ctSEAsia ctNorthAm ctEndsA ctUnion ctAndes ctSCross",
+    "ctAsia ctDouble ctUnion ctMekong ctNordic ctEurope ctAndes ctEquator ctAfrica",
+    "ctShort ctEurope ctAsia ctUnion ctSEAsia ctNordic ctMekong ctWestAfrica ctSCross",
+    "ctAfrica ctLandlocked ctEquator ctAndes ctEurope ctVowel ctEndsA ctChina ctNordic",
+    "ctWords ctEurope ctLandlocked ctWestAfrica ctAndes ctChina ctEquator ctBlackSea ctOceania",
+    "ctSEAsia ctBlackSea ctLandlocked ctCaribbean ctWords ctNordic ctShort ctSCross ctBaltic",
+    "ctSouthAm ctSEAsia ctChina ctShort ctEquator ctWords ctAsia ctAfrica ctBaltic",
+    "ctBaltic ctBlackSea ctDouble ctSEAsia ctUnion ctBrazil ctAndes ctAlps ctAsia",
+    "ctLandlocked ctShort ctSCross ctMekong ctSEAsia ctEquator ctWords ctChina ctCaribbean",
+    "ctEquator ctSouthAm ctEndsA ctAndes ctAlps ctWestAfrica ctChina ctBaltic ctOceania",
+    "ctOceania ctBaltic ctAsia ctLandlocked ctShort ctWestAfrica ctSCross ctCaribbean ctMekong",
+    "ctNorthAm ctSouthAm ctOceania ctSCross ctBrazil ctCaribbean ctWestAfrica ctEndsA ctSEAsia",
+    "ctAlps ctNorthAm ctBaltic ctSouthAm ctVowel ctBlackSea ctUnion ctCaribbean ctAsia",
+    "ctAlps ctMekong ctAsia ctOceania ctUnion ctEquator ctAndes ctBaltic ctSCross",
+    "ctAsia ctBaltic ctWestAfrica ctShort ctVowel ctEquator ctSCross ctNordic ctOceania",
+    "ctBlackSea ctShort ctChina ctUnion ctVowel ctAndes ctSEAsia ctEquator ctAsia",
+    "ctBrazil ctSEAsia ctEndsA ctWords ctEurope ctSouthAm ctUnion ctDanube ctLandlocked",
+    "ctBrazil ctEquator ctBlackSea ctAlps ctAfrica ctEurope ctShort ctStan ctCaribbean",
+    "ctOceania ctBrazil ctEquator ctDouble ctLandlocked ctChina ctNordic ctAlps ctDanube",
+    "ctChina ctVowel ctDanube ctNordic ctEquator ctWestAfrica ctAndes ctBrazil ctStan",
+    "ctDanube ctAndes ctOceania ctWestAfrica ctVowel ctEurope ctBrazil ctUnion ctShort",
+    "ctMekong ctCaribbean ctNorthAm ctSEAsia ctChina ctShort ctBlackSea ctStan ctNordic",
+    "ctEurope ctBlackSea ctChina ctNordic ctAlps ctAndes ctWords ctLandlocked ctWestAfrica",
+    "ctBaltic ctMekong ctNordic ctLandlocked ctSEAsia ctDanube ctWestAfrica ctEurope ctOceania",
+    "ctEquator ctSouthAm ctDanube ctEurope ctCaribbean ctStan ctVowel ctNordic ctBlackSea",
+    "ctChina ctAlps ctLandlocked ctBaltic ctWestAfrica ctOceania ctEurope ctBlackSea ctVowel",
+    "ctSEAsia ctEurope ctSCross ctCaribbean ctOceania ctDouble ctChina ctAfrica ctDanube",
+    "ctBaltic ctEurope ctDanube ctWestAfrica ctAndes ctBlackSea ctChina ctMekong ctVowel",
+    "ctLandlocked ctNordic ctBrazil ctStan ctNorthAm ctAndes ctSEAsia ctEndsA ctAsia",
+    "ctVowel ctAndes ctDanube ctAsia ctWestAfrica ctSouthAm ctChina ctDouble ctLandlocked",
+    "ctLandlocked ctAsia ctNordic ctMekong ctVowel ctNorthAm ctDouble ctAfrica ctUnion",
+    "ctStan ctNorthAm ctAndes ctEurope ctShort ctAfrica ctNordic ctChina ctWestAfrica",
+    "ctAfrica ctDanube ctCaribbean ctSCross ctBlackSea ctEndsA ctEurope ctMekong ctChina",
+    "ctWords ctDouble ctAndes ctAsia ctLandlocked ctSCross ctBrazil ctSouthAm ctBlackSea",
+    "ctDanube ctEquator ctOceania ctBlackSea ctNordic ctNorthAm ctDouble ctSCross ctAfrica",
+    "ctSCross ctLandlocked ctEurope ctStan ctWestAfrica ctSouthAm ctBaltic ctChina ctAsia",
+    "ctEquator ctWestAfrica ctEurope ctLandlocked ctChina ctAsia ctUnion ctEndsA ctAfrica",
+    "ctBaltic ctNorthAm ctAlps ctBrazil ctVowel ctWords ctAfrica ctBlackSea ctChina",
+    "ctEquator ctWestAfrica ctUnion ctSouthAm ctAsia ctBaltic ctVowel ctSCross ctEurope",
+    "ctSEAsia ctVowel ctSouthAm ctStan ctBrazil ctAlps ctOceania ctSCross ctEurope",
+    "ctCaribbean ctDouble ctNorthAm ctLandlocked ctMekong ctAfrica ctEquator ctOceania ctBlackSea",
+    "ctAsia ctOceania ctEndsA ctStan ctLandlocked ctBaltic ctEquator ctNorthAm ctNordic",
+    "ctSCross ctWords ctAfrica ctOceania ctBaltic ctAndes ctDanube ctSouthAm ctNordic",
+    "ctMekong ctSouthAm ctBrazil ctAndes ctWords ctAlps ctSEAsia ctEquator ctEurope",
+    "ctWords ctNordic ctWestAfrica ctEurope ctAndes ctBrazil ctEndsA ctNorthAm ctEquator",
+    "ctMekong ctBrazil ctAfrica ctCaribbean ctWestAfrica ctChina ctEndsA ctAndes ctBaltic",
+    "ctEquator ctSouthAm ctBlackSea ctSCross ctWestAfrica ctVowel ctDanube ctUnion ctBrazil",
+    "ctDouble ctLandlocked ctNorthAm ctAndes ctAlps ctBrazil ctShort ctNordic ctSEAsia",
+    "ctBaltic ctSouthAm ctAlps ctNorthAm ctNordic ctDanube ctEurope ctEquator ctChina",
+    "ctSCross ctChina ctUnion ctWords ctBrazil ctEndsA ctAsia ctMekong ctCaribbean",
+    "ctSCross ctEurope ctVowel ctBlackSea ctUnion ctAlps ctSouthAm ctStan ctChina",
+    "ctDanube ctEquator ctOceania ctAfrica ctEurope ctChina ctLandlocked ctBrazil ctBaltic",
+    "ctMekong ctLandlocked ctEndsA ctDouble ctUnion ctAlps ctOceania ctEurope ctDanube",
+    "ctCaribbean ctMekong ctStan ctChina ctLandlocked ctNordic ctBaltic ctDanube ctSEAsia",
+    "ctCaribbean ctAndes ctEquator ctEurope ctStan ctDanube ctEndsA ctAsia ctChina",
+    "ctNordic ctShort ctBaltic ctLandlocked ctDanube ctEurope ctDouble ctNorthAm ctEquator",
+    "ctUnion ctNordic ctSEAsia ctEurope ctWords ctAsia ctStan ctAfrica ctLandlocked",
+    "ctStan ctEurope ctSouthAm ctAlps ctBaltic ctBlackSea ctAndes ctSEAsia ctDouble",
+    "ctEndsA ctDanube ctEquator ctWords ctSCross ctChina ctAfrica ctAlps ctBrazil",
+    "ctSCross ctChina ctDanube ctVowel ctSouthAm ctAsia ctNordic ctBrazil ctLandlocked",
+    "ctDanube ctAfrica ctBrazil ctWestAfrica ctEndsA ctVowel ctBlackSea ctEurope ctBaltic",
+    "ctMekong ctEquator ctSCross ctShort ctNorthAm ctBaltic ctSouthAm ctSEAsia ctAsia",
+    "ctNordic ctSCross ctLandlocked ctSEAsia ctUnion ctWords ctChina ctOceania ctBrazil",
+    "ctBaltic ctSCross ctNorthAm ctBlackSea ctEquator ctSEAsia ctVowel ctAndes ctAsia",
+    "ctLandlocked ctUnion ctAfrica ctWestAfrica ctChina ctEquator ctEurope ctVowel ctMekong",
+    "ctWestAfrica ctWords ctCaribbean ctUnion ctChina ctBrazil ctStan ctSCross ctLandlocked",
+    "ctDouble ctBaltic ctSEAsia ctWords ctAlps ctBrazil ctAfrica ctChina ctEquator",
+    "ctCaribbean ctVowel ctLandlocked ctOceania ctNordic ctUnion ctBaltic ctAndes ctEurope",
+    "ctEurope ctDouble ctSEAsia ctAfrica ctMekong ctUnion ctNordic ctChina ctWords",
+    "ctLandlocked ctBlackSea ctSEAsia ctMekong ctEquator ctDouble ctNorthAm ctWestAfrica ctBaltic",
+    "ctLandlocked ctEndsA ctSCross ctCaribbean ctWestAfrica ctAlps ctEquator ctSouthAm ctChina",
+    "ctAfrica ctNorthAm ctShort ctBaltic ctBlackSea ctMekong ctSEAsia ctEndsA ctWestAfrica",
+    "ctWords ctVowel ctOceania ctEurope ctDanube ctAfrica ctLandlocked ctBrazil ctWestAfrica",
+    "ctOceania ctBrazil ctMekong ctWords ctAlps ctSouthAm ctUnion ctVowel ctAsia",
+    "ctVowel ctSCross ctDouble ctAsia ctNorthAm ctMekong ctBrazil ctAndes ctAlps",
+    "ctBaltic ctSouthAm ctStan ctNordic ctEurope ctDanube ctAsia ctAndes ctAlps",
+    "ctSouthAm ctBaltic ctNorthAm ctSEAsia ctBrazil ctAndes ctVowel ctDouble ctDanube",
+    "ctWords ctEurope ctSEAsia ctNordic ctBaltic ctEndsA ctEquator ctChina ctLandlocked",
+    "ctOceania ctAfrica ctEquator ctAlps ctEndsA ctBlackSea ctDanube ctBrazil ctVowel",
+    "ctBlackSea ctUnion ctSCross ctWestAfrica ctWords ctEurope ctDouble ctSouthAm ctBaltic",
+    "ctDouble ctEquator ctAlps ctOceania ctCaribbean ctAfrica ctChina ctEndsA ctAsia",
+    "ctWestAfrica ctSouthAm ctEquator ctMekong ctAsia ctSCross ctDouble ctNordic ctBaltic",
+    "ctAlps ctNordic ctChina ctDanube ctMekong ctEndsA ctEquator ctWords ctOceania",
+    "ctNordic ctSEAsia ctUnion ctEurope ctWords ctDouble ctAfrica ctOceania ctSCross",
+    "ctCaribbean ctBaltic ctAlps ctDanube ctUnion ctOceania ctSouthAm ctNorthAm ctBrazil",
+    "ctAfrica ctWestAfrica ctAsia ctBrazil ctNorthAm ctWords ctChina ctLandlocked ctDanube",
+    "ctLandlocked ctChina ctEurope ctBrazil ctAsia ctEquator ctEndsA ctBaltic ctOceania",
+    "ctChina ctSouthAm ctAlps ctEquator ctWords ctEndsA ctSCross ctMekong ctEurope",
+    "ctEurope ctAsia ctVowel ctLandlocked ctChina ctSEAsia ctBaltic ctDanube ctStan",
+    "ctCaribbean ctBaltic ctEurope ctDanube ctShort ctEquator ctAlps ctVowel ctSouthAm",
+    "ctDouble ctChina ctWestAfrica ctSouthAm ctLandlocked ctUnion ctEquator ctBrazil ctWords",
+    "ctChina ctSEAsia ctVowel ctAndes ctBlackSea ctCaribbean ctAsia ctWestAfrica ctMekong",
+    "ctAndes ctDanube ctChina ctOceania ctVowel ctSouthAm ctBaltic ctEurope ctShort",
+    "ctChina ctSCross ctSouthAm ctWords ctLandlocked ctNorthAm ctBrazil ctAsia ctWestAfrica",
+    "ctShort ctLandlocked ctSCross ctUnion ctWestAfrica ctEquator ctAlps ctOceania ctNorthAm",
+    "ctShort ctAsia ctUnion ctBrazil ctEndsA ctSCross ctAfrica ctEquator ctDanube",
+    "ctSEAsia ctSCross ctNordic ctShort ctBrazil ctMekong ctOceania ctEndsA ctEquator",
+    "ctWords ctSEAsia ctAlps ctLandlocked ctOceania ctCaribbean ctMekong ctSCross ctEurope",
+    "ctSouthAm ctWords ctSCross ctLandlocked ctAlps ctAsia ctOceania ctWestAfrica ctDanube",
+    "ctAfrica ctBlackSea ctWords ctEurope ctNordic ctDanube ctUnion ctShort ctWestAfrica",
+    "ctNordic ctEquator ctUnion ctEndsA ctAndes ctSouthAm ctLandlocked ctBlackSea ctMekong",
+    "ctCaribbean ctAndes ctOceania ctDouble ctBlackSea ctNorthAm ctChina ctWestAfrica ctUnion",
+    "ctLandlocked ctWestAfrica ctShort ctBaltic ctUnion ctChina ctAfrica ctBlackSea ctDouble",
+    "ctCaribbean ctSEAsia ctEndsA ctDanube ctChina ctUnion ctVowel ctNordic ctOceania",
+    "ctMekong ctChina ctAndes ctUnion ctBaltic ctShort ctSouthAm ctLandlocked ctNordic",
+    "ctCaribbean ctEquator ctBrazil ctNordic ctChina ctLandlocked ctDanube ctSouthAm ctAndes",
+    "ctBlackSea ctEquator ctMekong ctAsia ctSouthAm ctUnion ctEndsA ctSCross ctShort",
+    "ctEurope ctUnion ctEquator ctBaltic ctBrazil ctLandlocked ctBlackSea ctDanube ctAfrica",
+    "ctVowel ctMekong ctUnion ctEquator ctBrazil ctBlackSea ctEndsA ctBaltic ctOceania",
+    "ctSCross ctBaltic ctEndsA ctAlps ctNorthAm ctWestAfrica ctChina ctDanube ctVowel",
+    "ctCaribbean ctVowel ctChina ctAsia ctAfrica ctBrazil ctEndsA ctNorthAm ctBlackSea",
+    "ctSEAsia ctOceania ctDouble ctCaribbean ctDanube ctShort ctSCross ctBlackSea ctEquator",
+    "ctEurope ctBrazil ctAsia ctWords ctAlps ctAndes ctDanube ctBlackSea ctChina",
+    "ctMekong ctChina ctBaltic ctBrazil ctVowel ctOceania ctEndsA ctNordic ctAsia",
+    "ctNorthAm ctStan ctMekong ctLandlocked ctOceania ctAlps ctSCross ctChina ctDanube",
+    "ctCaribbean ctWords ctAsia ctEurope ctSCross ctBlackSea ctAndes ctBrazil ctSEAsia",
+    "ctBrazil ctWestAfrica ctChina ctAfrica ctAsia ctUnion ctEquator ctDanube ctSouthAm",
+    "ctNordic ctVowel ctNorthAm ctEndsA ctUnion ctBlackSea ctChina ctAsia ctSCross",
+    "ctBrazil ctNorthAm ctMekong ctChina ctLandlocked ctAsia ctBlackSea ctBaltic ctSCross",
+    "ctOceania ctBlackSea ctEurope ctBaltic ctSouthAm ctAndes ctMekong ctEquator ctNordic",
+    "ctOceania ctAsia ctAndes ctAfrica ctLandlocked ctChina ctBrazil ctWords ctEquator",
+    "ctEndsA ctMekong ctCaribbean ctEurope ctBaltic ctAndes ctWords ctBlackSea ctLandlocked",
+    "ctAndes ctAfrica ctBlackSea ctSEAsia ctAlps ctMekong ctAsia ctChina ctVowel",
+    "ctAsia ctBrazil ctStan ctUnion ctOceania ctEurope ctLandlocked ctAlps ctCaribbean",
+    "ctStan ctChina ctLandlocked ctAndes ctBlackSea ctDanube ctCaribbean ctSCross ctEquator",
+    "ctUnion ctBrazil ctWestAfrica ctAndes ctSCross ctNorthAm ctBaltic ctOceania ctSouthAm",
+    "ctOceania ctMekong ctChina ctLandlocked ctEquator ctBrazil ctBaltic ctVowel ctSCross",
+    "ctDanube ctBaltic ctAfrica ctVowel ctOceania ctEquator ctBrazil ctWestAfrica ctEndsA",
+    "ctSEAsia ctUnion ctNordic ctAlps ctOceania ctEndsA ctCaribbean ctDanube ctEquator",
+    "ctSEAsia ctSouthAm ctAfrica ctSCross ctEquator ctLandlocked ctVowel ctDouble ctBaltic",
+    "ctEndsA ctStan ctSEAsia ctEquator ctAndes ctOceania ctBlackSea ctDanube ctSouthAm",
+    "ctEndsA ctAndes ctDanube ctSCross ctCaribbean ctUnion ctBaltic ctChina ctVowel",
+    "ctCaribbean ctNordic ctSEAsia ctNorthAm ctWestAfrica ctBaltic ctWords ctLandlocked ctEndsA",
+    "ctBlackSea ctBaltic ctAsia ctUnion ctShort ctBrazil ctWestAfrica ctAndes ctDanube",
+    "ctAlps ctDanube ctNordic ctNorthAm ctAfrica ctCaribbean ctSouthAm ctVowel ctShort",
+    "ctOceania ctWestAfrica ctEquator ctLandlocked ctSEAsia ctAfrica ctVowel ctSouthAm ctBrazil",
+    "ctAndes ctSEAsia ctShort ctMekong ctBlackSea ctEurope ctNorthAm ctLandlocked ctChina",
+    "ctDanube ctBlackSea ctCaribbean ctNorthAm ctSEAsia ctWords ctEurope ctAlps ctSCross",
+    "ctWestAfrica ctVowel ctMekong ctNorthAm ctAsia ctSouthAm ctChina ctCaribbean ctStan",
+    "ctSCross ctAfrica ctEurope ctEquator ctWords ctAlps ctShort ctBaltic ctNorthAm",
+    "ctEurope ctAfrica ctWords ctSCross ctVowel ctLandlocked ctUnion ctSEAsia ctDanube",
+    "ctBaltic ctChina ctEurope ctNordic ctEquator ctMekong ctAfrica ctWords ctLandlocked",
+    "ctBlackSea ctBaltic ctSouthAm ctLandlocked ctDanube ctSEAsia ctBrazil ctWestAfrica ctAndes",
+    "ctEquator ctAfrica ctNorthAm ctVowel ctBaltic ctAlps ctLandlocked ctAsia ctWords",
+    "ctSCross ctAlps ctDouble ctLandlocked ctBlackSea ctChina ctVowel ctMekong ctEurope",
+    "ctMekong ctBlackSea ctEquator ctAfrica ctSEAsia ctBaltic ctStan ctVowel ctChina",
+    "ctSEAsia ctCaribbean ctVowel ctDanube ctNorthAm ctDouble ctSouthAm ctOceania ctLandlocked",
+    "ctAndes ctLandlocked ctNordic ctDanube ctSEAsia ctDouble ctWestAfrica ctBrazil ctEquator",
+    "ctAsia ctNorthAm ctWords ctAlps ctEndsA ctEquator ctBrazil ctSCross ctMekong",
+    "ctEurope ctMekong ctBlackSea ctChina ctVowel ctSEAsia ctEquator ctNordic ctAfrica",
+    "ctSouthAm ctWords ctVowel ctUnion ctEurope ctWestAfrica ctNordic ctChina ctAfrica",
+    "ctLandlocked ctUnion ctDanube ctBlackSea ctBrazil ctSEAsia ctOceania ctNordic ctChina",
+    "ctAfrica ctEurope ctDouble ctUnion ctWestAfrica ctBrazil ctNordic ctEndsA ctOceania",
+    "ctChina ctWestAfrica ctShort ctBlackSea ctAndes ctOceania ctAfrica ctAlps ctSouthAm",
+    "ctUnion ctNorthAm ctMekong ctBlackSea ctEndsA ctCaribbean ctWords ctChina ctOceania",
+    "ctChina ctAndes ctEndsA ctSCross ctAsia ctLandlocked ctOceania ctNorthAm ctShort",
+    "ctChina ctAndes ctBrazil ctBaltic ctSouthAm ctDanube ctAlps ctAsia ctSEAsia",
+    "ctChina ctEquator ctBaltic ctMekong ctCaribbean ctEurope ctEndsA ctSEAsia ctLandlocked",
+    "ctCaribbean ctAfrica ctAsia ctBrazil ctEndsA ctDouble ctDanube ctBlackSea ctLandlocked",
+    "ctAndes ctBlackSea ctShort ctUnion ctEquator ctEurope ctOceania ctWestAfrica ctBrazil",
+    "ctEurope ctAndes ctWords ctEquator ctDouble ctBlackSea ctNorthAm ctAlps ctWestAfrica",
+    "ctChina ctMekong ctBaltic ctDanube ctSouthAm ctLandlocked ctAsia ctSCross ctNorthAm",
+    "ctSCross ctCaribbean ctLandlocked ctChina ctShort ctBaltic ctNordic ctEndsA ctUnion",
+    "ctUnion ctBrazil ctNorthAm ctDouble ctAfrica ctMekong ctChina ctWestAfrica ctSouthAm",
+    "ctCaribbean ctEurope ctWestAfrica ctBrazil ctWords ctOceania ctLandlocked ctUnion ctAlps",
+    "ctAlps ctAsia ctLandlocked ctDouble ctBlackSea ctSouthAm ctAndes ctWestAfrica ctNordic",
+    "ctShort ctBrazil ctWords ctSEAsia ctOceania ctUnion ctNordic ctEquator ctCaribbean",
+    "ctSouthAm ctNordic ctSEAsia ctBrazil ctAndes ctVowel ctUnion ctNorthAm ctSCross",
+    "ctSCross ctBaltic ctSouthAm ctBlackSea ctMekong ctSEAsia ctEndsA ctShort ctChina",
+    "ctEquator ctUnion ctSCross ctVowel ctLandlocked ctMekong ctNordic ctCaribbean ctBaltic",
+    "ctEquator ctMekong ctUnion ctVowel ctBaltic ctWords ctLandlocked ctSouthAm ctChina",
+    "ctCaribbean ctShort ctOceania ctSCross ctBaltic ctSEAsia ctWords ctUnion ctBrazil",
+    "ctNordic ctWords ctBrazil ctAfrica ctNorthAm ctBaltic ctDanube ctBlackSea ctAlps",
+    "ctDanube ctNorthAm ctChina ctBlackSea ctOceania ctCaribbean ctDouble ctSEAsia ctAsia",
+    "ctNorthAm ctMekong ctEquator ctCaribbean ctSouthAm ctBaltic ctDouble ctBrazil ctSEAsia",
+    "ctNordic ctShort ctDanube ctAndes ctEurope ctUnion ctLandlocked ctAlps ctSCross",
+    "ctSEAsia ctBlackSea ctEquator ctUnion ctDanube ctShort ctMekong ctWords ctSCross",
+    "ctAsia ctSouthAm ctNordic ctSCross ctOceania ctCaribbean ctLandlocked ctShort ctUnion",
+    "ctChina ctVowel ctBaltic ctWords ctAsia ctAndes ctNorthAm ctDanube ctCaribbean",
+    "ctBaltic ctAndes ctEquator ctOceania ctSEAsia ctWestAfrica ctSouthAm ctChina ctBlackSea",
+    "ctAfrica ctVowel ctEurope ctShort ctEquator ctAndes ctSCross ctUnion ctWestAfrica",
+    "ctUnion ctMekong ctAsia ctCaribbean ctDouble ctLandlocked ctAlps ctBrazil ctAndes",
+    "ctUnion ctBlackSea ctSCross ctOceania ctSEAsia ctEquator ctDouble ctLandlocked ctStan",
+    "ctAndes ctSCross ctShort ctBaltic ctAlps ctWestAfrica ctEquator ctBrazil ctDouble",
+    "ctDouble ctNorthAm ctEurope ctSouthAm ctBlackSea ctDanube ctStan ctNordic ctLandlocked",
+    "ctNorthAm ctAlps ctChina ctCaribbean ctWords ctDouble ctDanube ctMekong ctAndes",
+    "ctLandlocked ctMekong ctNordic ctSCross ctOceania ctShort ctAndes ctBaltic ctUnion",
+    "ctShort ctLandlocked ctBaltic ctChina ctAsia ctSCross ctSouthAm ctStan ctMekong",
+    "ctBrazil ctSouthAm ctUnion ctBlackSea ctShort ctDanube ctDouble ctAsia ctChina",
+    "ctUnion ctAndes ctCaribbean ctOceania ctVowel ctAfrica ctNorthAm ctLandlocked ctBaltic",
+    "ctBlackSea ctLandlocked ctSCross ctAlps ctUnion ctSouthAm ctVowel ctBrazil ctWestAfrica",
+    "ctChina ctLandlocked ctNordic ctAlps ctCaribbean ctEurope ctWords ctEquator ctAfrica",
+    "ctBlackSea ctMekong ctChina ctDouble ctShort ctAfrica ctBaltic ctSCross ctAlps",
+    "ctBaltic ctBlackSea ctDouble ctLandlocked ctAfrica ctAlps ctDanube ctSCross ctSouthAm",
+    "ctShort ctNorthAm ctLandlocked ctAndes ctWestAfrica ctDanube ctSCross ctUnion ctEndsA",
+    "ctUnion ctLandlocked ctBaltic ctSouthAm ctAlps ctAndes ctStan ctChina ctWestAfrica",
+    "ctSouthAm ctBaltic ctWestAfrica ctAfrica ctNorthAm ctShort ctDouble ctEquator ctCaribbean",
+    "ctDouble ctEndsA ctChina ctSouthAm ctAlps ctCaribbean ctLandlocked ctAfrica ctEurope",
+    "ctSouthAm ctShort ctSEAsia ctNordic ctBlackSea ctOceania ctBrazil ctLandlocked ctChina",
+    "ctNordic ctCaribbean ctVowel ctSEAsia ctMekong ctAsia ctSCross ctAndes ctWords",
+    "ctOceania ctStan ctWords ctAlps ctSCross ctChina ctSouthAm ctNordic ctAsia",
+    "ctMekong ctWestAfrica ctBaltic ctSEAsia ctAndes ctNordic ctSCross ctUnion ctBrazil",
+    "ctSEAsia ctWestAfrica ctNordic ctChina ctAsia ctBaltic ctUnion ctMekong ctEquator",
+    "ctDouble ctWestAfrica ctEurope ctSEAsia ctAlps ctCaribbean ctChina ctEquator ctBaltic",
+    "ctWestAfrica ctNordic ctSCross ctAsia ctShort ctOceania ctSouthAm ctLandlocked ctEndsA",
+    "ctMekong ctNorthAm ctDanube ctEndsA ctUnion ctShort ctEurope ctBaltic ctSCross",
+    "ctDouble ctEndsA ctSCross ctMekong ctNorthAm ctBlackSea ctAfrica ctWestAfrica ctBaltic",
+    "ctCaribbean ctShort ctMekong ctStan ctEurope ctAsia ctNordic ctNorthAm ctEquator",
+    "ctUnion ctDouble ctAndes ctCaribbean ctSCross ctEquator ctWestAfrica ctAlps ctWords",
+    "ctOceania ctEndsA ctEquator ctSEAsia ctBaltic ctAlps ctMekong ctWestAfrica ctShort",
+    "ctEurope ctCaribbean ctAndes ctWords ctMekong ctEquator ctWestAfrica ctChina ctNorthAm",
+    "ctWestAfrica ctCaribbean ctSCross ctAsia ctMekong ctBrazil ctUnion ctEndsA ctVowel",
+    "ctShort ctOceania ctCaribbean ctUnion ctChina ctBlackSea ctEurope ctVowel ctDanube",
+    "ctDanube ctCaribbean ctSouthAm ctBlackSea ctAsia ctBaltic ctChina ctEquator ctAndes",
+    "ctBrazil ctSCross ctLandlocked ctAlps ctSEAsia ctOceania ctBaltic ctShort ctNordic",
+    "ctBaltic ctEquator ctAndes ctOceania ctEurope ctMekong ctVowel ctBlackSea ctStan",
+    "ctWestAfrica ctMekong ctWords ctUnion ctBlackSea ctLandlocked ctChina ctStan ctAfrica",
+    "ctOceania ctBrazil ctLandlocked ctDouble ctEndsA ctAsia ctCaribbean ctAlps ctAfrica",
+    "ctShort ctDouble ctWestAfrica ctCaribbean ctNordic ctBaltic ctSEAsia ctNorthAm ctAlps",
+    "ctDanube ctDouble ctBaltic ctAlps ctUnion ctEquator ctNorthAm ctVowel ctOceania",
+    "ctNorthAm ctBaltic ctOceania ctLandlocked ctAlps ctSEAsia ctSouthAm ctWords ctShort",
+    "ctAlps ctAndes ctUnion ctSouthAm ctStan ctOceania ctShort ctAsia ctSEAsia",
+    "ctDanube ctOceania ctLandlocked ctEquator ctChina ctEurope ctBrazil ctAsia ctBlackSea",
+    "ctVowel ctDanube ctMekong ctBlackSea ctAlps ctEquator ctChina ctLandlocked ctAfrica",
+    "ctSCross ctDanube ctNordic ctOceania ctDouble ctBrazil ctBlackSea ctAndes ctAfrica",
+    "ctDanube ctSCross ctNorthAm ctLandlocked ctNordic ctSouthAm ctBlackSea ctSEAsia ctShort",
+    "ctWords ctCaribbean ctNorthAm ctChina ctBlackSea ctAlps ctLandlocked ctSCross ctDanube",
+    "ctEurope ctDouble ctMekong ctSCross ctEquator ctBrazil ctCaribbean ctDanube ctChina",
+    "ctAlps ctAfrica ctVowel ctLandlocked ctAsia ctSCross ctSouthAm ctChina ctDanube",
+    "ctOceania ctChina ctEurope ctBrazil ctNorthAm ctEndsA ctUnion ctWords ctDanube",
+    "ctSEAsia ctEurope ctNorthAm ctNordic ctBaltic ctCaribbean ctUnion ctDouble ctAsia",
+    "ctChina ctBaltic ctVowel ctSCross ctBlackSea ctNorthAm ctOceania ctWords ctSouthAm",
+    "ctDanube ctCaribbean ctSEAsia ctBaltic ctNorthAm ctWords ctAsia ctAfrica ctUnion",
+    "ctBrazil ctEquator ctSouthAm ctLandlocked ctUnion ctNorthAm ctStan ctBlackSea ctVowel",
+    "ctSouthAm ctMekong ctAsia ctAlps ctLandlocked ctVowel ctAfrica ctDouble ctCaribbean",
+    "ctDanube ctOceania ctAfrica ctEquator ctSCross ctAndes ctWestAfrica ctNordic ctLandlocked",
+    "ctChina ctSCross ctWestAfrica ctAlps ctBaltic ctDanube ctLandlocked ctAfrica ctBlackSea",
+    "ctDanube ctBlackSea ctBaltic ctCaribbean ctSCross ctSouthAm ctWestAfrica ctAsia ctDouble",
+    "ctEurope ctWestAfrica ctSCross ctAlps ctEquator ctNordic ctAfrica ctWords ctMekong",
+    "ctBaltic ctEquator ctSEAsia ctCaribbean ctBlackSea ctEurope ctChina ctLandlocked ctWords",
+    "ctAsia ctSCross ctAlps ctVowel ctDouble ctBlackSea ctUnion ctMekong ctOceania",
+    "ctEquator ctShort ctWestAfrica ctChina ctStan ctDanube ctEurope ctUnion ctBlackSea",
+    "ctWords ctAndes ctOceania ctLandlocked ctSEAsia ctBrazil ctUnion ctAsia ctDouble",
+    "ctStan ctBaltic ctEquator ctWestAfrica ctEurope ctLandlocked ctNorthAm ctAlps ctDouble",
+    "ctDouble ctShort ctSouthAm ctChina ctMekong ctSCross ctBrazil ctSEAsia ctEurope",
+    "ctChina ctAfrica ctDanube ctSouthAm ctUnion ctBaltic ctSCross ctEquator ctEurope",
+    "ctBrazil ctEquator ctChina ctAsia ctVowel ctLandlocked ctWestAfrica ctSCross ctSEAsia",
+    "ctChina ctNordic ctMekong ctNorthAm ctAndes ctBaltic ctBlackSea ctAsia ctEquator",
+    "ctEquator ctBrazil ctAlps ctDouble ctAfrica ctChina ctCaribbean ctLandlocked ctOceania",
+    "ctOceania ctAfrica ctBlackSea ctWestAfrica ctMekong ctLandlocked ctShort ctBaltic ctAlps",
+    "ctDouble ctAlps ctNorthAm ctLandlocked ctChina ctBlackSea ctSouthAm ctAfrica ctEndsA",
+    "ctDouble ctOceania ctWestAfrica ctSEAsia ctEndsA ctUnion ctEquator ctEurope ctNorthAm",
+    "ctBlackSea ctDanube ctLandlocked ctEndsA ctCaribbean ctVowel ctSouthAm ctEurope ctUnion",
+    "ctCaribbean ctNordic ctChina ctAndes ctWestAfrica ctBlackSea ctNorthAm ctLandlocked ctShort",
+    "ctWords ctEquator ctAndes ctEurope ctMekong ctSCross ctSEAsia ctSouthAm ctAlps",
+    "ctBrazil ctAsia ctDouble ctEurope ctVowel ctDanube ctUnion ctSouthAm ctLandlocked",
+    "ctWords ctAlps ctAndes ctEquator ctMekong ctWestAfrica ctBaltic ctSouthAm ctBlackSea",
+    "ctNorthAm ctEndsA ctSEAsia ctDanube ctLandlocked ctOceania ctUnion ctShort ctWestAfrica",
+    "ctSCross ctBrazil ctAsia ctCaribbean ctNorthAm ctMekong ctEurope ctWestAfrica ctEndsA",
+    "ctBlackSea ctMekong ctSCross ctOceania ctUnion ctNorthAm ctBrazil ctEndsA ctBaltic",
+    "ctEndsA ctMekong ctSEAsia ctAndes ctDanube ctCaribbean ctChina ctAfrica ctBlackSea",
+    "ctLandlocked ctAfrica ctSEAsia ctVowel ctCaribbean ctSCross ctDanube ctUnion ctWords",
+    "ctEquator ctBrazil ctVowel ctBlackSea ctChina ctBaltic ctAlps ctShort ctOceania",
+    "ctSouthAm ctEquator ctAsia ctStan ctDanube ctChina ctAlps ctDouble ctWestAfrica",
+    "ctNorthAm ctMekong ctWestAfrica ctSEAsia ctAfrica ctBrazil ctDanube ctEurope ctDouble",
+    "ctAfrica ctSEAsia ctBrazil ctEquator ctEurope ctDouble ctBlackSea ctBaltic ctAndes",
+    "ctBlackSea ctAndes ctOceania ctVowel ctBaltic ctLandlocked ctShort ctDanube ctUnion",
+    "ctChina ctDouble ctBrazil ctCaribbean ctSCross ctEurope ctSEAsia ctEquator ctUnion",
+    "ctSCross ctSEAsia ctAsia ctDouble ctNorthAm ctWestAfrica ctAfrica ctVowel ctAlps",
+    "ctLandlocked ctCaribbean ctBaltic ctMekong ctSEAsia ctChina ctWestAfrica ctEquator ctWords",
+    "ctBlackSea ctNorthAm ctAfrica ctDanube ctUnion ctEurope ctBrazil ctEndsA ctSCross",
+    "ctBaltic ctSouthAm ctStan ctDanube ctChina ctAsia ctUnion ctAndes ctAfrica",
+    "ctUnion ctWestAfrica ctBaltic ctSouthAm ctEndsA ctNorthAm ctCaribbean ctOceania ctWords",
+    "ctAndes ctStan ctWestAfrica ctEurope ctEquator ctSCross ctDanube ctUnion ctBrazil",
+    "ctBrazil ctLandlocked ctWords ctAndes ctSCross ctNorthAm ctBaltic ctChina ctShort",
+    "ctEquator ctOceania ctNordic ctAlps ctDouble ctWestAfrica ctLandlocked ctAfrica ctBrazil",
+    "ctLandlocked ctDanube ctAfrica ctChina ctMekong ctSEAsia ctNordic ctNorthAm ctAlps",
+    "ctBrazil ctAfrica ctAlps ctAsia ctSEAsia ctStan ctShort ctCaribbean ctMekong",
+    "ctShort ctMekong ctAndes ctBlackSea ctDanube ctWestAfrica ctStan ctLandlocked ctSEAsia",
+    "ctAsia ctSEAsia ctVowel ctSouthAm ctWestAfrica ctUnion ctSCross ctBrazil ctStan",
+    "ctEurope ctNordic ctShort ctWestAfrica ctBlackSea ctAsia ctDanube ctBrazil ctVowel",
+    "ctNorthAm ctSCross ctMekong ctEndsA ctShort ctOceania ctBaltic ctAlps ctChina",
+    "ctMekong ctLandlocked ctEurope ctNordic ctAndes ctEquator ctCaribbean ctNorthAm ctWestAfrica",
+    "ctSouthAm ctNorthAm ctShort ctSEAsia ctAndes ctBrazil ctEurope ctWestAfrica ctLandlocked",
+    "ctEurope ctShort ctEquator ctAsia ctAndes ctNorthAm ctBrazil ctBlackSea ctDanube",
+    "ctAsia ctBaltic ctAndes ctNorthAm ctBlackSea ctWords ctSCross ctUnion ctStan",
+    "ctSCross ctAlps ctBaltic ctDanube ctSEAsia ctEurope ctOceania ctVowel ctBrazil",
+    "ctBrazil ctSEAsia ctDouble ctEndsA ctUnion ctOceania ctMekong ctSouthAm ctBlackSea",
+    "ctMekong ctAfrica ctBaltic ctNordic ctUnion ctWestAfrica ctOceania ctAlps ctSEAsia",
+    "ctCaribbean ctShort ctAsia ctSEAsia ctAndes ctBlackSea ctWords ctBrazil ctEquator",
+    "ctMekong ctBaltic ctSEAsia ctEurope ctEndsA ctEquator ctOceania ctUnion ctBlackSea",
+    "ctAndes ctMekong ctBlackSea ctCaribbean ctBaltic ctSEAsia ctStan ctEurope ctChina",
+    "ctDanube ctShort ctOceania ctUnion ctDouble ctLandlocked ctEurope ctNordic ctBaltic",
+    "ctLandlocked ctMekong ctAndes ctSCross ctWords ctBlackSea ctChina ctEquator ctAfrica",
+    "ctEurope ctStan ctNorthAm ctNordic ctDouble ctWestAfrica ctLandlocked ctEquator ctSEAsia",
+    "ctWestAfrica ctCaribbean ctAlps ctStan ctBrazil ctUnion ctLandlocked ctChina ctShort",
+    "ctMekong ctStan ctDouble ctOceania ctSCross ctAfrica ctSEAsia ctLandlocked ctNordic",
+    "ctAndes ctEndsA ctLandlocked ctChina ctCaribbean ctWestAfrica ctBlackSea ctSouthAm ctAsia",
+    "ctAfrica ctAlps ctDouble ctVowel ctNorthAm ctAndes ctUnion ctLandlocked ctSCross",
+    "ctAndes ctSCross ctUnion ctCaribbean ctNorthAm ctBlackSea ctEquator ctDouble ctAsia",
+    "ctWords ctAsia ctDouble ctBrazil ctWestAfrica ctSEAsia ctOceania ctChina ctBaltic",
+    "ctAlps ctAsia ctLandlocked ctMekong ctSouthAm ctAndes ctOceania ctNordic ctUnion",
+  ].map(row => row.split(" ")),
+  instruments: [
+    "muBow muValve muDrumhead muStrings muWind muHandDrum muFrets muVowel muDouble",
+    "muPluck muFlute muReed muBellows muKeyboard muBars muMallet muShort muMulti",
+    "muDrone muSingleReed muShaken muWind muDrumhead muStrings muDoubleReed muMulti muVowel",
+    "muBow muElectric muPercussion muKeyboard muPluck muHandDrum muLip muDouble muShort",
+    "muFrets muDoubleReed muBars muMallet muStrings muBellows muFreeReed muVowel muMulti",
+    "muFlute muValve muReed muKeyboard muElectric muWind muDrumhead muDouble muShort",
+    "muStrings muFrets muPluck muElectric muBellows muFreeReed muKeyboard muDrumhead muShaken",
+    "muHandDrum muSingleReed muStrings muValve muPercussion muFrets muBow muVowel muShort",
+    "muFlute muShaken muDoubleReed muHandDrum muFreeReed muReed muSingleReed muBellows muShort",
+    "muShort muDrumhead muHandDrum muStrings muReed muFrets muBars muBellows muFlute",
+    "muDrone muPercussion muShaken muLip muValve muFrets muVowel muReed muBars",
+    "muLip muStrings muElectric muValve muMallet muShort muKeyboard muBellows muReed",
+    "muStrings muDrumhead muKeyboard muFreeReed muPluck muVowel muShaken muFlute muWind",
+    "muVowel muStrings muShaken muDrumhead muLip muReed muDrone muBars muWind",
+    "muWind muShort muBow muElectric muReed muSingleReed muStrings muDoubleReed muFreeReed",
+    "muMallet muFreeReed muShaken muDrumhead muValve muHandDrum muBow muDouble muBars",
+    "muDrumhead muMallet muShort muMulti muBars muSingleReed muShaken muLip muHandDrum",
+    "muBellows muMallet muLip muVowel muPluck muShort muDrone muDoubleReed muFrets",
+    "muFreeReed muBars muKeyboard muWind muDouble muPercussion muStrings muVowel muFrets",
+    "muSingleReed muFlute muReed muHandDrum muLip muKeyboard muDrumhead muBars muShort",
+    "muStrings muShaken muReed muDrone muDouble muSingleReed muHandDrum muFreeReed muBow",
+    "muKeyboard muPercussion muDoubleReed muSingleReed muMallet muShort muDouble muStrings muFreeReed",
+    "muMallet muWind muSingleReed muPluck muLip muBow muStrings muBellows muKeyboard",
+    "muShaken muElectric muKeyboard muPluck muDouble muWind muBars muMallet muValve",
+    "muMulti muMallet muWind muDouble muFlute muFrets muKeyboard muPluck muDrone",
+    "muLip muStrings muDrumhead muDrone muFrets muReed muKeyboard muMulti muWind",
+    "muReed muFrets muFreeReed muBars muSingleReed muMallet muStrings muMulti muKeyboard",
+    "muFlute muMulti muPercussion muReed muDrumhead muBellows muValve muVowel muPluck",
+    "muValve muMulti muKeyboard muPluck muReed muHandDrum muLip muBow muPercussion",
+    "muSingleReed muPercussion muVowel muBellows muMallet muElectric muHandDrum muFrets muBars",
+    "muElectric muKeyboard muBars muFrets muSingleReed muBow muPercussion muValve muWind",
+    "muShaken muPluck muLip muMallet muHandDrum muStrings muVowel muReed muFlute",
+    "muReed muSingleReed muBellows muElectric muPluck muLip muStrings muFreeReed muHandDrum",
+    "muMulti muDrumhead muDoubleReed muShaken muHandDrum muElectric muFreeReed muValve muPercussion",
+    "muLip muValve muPercussion muFrets muWind muShort muDrumhead muDrone muMallet",
+    "muFreeReed muElectric muDrone muFrets muDrumhead muMulti muPluck muMallet muReed",
+    "muShort muElectric muDrumhead muFrets muHandDrum muKeyboard muSingleReed muWind muBars",
+    "muMulti muVowel muFrets muMallet muKeyboard muShaken muFreeReed muElectric muBellows",
+    "muFrets muShort muPercussion muStrings muMulti muHandDrum muMallet muFreeReed muPluck",
+    "muShaken muMallet muStrings muPercussion muFreeReed muSingleReed muVowel muShort muDrumhead",
+    "muBellows muDoubleReed muValve muStrings muMallet muFlute muMulti muShort muDrone",
+    "muMulti muFlute muFrets muSingleReed muValve muDrumhead muReed muWind muLip",
+    "muReed muVowel muValve muPluck muSingleReed muBars muDrumhead muShort muFlute",
+    "muVowel muWind muPluck muDrone muStrings muReed muFrets muMulti muValve",
+    "muFrets muElectric muShaken muMallet muDouble muLip muFlute muPercussion muWind",
+    "muMallet muFreeReed muWind muFlute muLip muFrets muKeyboard muDrone muDrumhead",
+    "muBellows muElectric muWind muKeyboard muDrone muShort muValve muBars muPluck",
+    "muWind muShort muDrone muFrets muValve muKeyboard muVowel muDoubleReed muFlute",
+    "muFreeReed muBellows muShort muPluck muBow muDoubleReed muBars muFrets muReed",
+    "muBars muShaken muBow muElectric muDrumhead muReed muDouble muFreeReed muBellows",
+    "muDrumhead muReed muWind muDrone muStrings muBars muVowel muPluck muElectric",
+    "muDrone muMulti muLip muDouble muSingleReed muKeyboard muHandDrum muBars muWind",
+    "muDouble muValve muLip muMulti muSingleReed muBars muElectric muDoubleReed muWind",
+    "muReed muShaken muWind muDouble muBow muStrings muDrumhead muKeyboard muHandDrum",
+    "muFrets muShaken muWind muShort muDouble muBars muPercussion muFlute muPluck",
+    "muDoubleReed muHandDrum muLip muDrone muShort muFlute muMallet muBow muPercussion",
+    "muVowel muElectric muDrone muPercussion muPluck muHandDrum muDouble muFreeReed muKeyboard",
+    "muWind muMallet muDrumhead muStrings muValve muMulti muDrone muBars muReed",
+    "muFrets muReed muElectric muDrone muStrings muValve muKeyboard muDrumhead muShort",
+    "muFreeReed muDrone muValve muFlute muMallet muBars muMulti muWind muReed",
+    "muPluck muElectric muShaken muMulti muDrumhead muValve muLip muHandDrum muMallet",
+    "muLip muVowel muReed muElectric muBellows muDoubleReed muWind muValve muKeyboard",
+    "muValve muDoubleReed muPercussion muShort muStrings muShaken muWind muDrone muMallet",
+    "muPluck muLip muFreeReed muValve muKeyboard muDrumhead muDouble muHandDrum muWind",
+    "muLip muStrings muDrumhead muSingleReed muFrets muDrone muDouble muBow muShaken",
+    "muBow muDrone muStrings muWind muSingleReed muMulti muFreeReed muFrets muShort",
+    "muMallet muPercussion muShaken muVowel muHandDrum muDrumhead muBellows muDouble muSingleReed",
+    "muReed muFreeReed muStrings muHandDrum muFrets muKeyboard muDrone muBellows muPluck",
+    "muKeyboard muBow muFrets muLip muWind muBars muDrumhead muElectric muVowel",
+    "muPercussion muDouble muLip muPluck muBellows muDrumhead muHandDrum muValve muBow",
+    "muBellows muSingleReed muWind muDrumhead muBars muMulti muFrets muPercussion muFlute",
+    "muKeyboard muDoubleReed muReed muShaken muFreeReed muLip muShort muBellows muStrings",
+    "muFreeReed muKeyboard muWind muDrone muFrets muPluck muDoubleReed muVowel muShaken",
+    "muReed muBars muDrone muKeyboard muLip muStrings muFlute muVowel muElectric",
+    "muHandDrum muWind muPluck muStrings muSingleReed muShaken muLip muReed muBow",
+    "muFreeReed muPercussion muMulti muBellows muMallet muBars muLip muHandDrum muShaken",
+    "muBow muElectric muMulti muValve muDrumhead muDouble muStrings muPercussion muPluck",
+    "muDouble muDrumhead muBow muBellows muFrets muLip muShaken muDrone muWind",
+    "muStrings muVowel muFrets muDoubleReed muFreeReed muKeyboard muReed muDrumhead muElectric",
+    "muFrets muValve muPercussion muKeyboard muDrone muShaken muLip muBellows muBow",
+    "muShaken muReed muBars muShort muStrings muValve muFlute muVowel muFrets",
+    "muFlute muLip muSingleReed muHandDrum muValve muPercussion muMallet muShort muWind",
+    "muHandDrum muShaken muPluck muDrone muFreeReed muKeyboard muWind muDouble muMulti",
+    "muFlute muBars muKeyboard muLip muDouble muReed muDrone muWind muVowel",
+    "muPluck muValve muVowel muShort muFlute muKeyboard muFreeReed muElectric muReed",
+    "muBow muMulti muFlute muPercussion muDrumhead muStrings muDouble muBellows muValve",
+    "muDrone muMallet muShort muFreeReed muKeyboard muSingleReed muFrets muStrings muPluck",
+    "muDrone muLip muDoubleReed muMallet muValve muPercussion muStrings muPluck muKeyboard",
+    "muFlute muShort muPluck muHandDrum muShaken muDouble muDrone muStrings muReed",
+    "muHandDrum muValve muShaken muDrumhead muVowel muBow muDrone muWind muBellows",
+    "muMallet muKeyboard muDoubleReed muWind muBellows muReed muDrumhead muPercussion muStrings",
+    "muHandDrum muFreeReed muShaken muMallet muSingleReed muElectric muWind muBars muDouble",
+    "muReed muShaken muVowel muBars muDrumhead muPluck muFlute muHandDrum muStrings",
+    "muValve muReed muStrings muHandDrum muDouble muLip muDrone muDrumhead muElectric",
+    "muBow muLip muElectric muShaken muPercussion muFreeReed muMulti muPluck muReed",
+    "muDrone muMallet muFrets muHandDrum muWind muBars muSingleReed muBow muPluck",
+    "muHandDrum muBow muFlute muValve muStrings muVowel muMulti muDrone muPercussion",
+    "muSingleReed muWind muShaken muLip muStrings muFreeReed muPluck muValve muDrumhead",
+    "muDrone muFreeReed muStrings muShort muReed muPluck muDoubleReed muHandDrum muShaken",
+    "muDrumhead muFrets muPluck muBellows muMallet muStrings muReed muBars muVowel",
+    "muReed muMallet muDrone muVowel muShaken muFreeReed muSingleReed muDouble muFrets",
+    "muValve muHandDrum muMulti muStrings muWind muDoubleReed muBellows muReed muFreeReed",
+    "muHandDrum muKeyboard muFrets muShort muBars muLip muDrone muValve muStrings",
+    "muPluck muBars muDouble muMallet muFreeReed muReed muShaken muValve muFrets",
+    "muDrumhead muElectric muMulti muBellows muFreeReed muReed muMallet muFrets muHandDrum",
+    "muValve muFlute muReed muBellows muVowel muShaken muMulti muFreeReed muLip",
+    "muFrets muMallet muDrumhead muBars muPercussion muShort muKeyboard muVowel muHandDrum",
+    "muDrone muValve muFrets muKeyboard muDoubleReed muSingleReed muBellows muBars muReed",
+    "muDoubleReed muDouble muStrings muShaken muWind muMallet muShort muDrone muPluck",
+    "muPluck muVowel muShort muWind muPercussion muReed muStrings muFrets muBellows",
+    "muShaken muDoubleReed muElectric muPluck muBow muWind muShort muPercussion muFrets",
+    "muDrumhead muVowel muFrets muHandDrum muReed muBellows muDrone muPercussion muBars",
+    "muValve muFlute muStrings muBellows muDoubleReed muBars muElectric muDouble muMulti",
+    "muBellows muFreeReed muHandDrum muStrings muKeyboard muShaken muBow muMulti muDrone",
+    "muMulti muFrets muMallet muDrone muLip muShort muBow muKeyboard muStrings",
+    "muBars muElectric muDrumhead muVowel muPercussion muValve muMallet muShaken muKeyboard",
+    "muFlute muReed muMulti muMallet muDoubleReed muSingleReed muDrumhead muDouble muBellows",
+    "muLip muStrings muWind muShaken muDrumhead muMallet muShort muDoubleReed muKeyboard",
+    "muKeyboard muHandDrum muElectric muShaken muMallet muPluck muBars muFlute muSingleReed",
+    "muVowel muDrumhead muFreeReed muElectric muPercussion muSingleReed muHandDrum muFrets muStrings",
+    "muDoubleReed muBellows muMulti muFreeReed muDrone muReed muVowel muMallet muWind",
+    "muPluck muLip muDoubleReed muDouble muKeyboard muDrone muFrets muVowel muWind",
+    "muReed muBars muFlute muDrumhead muDouble muShaken muValve muStrings muElectric",
+    "muMulti muFrets muPercussion muMallet muReed muWind muElectric muBow muDoubleReed",
+    "muShort muFreeReed muKeyboard muSingleReed muDrone muMallet muVowel muFrets muElectric",
+    "muFlute muDouble muBars muWind muMulti muMallet muDrumhead muStrings muElectric",
+    "muShaken muBellows muStrings muVowel muKeyboard muShort muElectric muFrets muPluck",
+    "muShort muVowel muValve muWind muShaken muDoubleReed muBars muReed muFrets",
+    "muMallet muShaken muVowel muWind muSingleReed muDrone muBellows muBow muShort",
+    "muDouble muFrets muShaken muDrumhead muPluck muWind muBars muSingleReed muValve",
+    "muKeyboard muPercussion muFlute muWind muBellows muDoubleReed muBars muDrumhead muSingleReed",
+    "muMallet muValve muFlute muShort muWind muBellows muMulti muLip muDoubleReed",
+    "muPercussion muHandDrum muValve muReed muKeyboard muShaken muDouble muPluck muFlute",
+    "muLip muFrets muBars muKeyboard muShort muDrone muMulti muPluck muElectric",
+    "muStrings muBars muValve muVowel muFrets muWind muFreeReed muDrumhead muLip",
+    "muDrone muFreeReed muBellows muReed muShaken muMallet muStrings muFlute muVowel",
+    "muDrone muStrings muKeyboard muDoubleReed muPluck muFlute muFrets muShaken muBars",
+    "muHandDrum muSingleReed muPluck muFlute muKeyboard muBellows muFrets muDouble muPercussion",
+    "muBow muPluck muFlute muVowel muMallet muDoubleReed muReed muDrumhead muMulti",
+    "muFreeReed muReed muValve muWind muLip muDouble muShort muBars muDoubleReed",
+    "muShort muBars muMallet muDrumhead muDouble muFrets muSingleReed muLip muWind",
+    "muDouble muFlute muFrets muFreeReed muVowel muHandDrum muBars muKeyboard muMallet",
+    "muReed muPercussion muDrumhead muBars muStrings muLip muDrone muMallet muShaken",
+    "muVowel muBars muMulti muSingleReed muFlute muBellows muValve muReed muDoubleReed",
+    "muBellows muBars muPluck muDouble muHandDrum muPercussion muMulti muReed muLip",
+    "muKeyboard muShaken muMallet muHandDrum muSingleReed muDoubleReed muFreeReed muDouble muPercussion",
+    "muFlute muHandDrum muShort muDoubleReed muPercussion muDrumhead muBars muLip muVowel",
+    "muStrings muVowel muElectric muDrone muShort muPluck muReed muShaken muPercussion",
+    "muLip muPluck muElectric muBars muDrone muBow muPercussion muDrumhead muFrets",
+    "muBow muSingleReed muPercussion muFlute muFrets muDrumhead muHandDrum muShort muElectric",
+    "muSingleReed muWind muShort muVowel muMallet muBellows muFrets muReed muLip",
+    "muVowel muShaken muLip muDrone muReed muBars muElectric muDouble muPercussion",
+    "muShaken muReed muShort muValve muLip muKeyboard muMulti muBellows muDrumhead",
+    "muLip muMallet muMulti muValve muSingleReed muKeyboard muPluck muShort muWind",
+    "muVowel muDoubleReed muShaken muWind muKeyboard muFreeReed muFlute muPluck muShort",
+    "muElectric muFreeReed muBellows muDouble muReed muFlute muShaken muHandDrum muStrings",
+    "muVowel muFrets muReed muHandDrum muDrumhead muElectric muFlute muMallet muPercussion",
+    "muSingleReed muFreeReed muMallet muFrets muBars muShort muLip muValve muMulti",
+    "muReed muElectric muFlute muKeyboard muBow muDouble muFrets muValve muDrone",
+    "muDrumhead muBellows muShaken muVowel muDrone muKeyboard muBow muFlute muShort",
+    "muStrings muDrumhead muSingleReed muValve muShaken muDrone muMulti muReed muWind",
+    "muValve muShaken muLip muVowel muDoubleReed muKeyboard muElectric muDrumhead muMallet",
+    "muMulti muShaken muKeyboard muBow muPercussion muFrets muValve muDrone muVowel",
+    "muBellows muDoubleReed muReed muLip muValve muElectric muMallet muShaken muDrumhead",
+    "muPercussion muDrumhead muVowel muHandDrum muBellows muLip muValve muReed muDoubleReed",
+    "muReed muShort muMallet muDrone muDrumhead muBars muMulti muShaken muFreeReed",
+    "muReed muDrumhead muShort muFrets muPercussion muElectric muDoubleReed muShaken muValve",
+    "muBellows muPercussion muFlute muFreeReed muMallet muMulti muKeyboard muSingleReed muValve",
+    "muFreeReed muStrings muBow muPercussion muShaken muFrets muDrone muBars muReed",
+    "muDoubleReed muBellows muDrone muHandDrum muFreeReed muFrets muDrumhead muLip muElectric",
+    "muFrets muDouble muPluck muShaken muBellows muReed muElectric muFlute muMulti",
+    "muFlute muReed muLip muKeyboard muWind muValve muPluck muDoubleReed muBow",
+    "muPercussion muDrumhead muFreeReed muSingleReed muDoubleReed muWind muMallet muBellows muShaken",
+    "muLip muShort muFlute muDoubleReed muKeyboard muFrets muBellows muPercussion muShaken",
+    "muShort muMulti muElectric muFrets muDrone muFlute muLip muFreeReed muBellows",
+    "muHandDrum muFrets muShaken muMallet muMulti muLip muVowel muReed muStrings",
+    "muKeyboard muBars muFrets muBellows muMallet muHandDrum muDrone muFlute muReed",
+    "muDrumhead muValve muBellows muFrets muPercussion muShort muKeyboard muDouble muDrone",
+    "muFreeReed muBow muReed muDoubleReed muMallet muVowel muDrumhead muDouble muDrone",
+    "muPercussion muPluck muDoubleReed muMallet muFrets muFreeReed muElectric muDouble muShort",
+    "muVowel muDrumhead muStrings muDoubleReed muElectric muLip muKeyboard muFreeReed muDrone",
+    "muWind muDrone muElectric muPluck muFrets muDoubleReed muMallet muFlute muReed",
+    "muShaken muHandDrum muKeyboard muWind muDoubleReed muBars muLip muDrone muBow",
+    "muWind muPluck muBellows muBars muStrings muDoubleReed muFlute muBow muHandDrum",
+    "muBellows muPluck muStrings muReed muMulti muFlute muBars muVowel muKeyboard",
+    "muValve muKeyboard muPercussion muWind muStrings muDrone muMulti muDoubleReed muFreeReed",
+    "muPercussion muVowel muFrets muDrumhead muStrings muBellows muLip muFreeReed muBars",
+    "muWind muMulti muBars muReed muVowel muFlute muDrumhead muShaken muDoubleReed",
+    "muDrone muWind muStrings muKeyboard muMulti muElectric muShort muLip muBow",
+    "muShort muBellows muWind muPercussion muFlute muStrings muKeyboard muLip muValve",
+    "muDoubleReed muFreeReed muVowel muValve muDrone muMulti muShaken muKeyboard muSingleReed",
+    "muSingleReed muStrings muVowel muDrumhead muReed muDrone muKeyboard muHandDrum muShaken",
+    "muDrone muDouble muSingleReed muMulti muPercussion muDrumhead muLip muBars muStrings",
+    "muValve muSingleReed muShort muDrumhead muDouble muBow muShaken muMallet muReed",
+    "muFreeReed muBars muReed muFlute muKeyboard muHandDrum muDrone muBellows muMallet",
+    "muBellows muFreeReed muPercussion muStrings muWind muReed muBars muFlute muBow",
+    "muReed muMallet muDouble muHandDrum muBow muBellows muPercussion muShaken muShort",
+    "muPercussion muHandDrum muDouble muFrets muSingleReed muWind muMallet muDrumhead muShaken",
+    "muHandDrum muDrumhead muDoubleReed muLip muBow muKeyboard muPluck muElectric muPercussion",
+    "muSingleReed muDouble muDrone muStrings muBellows muWind muPluck muElectric muMallet",
+    "muElectric muPercussion muFlute muDrone muDoubleReed muMallet muLip muBars muWind",
+    "muWind muBellows muDoubleReed muBow muPercussion muDrumhead muPluck muMulti muFrets",
+    "muLip muFlute muPercussion muMulti muValve muBow muKeyboard muHandDrum muReed",
+    "muBellows muKeyboard muHandDrum muBars muMallet muFrets muLip muShaken muShort",
+    "muPluck muBars muWind muBow muFrets muLip muDouble muDoubleReed muShort",
+    "muLip muKeyboard muMallet muValve muDrumhead muDoubleReed muMulti muBellows muPluck",
+    "muWind muDrumhead muShaken muSingleReed muLip muBellows muMallet muDouble muMulti",
+    "muFlute muPercussion muKeyboard muValve muReed muFrets muPluck muStrings muBellows",
+    "muKeyboard muFreeReed muShaken muWind muReed muShort muValve muMulti muStrings",
+    "muHandDrum muDrone muBow muDouble muBellows muPercussion muElectric muMulti muWind",
+    "muShort muValve muWind muFreeReed muVowel muMallet muPluck muLip muElectric",
+    "muBellows muHandDrum muMallet muFrets muBars muShort muWind muPercussion muMulti",
+    "muBellows muDrone muValve muWind muDoubleReed muLip muHandDrum muShaken muKeyboard",
+    "muValve muPluck muDoubleReed muBellows muHandDrum muDouble muKeyboard muMulti muSingleReed",
+    "muBellows muShaken muValve muKeyboard muReed muStrings muVowel muFrets muMulti",
+    "muMallet muSingleReed muShaken muLip muPercussion muShort muPluck muDouble muElectric",
+    "muBars muMulti muDrumhead muVowel muBow muWind muDoubleReed muHandDrum muShaken",
+    "muSingleReed muDrone muKeyboard muFreeReed muVowel muDrumhead muBow muHandDrum muDouble",
+    "muDrone muFrets muBellows muPercussion muPluck muMallet muDoubleReed muKeyboard muDrumhead",
+    "muVowel muBellows muDouble muBars muKeyboard muDrumhead muSingleReed muStrings muDrone",
+    "muStrings muMulti muFreeReed muElectric muWind muFrets muDrumhead muMallet muVowel",
+    "muPercussion muDrumhead muDouble muDrone muBow muFlute muBars muBellows muStrings",
+    "muFrets muValve muFlute muMallet muVowel muStrings muPluck muDouble muHandDrum",
+    "muMallet muDrone muWind muShort muLip muFrets muMulti muBellows muPluck",
+    "muLip muFrets muShaken muMallet muDrone muWind muFlute muDrumhead muHandDrum",
+    "muKeyboard muWind muDrone muFlute muLip muDoubleReed muMulti muFreeReed muPercussion",
+    "muSingleReed muDrumhead muKeyboard muMallet muStrings muPercussion muDoubleReed muWind muLip",
+    "muFlute muKeyboard muElectric muPluck muBellows muDouble muVowel muFrets muReed",
+    "muLip muBow muFreeReed muMulti muDrone muShort muPluck muPercussion muKeyboard",
+    "muKeyboard muSingleReed muMulti muElectric muReed muFreeReed muMallet muShort muDoubleReed",
+    "muReed muBow muHandDrum muLip muShort muFrets muMulti muDrumhead muElectric",
+    "muKeyboard muShaken muVowel muHandDrum muValve muBars muStrings muDrumhead muDrone",
+    "muLip muDrone muFreeReed muValve muFrets muDouble muStrings muShort muBow",
+    "muElectric muFlute muStrings muKeyboard muWind muPercussion muDoubleReed muLip muDouble",
+    "muBellows muStrings muKeyboard muMallet muDouble muShort muLip muDrone muShaken",
+    "muBow muPercussion muKeyboard muBellows muFreeReed muMulti muElectric muFrets muFlute",
+    "muMallet muFlute muDrumhead muWind muBellows muSingleReed muKeyboard muHandDrum muMulti",
+    "muShaken muPluck muLip muBars muFlute muDouble muMallet muDrone muReed",
+    "muBow muPercussion muWind muFreeReed muDrone muBars muValve muVowel muDouble",
+    "muShort muBow muDrone muFreeReed muShaken muStrings muMulti muMallet muReed",
+    "muDrone muReed muWind muMallet muPluck muBow muStrings muKeyboard muLip",
+    "muPluck muFreeReed muShaken muMulti muPercussion muBellows muKeyboard muHandDrum muLip",
+    "muWind muDrumhead muShort muKeyboard muFlute muReed muDrone muBow muShaken",
+    "muPluck muMulti muKeyboard muShaken muDrumhead muBellows muBow muHandDrum muValve",
+    "muBars muPluck muWind muShort muSingleReed muReed muFrets muLip muFlute",
+    "muReed muKeyboard muFrets muSingleReed muMallet muPluck muShaken muDouble muBellows",
+    "muDrone muFlute muHandDrum muKeyboard muReed muSingleReed muVowel muPluck muStrings",
+    "muDoubleReed muStrings muFreeReed muPluck muFrets muFlute muHandDrum muShaken muPercussion",
+    "muValve muFrets muLip muKeyboard muElectric muReed muBow muDrone muFreeReed",
+    "muBow muBellows muValve muFrets muElectric muReed muMallet muFreeReed muShort",
+    "muSingleReed muBellows muElectric muDouble muBow muLip muMulti muPluck muDoubleReed",
+    "muElectric muSingleReed muHandDrum muMallet muShort muDrumhead muDoubleReed muLip muBellows",
+    "muFreeReed muBars muWind muElectric muMallet muFlute muFrets muMulti muValve",
+    "muSingleReed muDrone muWind muDouble muVowel muShaken muBars muPercussion muBellows",
+    "muReed muBellows muPercussion muStrings muWind muDoubleReed muShort muHandDrum muShaken",
+    "muReed muWind muSingleReed muLip muValve muShaken muPluck muDrumhead muFrets",
+    "muPercussion muShaken muHandDrum muWind muBellows muElectric muLip muSingleReed muDouble",
+    "muKeyboard muDrone muMallet muPluck muShort muHandDrum muDouble muElectric muSingleReed",
+    "muWind muDouble muReed muSingleReed muShort muFreeReed muDrone muValve muFlute",
+    "muStrings muFreeReed muElectric muPercussion muWind muBellows muVowel muLip muFrets",
+    "muBars muPluck muDrone muShort muPercussion muFlute muFreeReed muBellows muMallet",
+    "muWind muVowel muReed muShort muElectric muSingleReed muStrings muDrumhead muBow",
+    "muMulti muDrone muReed muFreeReed muShort muBellows muHandDrum muWind muElectric",
+    "muMallet muHandDrum muStrings muSingleReed muValve muFlute muElectric muPluck muDouble",
+    "muPercussion muFrets muShort muKeyboard muReed muPluck muSingleReed muBow muElectric",
+    "muShort muDoubleReed muVowel muMallet muBow muBellows muPercussion muFlute muDrumhead",
+    "muShaken muKeyboard muHandDrum muReed muValve muDouble muSingleReed muDrone muFlute",
+    "muReed muPluck muShaken muFreeReed muPercussion muMallet muDoubleReed muElectric muFrets",
+    "muHandDrum muBow muShort muFrets muKeyboard muPluck muWind muBars muMulti",
+    "muSingleReed muDrone muKeyboard muShaken muFrets muVowel muBars muFlute muDouble",
+    "muHandDrum muReed muFreeReed muVowel muValve muPluck muShort muPercussion muKeyboard",
+    "muDrone muMallet muFreeReed muLip muDrumhead muWind muBow muValve muFrets",
+    "muDoubleReed muPercussion muWind muSingleReed muKeyboard muElectric muFrets muShaken muDrone",
+    "muKeyboard muFreeReed muDoubleReed muShort muDouble muDrumhead muSingleReed muDrone muWind",
+    "muShort muPluck muKeyboard muHandDrum muStrings muMulti muSingleReed muDrumhead muElectric",
+    "muReed muDoubleReed muFreeReed muKeyboard muShort muValve muFrets muSingleReed muStrings",
+    "muFrets muReed muPercussion muStrings muBellows muShort muElectric muVowel muFreeReed",
+    "muMulti muMallet muBellows muDoubleReed muPercussion muDrumhead muShaken muSingleReed muStrings",
+    "muMallet muDouble muFlute muBellows muLip muPercussion muHandDrum muDrumhead muFreeReed",
+    "muFreeReed muPercussion muMulti muStrings muBellows muWind muBars muLip muValve",
+    "muDrumhead muSingleReed muDouble muDrone muWind muBellows muMallet muReed muVowel",
+    "muStrings muFrets muBars muShaken muMulti muPluck muBow muVowel muSingleReed",
+    "muKeyboard muShaken muDoubleReed muHandDrum muFrets muShort muStrings muDrumhead muFlute",
+    "muLip muPluck muBellows muMulti muValve muShaken muDouble muReed muHandDrum",
+    "muValve muElectric muMulti muMallet muSingleReed muDouble muLip muPercussion muFreeReed",
+    "muHandDrum muPercussion muPluck muShaken muSingleReed muStrings muDoubleReed muFrets muDrumhead",
+    "muBow muBars muShort muStrings muBellows muMallet muDrone muFrets muKeyboard",
+    "muDouble muFreeReed muElectric muPercussion muFrets muBow muHandDrum muWind muMallet",
+    "muStrings muPluck muSingleReed muHandDrum muElectric muBow muDrumhead muBars muWind",
+    "muDoubleReed muKeyboard muPluck muElectric muMulti muSingleReed muWind muDrone muBellows",
+    "muDrone muDrumhead muDouble muPercussion muFlute muVowel muSingleReed muFrets muValve",
+    "muElectric muMallet muPluck muDrone muPercussion muBars muDrumhead muReed muValve",
+    "muFreeReed muKeyboard muDrumhead muDoubleReed muPercussion muStrings muWind muElectric muVowel",
+    "muDoubleReed muStrings muShort muDrumhead muKeyboard muPluck muDrone muHandDrum muShaken",
+    "muBellows muFreeReed muFrets muMallet muElectric muShort muShaken muDrone muStrings",
+    "muBow muDoubleReed muPluck muKeyboard muDouble muBars muFreeReed muPercussion muMulti",
+    "muPercussion muDrone muDoubleReed muMulti muBars muFreeReed muBellows muBow muPluck",
+    "muShaken muWind muMulti muPercussion muDouble muStrings muHandDrum muPluck muReed",
+    "muFreeReed muElectric muBellows muFrets muShaken muBow muPercussion muDrone muDoubleReed",
+    "muKeyboard muBellows muFlute muElectric muPluck muWind muDoubleReed muReed muLip",
+    "muDrone muShort muReed muBow muHandDrum muStrings muMallet muFlute muBars",
+    "muPercussion muFreeReed muFlute muDoubleReed muShaken muShort muBellows muHandDrum muMulti",
+    "muReed muStrings muPluck muMallet muFrets muWind muShort muPercussion muElectric",
+    "muDrumhead muBars muDoubleReed muElectric muVowel muSingleReed muDrone muFrets muPluck",
+    "muLip muPercussion muReed muDouble muValve muDrumhead muSingleReed muKeyboard muBars",
+    "muDrumhead muPercussion muWind muPluck muSingleReed muStrings muElectric muBars muDoubleReed",
+    "muVowel muStrings muReed muKeyboard muShort muValve muPluck muDrone muLip",
+    "muFreeReed muVowel muBellows muKeyboard muLip muDrumhead muDrone muElectric muReed",
+    "muBow muWind muBellows muPercussion muFreeReed muBars muReed muStrings muLip",
+    "muFrets muReed muSingleReed muShaken muLip muValve muFlute muShort muKeyboard",
+    "muBars muDoubleReed muStrings muDrone muWind muElectric muPluck muPercussion muDouble",
+    "muPercussion muStrings muMulti muVowel muDrone muPluck muFlute muValve muMallet",
+    "muWind muValve muBellows muStrings muKeyboard muFlute muDrone muVowel muElectric",
+    "muFrets muDrone muDrumhead muVowel muKeyboard muBellows muShaken muDouble muLip",
+    "muShaken muShort muWind muStrings muPluck muDouble muSingleReed muBellows muKeyboard",
+    "muDouble muSingleReed muBellows muMallet muValve muPluck muMulti muPercussion muStrings",
+    "muVowel muPercussion muBellows muStrings muDrumhead muHandDrum muFrets muElectric muKeyboard",
+    "muDrumhead muElectric muDrone muBow muFreeReed muShaken muVowel muPercussion muMulti",
+    "muFlute muPercussion muDrumhead muShaken muReed muMulti muWind muBow muSingleReed",
+    "muWind muValve muDouble muHandDrum muDrumhead muBow muDrone muFrets muMulti",
+    "muKeyboard muBellows muFrets muBow muMulti muDrone muWind muMallet muReed",
+    "muMallet muDrone muSingleReed muMulti muShort muShaken muPercussion muBars muWind",
+    "muShaken muFreeReed muElectric muReed muBars muShort muPluck muBellows muMallet",
+    "muShaken muFreeReed muBow muVowel muBellows muDrone muElectric muMulti muPluck",
+    "muVowel muLip muValve muBars muMulti muStrings muDrumhead muShaken muFrets",
+    "muDrumhead muPluck muMulti muFrets muShaken muHandDrum muBow muWind muBars",
+    "muShort muValve muKeyboard muPercussion muWind muLip muFreeReed muPluck muBow",
+    "muHandDrum muFlute muPluck muDrone muFrets muWind muDouble muShaken muElectric",
+    "muBow muDrumhead muKeyboard muElectric muMallet muShaken muShort muBars muMulti",
+    "muPluck muBow muBellows muPercussion muHandDrum muDoubleReed muElectric muFrets muMallet",
+    "muMallet muShort muPercussion muHandDrum muShaken muDoubleReed muBellows muFreeReed muLip",
+    "muSingleReed muMulti muMallet muBars muDoubleReed muDrone muKeyboard muBow muFreeReed",
+    "muElectric muLip muHandDrum muKeyboard muDoubleReed muWind muDouble muPercussion muVowel",
+    "muHandDrum muReed muElectric muBow muPercussion muShort muDrumhead muSingleReed muFlute",
+    "muDrone muPluck muDouble muWind muKeyboard muVowel muLip muValve muDoubleReed",
+    "muFreeReed muSingleReed muDrone muHandDrum muDouble muShort muBars muFrets muBellows",
+    "muReed muDrone muWind muSingleReed muPercussion muStrings muDouble muPluck muShort",
+    "muMulti muFreeReed muHandDrum muShort muValve muReed muBars muFrets muMallet",
+    "muDouble muValve muShort muFrets muPluck muStrings muDoubleReed muBellows muPercussion",
+    "muStrings muDrone muBow muBellows muDrumhead muSingleReed muFreeReed muReed muHandDrum",
+    "muDoubleReed muBellows muDouble muKeyboard muValve muMallet muLip muVowel muDrone",
+    "muDouble muPercussion muSingleReed muFlute muMallet muStrings muMulti muWind muKeyboard",
+    "muDrumhead muKeyboard muFreeReed muDoubleReed muBars muShaken muBellows muWind muFrets",
+    "muShort muElectric muBellows muFrets muValve muPercussion muDrone muKeyboard muBow",
+    "muSingleReed muHandDrum muDrone muFreeReed muDouble muKeyboard muFlute muShaken muFrets",
+    "muMulti muPluck muStrings muSingleReed muShort muBars muElectric muMallet muKeyboard",
+    "muBellows muHandDrum muFlute muVowel muReed muLip muPercussion muFrets muWind",
+    "muShort muFreeReed muHandDrum muSingleReed muValve muFrets muVowel muPercussion muReed",
+    "muFreeReed muShort muBow muWind muKeyboard muBellows muPluck muFlute muPercussion",
+    "muReed muHandDrum muValve muShaken muDrone muDouble muFlute muStrings muMulti",
+    "muLip muWind muReed muKeyboard muHandDrum muElectric muShaken muDoubleReed muSingleReed",
+    "muWind muDoubleReed muLip muMallet muDrone muDrumhead muPercussion muReed muValve",
+    "muPluck muValve muDrone muShaken muKeyboard muShort muVowel muElectric muFlute",
+    "muShort muBow muKeyboard muLip muMallet muDrumhead muFrets muBellows muMulti",
+    "muFreeReed muPercussion muStrings muLip muValve muBars muVowel muShort muMallet",
+    "muDrone muDouble muMallet muValve muBellows muDoubleReed muBow muVowel muStrings",
+    "muStrings muDoubleReed muMulti muKeyboard muValve muPercussion muShaken muFlute muReed",
+    "muStrings muFreeReed muWind muHandDrum muMulti muVowel muPluck muFrets muElectric",
+    "muKeyboard muHandDrum muValve muBellows muVowel muShaken muDrone muMallet muMulti",
+    "muLip muPercussion muShaken muSingleReed muBellows muMallet muVowel muValve muDrumhead",
+    "muDrumhead muWind muMulti muValve muFrets muKeyboard muDoubleReed muSingleReed muStrings",
+    "muDrone muMallet muVowel muHandDrum muKeyboard muPluck muPercussion muValve muBellows",
+    "muDouble muReed muDrumhead muElectric muFreeReed muStrings muSingleReed muKeyboard muBow",
+    "muShaken muValve muKeyboard muWind muBars muReed muSingleReed muBellows muDoubleReed",
+    "muFrets muReed muBars muDrone muVowel muPluck muBow muWind muValve",
+    "muStrings muBow muFreeReed muReed muPluck muFlute muBellows muBars muVowel",
+    "muBellows muFrets muElectric muPercussion muShort muFreeReed muBars muMulti muStrings",
+    "muDouble muStrings muDoubleReed muFlute muFrets muWind muMulti muKeyboard muHandDrum",
+    "muStrings muDrumhead muShort muMulti muFreeReed muBars muValve muLip muFlute",
+    "muBellows muValve muVowel muShaken muStrings muDrumhead muWind muDoubleReed muFreeReed",
+    "muFlute muHandDrum muBars muDoubleReed muBellows muPluck muDouble muShort muReed",
+    "muMallet muMulti muWind muFrets muBow muDrumhead muBellows muDrone muHandDrum",
+    "muLip muFreeReed muValve muShort muBellows muBow muKeyboard muBars muSingleReed",
+    "muShaken muShort muKeyboard muDrone muLip muFreeReed muReed muPercussion muDoubleReed",
+    "muShaken muHandDrum muBars muDrumhead muDouble muBellows muLip muValve muPluck",
+    "muPercussion muDrone muBow muFreeReed muBars muBellows muReed muDrumhead muLip",
+    "muDouble muDoubleReed muStrings muFrets muDrumhead muWind muFreeReed muLip muBars",
+    "muMulti muShaken muFlute muWind muBellows muHandDrum muDoubleReed muDouble muValve",
+    "muFrets muKeyboard muReed muBars muDouble muLip muBellows muValve muSingleReed",
+    "muDouble muStrings muBars muKeyboard muHandDrum muWind muPluck muElectric muMulti",
+    "muPluck muDouble muBellows muFrets muBow muDoubleReed muElectric muKeyboard muSingleReed",
+    "muBars muReed muDoubleReed muWind muDrumhead muStrings muLip muVowel muShaken",
+    "muValve muKeyboard muShaken muFlute muMallet muDouble muLip muShort muStrings",
+    "muVowel muShaken muFrets muDouble muFreeReed muPluck muBow muBellows muValve",
+    "muDrone muMulti muMallet muPluck muFreeReed muPercussion muHandDrum muVowel muDoubleReed",
+    "muWind muDrumhead muDrone muLip muShort muSingleReed muMallet muReed muFreeReed",
+    "muFlute muPercussion muHandDrum muPluck muReed muShort muElectric muMallet muDoubleReed",
+    "muDrumhead muStrings muSingleReed muMulti muVowel muLip muPercussion muWind muDrone",
+    "muHandDrum muShaken muDoubleReed muLip muFrets muKeyboard muElectric muBellows muFlute",
+    "muFlute muShort muDoubleReed muLip muWind muBars muSingleReed muDrone muKeyboard",
+    "muFlute muElectric muDrone muDoubleReed muShort muFrets muSingleReed muPluck muHandDrum",
+    "muFrets muKeyboard muLip muSingleReed muReed muPercussion muBow muDouble muDrumhead",
+    "muStrings muPercussion muReed muMallet muFrets muHandDrum muBars muDoubleReed muVowel",
+    "muDoubleReed muBellows muElectric muFlute muPluck muDouble muMulti muLip muWind",
+    "muFreeReed muStrings muReed muDrumhead muKeyboard muWind muBars muElectric muMallet",
+    "muValve muFrets muKeyboard muShaken muDrone muHandDrum muDouble muPercussion muSingleReed",
+    "muSingleReed muElectric muPercussion muDrone muDouble muStrings muValve muMulti muDoubleReed",
+    "muReed muKeyboard muBow muDrumhead muStrings muDouble muShaken muBellows muPercussion",
+    "muDouble muLip muBars muReed muBellows muKeyboard muFlute muDrumhead muFreeReed",
+    "muLip muShaken muFreeReed muDouble muHandDrum muElectric muPercussion muKeyboard muVowel",
+    "muWind muHandDrum muMulti muSingleReed muFreeReed muElectric muPluck muDrumhead muReed",
+    "muVowel muMulti muPluck muLip muBars muKeyboard muDoubleReed muReed muBellows",
+    "muShaken muStrings muBow muElectric muMallet muDouble muMulti muFlute muPercussion",
+    "muFreeReed muVowel muDrone muWind muShaken muLip muSingleReed muValve muHandDrum",
+    "muBellows muShaken muPercussion muFreeReed muMallet muPluck muLip muWind muElectric",
+    "muPercussion muDrone muValve muDouble muBow muShort muSingleReed muFrets muKeyboard",
+    "muMallet muLip muWind muDrone muPercussion muMulti muBars muShort muValve",
+    "muDrumhead muVowel muStrings muBellows muMallet muBow muFrets muFlute muShort",
+    "muStrings muShaken muMulti muElectric muDrumhead muDoubleReed muValve muShort muBow",
+    "muPercussion muFlute muValve muLip muBow muBellows muHandDrum muStrings muWind",
+    "muSingleReed muKeyboard muMallet muMulti muWind muElectric muReed muBars muBow",
+    "muValve muBars muDouble muShort muPluck muLip muShaken muMallet muKeyboard",
+    "muDoubleReed muFreeReed muMallet muMulti muReed muBellows muPluck muShaken muBow",
+    "muDrumhead muStrings muKeyboard muDrone muReed muPluck muFreeReed muValve muBars",
+    "muDouble muPercussion muElectric muKeyboard muFreeReed muDrumhead muDoubleReed muPluck muShort",
+    "muBellows muDouble muKeyboard muDrumhead muBars muShort muElectric muFlute muMallet",
+    "muDrone muShort muBow muValve muDrumhead muBellows muFreeReed muVowel muElectric",
+    "muShort muBow muDrumhead muWind muFrets muFreeReed muReed muStrings muDouble",
+    "muBellows muDoubleReed muKeyboard muReed muFlute muShort muShaken muBow muElectric",
+    "muMulti muSingleReed muStrings muElectric muPercussion muKeyboard muBellows muDrumhead muDouble",
+    "muHandDrum muFlute muPercussion muDouble muFreeReed muWind muShort muStrings muBars",
+    "muHandDrum muShort muLip muStrings muDrone muMulti muShaken muFlute muBars",
+    "muDrumhead muDoubleReed muBars muStrings muShort muReed muFrets muBellows muSingleReed",
+    "muBars muStrings muMallet muPluck muDoubleReed muWind muFrets muMulti muShort",
+    "muDoubleReed muDrumhead muBow muShort muValve muHandDrum muPluck muPercussion muDrone",
+    "muPluck muHandDrum muMallet muWind muValve muDoubleReed muShaken muDrumhead muVowel",
+    "muMulti muDrone muMallet muPluck muWind muBow muElectric muVowel muBellows",
+    "muStrings muReed muBow muPercussion muSingleReed muShaken muDoubleReed muFlute muHandDrum",
+    "muDrone muBars muMallet muDrumhead muReed muValve muBow muStrings muDoubleReed",
+    "muPluck muDrone muVowel muStrings muValve muPercussion muBow muElectric muDouble",
+    "muReed muDouble muShaken muWind muBow muSingleReed muBellows muHandDrum muValve",
+    "muDrumhead muDoubleReed muStrings muShaken muDrone muKeyboard muMulti muReed muFreeReed",
+    "muElectric muPercussion muKeyboard muMallet muDoubleReed muSingleReed muDrone muVowel muHandDrum",
+    "muHandDrum muMallet muBars muShort muPercussion muShaken muDrumhead muWind muKeyboard",
+    "muFlute muShort muPluck muFreeReed muMallet muVowel muStrings muPercussion muBellows",
+    "muKeyboard muFrets muStrings muBow muElectric muBellows muFreeReed muBars muShaken",
+    "muReed muShaken muDrone muPercussion muBellows muPluck muHandDrum muSingleReed muDoubleReed",
+    "muShort muHandDrum muReed muFrets muShaken muDoubleReed muDouble muPluck muPercussion",
+    "muFlute muKeyboard muShaken muBellows muPercussion muPluck muSingleReed muBow muWind",
+    "muPluck muDouble muDoubleReed muFreeReed muWind muFrets muShort muShaken muElectric",
+    "muDrumhead muLip muFreeReed muBars muMallet muElectric muKeyboard muShaken muFrets",
+    "muMallet muBars muDoubleReed muPluck muVowel muLip muDrumhead muKeyboard muFlute",
+    "muBars muBellows muBow muPluck muDouble muShaken muMallet muElectric muVowel",
+    "muWind muBellows muShort muReed muKeyboard muDrone muHandDrum muDoubleReed muFlute",
+    "muShort muFreeReed muBars muDouble muSingleReed muLip muDrumhead muWind muKeyboard",
+    "muFreeReed muMulti muStrings muSingleReed muElectric muPercussion muKeyboard muDrone muDoubleReed",
+    "muElectric muBars muFlute muKeyboard muMallet muWind muPluck muDrumhead muBellows",
+    "muMulti muLip muPercussion muBow muDouble muWind muFrets muKeyboard muFreeReed",
+    "muShaken muValve muFreeReed muBars muStrings muMulti muShort muHandDrum muReed",
+    "muFreeReed muElectric muDrone muValve muStrings muVowel muKeyboard muBellows muBow",
+    "muShaken muLip muMallet muDrumhead muShort muFlute muKeyboard muPluck muReed",
+    "muBars muMulti muPercussion muVowel muDrumhead muLip muDrone muShaken muValve",
+    "muWind muPercussion muMallet muDouble muSingleReed muDrone muStrings muKeyboard muLip",
+    "muShaken muPercussion muMulti muValve muDrumhead muDrone muFrets muLip muFreeReed",
+    "muLip muElectric muFrets muStrings muPluck muHandDrum muFreeReed muDouble muMallet",
+    "muKeyboard muDrone muBellows muDrumhead muReed muPluck muStrings muElectric muWind",
+    "muBars muDrumhead muPluck muBow muShaken muReed muLip muFreeReed muMallet",
+    "muMulti muFlute muLip muDoubleReed muDrone muMallet muValve muHandDrum muWind",
+    "muPluck muBow muSingleReed muFreeReed muStrings muMulti muBars muLip muMallet",
+    "muBars muWind muVowel muKeyboard muMallet muValve muHandDrum muShort muDoubleReed",
+    "muHandDrum muElectric muSingleReed muShort muFlute muMallet muFrets muMulti muDrumhead",
+    "muLip muVowel muPluck muStrings muDoubleReed muKeyboard muDrumhead muBow muFrets",
+    "muKeyboard muSingleReed muShort muShaken muBellows muDoubleReed muHandDrum muPercussion muLip",
+    "muHandDrum muPluck muMulti muPercussion muStrings muBars muWind muValve muReed",
+    "muDoubleReed muBars muFrets muWind muStrings muKeyboard muValve muPluck muMulti",
+    "muBow muReed muElectric muHandDrum muShaken muBellows muFrets muWind muValve",
+    "muPluck muDrone muDoubleReed muValve muStrings muBars muDrumhead muBow muShort",
+    "muValve muVowel muDrumhead muReed muBow muPluck muFlute muStrings muShort",
+    "muShaken muFrets muBars muVowel muDrone muElectric muBellows muDouble muSingleReed",
+    "muDouble muFlute muBellows muReed muMallet muKeyboard muDrone muPluck muValve",
+    "muBow muFlute muBellows muPluck muStrings muKeyboard muLip muSingleReed muDrone",
+    "muDouble muFreeReed muElectric muPluck muMallet muBars muLip muReed muValve",
+    "muFreeReed muStrings muWind muDrone muBars muPluck muPercussion muLip muDoubleReed",
+    "muDrumhead muMallet muDouble muFlute muStrings muFrets muLip muWind muVowel",
+    "muSingleReed muBellows muWind muPercussion muReed muDrone muMallet muElectric muValve",
+    "muDrone muVowel muStrings muBellows muDoubleReed muLip muFreeReed muKeyboard muElectric",
+    "muMulti muSingleReed muDrumhead muValve muHandDrum muVowel muFrets muMallet muDoubleReed",
+    "muBow muStrings muDouble muSingleReed muVowel muLip muFreeReed muDrone muReed",
+    "muHandDrum muValve muPercussion muBellows muFreeReed muMulti muVowel muFlute muDrumhead",
+    "muValve muLip muDoubleReed muMallet muDrumhead muBars muFrets muVowel muElectric",
+    "muFrets muStrings muMulti muHandDrum muPluck muDouble muValve muElectric muBow",
+    "muDouble muFrets muFreeReed muMallet muHandDrum muShort muStrings muReed muBow",
+    "muSingleReed muWind muBellows muStrings muShaken muFlute muReed muHandDrum muKeyboard",
+    "muLip muWind muDoubleReed muElectric muHandDrum muBellows muStrings muShort muFlute",
+    "muDrumhead muMallet muShaken muBow muMulti muPluck muLip muPercussion muFrets",
+    "muDrone muMulti muPercussion muPluck muDrumhead muReed muBow muShort muElectric",
+    "muFreeReed muDoubleReed muReed muValve muBellows muDouble muFrets muStrings muWind",
+    "muBellows muShaken muReed muHandDrum muShort muPercussion muFreeReed muSingleReed muStrings",
+    "muPercussion muPluck muDrone muFlute muWind muHandDrum muStrings muMulti muKeyboard",
+    "muReed muShaken muMallet muSingleReed muFreeReed muBars muPercussion muDouble muFlute",
+    "muDoubleReed muDouble muPercussion muElectric muMulti muStrings muDrone muPluck muBellows",
+    "muSingleReed muDouble muHandDrum muWind muLip muValve muFreeReed muStrings muMulti",
+    "muStrings muDrumhead muPluck muShort muValve muShaken muFrets muHandDrum muBow",
+    "muValve muDouble muStrings muFlute muPercussion muDoubleReed muMulti muLip muBellows",
+    "muFrets muDouble muKeyboard muValve muShort muBow muDrone muBars muWind",
+    "muPluck muBellows muShort muStrings muWind muDoubleReed muReed muDrone muSingleReed",
+    "muBow muPercussion muLip muDoubleReed muMulti muValve muMallet muKeyboard muDouble",
+    "muDrumhead muShort muDrone muSingleReed muPluck muHandDrum muStrings muBars muMulti",
+    "muKeyboard muBellows muBow muDrumhead muFreeReed muValve muDrone muReed muPercussion",
+    "muPluck muShaken muFlute muDouble muHandDrum muDrone muDoubleReed muElectric muWind",
+    "muReed muValve muPercussion muBow muLip muWind muFrets muVowel muStrings",
+    "muBow muWind muPluck muKeyboard muLip muDouble muDoubleReed muFrets muBellows",
+    "muWind muVowel muBars muKeyboard muFlute muFreeReed muMulti muPercussion muDrone",
+    "muFreeReed muShaken muWind muSingleReed muReed muBellows muKeyboard muValve muShort",
+    "muPercussion muStrings muMulti muBow muDrumhead muShort muKeyboard muFlute muFreeReed",
+    "muStrings muWind muElectric muBow muBellows muFreeReed muShort muVowel muBars",
+    "muElectric muBow muMallet muVowel muDrone muWind muDoubleReed muDrumhead muPercussion",
+    "muDrumhead muKeyboard muValve muLip muBars muReed muSingleReed muShaken muShort",
+    "muMallet muDrone muMulti muPluck muShort muDoubleReed muFreeReed muValve muHandDrum",
+    "muFrets muLip muKeyboard muPluck muDouble muReed muStrings muDrone muVowel",
+    "muShort muPercussion muValve muFreeReed muVowel muHandDrum muElectric muFrets muPluck",
+    "muLip muMallet muDoubleReed muBow muPluck muStrings muSingleReed muHandDrum muDouble",
+  ].map(row => row.split(" ")),
+};
+
+</script>
+<script>
+(() => {
+  "use strict";
+
   const DAY = 86_400_000;
   const FIRST_DAY = Date.UTC(2026, 11, 8);
   const MAX_CHALLENGE_LENGTH = 4200;
@@ -61015,11 +62568,26 @@ SOFTWARE.
     return index;
   }
 
+  const linkingWords = new Set(["a", "an", "and", "of", "the"]);
+
+  function splitWords(input) {
+    return (input.replace(/&/g, " and ").match(/[\p{L}\p{N}\p{M}]+(?:['’][\p{L}\p{N}\p{M}]+)*/gu) || [])
+      .map(normalizedText);
+  }
+
+  function titleKey(words, identifiers) {
+    const content = words.filter(word => !linkingWords.has(word));
+    if (content.length < 2 || content.join("").length < 7) return "";
+    return identifiers + "|" + content.join(" ");
+  }
+
   function spellingIndex(theme) {
     const index = indexFor(theme);
     if (index.spellings) return index.spellings;
     const buckets = new Map();
     const seriesNames = new Set();
+    const titles = new Map();
+    const isTitle = theme.id === "games" || theme.id === "movies";
     for (const answer of theme.answers) {
       if (index.byName.get(normalizedText(answer.name)) !== answer) continue;
       const seen = new Set();
@@ -61029,6 +62597,14 @@ SOFTWARE.
         const owner = index.byName.get(normalizedText(label));
         if (owner && owner !== answer) continue;
         const form = spellingForm(label, theme);
+        if (isTitle && label.length <= 160 && /\b(?:a|an|and|of|the)\b|&/i.test(label)) {
+          const words = splitWords(label);
+          const key = titleKey(words, form.identifiers);
+          if (key) {
+            if (!titles.has(key)) titles.set(key, []);
+            titles.get(key).push({ words, answer, series: form.series });
+          }
+        }
         if (form.series) seriesNames.add(form.series);
         for (const variant of form.forms) {
           if (variant.text.length < 4 || variant.text.length > 166) continue;
@@ -61045,7 +62621,7 @@ SOFTWARE.
         }
       }
     }
-    index.spellings = { buckets, seriesNames };
+    index.spellings = { buckets, seriesNames, titles };
     return index.spellings;
   }
 
@@ -61155,6 +62731,45 @@ SOFTWARE.
     return matches.size === 1 ? [...matches][0] : null;
   }
 
+  function wordCorrections(theme, input, identifiers, titles, fixedSeries) {
+    const matches = new Set();
+    const words = splitWords(input);
+    if (words.length < 2) return matches;
+
+    // A transposition must spell a real name or alias in full. Keep edition
+    // numbers, single-letter variants and Roman numerals in their positions.
+    const names = indexFor(theme).byName;
+    for (let i = 1; i < words.length; i++) {
+      const pair = words.slice(i - 1, i + 1);
+      if (pair.some(word => word.length < 2 || /\p{N}/u.test(word) || romanNumber(word))) continue;
+      const swapped = [...words];
+      [swapped[i - 1], swapped[i]] = [words[i], words[i - 1]];
+      const key = swapped.join("");
+      if (!names.has(key)) continue;
+      const owner = names.get(key);
+      const phrase = swapped.join(" ");
+      if (!owner || [owner.name, ...(owner.aliases || [])].some(label =>
+        splitWords(label).join(" ") === phrase && (!fixedSeries || spellingForm(label, theme).series === fixedSeries))) {
+        matches.add(owner);
+      }
+    }
+
+    // Match the player's words in order, allowing only the omission of English
+    // linking words. A missing subtitle, sequel number or edition never qualifies.
+    if (titles.size) {
+      for (const entry of titles.get(titleKey(words, identifiers)) || []) {
+        if (entry.words.length <= words.length || (fixedSeries && entry.series !== fixedSeries)) continue;
+        let next = 0;
+        for (const word of entry.words) {
+          if (word === words[next]) next++;
+          else if (!linkingWords.has(word)) break;
+        }
+        if (next === words.length) matches.add(entry.answer);
+      }
+    }
+    return matches;
+  }
+
   function correctSpelling(theme, input) {
     if (typeof input !== "string" || input.length > 160) return null;
     if (indexFor(theme).byName.has(normalize(input))) return null;
@@ -61167,10 +62782,13 @@ SOFTWARE.
     const contentLength = forms[forms.length - 1].text.length;
     const limit = 1 + [8, 15, 24, 36].filter(length => contentLength >= length).length;
     const ceiling = limit >= 3 ? limit + 1 : limit;
-    const {buckets, seriesNames} = spellingIndex(theme);
+    const {buckets, seriesNames, titles} = spellingIndex(theme);
     // "Portal 3" cannot become "Postal III": an exactly named franchise stays
     // fixed. A misspelled franchise like "Dark Solus 3" still gets a normal search.
-    const fixedSeries = series && (seriesNames.has(series) || indexFor(theme).byName.has(series));
+    const fixedSeries = seriesNames.has(series) || indexFor(theme).byName.has(series) ? series : "";
+    const words = wordCorrections(theme, input, identifiers, titles, fixedSeries);
+    if (words.size > 1 || words.has(null)) return null;
+    const [wordMatch] = words;
     const scores = new Map();
     let closest = ceiling + 1;
     const rows = Array.from({ length: 3 }, () => new Uint16Array(forms[0].text.length + ceiling + 1));
@@ -61195,7 +62813,7 @@ SOFTWARE.
         }
       }
     }
-    if (closest > limit + 0.25) return null;
+    if (closest > limit + 0.25) return wordMatch || null;
     let winner = null;
     for (const [answer, distance] of scores) {
       if (closest >= 3 && distance > closest && distance <= closest + 1) return null;
@@ -61203,7 +62821,7 @@ SOFTWARE.
       if (winner) return null;
       winner = answer;
     }
-    return winner;
+    return wordMatch && wordMatch !== winner ? null : winner;
   }
 
   function summarize(board, history) {
@@ -61229,12 +62847,12 @@ SOFTWARE.
     };
   }
 
-  function applyGuess(board, history, input) {
+  function applyGuess(board, history, input, options) {
     const progress = summarize(board, history);
     const result = { history: progress.rows.map(row => row.name), gained: [] };
     if (progress.won) return { ...result, status: "complete" };
     const exact = matchAnswer(board.theme, input);
-    const answer = exact || correctSpelling(board.theme, input);
+    const answer = exact || (options?.autocorrect !== false && correctSpelling(board.theme, input));
     if (!answer) return { ...result, status: "unknown" };
     if (!exact) result.correction = answer.name;
     if (result.history.includes(answer.name)) return { ...result, status: "duplicate" };
@@ -61467,6 +63085,11 @@ SOFTWARE.
   }
 
   const categoryIds = ["sports", "movies", "games", "animals", "states", "elements"];
+  const newCategoryIds = ["countries", "instruments"];
+  const categoriesV8 = [...categoryIds, ...newCategoryIds];
+  function mixedCategory(seed) {
+    return categoriesV8[seededDraw(seed)(categoriesV8.length)];
+  }
   const categoryLayoutsV3 = {sports: 8, movies: 6, games: 3, animals: 20, states: 12, elements: 12};
   const versionedPools = {4: "games", 5: "movies", 6: "sports", 7: "animals"};
 
@@ -61478,14 +63101,18 @@ SOFTWARE.
   }
 
   function parseRoundCode(code) {
-    if (typeof code !== "string" || code.length > 20) return null;
-    const prefix = /^v([4-7])-/.exec(code);
+    if (typeof code !== "string" || code.length > 22) return null;
+    const prefix = /^v([4-8])-/.exec(code);
     const version = prefix ? Number(prefix[1]) : 0;
     const parts = /^(?:([a-z]+)-)?(0|[1-9a-z][a-z0-9]{0,6})$/.exec(version ? code.slice(3) : code);
     if (!parts) return null;
     const [, pool, digits] = parts;
-    if (version && pool !== "mix" && pool !== versionedPools[version]) return null;
-    if (pool && pool !== "mix" && !categoryIds.includes(pool)) return null;
+    if (version === 8) {
+      if (pool !== "mix" && !newCategoryIds.includes(pool)) return null;
+    } else {
+      if (version && pool !== "mix" && pool !== versionedPools[version]) return null;
+      if (pool && pool !== "mix" && !categoryIds.includes(pool)) return null;
+    }
     const seed = parseInt(digits, 36);
     if (seed > 0xffffffff) return null;
     return version ? { pool, seed, version } : { pool, seed };
@@ -61497,7 +63124,8 @@ SOFTWARE.
     const {pool, seed} = parsed;
     if (!pool) return unlimitedBoard(seed, themes);
     const draw = seededDraw(seed);
-    const themeId = pool === "mix" ? categoryIds[draw(categoryIds.length)] : pool;
+    const categories = parsed.version === 8 ? categoriesV8 : categoryIds;
+    const themeId = pool === "mix" ? categories[draw(categories.length)] : pool;
     const theme = themes.find(item => item.id === themeId);
     if (!theme) return null;
     const base = {id: "u-" + code, seed, theme, pool};
@@ -61508,7 +63136,11 @@ SOFTWARE.
       if (themeId === "games") return generateGameLayout(base, draw);
       if (themeId === "movies" && parsed.version >= 5) return generateMovieLayout(base, draw);
       if (themeId === "sports" && parsed.version >= 6) return generateSportsLayout(base, draw);
-      if (themeId === "animals" && parsed.version === 7) return generateAnimalLayout(base, draw);
+      if (themeId === "animals" && parsed.version >= 7) return generateAnimalLayout(base, draw);
+      if (newCategoryIds.includes(themeId)) {
+        const layouts = globalThis.BWV8Layouts[themeId];
+        return {...base, clues: shuffledTiles(layouts[draw(layouts.length)], draw)};
+      }
     }
     return generateLayout(base, draw, categoryLayoutsV3[themeId]);
   }
@@ -62214,7 +63846,7 @@ SOFTWARE.
       const seed = parseInt(identity, 36);
       if (seed.toString(36) !== identity) return null;
       board = unlimitedBoard(seed, themes);
-    } else if (version === "3" || Object.hasOwn(versionedPools, version)) {
+    } else if (version === "3" || version === "8" || Object.hasOwn(versionedPools, version)) {
       const parsed = parseRoundCode(identity);
       if (parsed?.pool && version === String(parsed.version ?? 3)) board = roundForCode(identity, themes);
     } else if (version === "c1") {
@@ -62245,7 +63877,7 @@ SOFTWARE.
 
   globalThis.BoardwipeEngine = Object.freeze({
     boardFor, unlimitedBoard, parseRoundCode, roundForCode, themeForEdition, normalize, matchAnswer, summarize,
-    applyGuess, bestPossible, bestSolution, encodeChallenge, decodeChallenge, encodeBoardScore, decodeBoardScore
+    applyGuess, bestPossible, bestSolution, encodeChallenge, decodeChallenge, encodeBoardScore, decodeBoardScore, mixedCategory
   });
 })();
 
@@ -62369,6 +64001,7 @@ SOFTWARE.
 
   // All drawings share a 24-unit grid. A tiny stroke with round caps makes an eye or dot.
   const drawings = {
+    settings: "M3 6h5m5 0h8M3 12h10m5 0h3M3 18h2m5 0h11 M8 4h5v4H8z M13 10h5v4h-5z M5 16h5v4H5z",
     pencil: "M4 15.8l-1 5.1 5.1-1L20.3 7.7a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0z M14.6 5.4l4 4 M4 15.8l4.1 4.1",
     triple: "M2.2 8.6l9.8-5.2 9.8 5.2-9.8 5.2z M2.2 12.3l9.8 5.2 9.8-5.2 M2.2 16.1l9.8 5.2 9.8-5.2",
     aCarnivore: "M3.2 14l2.7-1.1 8-7.4c-.5-1.5.3-3.1 1.9-3.2 1.4-.1 2.4.8 2.4 2.1 1.6-.1 2.7.9 2.6 2.4-.1 1.6-1.6 2.5-3.1 2.1l-8.4 7.4-.4 2.1c-.3 2.1-2.9 2.9-4.1 1.4-.5-.6-.6-1.2-.5-1.9-1.5.1-2.5-1-2.4-2.2.1-.8.5-1.3 1.3-1.7z",
@@ -62570,6 +64203,8 @@ SOFTWARE.
   // Resolve these clue IDs only within their theme. For example, doubles means
   // two players here and a repeated letter on a U.S. states board.
   const categoryIcons = {
+    countries: globalThis.BWCountries?.icons,
+    instruments: globalThis.BWInstruments?.icons,
     sports: {
       sTeam: "teamJersey", sIndividual: "soloBib", sContact: "contactClash", sOlympic: "olympicTorch",
       sParalympic: "paraRacer", sRelay: "relayBaton", sMixed: "mixedPair", sTimed: "stopwatch",
@@ -62648,6 +64283,11 @@ SOFTWARE.
     ctx.lineWidth = 1.55;
     ctx.lineCap = ctx.lineJoin = "round";
 
+    const instrumentDrawing = themeId === "instruments" && globalThis.BWInstruments?.drawings?.[key];
+    if (instrumentDrawing) {
+      stroke(ctx, instrumentDrawing);
+      return;
+    }
     const category = categoryIcons[themeId];
     if (category && Object.hasOwn(category, key)) key = category[key];
     if (Object.hasOwn(decades, key)) {
@@ -62753,6 +64393,10 @@ SOFTWARE.
   };
 
   function get(themeId, tag) {
+    if (themeId === "countries" || themeId === "instruments") {
+      const glossary = (themeId === "countries" ? globalThis.BWCountries : globalThis.BWInstruments)?.definitions;
+      return glossary && Object.hasOwn(glossary, tag) ? glossary[tag] : null;
+    }
     if (!Object.hasOwn(definitions, themeId)) return null;
     const theme = definitions[themeId];
     return Object.hasOwn(theme, tag) ? theme[tag] : null;
@@ -63758,7 +65402,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   "use strict";
 
   const engine = globalThis.BoardwipeEngine;
-  const themes = [globalThis.BWSports, globalThis.BWMovies, globalThis.BWGames, globalThis.BWAnimals, ...globalThis.BWThemes];
+  const themes = [globalThis.BWSports, globalThis.BWMovies, globalThis.BWGames, globalThis.BWAnimals, ...globalThis.BWThemes, globalThis.BWCountries, globalThis.BWInstruments];
   const prefix = "boardwipe.v1.";
   const lastUnlimitedKey = "boardwipe.unlimited.active.v1";
   const lastDuelKey = "boardwipe.duel.active.v1";
@@ -63820,6 +65464,31 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   let tabOnly = false;
   let returnFocus = null;
 
+  const optionsKey = "boardwipe.options.v1";
+  const defaultOptions = {autocorrect: true, largeClues: false, rotate: false};
+  const preferences = {...defaultOptions};
+  const optionIds = {autocorrect: "option-autocorrect", largeClues: "option-large-clues", rotate: "option-rotate"};
+  let dealtCategories = [];
+  function readOptions() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(optionsKey)); }
+    catch { return; }
+    for (const key of Object.keys(defaultOptions)) {
+      preferences[key] = typeof saved?.[key] === "boolean" ? saved[key] : defaultOptions[key];
+      const checkbox = $(optionIds[key]);
+      if (checkbox) checkbox.checked = preferences[key];
+    }
+    dealtCategories = Array.isArray(saved?.dealt)
+      ? [...new Set(saved.dealt.filter(id => themes.some(theme => theme.id === id)))] : [];
+    document.documentElement.classList.toggle("large-clues", preferences.largeClues);
+  }
+  readOptions();
+
+  function saveOptions() {
+    try { localStorage.setItem(optionsKey, JSON.stringify({...preferences, dealt: dealtCategories})); }
+    catch { /* The choices still apply for this tab. */ }
+  }
+
   function recentCode() {
     try {
       const stored = localStorage.getItem(lastUnlimitedKey);
@@ -63834,14 +65503,32 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     catch { tabOnly = true; }
   }
 
-  function freshCode(pool = "mix") {
+  function freshCode(pool = "mix", forUnlimited = false) {
     const random = globalThis.crypto?.getRandomValues
       ? globalThis.crypto.getRandomValues(new Uint32Array(1))[0]
       : Math.floor(Math.random() * 0x100000000);
     const previous = engine.parseRoundCode(recentCode())?.seed;
     let seed = random;
-    while (seed === previous || seed === board?.seed || seed === board?.source?.seed) seed = (seed + 1) >>> 0;
-    const version = {mix: "v7-", animals: "v7-", sports: "v6-", movies: "v5-", games: "v4-"}[pool] ?? "";
+    const rotate = forUnlimited && pool === "mix" && preferences.rotate;
+    const excluded = new Set();
+    if (rotate) {
+      if (dealtCategories.length === themes.length) {
+        excluded.add(dealtCategories[dealtCategories.length - 1]);
+        dealtCategories = [];
+      } else {
+        for (const id of dealtCategories) excluded.add(id);
+      }
+      if (!dealtCategories.length && board?.pool === "mix") excluded.add(board.theme.id);
+    }
+    while (seed === previous || seed === board?.seed || seed === board?.source?.seed ||
+        (rotate && excluded.has(engine.mixedCategory(seed)))) {
+      seed = (seed + 1) >>> 0;
+    }
+    if (rotate) {
+      dealtCategories.push(engine.mixedCategory(seed));
+      saveOptions();
+    }
+    const version = {mix: "v8-", countries: "v8-", instruments: "v8-", animals: "v7-", sports: "v6-", movies: "v5-", games: "v4-"}[pool] ?? "";
     return version + pool + "-" + seed.toString(36);
   }
 
@@ -63858,7 +65545,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   function enterUnlimited() {
-    navigate("u=" + (recentCode() ?? freshCode()));
+    navigate("u=" + (recentCode() ?? freshCode("mix", true)));
   }
 
   function currentSource() {
@@ -63988,7 +65675,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         return;
       }
     }
-    navigate("u=" + freshCode(triple ? "mix" : board.pool));
+    navigate("u=" + freshCode(triple ? "mix" : board.pool, true));
     $("theme-title").focus();
   }
 
@@ -64192,7 +65879,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       input.focus();
       return;
     }
-    const move = engine.applyGuess(board, history, input.value);
+    const move = engine.applyGuess(board, history, input.value, {autocorrect: preferences.autocorrect});
     if (move.status === "unknown" || move.status === "duplicate") {
       const message = move.status === "unknown" ? "Guess not recognized. Check the spelling and try again."
         : board.mode === "duel" ? "That answer has already been played. It’s still your turn." : "You’ve already played that answer.";
@@ -64299,6 +65986,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         content.append(animalRules);
       }
       const credits = element("details", "modal-note");
+      if (source.theme.id === "countries" || source.theme.id === "instruments") {
+        const rules = element("details", "modal-note");
+        const countries = source.theme.id === "countries";
+        const explanation = countries
+          ? "Play the 193 United Nations member states and its two permanent observer states. Region clues use the UN statistical regions, so each country has one primary region. Name clues use the displayed English name."
+          : "Clues describe the instrument’s usual construction and standard playing techniques. An instrument can fit several families or techniques. Name clues use the displayed name.";
+        rules.append(element("summary", "", countries ? "Country clue rules" : "Instrument clue rules"), element("p", "", explanation));
+        content.append(rules);
+      }
       const mammals = element("a", "", "Mammal Diversity Database v2.5");
       mammals.href = "https://doi.org/10.5281/zenodo.21654811";
       const license = element("a", "", "CC BY 4.0");
@@ -64319,8 +66015,46 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       const handbook = element("a", "", "Handbook of the Mammals of the World");
       handbook.href = "https://jhpoelen.nl/hmw/";
       credits.append(" Animal ecology draws on species accounts, ", mammalTraits, ", ", primateHabitats, " and ", handbook, ".");
+      const geography = element("a", "", "UN M49");
+      geography.href = "https://unstats.un.org/unsd/methodology/m49/overview/";
+      const music = element("a", "", "Grinnell College’s instrument collection");
+      music.href = "https://omeka-s.grinnell.edu/s/MusicalInstruments/page/terms";
+      credits.append(" Country regions follow ", geography, ". Instrument terminology draws on ", music, ".");
       content.append(credits);
     });
+  }
+
+  function showOptions() {
+    openPanel("Play options", content => {
+      const list = element("div", "play-options-list");
+      const settings = [
+        ["autocorrect", "Autocorrect guesses", "Play a close spelling match when the intended answer is clear."],
+        ["rotate", "Rotate through all categories", "In Unlimited’s Shuffle all, play each category once before any repeats."],
+        ["largeClues", "Larger clue text", "Make the words on each tile easier to read."]
+      ];
+      for (const [key, title, detail] of settings) {
+        const label = element("label", "play-option");
+        const input = element("input");
+        input.type = "checkbox";
+        input.id = optionIds[key];
+        input.checked = preferences[key];
+        const caption = element("span");
+        const description = element("small", "", detail);
+        description.id = input.id + "-description";
+        input.setAttribute("aria-label", title);
+        input.setAttribute("aria-describedby", description.id);
+        caption.append(element("strong", "", title), description);
+        label.append(input, caption);
+        input.addEventListener("change", () => {
+          preferences[key] = input.checked;
+          if (key === "rotate") dealtCategories = [];
+          document.documentElement.classList.toggle("large-clues", preferences.largeClues);
+          saveOptions();
+        });
+        list.append(label);
+      }
+      content.append(list);
+    }, $("play-options"));
   }
 
   function showCategories() {
@@ -64335,7 +66069,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         option.addEventListener("click", () => {
           returnFocus = $("theme-title");
           closePanel();
-          navigate("u=" + freshCode(category.id));
+          navigate("u=" + freshCode(category.id, true));
         });
         choices.append(option);
       }
@@ -64456,6 +66190,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   $("build-board").addEventListener("click", () => showBuilder());
   $("custom-invite").addEventListener("click", shareCustomInvite);
   $("group-launch").addEventListener("click", () => showGroupSetup());
+  $("play-options").addEventListener("click", showOptions);
   $("custom-group").addEventListener("click", () => showGroupSetup($("custom-group")));
   $("group-standings").addEventListener("click", () => showGroupStandings());
   $("group-invite").addEventListener("click", () => {
@@ -64490,6 +66225,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     else if (returnFocus) returnFocus.focus();
   });
   window.addEventListener("storage", event => {
+    if (event.key === null || event.key === optionsKey) {
+      readOptions();
+      if (event.key !== null) return;
+    }
     globalThis.BWGroupSession.storageChanged(event.key);
     if (groupSession && (event.key === null || event.key.startsWith(groupSession.scorePrefix))) {
       groupSession.refresh();
@@ -64540,7 +66279,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     groupLive = null;
     routeHash = location.hash;
     if (routeHash === "#unlimited") {
-      navigate("u=" + (recentCode() ?? freshCode()), true);
+      navigate("u=" + (recentCode() ?? freshCode("mix", true)), true);
       return;
     }
     if (routeHash === "#triple") {
@@ -64637,9 +66376,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       return;
     }
     const token = params.get("c");
-    const category = params.get("category");
-    if (!token && category && themes.some(theme => theme.id === category)) {
-      navigate("u=" + freshCode(category), true);
+    const category = routeHash === "#mix" ? "mix" : params.get("category");
+    if (!token && (category === "mix" || themes.some(theme => theme.id === category))) {
+      navigate("u=" + freshCode(category, true), true);
       return;
     }
     const code = params.get("u");
