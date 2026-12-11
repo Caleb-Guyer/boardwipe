@@ -192,7 +192,7 @@ button:focus-visible,a:focus-visible,input:focus-visible {
   flex-wrap: wrap;
 }
 
-.mode-switch {
+.mode-switch,.group-toggle {
   gap: 2px;
   padding: 3px;
   border: 1.5px solid var(--ink);
@@ -1810,6 +1810,108 @@ dialog:has(.board-builder) {
   overflow-wrap: anywhere;
 }
 
+.group-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 16px;
+}
+
+.group-toggle .mode-button {
+  min-height: 38px;
+  font-size: .93rem;
+  white-space: normal;
+}
+
+.join-form {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+}
+
+.join-form label,.join-form .primary,.join-form .feedback:not(:empty) {
+  margin: 0;
+}
+
+.join-form .feedback:empty,.invite-card .feedback:empty,.invite-deadline:empty {
+  display: none;
+}
+
+#join-code,#invite-code {
+  font: 750 clamp(1.65rem,8vw,2rem)/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.invite-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.invite-card p,.invite-card .feedback:not(:empty),#invite-retry {
+  margin: 0;
+}
+
+#invite-qr {
+  display: block;
+  width: min(100%, clamp(224px,39dvh,264px));
+  height: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 2px 3px var(--ink);
+  background: white;
+}
+
+.invite-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  width: 100%;
+  padding: 10px;
+  border: 1.5px dashed #95763a;
+  border-radius: 7px;
+  background: #fff2ce;
+}
+
+#invite-code {
+  user-select: all;
+  white-space: nowrap;
+}
+
+#invite-copy {
+  min-height: 38px;
+  font-size: .88rem;
+}
+
+.invite-deadline {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+@media(max-width:425px) {
+  #group-tools {
+    gap: 6px;
+    width: 100%;
+  }
+  #group-tools .triple-invite {
+    flex: 1 1 0;
+    flex-direction: column;
+    padding: 6px 2px;
+    font-size: .8rem;
+    gap: 3px;
+  }
+  #group-share-status:not(:empty) {
+    flex-basis: 100%;
+  }
+  #group-share-status:empty {
+    display: none;
+  }
+}
+
 .series-tools {
   display: flex;
   flex-wrap: wrap;
@@ -2106,6 +2208,7 @@ dialog:has(.board-builder) {
       </section>
       <div id="group-tools" aria-label="Group challenge" role="group" hidden>
         <button class="triple-invite" id="group-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy invite</button>
+        <button class="triple-invite" id="group-show-code" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="qr" aria-hidden="true"></span>Show code</button>
         <button class="triple-invite" id="group-standings" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Standings</button>
         <span class="feedback" id="group-share-status" role="status"></span>
       </div>
@@ -73815,6 +73918,7 @@ globalThis.BWV8Layouts = {
     enter: "M20 5v6.8a3 3 0 0 1-3 3H4.2 M9.1 9.9l-5 5 5 5",
     book: "M12 6.1c-2.7-2.4-6.2-2.7-9.4-1.9v14.1c3.4-.8 6.6-.3 9.4 1.7 2.8-2 6-2.5 9.4-1.7V4.2c-3.2-.8-6.7-.5-9.4 1.9z M12 6.3v13.4",
     flag: "M4.7 21V3.6 M4.7 4.3c4.6-3.3 9 2.6 15-.7v10c-6 3.4-10.4-2.6-15 .7 M9.6 4.1v4.7h4.9v5 M4.9 9h4.7v4.6 M14.6 4.8v4.1h4.8",
+    qr: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M6.5 6.5h.1 M17.5 6.5h.1 M6.5 17.5h.1 M14 14h3v3h4v4h-3 M14 18v3 M21 14h.1",
     link: "M9.6 15.1l4.8-6.2 M8.4 13.6l-2.2 2.7a3.3 3.3 0 0 0 5.2 4.1l3.2-3.9a3.4 3.4 0 0 0-.2-4.4 M15.6 10.4l2.2-2.7a3.3 3.3 0 0 0-5.2-4.1L9.4 7.5a3.4 3.4 0 0 0 .2 4.4",
     calendar: "M3.4 4.8h17.2v15.7H3.4z M3.4 9h17.2 M7.7 2.8v4 M16.3 2.8v4 M7.5 13.1h2.7 M14 13.1h2.7 M7.5 16.8h2.7",
     close: "M5.4 5.4l13.2 13.2 M18.6 5.4L5.4 18.6",
@@ -74896,15 +75000,48 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const pollMs = 12000;
   const timeoutMs = 9000;
 
-  function endpoint() {
+  function endpoint(path = "/v1/standings") {
     if (location.protocol === "file:") return null;
     try {
       const origin = new URL(globalThis.BWStandingsOrigin);
       if (origin.protocol === "https:" && !origin.username && !origin.password && typeof globalThis.fetch === "function") {
-        return new URL("/v1/standings", origin);
+        return new URL(path, origin);
       }
     } catch { /* An unconfigured standalone build uses result links. */ }
     return null;
+  }
+
+  async function request(url, controller, body) {
+    const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const options = {signal: controller.signal, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer"};
+      if (body) {
+        options.method = "POST";
+        options.headers = {"Content-Type": "application/json"};
+        options.body = JSON.stringify(body);
+      }
+      const response = await globalThis.fetch(url.href, options);
+      if (!response.ok) {
+        const error = new Error("Standings service unavailable.");
+        error.status = response.status;
+        try { error.code = (await response.json()).code; }
+        catch { /* A gateway or captive portal may return plain text. */ }
+        throw error;
+      }
+      return await response.json();
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function issueInvite(group, controller) {
+    return request(endpoint("/v1/invites"), controller, {group});
+  }
+
+  function resolveInvite(code, controller) {
+    const url = endpoint("/v1/invites");
+    url.searchParams.set("code", code);
+    return request(url, controller);
   }
 
   function open(board, session, changed) {
@@ -74951,36 +75088,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if (update) changed();
     }
 
-    async function request(controller, body) {
-      const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        const options = {signal: controller.signal, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer"};
-        if (body) {
-          options.method = "POST";
-          options.headers = {"Content-Type": "application/json"};
-          options.body = JSON.stringify(body);
-        }
-        const response = await globalThis.fetch(url.href, options);
-        if (!response.ok) {
-          const error = new Error("Standings service unavailable.");
-          error.status = response.status;
-          try { error.code = (await response.json()).code; }
-          catch { /* A gateway or captive portal may return plain text. */ }
-          throw error;
-        }
-        return await response.json();
-      } finally {
-        window.clearTimeout(timeout);
-      }
-    }
-
     async function refresh() {
       if (disposed || document.hidden || posting || reading) return;
       cancelTimer();
       const controller = new AbortController();
       reading = controller;
       try {
-        const data = await request(controller);
+        const data = await request(url, controller);
         if (!disposed && reading === controller && !controller.signal.aborted) accept(data);
       } catch {
         if (!disposed && reading === controller && state !== "offline") {
@@ -75018,7 +75132,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       writing = controller;
       changed();
       try {
-        const data = await request(controller, {entry: group.encode(board, [entry]), key});
+        const data = await request(url, controller, {entry: group.encode(board, [entry]), key});
         if (disposed || controller.signal.aborted) return "Open standings to check whether your score was posted.";
         accept(data, entry);
         return null;
@@ -75054,7 +75168,206 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     return {view, refresh, post, dispose, entries, hasPublished, state: () => state, posting: () => posting};
   }
 
-  globalThis.BWGroupLive = Object.freeze({open, enabled: () => Boolean(endpoint())});
+  globalThis.BWGroupLive = Object.freeze({open, issueInvite, resolveInvite, enabled: () => Boolean(endpoint())});
+})();
+
+</script>
+<script>
+// QR Model 2, byte mode, medium error correction. The invite stays on this device.
+(() => {
+  "use strict";
+
+  // Version (index), data bytes, Reed–Solomon blocks, check bytes per block.
+  const sizes = [null,
+    [16, 1, 10], [28, 1, 16], [44, 1, 26], [64, 2, 18], [86, 2, 24],
+    [108, 4, 16], [124, 4, 18], [154, 4, 22], [182, 5, 22], [216, 5, 26],
+    [254, 5, 30], [290, 8, 22], [334, 9, 22], [365, 9, 24], [415, 10, 24]
+  ];
+
+  function multiply(a, b) {
+    let result = 0;
+    while (b) {
+      if (b & 1) result ^= a;
+      b >>>= 1;
+      a = (a << 1) ^ ((a & 128) ? 0x11d : 0);
+    }
+    return result;
+  }
+
+  function codewords(bytes, version) {
+    const [capacity, count, checks] = sizes[version];
+    const data = new Uint8Array(capacity);
+    let bit = 0;
+    function write(value, width) {
+      while (width--) {
+        data[bit >>> 3] |= ((value >>> width) & 1) << (7 - (bit & 7));
+        bit++;
+      }
+    }
+    write(4, 4);
+    write(bytes.length, version < 10 ? 8 : 16);
+    for (const byte of bytes) write(byte, 8);
+    write(0, 4);
+    for (let i = bit / 8, pad = 0xec; i < capacity; i++, pad ^= 0xfd) data[i] = pad;
+
+    // Generator with roots 1, 2, 4, ... in GF(256).
+    const polynomial = [1];
+    for (let i = 0, root = 1; i < checks; i++, root = multiply(root, 2)) {
+      polynomial.push(0);
+      for (let j = i + 1; j > 0; j--) polynomial[j] ^= multiply(root, polynomial[j - 1]);
+    }
+    const blocks = [], parity = [];
+    const shortest = Math.floor(capacity / count);
+    let offset = 0;
+    for (let i = 0; i < count; i++) {
+      const length = shortest + (i >= count - capacity % count ? 1 : 0);
+      const block = data.subarray(offset, offset + length);
+      const remainder = new Uint8Array(length + checks);
+      remainder.set(block);
+      for (let j = 0; j < length; j++) {
+        const lead = remainder[j];
+        for (let k = 1; k <= checks; k++) remainder[j + k] ^= multiply(lead, polynomial[k]);
+      }
+      blocks.push(block);
+      parity.push(remainder.subarray(length));
+      offset += length;
+    }
+    const result = [];
+    for (let i = 0; i <= shortest; i++) for (const block of blocks) if (i < block.length) result.push(block[i]);
+    for (let i = 0; i < checks; i++) for (const block of parity) result.push(block[i]);
+    return result;
+  }
+
+  function metadata(value, bits, divisor) {
+    let check = value;
+    for (let i = 0; i < bits; i++) {
+      check <<= 1;
+      if ((check >>> bits) & 1) check ^= divisor;
+    }
+    return (value << bits) | check;
+  }
+
+  const masks = [
+    (x,y) => (x + y) % 2, (x,y) => y % 2, x => x % 3, (x,y) => (x + y) % 3,
+    (x,y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2,
+    (x,y) => (x * y) % 2 + (x * y) % 3,
+    (x,y) => ((x * y) % 2 + (x * y) % 3) % 2,
+    (x,y) => ((x * y) % 3 + (x + y) % 2) % 2
+  ];
+
+  function matrix(words, version, mask) {
+    const n = 17 + version * 4;
+    const grid = Array.from({length: n}, () => new Int8Array(n).fill(-1));
+    for (let i = 0; i < n; i++) grid[i][6] = grid[6][i] = 1 - i % 2;
+    function target(cx, cy, radius) {
+      for (let y = Math.max(0, cy - radius); y <= Math.min(n - 1, cy + radius); y++) {
+        for (let x = Math.max(0, cx - radius); x <= Math.min(n - 1, cx + radius); x++) {
+          const d = Math.max(Math.abs(x - cx), Math.abs(y - cy));
+          grid[y][x] = radius === 4 ? Number(d !== 2 && d !== 4) : Number(d !== 1);
+        }
+      }
+    }
+    target(3, 3, 4);
+    target(n - 4, 3, 4);
+    target(3, n - 4, 4);
+    if (version >= 2) {
+      const intervals = 1 + Math.floor(version / 7);
+      const step = Math.ceil((n - 13) / (2 * intervals)) * 2;
+      const centers = [6];
+      for (let i = 0; i < intervals; i++) centers.push(n - 7 - i * step);
+      for (const y of centers) for (const x of centers) {
+        if ((x === 6 && (y === 6 || y === n - 7)) || (x === n - 7 && y === 6)) continue;
+        target(x, y, 2);
+      }
+    }
+    if (version >= 7) {
+      const value = metadata(version, 12, 0x1f25);
+      for (let i = 0; i < 18; i++) {
+        const a = n - 11 + (i % 3), b = Math.floor(i / 3);
+        grid[a][b] = grid[b][a] = (value >>> i) & 1;
+      }
+    }
+    const format = metadata(mask, 10, 0x537) ^ 0x5412;
+    for (let i = 0; i < 15; i++) {
+      const row = i < 6 ? i : i < 8 ? i + 1 : n - 15 + i;
+      const column = i < 8 ? n - 1 - i : i === 8 ? 7 : 14 - i;
+      grid[row][8] = grid[8][column] = (format >>> i) & 1;
+    }
+    grid[n - 8][8] = 1;
+
+    // Fill columns in pairs, skipping the vertical timing pattern.
+    let bit = 0, up = true;
+    for (let right = n - 1; right > 0; right -= 2) {
+      if (right === 6) right--;
+      for (let row = 0; row < n; row++) {
+        const y = up ? n - row - 1 : row;
+        for (let x = right; x >= right - 1; x--) {
+          if (grid[y][x] !== -1) continue;
+          const value = ((words[bit >>> 3] || 0) >>> (7 - bit % 8)) & 1;
+          grid[y][x] = value ^ Number(masks[mask](x, y) === 0);
+          bit++;
+        }
+      }
+      up = !up;
+    }
+    return grid;
+  }
+
+  // Penalize repeated modules, uniform blocks, finder lookalikes and uneven ink.
+  function penalty(grid) {
+    const n = grid.length;
+    let score = 0, ink = 0;
+    for (let i = 0; i < n; i++) {
+      let h = 0, v = 0, row = 0, column = 0;
+      for (let j = 0; j < n; j++) {
+        const a = grid[i][j], b = grid[j][i];
+        ink += a;
+        if (i && j && a === grid[i][j - 1] && a === grid[i - 1][j] && a === grid[i - 1][j - 1]) score += 3;
+        h = j && a === (row & 1) ? h + 1 : 1;
+        v = j && b === (column & 1) ? v + 1 : 1;
+        if (h >= 5) score += h === 5 ? 3 : 1;
+        if (v >= 5) score += v === 5 ? 3 : 1;
+        row = ((row << 1) | a) & 0x7ff;
+        column = ((column << 1) | b) & 0x7ff;
+        if (j >= 10 && (row === 0x05d || row === 0x5d0)) score += 40;
+        if (j >= 10 && (column === 0x05d || column === 0x5d0)) score += 40;
+      }
+    }
+    return score + 10 * Math.floor(Math.abs(20 * ink / (n * n) - 10));
+  }
+
+  function dataURL(text) {
+    if (typeof text !== "string" || !text || text.length > 412) return null;
+    const bytes = new TextEncoder().encode(text);
+    const version = sizes.findIndex((item, i) => item && bytes.length + (i < 10 ? 2 : 3) <= item[0]);
+    if (version < 0) return null;
+    const words = codewords(bytes, version);
+    let best = Infinity, grid;
+    for (let mask = 0; mask < masks.length; mask++) {
+      const candidate = matrix(words, version, mask);
+      const score = penalty(candidate);
+      if (score < best) {
+        best = score;
+        grid = candidate;
+      }
+    }
+    const side = grid.length + 8;
+    let path = "";
+    for (let y = 0; y < grid.length; y++) {
+      for (let x = 0; x < grid.length;) {
+        if (!grid[y][x]) { x++; continue; }
+        const start = x;
+        while (grid[y][x]) x++;
+        path += "M" + (start + 4) + " " + (y + 4) + "h" + (x - start) + "v1H" + (start + 4) + "z";
+      }
+    }
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + side + ' ' + side +
+      '" width="' + side * 8 + '" height="' + side * 8 + '" shape-rendering="crispEdges">' +
+      '<rect width="100%" height="100%" fill="white"/><path fill="black" d="' + path + '"/></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  globalThis.BWInviteQR = Object.freeze({dataURL});
 })();
 
 </script>
@@ -75091,7 +75404,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     return {row, select};
   }
 
-  function setup({themes, board, openPanel, start, resume}) {
+  const validCode = /^[A-HJ-NP-Z2-9]{6}$/;
+
+  function setup({themes, board, openPanel, start, resume, joining, enter}) {
     openPanel("Group challenge", content => {
       const live = globalThis.BWGroupLive?.enabled();
       const intro = element("p", "group-intro");
@@ -75137,8 +75452,182 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         last.addEventListener("click", resume);
         controls.append(last);
       }
-      content.append(intro, controls);
+      if (!live && !joining) {
+        content.append(intro, controls);
+        return;
+      }
+      const toggle = element("div", "group-toggle");
+      toggle.setAttribute("role", "group");
+      toggle.setAttribute("aria-label", "Start or join a group");
+      const host = button("group-start-tab", "mode-button", "Start a group");
+      const guest = button("group-join-tab", "mode-button", "Join by code");
+      toggle.append(host, guest);
+      const form = element("form", "join-form");
+      form.id = "join-form";
+      const label = element("label", "", "Enter the six characters on your group’s invite.");
+      label.setAttribute("for", "join-code");
+      const input = element("input");
+      input.id = "join-code";
+      input.placeholder = "ABC 234";
+      input.setAttribute("aria-describedby", "join-status");
+      input.setAttribute("autocomplete", "off");
+      input.setAttribute("autocapitalize", "characters");
+      input.setAttribute("autocorrect", "off");
+      input.setAttribute("spellcheck", "false");
+      const submit = button("join-submit", "primary", "Join group");
+      submit.type = "submit";
+      const status = element("div", "feedback");
+      status.id = "join-status";
+      status.setAttribute("role", "status");
+      form.append(label, input, submit, status);
+      content.append(toggle, intro, controls, form);
+      let pending;
+      function reset() {
+        pending?.abort();
+        pending = null;
+        submit.disabled = input.readOnly = false;
+        status.textContent = "";
+        status.classList.remove("error");
+        input.removeAttribute("aria-invalid");
+      }
+      function choose(join) {
+        reset();
+        host.setAttribute("aria-pressed", String(!join));
+        guest.setAttribute("aria-pressed", String(join));
+        intro.hidden = controls.hidden = join;
+        form.hidden = !join;
+        if (!live) {
+          label.textContent = "Open Boardwipe on GitHub Pages to join by code.";
+          input.hidden = submit.hidden = true;
+        }
+      }
+      host.addEventListener("click", () => choose(false));
+      guest.addEventListener("click", () => {
+        choose(true);
+        input.focus();
+      });
+      choose(joining);
+      input.addEventListener("input", () => { if (!pending) reset(); });
+      function problem(message) {
+        reset();
+        status.classList.add("error");
+        status.textContent = message;
+        input.setAttribute("aria-invalid", "true");
+        input.select();
+      }
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (pending || form.hidden || !live) return;
+        const code = input.value.replace(/[\s-]/g, "").toUpperCase();
+        if (!validCode.test(code)) return problem("Use six letters or numbers. Codes skip I, O, 1 and 0.");
+        const controller = new AbortController();
+        pending = controller;
+        submit.disabled = input.readOnly = true;
+        status.classList.remove("error");
+        status.textContent = "Finding your group…";
+        try {
+          const data = await globalThis.BWGroupLive.resolveInvite(code, controller);
+          if (controller !== pending || !document.getElementById("panel").open) return;
+          const room = globalThis.BWGroup.decode(data?.group, themes);
+          if (!room || room.code !== data.group) return problem("That invite is invalid. Ask for the full link.");
+          enter(room.code);
+        } catch (error) {
+          if (controller !== pending || !document.getElementById("panel").open) return;
+          problem(error.status === 404 ? "That code is incorrect or expired. Ask the group to check Show code."
+            : "Couldn’t reach Boardwipe. Try again or use the full invite link.");
+        }
+      });
+      return reset;
     });
+  }
+
+  function invite(content, room, url) {
+    const card = element("div", "invite-card");
+    const qr = element("img");
+    qr.id = "invite-qr";
+    qr.alt = "QR code for the group invite";
+    const svg = globalThis.BWInviteQR.dataURL(url);
+    if (svg) qr.src = svg;
+    qr.hidden = !svg;
+    const guide = element("p", "", svg ? "Scan to open this group on another device." : "Use Copy invite to share the full link.");
+    card.append(guide, qr);
+    content.append(card);
+    if (!globalThis.BWGroupLive?.enabled()) return;
+
+    const directions = element("p", "", "Or open Group challenge and choose Join by code.");
+    const display = element("div", "invite-display");
+    const code = element("strong");
+    code.id = "invite-code";
+    const copy = button("invite-copy", "triple-invite", "Copy code");
+    display.append(code, copy);
+    const deadline = element("div", "invite-deadline");
+    const status = element("div", "feedback");
+    status.id = "invite-status";
+    status.setAttribute("role", "status");
+    const retry = button("invite-retry", "play-more-button", "Try again");
+    card.append(directions, display, deadline, status, retry);
+    let pending, active, timer;
+    function clear(message) {
+      window.clearTimeout(timer);
+      active = null;
+      display.hidden = directions.hidden = true;
+      code.textContent = deadline.textContent = "";
+      status.textContent = message;
+    }
+    function expire() {
+      clear("This code expired. The invite link still works.");
+      retry.textContent = "Get new code";
+      retry.hidden = false;
+    }
+    async function requestCode() {
+      if (pending) return;
+      clear("Getting a join code…");
+      status.classList.remove("error");
+      retry.hidden = true;
+      const controller = new AbortController();
+      pending = controller;
+      try {
+        const data = await globalThis.BWGroupLive.issueInvite(room, controller);
+        if (pending !== controller || !document.getElementById("panel").open) return;
+        if (typeof data?.code !== "string" || !validCode.test(data.code) || !Number.isSafeInteger(data.expiresAt) ||
+            data.expiresAt <= Date.now()) throw new Error("Invalid invite");
+        const end = new Date(data.expiresAt).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+        active = data;
+        code.textContent = data.code.slice(0, 3) + " " + data.code.slice(3);
+        code.setAttribute("aria-label", "Join code " + [...data.code].join(" "));
+        deadline.textContent = "Code expires " + end;
+        status.textContent = "";
+        display.hidden = directions.hidden = false;
+        timer = window.setTimeout(expire, data.expiresAt - Date.now());
+      } catch {
+        if (pending !== controller) return;
+        clear(svg ? "Join codes are unavailable. You can still scan the QR code." : "Join codes are unavailable. Use Copy invite.");
+        status.classList.add("error");
+        retry.textContent = "Try again";
+        retry.hidden = false;
+      } finally {
+        if (pending === controller) pending = null;
+      }
+    }
+    copy.addEventListener("click", async () => {
+      const invite = active;
+      if (!invite) return;
+      if (Date.now() >= invite.expiresAt) return expire();
+      try {
+        await navigator.clipboard.writeText(invite.code);
+        if (active === invite) status.textContent = "Code copied.";
+      } catch {
+        if (active === invite) status.textContent = "Select the six characters to copy the code.";
+      }
+    });
+    retry.addEventListener("click", requestCode);
+    requestCode();
+    return () => {
+      pending?.abort();
+      pending = null;
+      active = null;
+      window.clearTimeout(timer);
+    };
   }
 
   function standings({getEntries, currentPlayer, won, openPanel, submit, share, live, series = false}) {
@@ -75287,7 +75776,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     return refresh;
   }
 
-  globalThis.BWGroupUI = Object.freeze({setup, standings});
+  globalThis.BWGroupUI = Object.freeze({setup, invite, standings});
 })();
 
 </script>
@@ -75351,6 +75840,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   let groupLive = null;
   let groupNotice = "";
   let refreshStandings = null;
+  let panelCleanup = null;
   let history = [];
   let progress;
   let routeHash;
@@ -75476,7 +75966,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     return globalThis.BWGroup.createSeries(sources);
   }
 
-  function showGroupSetup(trigger = $("group-launch")) {
+  function showGroupSetup(trigger = $("group-launch"), joining = false) {
     const last = globalThis.BWGroupSession.last();
     const previous = last && last !== board.code ? globalThis.BWGroup.decode(last, themes) : null;
     function enter(code) {
@@ -75484,7 +75974,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       $("theme-title").focus();
     }
     globalThis.BWGroupUI.setup({
-      themes, board,
+      themes, board, joining, enter,
       openPanel: (title, build) => openPanel(title, build, trigger),
       start: (selection, length) => {
         if (length === 3) {
@@ -75500,6 +75990,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       },
       resume: previous ? () => enter(previous.code) : null
     });
+    if (joining) $("join-code")?.focus();
   }
 
   function updateGroupControls() {
@@ -75845,13 +76336,16 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   function openPanel(title, build, trigger = document.activeElement) {
+    panelCleanup?.();
+    panelCleanup = null;
     if (refreshStandings) groupLive?.view(false);
     refreshStandings = null;
     returnFocus = trigger;
     $("panel").removeAttribute("aria-describedby");
     $("panel-title").textContent = title;
     $("panel-content").replaceChildren();
-    build($("panel-content"));
+    const cleanup = build($("panel-content"));
+    if (typeof cleanup === "function") panelCleanup = cleanup;
     if (!$("panel").open) $("panel").showModal();
   }
 
@@ -75902,10 +76396,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       content.append(rules);
       if (duel) content.append(element("p", "modal-note", "A new answer uses your turn, even if it earns zero points. Repeated or unrecognized guesses let you try again. Choose Rematch after the last tile and the other player goes first."));
       else if (groupSession && triple) content.append(element("p", "modal-note", groupLive
-        ? "Copy the invite to share these three rounds. After the last board, choose a nickname and post your total. Standings shows everyone’s score for each round."
+        ? "Use Show code or Copy invite to share all three rounds. After the last board, choose a nickname and post your total. Standings shows everyone’s score for each round."
         : "Copy the invite to share these three rounds. After the last board, add your nickname and copy the standings link. Open returned links to combine scores."));
       else if (groupSession) content.append(element("p", "modal-note", groupLive
-        ? "Copy the invite so everyone starts on the same board. Finish the board, choose a nickname and post your score. Open Standings to follow the group."
+        ? "Use Show code or Copy invite so everyone starts on the same board. Finish the board, choose a nickname and post your score. Open Standings to follow the group."
         : "Copy the invite so everyone starts on the same board. After finishing, add your nickname and send back a standings link. Open each returned link in the same browser, then copy the combined standings for the group."));
       else content.append(
         element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
@@ -76062,20 +76556,26 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     });
   }
 
+  function gameLink(hash) {
+    const url = new URL(location.href);
+    if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+    url.search = "";
+    url.hash = hash;
+    return url.href;
+  }
+
   async function copyGameLink(hash, statusId, success, title, fieldLabel) {
     const sharedRoute = location.href;
     const sharedBoard = board;
     const status = $(statusId);
     const inPanel = $("panel").open && $("panel-content").contains(status);
-    const url = new URL(location.href);
-    if (url.protocol !== "https:" && url.protocol !== "http:") {
+    const url = gameLink(hash);
+    if (!url) {
       $(statusId).textContent = "Open the game at its GitHub Pages address to share a playable link.";
       return;
     }
-    url.search = "";
-    url.hash = hash;
     try {
-      await navigator.clipboard.writeText(url.href);
+      await navigator.clipboard.writeText(url);
       if (board === sharedBoard && location.href === sharedRoute && $(statusId) === status) status.textContent = success;
     } catch {
       if (board !== sharedBoard || location.href !== sharedRoute || $(statusId) !== status || (inPanel && !$("panel").open)) return;
@@ -76083,7 +76583,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       field.id = "share-field";
       field.setAttribute("aria-label", fieldLabel);
       field.readOnly = true;
-      field.value = url.href;
+      field.value = url;
       if (inPanel) {
         status.textContent = "Select and copy this link.";
         status.append(field);
@@ -76144,6 +76644,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   $("play-options").addEventListener("click", showOptions);
   $("custom-group").addEventListener("click", () => showGroupSetup($("custom-group")));
   $("group-standings").addEventListener("click", () => showGroupStandings());
+  $("group-show-code").addEventListener("click", () => {
+    if (!groupSession) return;
+    const url = gameLink("group=" + board.code);
+    if (url) openPanel("Group invite", content => globalThis.BWGroupUI.invite(content, board.code, url), $("group-show-code"));
+  });
   $("group-invite").addEventListener("click", () => {
     if (groupSession) return copyGameLink("group=" + board.code, "group-share-status", "Invite copied. Send it to your group.", "Copy group invite", "Group invite link");
   });
@@ -76168,6 +76673,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   });
   $("panel").addEventListener("close", () => {
     if ($("panel").open) return;
+    panelCleanup?.();
+    panelCleanup = null;
     if (refreshStandings) groupLive?.view(false);
     refreshStandings = null;
     if ($("panel-content").querySelector(".solution-list")) $("panel-content").replaceChildren();
@@ -76247,9 +76754,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       showDuelSetup();
       return;
     }
-    if (routeHash === "#group") {
+    if (routeHash === "#group" || routeHash === "#join") {
+      const joining = routeHash === "#join";
       navigate("", true);
-      showGroupSetup();
+      showGroupSetup($("group-launch"), joining);
       return;
     }
     const params = new URLSearchParams(routeHash.slice(1));
@@ -76358,6 +76866,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     $("custom-share-status").textContent = "";
     $("custom-tools").hidden = !custom;
     $("group-tools").hidden = !groupSession;
+    $("group-show-code").hidden = !groupSession || !/^https?:$/.test(location.protocol);
     $("round-tools").classList.toggle("series-tools", groupSeries);
     $("group-share-status").textContent = "";
     $("duel-bar").hidden = !duel;
