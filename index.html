@@ -1168,20 +1168,76 @@ dialog:has(.solution-list) .dialog-head {
   font-size: .88rem!important;
 }
 
+.daily-summary {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  text-align: center;
+  margin: 3px 0;
+}
+
 .stats-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px dashed var(--line);
-  padding: 10px 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  padding-inline: 5px;
+  gap: 5px;
+  font-size: .87rem;
+  line-height: 1.25;
+  color: var(--muted);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.stats-line+.stats-line {
+  border-left: 1px dashed #a5a797;
 }
 
 .stats-line strong {
-  font-family: var(--mono);
+  color: var(--ink);
+  font: 750 clamp(1.02rem,4.3vw,1.26rem)/1.15 var(--mono);
 }
 
-.stats-line+p {
+.perfect-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff1cc;
+  color: var(--ink);
+  border: 1px solid #97753b;
+  border-radius: 6px;
+  width: 100%;
+  padding: 9px 8px;
+  min-height: 40px;
+  font-size: .88rem;
+  font-weight: 700;
+  gap: 7px;
+}
+
+.perfect-link:hover {
+  background: #ffe08c;
+  border-color: var(--ink);
+}
+
+#perfect-progress {
+  margin: 0 0 14px;
+}
+
+#category-badges {
   margin-top: 14px;
+}
+
+#perfect-field {
+  display: block;
+  resize: vertical;
+  width: 100%;
+  padding: 7px;
+  margin-top: 7px;
+  font: .94rem/1.4 var(--mono);
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--muted);
+  border-radius: 5px;
 }
 
 .share-fallback {
@@ -2506,6 +2562,244 @@ dialog:has(.replay-view) .dialog-head {
   }
 }
 
+/* Perfect Eight */
+.perfect-section {
+  margin-top: 16px;
+  border-top: 1px dashed #a5a797;
+  padding-top: 15px;
+}
+
+.perfect-heading,.perfect-heading h3,#perfect-share,#badge-replay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.perfect-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.perfect-heading h3,.badge-summary h3 {
+  margin: 0;
+  font: 800 1.16rem/1.25 var(--display);
+  letter-spacing: -.045em;
+}
+
+.perfect-heading .icon {
+  width: 23px;
+  height: 23px;
+}
+
+#perfect-count {
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background: #ffe08c;
+  padding: 4px 8px;
+  box-shadow: 1px 1px var(--ink);
+  font: 750 .89rem/1.15 var(--mono);
+}
+
+#panel-content .perfect-goal,#panel-content #badge-best {
+  margin: 7px 0 0;
+  font-size: .91rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.perfect-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px 6px;
+  margin: 14px 0 12px;
+}
+
+.category-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 1px 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 2px #dedecd;
+}
+
+.badge-caption {
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.badge-medal {
+  --size: 42px;
+  width: var(--size);
+  height: var(--size);
+  flex-shrink: 0;
+  display: grid;
+  position: relative;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px dashed #999b8d;
+  background: #eeeee4;
+}
+
+.badge-medal .icon {
+  width: 61%;
+  height: 61%;
+}
+
+.is-earned .badge-medal {
+  background: #ffe08c;
+  border: 1.5px solid var(--ink);
+  box-shadow: inset 0 0 0 2px #fff3ce,inset 0 0 0 3px #cb8d30,1px 2px var(--ink);
+}
+
+.badge-check {
+  position: absolute;
+  right: -8%;
+  bottom: -5%;
+  display: grid;
+  place-items: center;
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  color: white;
+  background: #285839;
+  border: 1px solid #fffdf3;
+  font: 800 calc(var(--size) * .28)/1 system-ui,sans-serif;
+}
+
+.category-badge.is-earned,.badge-summary.is-earned {
+  background: #e3f0d7;
+  border-color: #57795a;
+}
+
+.category-badge:hover,.category-badge:focus-visible {
+  background: #fff0c6;
+  border-color: var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+
+.category-badge:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.perfect-totals {
+  text-align: center;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.perfect-totals strong {
+  color: var(--ink);
+  font-family: var(--mono);
+}
+
+#perfect-share,#badge-replay {
+  justify-content: center;
+}
+
+#perfect-status {
+  overflow-wrap: anywhere;
+}
+
+.badge-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  background: var(--paper);
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.badge-summary .badge-medal {
+  --size: clamp(52px,15vw,68px);
+}
+
+#badge-best span {
+  display: block;
+}
+
+.badge-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.badge-metrics div+div {
+  border-left: 1px dashed #a5a797;
+}
+
+.badge-metrics dt {
+  font-size: .88rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.badge-metrics dd {
+  margin: 4px 0 0;
+  font: 700 1.28rem/1.2 var(--mono);
+}
+
+#badge-back {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 40px;
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  font-size: .94rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#badge-back:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media(max-width:430px) {
+  dialog:has(.perfect-section),dialog:has(.badge-detail) {
+    width: calc(100% - 20px);
+    padding: 13px;
+  }
+  .perfect-grid {
+    gap: 7px 4px;
+  }
+  .badge-caption {
+    font-size: clamp(.75rem,3.5vw,.85rem);
+  }
+  .badge-summary {
+    gap: 12px;
+    padding: 11px;
+  }
+}
+
+@media(max-height:620px) {
+  .perfect-section {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .perfect-grid {
+    margin-block: 9px;
+  }
+  .category-badge {
+    padding-block: 5px;
+    gap: 5px;
+  }
+  .category-badge .badge-medal {
+    --size: 35px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2588,6 +2882,9 @@ dialog:has(.replay-view) .dialog-head {
           <div class="win-mark"><span class="icon" data-icon="flag"></span></div>
           <h2 id="win-title" tabindex="-1">Board wiped!</h2>
           <p id="win-detail"><span id="win-summary"></span> <button class="solution-trigger" id="best-possible" type="button" aria-haspopup="dialog" aria-controls="panel" hidden>Best possible</button></p>
+          <button type="button" class="perfect-link" id="perfect-progress" aria-haspopup="dialog" aria-controls="panel" hidden>
+            <span class="icon" data-icon="trophy"></span><span id="perfect-credit"></span>
+          </button>
           <p class="result-comparison" id="comparison" hidden></p>
           <section class="triple-results" id="triple-results" aria-labelledby="triple-results-heading" hidden>
             <div class="log-head">
@@ -76401,6 +76698,411 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 (() => {
   "use strict";
 
+  // Only solo Unlimited saves have u- IDs, including boards dealt by Shuffle.
+  // Rebuild old saves with their original edition, never the current category.
+  function create(themes) {
+    const engine = globalThis.BoardwipeEngine;
+    const cache = new Map();
+    const unlimited = id => typeof id === "string" && id.startsWith("u-") && engine.parseRoundCode(id.slice(2));
+
+    function summarize(board, result) {
+      const optimal = result.won ? engine.bestPossible(board) : null;
+      if (result.won && (!Number.isFinite(optimal) || optimal > result.moves)) return null;
+      return {category: board.theme.id, moves: result.moves, cleared: result.cleared.length, optimal};
+    }
+
+    // The live game already checked these guesses. Keep only the exact log key
+    // and counts, so browsing stats never retains whole boards or guess rows.
+    function record(board, result) {
+      if (!unlimited(board.id)) return;
+      if (!result.moves) {
+        cache.delete(board.id);
+        return;
+      }
+      const log = JSON.stringify(result.rows.map(row => row.name));
+      cache.set(board.id, {log, value: summarize(board, result)});
+    }
+
+    function collect(ids, readHistory, progress, done) {
+      const keys = [...new Set(ids)].filter(unlimited);
+      const categories = themes.map(({id, title}) => ({
+        id, title, wins: 0, perfect: 0, average: null, best: null, resume: null
+      }));
+      const byId = new Map(categories.map(category => [category.id, category]));
+      const totals = new Map();
+      const stats = {earned: 0, wins: 0, perfect: 0, categories};
+      let checked = 0, timer, cancelled = false;
+
+      function add(id, value) {
+        if (!value) return;
+        const category = byId.get(value.category);
+        const {moves, optimal, cleared} = value;
+        if (optimal === null) {
+          const old = category.resume;
+          if (!old || cleared > old.cleared || (cleared === old.cleared &&
+              (moves < old.moves || (moves === old.moves && id < old.id)))) {
+            category.resume = {id, moves, cleared};
+          }
+          return;
+        }
+        stats.wins++;
+        category.wins++;
+        const total = (totals.get(category.id) || 0) + moves;
+        totals.set(category.id, total);
+        category.average = total / category.wins;
+        if (moves === optimal) {
+          if (!category.perfect) stats.earned++;
+          category.perfect++;
+          stats.perfect++;
+        }
+        // Prefer a perfect clear on a harder board over a shorter imperfect run.
+        const best = category.best;
+        if (!best || moves - optimal < best.moves - best.optimal ||
+            (moves - optimal === best.moves - best.optimal &&
+             (moves < best.moves || (moves === best.moves && id < best.id)))) {
+          category.best = {id, moves, optimal};
+        }
+      }
+
+      function scan() {
+        const start = Date.now();
+        let rebuilt = 0;
+        while (checked < keys.length) {
+          const id = keys[checked++];
+          const history = readHistory(id);
+          if (!Array.isArray(history) || !history.length || history.some(name => typeof name !== "string")) {
+            cache.delete(id);
+            continue;
+          }
+          const log = JSON.stringify(history);
+          let item = cache.get(id);
+          if (item?.log !== log) {
+            const board = engine.roundForCode(id.slice(2), themes);
+            const result = board && engine.summarize(board, history);
+            // The game tolerates stale data by dropping unrecognized, repeated
+            // and post-win guesses. A record only counts if every move survives.
+            const value = result?.moves === history.length ? summarize(board, result) : null;
+            item = {log, value};
+            cache.set(id, item);
+            rebuilt++;
+          }
+          add(id, item.value);
+          if (rebuilt >= 4 || (rebuilt && Date.now() - start >= 12)) break;
+        }
+        progress?.(checked, keys.length);
+        if (cancelled) return;
+        if (checked === keys.length) done(stats);
+        else timer = window.setTimeout(scan, 0);
+      }
+      scan();
+      return () => {
+        cancelled = true;
+        if (timer !== undefined) window.clearTimeout(timer);
+      };
+    }
+
+    return Object.freeze({record, collect});
+  }
+
+  globalThis.BWPerfect = Object.freeze({create});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const badges = {
+    sports: ["Sports", "gameBall"],
+    movies: ["Movies", "clapper"],
+    games: ["Games", "controller"],
+    animals: ["Animals", "mammal"],
+    states: ["States", "map"],
+    elements: ["Elements", "flask"],
+    countries: ["Countries", "flag"],
+    instruments: ["Music", "musicNote"]
+  };
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(id, className, text, action) {
+    const node = element("button", className, text);
+    node.type = "button";
+    node.id = id;
+    node.addEventListener("click", () => action());
+    return node;
+  }
+
+  function icon(key) {
+    const node = element("span", "icon");
+    node.setAttribute("aria-hidden", "true");
+    globalThis.BoardwipeIcons.paint(node, key);
+    return node;
+  }
+
+  function medal(category) {
+    const disk = element("span", "badge-medal");
+    disk.setAttribute("aria-hidden", "true");
+    disk.append(icon(badges[category.id][1]));
+    if (category.perfect) disk.append(element("span", "badge-check", "✓"));
+    return disk;
+  }
+
+  function value(id, count) {
+    const node = element("strong", "", count);
+    node.id = id;
+    return node;
+  }
+
+  function render(content, {stats, select, share}) {
+    const section = element("section", "perfect-section");
+    const header = element("div", "perfect-heading");
+    const title = element("h3");
+    title.id = "perfect-title";
+    section.setAttribute("aria-labelledby", title.id);
+    title.append(icon("trophy"), "Perfect Eight");
+    const total = stats.categories.length;
+    const count = value("perfect-count", stats.earned + " / " + total);
+    count.setAttribute("aria-label", stats.earned + " of " + total + " badges earned");
+    header.append(title, count);
+    const instructions = element("p", "perfect-goal", stats.earned === total
+      ? "All eight badges earned! You’ve made a perfect clear in every Unlimited category."
+      : "Earn each badge by clearing an Unlimited board in the fewest possible guesses.");
+    const grid = element("div", "perfect-grid");
+    for (const category of stats.categories) {
+      const earned = category.perfect > 0;
+      const badge = button("badge-" + category.id, "category-badge", "", () => select(category.id));
+      if (earned) badge.classList.add("is-earned");
+      badge.title = category.title;
+      badge.setAttribute("aria-label", category.title + (earned ? ", badge earned" : ", badge not earned") + ". View stats and play.");
+      badge.append(medal(category), element("span", "badge-caption", badges[category.id][0]));
+      grid.append(badge);
+    }
+    const totals = element("div", "perfect-totals");
+    totals.append(value("perfect-wins", stats.wins), stats.wins === 1 ? " Unlimited board wiped" : " Unlimited boards wiped",
+      " · ", value("perfect-clears", stats.perfect), " perfect");
+    const copy = button("perfect-share", "play-more-button", "", share);
+    copy.append(icon("link"), "Share progress");
+    copy.hidden = !stats.earned;
+    const status = element("div", "feedback");
+    status.id = "perfect-status";
+    status.setAttribute("role", "status");
+    section.append(header, instructions, grid, totals, copy, status);
+    content.append(section);
+  }
+
+  function guesses(count) {
+    return count + (count === 1 ? " guess" : " guesses");
+  }
+
+  function detail(content, {category, play, resume, replay, back}) {
+    const section = element("section", "badge-detail");
+    const summary = element("div", "badge-summary");
+    if (category.perfect) summary.classList.add("is-earned");
+    const caption = element("div");
+    const best = category.best;
+    const heading = element("h3", "", category.perfect ? "Badge earned" : "Earn this badge");
+    const record = element("p");
+    record.id = "badge-best";
+    if (best) {
+      const gap = best.moves - best.optimal;
+      record.append("Personal best · " + guesses(best.moves), element("span", "",
+        gap ? guesses(gap) + " above the minimum" : "A perfect clear!"));
+    } else record.textContent = "Clear an Unlimited board in the fewest possible guesses.";
+    caption.append(heading, record);
+    summary.append(medal(category), caption);
+    const metrics = element("dl", "badge-metrics");
+    for (const [id, label, number] of [
+      ["wins", "Wiped", category.wins],
+      ["perfect", "Perfect", category.perfect],
+      ["average", "Avg. guesses", category.average === null ? "—" : category.average.toFixed(1)]
+    ]) {
+      const item = element("div");
+      const result = element("dd");
+      result.append(value("badge-" + id, number));
+      item.append(element("dt", "", label), result);
+      metrics.append(item);
+    }
+    section.append(summary, metrics);
+    if (category.resume) {
+      section.append(button("badge-resume", "primary", "Resume · " + category.resume.cleared + " / 9 cleared", resume));
+    }
+    section.append(button("badge-play", category.resume ? "play-more-button" : "primary", "Play new board", play));
+    if (best) {
+      const review = button("badge-replay", "play-more-button", "", replay);
+      review.append(icon("replay"), "Replay personal best");
+      section.append(review);
+    }
+    section.append(button("badge-back", "", "Back to stats", back));
+    content.append(section);
+  }
+
+  globalThis.BWPerfectUI = Object.freeze({render, detail});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const engine = globalThis.BoardwipeEngine;
+
+  function create({themes, savedBoardIds, readHistory, today, localDay, openPanel, showReplay, gameLink, start, deal}) {
+    const collection = globalThis.BWPerfect.create(themes);
+    const ui = globalThis.BWPerfectUI;
+    let active;
+
+    function dailySummary(ids) {
+      const wins = new Map();
+      for (const date of ids) {
+        const board = engine.boardFor(date, themes);
+        if (!board) continue;
+        const result = engine.summarize(board, readHistory(date));
+        if (result.won) wins.set(date, result.moves);
+      }
+      const at = new Date(today() + "T12:00:00");
+      if (!wins.has(localDay(at))) at.setDate(at.getDate() - 1);
+      let streak = 0;
+      while (wins.has(localDay(at))) { streak++; at.setDate(at.getDate() - 1); }
+      const total = [...wins.values()].reduce((sum, value) => sum + value, 0);
+      const summary = document.createElement("div");
+      summary.className = "daily-summary";
+      summary.setAttribute("role", "group");
+      summary.setAttribute("aria-label", "Daily board stats on this browser");
+      for (const [name, value] of [
+        ["Daily boards wiped", wins.size],
+        ["Daily streak", streak + (streak === 1 ? " day" : " days")],
+        ["Average guesses", wins.size ? (total / wins.size).toFixed(1) : "—"]
+      ]) {
+        const row = document.createElement("div");
+        row.className = "stats-line";
+        const label = document.createElement("span");
+        label.textContent = name;
+        const score = document.createElement("strong");
+        score.textContent = value;
+        row.append(label, score);
+        summary.append(row);
+      }
+      return summary;
+    }
+
+    async function share(stats) {
+      const status = $("perfect-status");
+      const medals = stats.categories.map(category => category.perfect ? "🟨" : "⬜");
+      const earned = stats.categories.filter(category => category.perfect).map(category => category.title);
+      const url = gameLink("perfect8");
+      const text = [
+        "Boardwipe · Perfect Eight " + stats.earned + "/" + medals.length,
+        medals.slice(0, 4).join("") + "\n" + medals.slice(4).join(""),
+        earned.join(" · "),
+        url && "Collect all eight badges! " + url
+      ].filter(Boolean).join("\n");
+      const current = () => $("panel").open && $("perfect-status") === status;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (current()) status.textContent = "Progress copied. Your guesses stay private.";
+      } catch {
+        if (!current()) return;
+        const field = document.createElement("textarea");
+        field.id = "perfect-field";
+        field.setAttribute("aria-label", "Perfect Eight progress");
+        field.readOnly = true;
+        field.rows = 5;
+        field.value = text;
+        status.textContent = "Select and copy your progress.";
+        status.append(field);
+        field.focus();
+        field.select();
+      }
+    }
+
+    function newBoard(category) {
+      // A new deal should never overwrite a saved board, even on a seed collision.
+      const code = deal(category.id);
+      const prefix = code.slice(0, code.lastIndexOf("-") + 1);
+      const saved = savedBoardIds();
+      let seed = engine.parseRoundCode(code).seed;
+      while (saved.has("u-" + prefix + seed.toString(36))) seed = (seed + 1) >>> 0;
+      start(prefix + seed.toString(36));
+    }
+
+    function open(trigger, selected = null, focus = null) {
+      openPanel("Your stats", content => {
+        let cancel, summary, stats;
+        function display(id, focusId) {
+          selected = id;
+          const category = stats.categories.find(item => item.id === id);
+          $("panel-title").textContent = category?.title || "Your stats";
+          content.replaceChildren();
+          if (category) {
+            ui.detail(content, {
+              category,
+              play: () => newBoard(category),
+              resume: () => start(category.resume.id.slice(2)),
+              replay: () => {
+                const board = engine.roundForCode(category.best.id.slice(2), themes);
+                const result = engine.summarize(board, readHistory(board.id));
+                if (!result.won || result.moves !== category.best.moves) return refresh();
+                showReplay({
+                  players: [{label: "You", rounds: [{board, rows: result.rows}]}],
+                  back: {label: "Back to " + category.title, action: () => open(trigger, category.id, "badge-replay")}
+                }, trigger);
+              },
+              back: () => display(null, "badge-" + id)
+            });
+          } else {
+            content.append(summary);
+            ui.render(content, {
+              stats, select: key => display(key, "close-panel"), share: () => share(stats)
+            });
+          }
+          $("panel").scrollTop = 0;
+          if (focusId) ($(focusId) || $("close-panel")).focus();
+        }
+
+        function refresh(focusId) {
+          cancel?.();
+          const ids = savedBoardIds();
+          summary = dailySummary(ids);
+          const loading = document.createElement("p");
+          loading.className = "modal-note";
+          loading.setAttribute("role", "status");
+          content.replaceChildren();
+          if (!selected) content.append(summary);
+          content.append(loading);
+          cancel = collection.collect(ids, readHistory, (checked, total) => {
+            loading.textContent = "Checking saved Unlimited boards · " + checked + " / " + total;
+          }, result => {
+            stats = result;
+            display(selected, focusId);
+          });
+        }
+        active = () => refresh(document.activeElement?.id);
+        refresh(focus);
+        return () => {
+          cancel?.();
+          active = null;
+        };
+      }, trigger);
+    }
+
+    return Object.freeze({open, record: collection.record, refresh: () => active?.()});
+  }
+
+  globalThis.BWStats = Object.freeze({create});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
   const engine = globalThis.BoardwipeEngine;
   const themes = [globalThis.BWSports, globalThis.BWMovies, globalThis.BWGames, globalThis.BWAnimals, ...globalThis.BWThemes, globalThis.BWCountries, globalThis.BWInstruments];
   const prefix = "boardwipe.v1.";
@@ -76433,6 +77135,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     } catch {
       return [];
     }
+  }
+
+  function savedBoardIds() {
+    const ids = new Set(memory.keys());
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key?.startsWith(prefix)) ids.add(key.slice(prefix.length));
+      }
+    } catch { /* This tab's in-memory boards still count. */ }
+    return ids;
   }
 
   function saveHistory(id, names) {
@@ -76469,6 +77182,14 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
   const optionsKey = "boardwipe.options.v1";
   const defaultOptions = {autocorrect: true, largeClues: false, rotate: false};
+  const stats = globalThis.BWStats.create({
+    themes, savedBoardIds, readHistory, today, localDay, openPanel, showReplay, gameLink,
+    start: code => {
+      navigate("u=" + code);
+      $("theme-title").focus();
+    },
+    deal: category => freshCode(category, true)
+  });
   const preferences = {...defaultOptions};
   const optionIds = {autocorrect: "option-autocorrect", largeClues: "option-large-clues", rotate: "option-rotate"};
   let dealtCategories = [];
@@ -76893,6 +77614,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
   function render(newClues = []) {
     progress = engine.summarize(board, history);
+    const eligible = board.id.startsWith("u-") && progress.moves === history.length;
+    if (eligible) stats.record(board, progress);
+    $("perfect-progress").hidden = true;
     if (groupSession) updateGroupControls();
     const duelResult = board.mode === "duel" ? globalThis.BWDuel.score(progress, board.starter) : null;
     if (duelResult) globalThis.BWDuelUI.render(board, progress, duelResult);
@@ -76921,6 +77645,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
 
     const best = engine.bestPossible(board);
+    if (eligible && progress.moves === best) {
+      $("perfect-credit").textContent = board.theme.title + " badge · View Perfect Eight";
+      $("perfect-progress").hidden = false;
+    }
     $("win-summary").textContent = "All 9 clues in " + guesses(progress.moves) + "." + (progress.moves === best ? " A perfect clear!" : "");
     $("best-possible").textContent = "Best possible · " + guesses(best);
     if (duelResult) {
@@ -77214,41 +77942,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         });
         choices.append(option);
       }
-      content.append(choices);
-    });
-  }
-
-  function showStats() {
-    const dates = new Set(memory.keys());
-    try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && key.startsWith(prefix)) dates.add(key.slice(prefix.length));
-      }
-    } catch { /* In-memory rounds still count when storage is unavailable. */ }
-    const wins = new Map();
-    for (const date of dates) {
-      const item = engine.boardFor(date, themes);
-      if (!item) continue;
-      const result = engine.summarize(item, readHistory(date));
-      if (result.won) wins.set(date, result.moves);
-    }
-    const at = dateFromId(today());
-    if (!wins.has(localDay(at))) at.setDate(at.getDate() - 1);
-    let streak = 0;
-    while (wins.has(localDay(at))) { streak++; at.setDate(at.getDate() - 1); }
-    const scores = [...wins.values()];
-    openPanel("Your stats", content => {
-      const entries = [
-        ["Daily boards wiped", wins.size], ["Daily streak", plural(streak, "day")],
-        ["Average guesses", scores.length ? (scores.reduce((sum, value) => sum + value, 0) / scores.length).toFixed(1) : "—"]
-      ];
-      for (const [name, value] of entries) {
-        const row = element("div", "stats-line");
-        row.append(element("span", "", name), element("strong", "", value));
-        content.append(row);
-      }
-      content.append(element("p", "modal-note", "Stats count completed daily boards on this browser. You can play as many Unlimited boards as you like."));
+      const badges = element("button", "perfect-link");
+      badges.type = "button";
+      badges.id = "category-badges";
+      const icon = element("span", "icon");
+      icon.setAttribute("aria-hidden", "true");
+      globalThis.BoardwipeIcons.paint(icon, "trophy");
+      badges.append(icon, element("span", "", "View Perfect Eight badges"));
+      badges.addEventListener("click", () => stats.open($("choose-category")));
+      content.append(choices, badges);
     });
   }
 
@@ -77362,7 +78064,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   $("new-board").addEventListener("click", playNextBoard);
   $("play-more").addEventListener("click", playNextBoard);
   $("help-button").addEventListener("click", showHelp);
-  $("stats-button").addEventListener("click", showStats);
+  $("stats-button").addEventListener("click", () => stats.open($("stats-button")));
+  $("perfect-progress").addEventListener("click", () => stats.open($("perfect-progress")));
   $("close-panel").addEventListener("click", closePanel);
   $("panel").addEventListener("click", event => {
     if (event.target !== $("panel")) return;
@@ -77376,7 +78079,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if (refreshStandings) groupLive?.view(false);
     refreshStandings = null;
     if ($("panel-content").querySelector(".solution-list") || $("replay-tiles")) $("panel-content").replaceChildren();
-    if (returnFocus === $("best-possible") && $("best-possible").hidden) $("theme-title").focus();
+    if (returnFocus?.hidden) $("theme-title").focus();
     else if (returnFocus?.classList.contains("clue-info")) ($(returnFocus.id) || $("theme-title")).focus();
     else if (returnFocus) returnFocus.focus();
   });
@@ -77394,6 +78097,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     if (event.key === null) {
       memory.clear();
+      stats.refresh();
       lastUnlimitedCode = null;
       lastDuelCode = null;
     } else if (event.key === lastDuelKey) {
@@ -77403,7 +78107,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       lastUnlimitedCode = engine.parseRoundCode(event.newValue) ? event.newValue : null;
       return;
     } else if (event.key.startsWith(prefix)) {
-      memory.delete(event.key.slice(prefix.length));
+      const changedId = event.key.slice(prefix.length);
+      memory.delete(changedId);
+      if (changedId.startsWith("u-") || /^\d{4}-\d\d-\d\d$/.test(changedId)) stats.refresh();
       if (event.key !== prefix + board.id && !triple?.boards.some(round => event.key === prefix + round.id)) return;
     } else return;
     // An edit in another tab can invalidate both the snapshot and its unlock.
@@ -77450,6 +78156,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if (routeHash === "#build") {
       navigate("", true);
       showBuilder();
+      return;
+    }
+    if (routeHash === "#perfect8") {
+      navigate("", true);
+      stats.open($("stats-button"));
       return;
     }
     if (routeHash === "#duel") {
