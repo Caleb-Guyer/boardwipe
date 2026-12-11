@@ -1810,6 +1810,39 @@ dialog:has(.board-builder) {
   overflow-wrap: anywhere;
 }
 
+.series-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px 16px;
+  margin-bottom: 18px;
+  padding: 9px 13px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: #fff2ce;
+}
+
+.series-tools .triple-bar {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.series-tools #group-tools {
+  margin: 0;
+}
+
+.series-tools #group-share-status:empty {
+  display: none;
+}
+
+.series-tools #group-share-status:not(:empty) {
+  flex-basis: 100%;
+}
+
 #board-footer {
   flex-wrap: wrap;
 }
@@ -1967,6 +2000,57 @@ dialog:has(.board-builder) {
   margin: 8px 0 0;
 }
 
+/* Group challenge length and round scores */
+.group-setup .group-choice {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.group-choice label {
+  margin: 0;
+}
+
+.group-series-table .group-columns {
+  grid-template-columns: 2.6rem minmax(0, 1fr) 3.1rem;
+}
+
+.group-splits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 3px;
+  color: var(--muted);
+  font: 550 .8rem/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-split-label {
+  white-space: nowrap;
+}
+
+.group-split {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media(max-width:430px) {
+  .group-setup .group-choice {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .group-splits {
+    column-gap: 8px;
+  }
+}
+
+@media(max-width:360px) {
+  .group-series-table ~ .group-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2001,29 +2085,31 @@ dialog:has(.board-builder) {
     <div class="notice" id="notice" hidden></div>
     <noscript><p class="notice">Turn on JavaScript in your browser to play Boardwipe.</p></noscript>
     <section id="duel-bar" aria-label="Tile Duel scoreboard" hidden></section>
-    <div id="group-tools" aria-label="Group challenge" role="group" hidden>
-      <button class="triple-invite" id="group-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy invite</button>
-      <button class="triple-invite" id="group-standings" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Standings</button>
-      <span class="feedback" id="group-share-status" role="status"></span>
-    </div>
     <div class="custom-tools" id="custom-tools" hidden>
       <button class="triple-invite" id="custom-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy board link</button>
       <button class="triple-invite" id="custom-group" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Group challenge</button>
       <span class="feedback" id="custom-share-status" role="status"></span>
     </div>
-    <section class="triple-bar" id="triple-bar" aria-label="Daily Triple progress" hidden>
-      <div class="triple-progress">
-        <span class="triple-label" aria-hidden="true">Rounds</span>
-        <ol class="triple-rounds" id="triple-rounds" aria-label="Rounds">
-          <li aria-current="step"><button type="button" aria-label="Round 1" disabled>1</button></li>
-          <li><button type="button" aria-label="Round 2" disabled>2</button></li>
-          <li><button type="button" aria-label="Round 3" disabled>3</button></li>
-        </ol>
+    <div id="round-tools">
+      <section class="triple-bar" id="triple-bar" aria-label="Daily Triple progress" hidden>
+        <div class="triple-progress">
+          <span class="triple-label" aria-hidden="true">Rounds</span>
+          <ol class="triple-rounds" id="triple-rounds" aria-label="Rounds">
+            <li aria-current="step"><button type="button" aria-label="Round 1" disabled>1</button></li>
+            <li><button type="button" aria-label="Round 2" disabled>2</button></li>
+            <li><button type="button" aria-label="Round 3" disabled>3</button></li>
+          </ol>
+        </div>
+        <span class="triple-total" id="triple-total">0 guesses so far</span>
+        <button class="triple-invite" id="triple-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy invite</button>
+        <p class="feedback" id="triple-share-status" role="status"></p>
+      </section>
+      <div id="group-tools" aria-label="Group challenge" role="group" hidden>
+        <button class="triple-invite" id="group-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy invite</button>
+        <button class="triple-invite" id="group-standings" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Standings</button>
+        <span class="feedback" id="group-share-status" role="status"></span>
       </div>
-      <span class="triple-total" id="triple-total">0 guesses so far</span>
-      <button class="triple-invite" id="triple-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy invite</button>
-      <p class="feedback" id="triple-share-status" role="status"></p>
-    </section>
+    </div>
     <div class="game-columns">
       <section class="board-section" aria-labelledby="board-heading">
         <div class="section-head">
@@ -74448,6 +74534,9 @@ globalThis.BWV8Layouts = {
   const maxTokenLength = 24000;
   const playerIdPattern = /^[0-9a-f]{12}$/;
   const verified = new WeakMap();
+  const seriesRoots = new WeakSet();
+  const roundsPerSeries = 3;
+  const maxScoreLength = 4200;
 
   // Groups and duels share the same edition-pinned board references. A group
   // has no starting seat and has its own save and score-proof identities.
@@ -74464,9 +74553,76 @@ globalThis.BWV8Layouts = {
     return groupFromDuel(globalThis.BWDuel.create(source, 0, matchId));
   }
 
+  // The service can check the shape of a room ID on every standings read
+  // without loading its catalogs. Score submission also rebuilds the boards.
+  function parseSeriesCode(code) {
+    if (typeof code !== "string" || code.length > 78 || /[^a-z0-9.-]/.test(code)) return null;
+    const [version, match, ...roundCodes] = code.split(".");
+    if (version !== "2" || roundCodes.length !== roundsPerSeries || !/^(0|[1-9a-z][a-z0-9]{0,6})$/.test(match)) return null;
+    const matchId = parseInt(match, 36);
+    if (matchId > 0xffffffff || new Set(roundCodes).size !== roundsPerSeries) return null;
+    const pools = new Set();
+    for (const round of roundCodes) {
+      const parsed = engine.parseRoundCode(round);
+      if (!parsed?.pool || parsed.pool === "mix") return null;
+      pools.add(parsed.pool);
+    }
+    if (pools.size !== 1 && pools.size !== roundsPerSeries) return null;
+    return {matchId, roundCodes};
+  }
+
+  function seriesFromBoards(code, matchId, sources) {
+    if (sources.some(source => !source)) return null;
+    const signatures = sources.map(source => [source.theme.id, ...[...source.clues].sort()].join("."));
+    if (new Set(signatures).size !== roundsPerSeries) return null;
+    const id = "group-" + code;
+    const boards = sources.map((source, i) => {
+      const clues = Object.freeze([...source.clues]);
+      return Object.freeze({
+        id: id + "-round-" + (i + 1), mode: "group", code,
+        source: Object.freeze({...source, clues}), theme: source.theme, clues
+      });
+    });
+    const series = Object.freeze({id, code, mode: "group", matchId, boards: Object.freeze(boards)});
+    seriesRoots.add(series);
+    return series;
+  }
+
+  function createSeries(sources, matchId) {
+    if (!Array.isArray(sources) || sources.length !== roundsPerSeries) return null;
+    const first = create(sources[0], matchId);
+    if (!first) return null;
+    const codes = [];
+    for (const source of sources) {
+      if (typeof source?.id !== "string" || !source.id.startsWith("u-") || !source.theme?.clues ||
+          !Array.isArray(source.theme.answers) || !Array.isArray(source.theme.boards) ||
+          !Array.isArray(source.clues) || source.clues.length !== 9) return null;
+      codes.push(source.id.slice(2));
+    }
+    const code = ["2", first.matchId.toString(36), ...codes].join(".");
+    if (!parseSeriesCode(code)) return null;
+    // A hand-edited seed or tile order would give other players a different board.
+    for (const [i, source] of sources.entries()) {
+      const actual = engine.roundForCode(codes[i], [source.theme]);
+      if (!actual || actual.seed !== source.seed || actual.pool !== source.pool || actual.version !== source.version ||
+          actual.clues.some((tag, j) => tag !== source.clues[j])) return null;
+    }
+    return seriesFromBoards(code, first.matchId, sources);
+  }
+
   function decode(code, themes) {
-    if (typeof code !== "string" || !code.startsWith("1.") || code.length > 350) return null;
-    return groupFromDuel(globalThis.BWDuel.decode("1.0." + code.slice(2), themes));
+    if (typeof code !== "string" || code.length > 350) return null;
+    if (code.startsWith("1.")) return groupFromDuel(globalThis.BWDuel.decode("1.0." + code.slice(2), themes));
+    const parsed = parseSeriesCode(code);
+    if (!parsed || !Array.isArray(themes) ||
+        !themes.every(theme => theme?.clues && Array.isArray(theme.answers) && Array.isArray(theme.boards))) return null;
+    const sources = parsed.roundCodes.map(round => engine.roundForCode(round, themes));
+    return seriesFromBoards(code, parsed.matchId, sources);
+  }
+
+  function isRoom(board) {
+    return board?.mode === "group" && typeof board.code === "string" &&
+      (board.code.startsWith("1.") || seriesRoots.has(board));
   }
 
   function cleanName(value) {
@@ -74490,25 +74646,41 @@ globalThis.BWV8Layouts = {
     } catch { return null; }
   }
 
-  function scope(board, playerId, encodedName) {
-    return ["group", board.code, playerId, encodedName].join(".");
+  function scope(board, playerId, encodedName, index) {
+    const room = ["group", board.code, playerId, encodedName].join(".");
+    return board.boards ? room + "." + (index + 1) : room;
   }
 
-  function entry(board, playerId, name, encodedName, score, token) {
-    const result = Object.freeze({playerId, name, score, token});
+  function entry(board, playerId, name, encodedName, splits, token) {
+    const score = splits.reduce((sum, moves) => sum + moves, 0);
+    const result = {playerId, name, score, token};
+    if (board.boards) result.splits = Object.freeze(splits);
+    Object.freeze(result);
     verified.set(result, {code: board.code, record: [playerId, encodedName, token].join(".")});
     return result;
   }
 
   function makeEntry(board, playerId, nickname, history) {
     const name = cleanName(nickname);
-    if (board?.mode !== "group" || !name || typeof playerId !== "string" || !playerIdPattern.test(playerId) ||
-        !Array.isArray(history) || !history.length || history.length > 2100) return null;
-    const progress = engine.summarize(board, history);
-    if (!progress.won || progress.moves !== history.length) return null;
+    if (!isRoom(board) || !name || typeof playerId !== "string" || !playerIdPattern.test(playerId)) return null;
+    const rounds = board.boards || [board];
+    const histories = board.boards ? history : [history];
+    if (!Array.isArray(histories) || histories.length !== rounds.length) return null;
     const encodedName = encodeName(name);
-    const token = engine.encodeBoardScore(board, history, scope(board, playerId, encodedName));
-    return token ? entry(board, playerId, name, encodedName, progress.moves, token) : null;
+    const tokens = [], splits = [];
+    for (const [i, round] of rounds.entries()) {
+      const log = histories[i];
+      if (!Array.isArray(log) || !log.length || log.length > 2100) return null;
+      const progress = engine.summarize(round, log);
+      if (!progress.won || progress.moves !== log.length) return null;
+      const token = engine.encodeBoardScore(round, log, scope(board, playerId, encodedName, i));
+      if (!token) return null;
+      tokens.push(token);
+      splits.push(progress.moves);
+    }
+    const token = tokens.join(".");
+    if (token.length > maxScoreLength) return null;
+    return entry(board, playerId, name, encodedName, splits, token);
   }
 
   function compareText(left, right) {
@@ -74538,35 +74710,42 @@ globalThis.BWV8Layouts = {
   }
 
   function encode(board, entries) {
-    if (board?.mode !== "group") return null;
+    if (!isRoom(board)) return null;
     const sorted = merge(entries, []);
     if (!sorted || sorted.some(item => verified.get(item).code !== board.code)) return null;
     return ["1", ...sorted.map(item => verified.get(item).record)].join("~");
   }
 
   function decodeEntries(board, token, allowPrevious = true) {
-    if (board?.mode !== "group" || typeof token !== "string" || token.length > maxTokenLength) return null;
+    if (!isRoom(board) || typeof token !== "string" || token.length > maxTokenLength) return null;
     const [version, ...records] = token.split("~");
     if (version !== "1" || records.length > maxEntries) return null;
     const players = new Set();
     const entries = [];
+    const rounds = board.boards || [board];
     for (const record of records) {
-      const parts = record.split(".");
-      if (parts.length !== 4) return null;
-      const [playerId, encodedName, ids, check] = parts;
+      const [playerId, encodedName, ...parts] = record.split(".");
+      if (parts.length !== 2 * rounds.length) return null;
       if (!playerIdPattern.test(playerId) || players.has(playerId)) return null;
       const name = decodeName(encodedName);
       if (!name) return null;
-      const scoreToken = ids + "." + check;
-      const result = engine.decodeBoardScore(board, scoreToken, scope(board, playerId, encodedName), allowPrevious);
-      if (!result) return null;
+      const scoreToken = parts.join(".");
+      if (scoreToken.length > maxScoreLength) return null;
+      const splits = [];
+      for (const [i, round] of rounds.entries()) {
+        const proof = parts[i * 2] + "." + parts[i * 2 + 1];
+        const result = engine.decodeBoardScore(round, proof, scope(board, playerId, encodedName, i), allowPrevious);
+        if (!result) return null;
+        splits.push(result.score);
+      }
       players.add(playerId);
-      entries.push(entry(board, playerId, name, encodedName, result.score, scoreToken));
+      entries.push(entry(board, playerId, name, encodedName, splits, scoreToken));
     }
     return entries.sort(compare);
   }
 
-  globalThis.BWGroup = Object.freeze({create, decode, cleanName, makeEntry, encode, decodeEntries, merge, maxEntries, maxTokenLength});
+  globalThis.BWGroup = Object.freeze({create, createSeries, parseSeriesCode, decode, cleanName, makeEntry,
+    encode, decodeEntries, merge, maxEntries, maxTokenLength});
 })();
 
 </script>
@@ -74897,30 +75076,62 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     return node;
   }
 
+  function choice(id, label, items) {
+    const row = element("div", "group-choice");
+    const caption = element("label", "", label);
+    caption.setAttribute("for", id);
+    const select = element("select");
+    select.id = id;
+    for (const item of items) {
+      const option = element("option", "", item.title);
+      option.value = item.id;
+      select.append(option);
+    }
+    row.append(caption, select);
+    return {row, select};
+  }
+
   function setup({themes, board, openPanel, start, resume}) {
     openPanel("Group challenge", content => {
       const live = globalThis.BWGroupLive?.enabled();
-      const intro = element("p", "group-intro", live
-        ? "Send one invite to the group. Everyone plays on their own device and posts their score to the same leaderboard. Fewest guesses wins."
-        : "Send one board to the group. Everyone plays on their own device and sends back a standings link. Open the returned links to combine the scores. Fewest guesses wins.");
+      const intro = element("p", "group-intro");
+      intro.setAttribute("aria-live", "polite");
       const controls = element("div", "group-setup");
-      const category = element("select");
-      category.id = "group-category";
-      const label = element("label", "", "Choose a board");
-      label.setAttribute("for", category.id);
-      for (const item of [
-        {id: "mix", title: "Shuffle all categories"},
-        {id: "current", title: "This board · " + board.theme.title},
-        ...themes
-      ]) {
-        const option = element("option", "", item.title);
-        option.value = item.id;
-        category.append(option);
+      const {row: lengthRow, select: length} = choice("group-length", "Length", [
+        {id: "1", title: "One board"},
+        {id: "3", title: "Three boards"}
+      ]);
+      length.value = "1";
+      const {row: categoryRow, select: category} = choice("group-category", "Category", [
+        {id: "mix", title: "Shuffle all categories"}, ...themes
+      ]);
+      const choices = [...category.children];
+      const current = element("option", "", "This board · " + board.theme.title);
+      current.value = "current";
+      let returnToCurrent = board.mode === "custom";
+      category.value = "mix";
+      function updateLength() {
+        const series = length.value === "3";
+        const selected = category.value;
+        if (series) returnToCurrent = selected === "current";
+        category.replaceChildren(...(series ? choices : [choices[0], current, ...choices.slice(1)]));
+        category.value = returnToCurrent ? (series ? "mix" : "current") : selected;
+        if (series) {
+          intro.textContent = "Shuffle for three different categories or choose one for all three boards. " +
+            (live ? "Post one score after the last board. " : "Share one standings link after the last board. ") +
+            "Fewest total guesses wins.";
+        } else {
+          intro.textContent = live
+            ? "Send one invite to the group. Everyone plays on their own device and posts their score to the same leaderboard. Fewest guesses wins."
+            : "Send one board to the group. Everyone plays on their own device and sends back a standings link. Open the returned links to combine the scores. Fewest guesses wins.";
+        }
       }
-      category.value = board.mode === "custom" ? "current" : "mix";
+      category.addEventListener("change", () => { returnToCurrent = false; });
+      length.addEventListener("change", updateLength);
+      updateLength();
       const play = button("group-start", "primary", "Start group challenge");
-      play.addEventListener("click", () => start(category.value));
-      controls.append(label, category, play);
+      play.addEventListener("click", () => start(category.value, Number(length.value)));
+      controls.append(lengthRow, categoryRow, play);
       if (resume) {
         const last = button("group-resume", "play-more-button", "Reopen last group");
         last.addEventListener("click", resume);
@@ -74930,16 +75141,16 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     });
   }
 
-  function standings({getEntries, currentPlayer, won, openPanel, submit, share, live}) {
+  function standings({getEntries, currentPlayer, won, openPanel, submit, share, live, series = false}) {
     let refresh;
     openPanel("Group standings", content => {
-      const table = element("div", "group-table");
+      const table = element("div", series ? "group-table group-series-table" : "group-table");
       const header = element("div", "group-columns group-head");
       header.setAttribute("aria-hidden", "true");
-      header.append(element("span", "", "Rank"), element("span", "", "Player"), element("span", "", "Guesses"));
+      header.append(element("span", "", "Rank"), element("span", "", "Player"), element("span", "", series ? "Total" : "Guesses"));
       const list = element("ol", "group-ranks");
       list.id = "group-ranks";
-      list.setAttribute("aria-label", "Players ranked by fewest guesses");
+      list.setAttribute("aria-label", series ? "Players ranked by fewest total guesses over three boards" : "Players ranked by fewest guesses");
       list.setAttribute("role", "list");
       table.append(header, list);
       const empty = element("p", "group-empty");
@@ -74990,7 +75201,23 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             row.classList.add("group-self");
             player.append(element("span", "group-you", "You"));
           }
-          row.setAttribute("aria-label", (groupRank !== null ? "Rank " + groupRank + ", " : "") + entry.name + (you ? ", you" : "") + (savedOnly ? ", on this device only" : "") + ", " + entry.score + (entry.score === 1 ? " guess" : " guesses"));
+          const description = [];
+          if (groupRank !== null) description.push("Rank " + groupRank);
+          description.push(entry.name);
+          if (you) description.push("you");
+          if (savedOnly) description.push("on this device only");
+          if (series) {
+            const splits = element("span", "group-splits");
+            entry.splits.forEach((score, i) => {
+              const round = element("span", "group-split-label", "R" + (i + 1) + " ");
+              round.append(element("span", "group-split", score));
+              splits.append(round);
+              description.push("round " + (i + 1) + ", " + score + (score === 1 ? " guess" : " guesses"));
+            });
+            player.append(splits);
+          }
+          description.push(entry.score + (entry.score === 1 ? " guess" : " guesses") + (series ? " total" : ""));
+          row.setAttribute("aria-label", description.join(", "));
           row.append(element("span", "group-rank", groupRank ?? "—"), player, element("span", "group-score", entry.score));
           return row;
         }));
@@ -74999,7 +75226,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         table.hidden = !hasScores;
         table.tabIndex = entries.length > 6 ? 0 : -1;
         empty.hidden = hasScores;
-        empty.textContent = finished ? "Be the first to add a score." : "No scores yet. Finish this board to add your score.";
+        const finishHint = series ? "Finish all three boards to add your score." : "Finish this board to add your score.";
+        empty.textContent = finished ? "Be the first to add a score." : "No scores yet. " + finishHint;
         form.hidden = !finished || (live ? live.hasPublished(playerId) : entries.some(entry => entry.playerId === playerId));
         add.disabled = Boolean(live?.posting());
         input.readOnly = add.disabled;
@@ -75010,8 +75238,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           if (connection.textContent !== message) connection.textContent = message;
         }
         copy.hidden = !hasScores;
-        shareHint.hidden = Boolean(live) || !hasScores || Boolean(status.textContent);
-        shareHint.textContent = finished ? "Send this link back to the group. Open returned links to add their scores to your standings." : "Finish this board to add your score. Open returned links to combine scores on this device.";
+        shareHint.hidden = !hasScores || Boolean(status.textContent) || (Boolean(live) && (!series || finished));
+        if (live) shareHint.textContent = finishHint;
+        else shareHint.textContent = finished ? "Send this link back to the group. Open returned links to add their scores to your standings." : finishHint + " Open returned links to combine scores on this device.";
         copy.className = !live && form.hidden ? "primary group-copy" : "play-more-button group-copy";
       };
       async function addScore(event) {
@@ -75112,6 +75341,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
   let board;
   let friend;
+  // Daily Triple and three-board groups share round navigation and review.
+  // Only the daily sequence has a date. A group has a stable invite code.
   let triple;
   let tripleRound = 0;
   let tripleRival;
@@ -75168,12 +75399,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     catch { tabOnly = true; }
   }
 
-  function freshCode(pool = "mix", forUnlimited = false) {
-    const random = globalThis.crypto?.getRandomValues
+  function randomWord() {
+    return globalThis.crypto?.getRandomValues
       ? globalThis.crypto.getRandomValues(new Uint32Array(1))[0]
       : Math.floor(Math.random() * 0x100000000);
+  }
+
+  function freshCode(pool = "mix", forUnlimited = false) {
     const previous = engine.parseRoundCode(recentCode())?.seed;
-    let seed = random;
+    let seed = randomWord();
     const rotate = forUnlimited && pool === "mix" && preferences.rotate;
     const excluded = new Set();
     if (rotate) {
@@ -75214,7 +75448,32 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   function currentSource() {
-    return triple ? engine.roundForCode(board.soloId.slice(2), themes) : board.source || board;
+    return triple?.date ? engine.roundForCode(board.soloId.slice(2), themes) : board.source || board;
+  }
+
+  function dealGroupSeries(selection) {
+    const choices = themes.map(theme => theme.id);
+    if (selection !== "mix" && !choices.includes(selection)) return null;
+    const sources = [];
+    const layouts = new Set();
+    for (let round = 0; round < 3; round++) {
+      const category = selection === "mix" ? choices.splice(randomWord() % choices.length, 1)[0] : selection;
+      const code = freshCode(category);
+      const start = engine.parseRoundCode(code).seed;
+      const prefix = code.slice(0, code.lastIndexOf("-") + 1);
+      // A different seed can shuffle exactly the same nine clues. Compare
+      // unordered sets so a same-category series always gives a new puzzle.
+      for (let attempt = 0; attempt < 32; attempt++) {
+        const seed = (start + attempt) >>> 0;
+        const source = engine.roundForCode(prefix + seed.toString(36), themes);
+        const signature = category + ":" + [...source.clues].sort().join(",");
+        if (layouts.has(signature)) continue;
+        layouts.add(signature);
+        sources.push(source);
+        break;
+      }
+    }
+    return globalThis.BWGroup.createSeries(sources);
   }
 
   function showGroupSetup(trigger = $("group-launch")) {
@@ -75227,7 +75486,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     globalThis.BWGroupUI.setup({
       themes, board,
       openPanel: (title, build) => openPanel(title, build, trigger),
-      start: selection => {
+      start: (selection, length) => {
+        if (length === 3) {
+          const series = dealGroupSeries(selection);
+          if (series) enter(series.code);
+          else openPanel("Group challenge", content => {
+            content.append(element("p", "", "Three different boards couldn’t be dealt. Choose another category and try again."));
+          }, trigger);
+          return;
+        }
         const source = selection === "current" ? currentSource() : engine.roundForCode(freshCode(selection), themes);
         enter(globalThis.BWGroup.create(source).code);
       },
@@ -75248,13 +75515,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     groupSession.refresh();
     const session = groupSession;
     const live = groupLive;
+    const match = triple || board;
+    const series = Boolean(match.boards);
+    const finished = () => series ? tripleProgress().every(round => round.won) : progress.won;
     const getEntries = live?.entries || session.getEntries;
     refreshStandings = globalThis.BWGroupUI.standings({
-      getEntries, currentPlayer: session.currentPlayer, won: () => progress.won, live,
+      getEntries, currentPlayer: session.currentPlayer, won: finished, live, series,
       openPanel: (title, build) => openPanel(title, build, trigger),
       submit: name => {
-        if (!progress.won) return "Finish this board to add your score.";
-        const entry = globalThis.BWGroup.makeEntry(board, session.currentPlayer(), name, history);
+        if (!finished()) return series ? "Finish all three boards to add your score." : "Finish this board to add your score.";
+        const logs = series ? match.boards.map(round => readHistory(round.id)) : history;
+        const entry = globalThis.BWGroup.makeEntry(match, session.currentPlayer(), name, logs);
         if (!entry) return globalThis.BWGroup.cleanName(name) ? "This guess log is too long to share." : "Choose a nickname of 1–20 visible characters.";
         const error = session.record([entry]);
         if (live) return live.post(entry).then(problem => problem && error ? problem + " " + error : problem);
@@ -75263,8 +75534,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       },
       share: () => {
         session.refresh();
-        const token = globalThis.BWGroup.encode(board, getEntries());
-        return copyGameLink("group=" + board.code + "&scores=" + token, "group-panel-status", live ? "Standings snapshot copied." : "Standings copied. Send the link back to your group.", "Copy standings", "Group standings link");
+        const token = globalThis.BWGroup.encode(match, getEntries());
+        return copyGameLink("group=" + match.code + "&scores=" + token, "group-panel-status", live ? "Standings snapshot copied." : "Standings copied. Send the link back to your group.", "Copy standings", "Group standings link");
       }
     });
     live?.view(true);
@@ -75321,6 +75592,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   function playNextBoard() {
+    if (triple) {
+      if (!progress.won) return;
+      if (tripleRound < triple.boards.length - 1) {
+        selectTripleRound(tripleRound + 1);
+        return;
+      }
+    }
     if (groupSession) {
       showGroupSetup($("play-more"));
       return;
@@ -75332,13 +75610,6 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if (board.mode === "custom") {
       showBuilder($("play-more"));
       return;
-    }
-    if (triple) {
-      if (!progress.won) return;
-      if (tripleRound < triple.boards.length - 1) {
-        selectTripleRound(tripleRound + 1);
-        return;
-      }
     }
     navigate("u=" + freshCode(triple ? "mix" : board.pool, true));
     $("theme-title").focus();
@@ -75373,10 +75644,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   function updateNotice() {
     const unlimited = !triple && board.seed !== undefined;
     const undated = unlimited || Boolean(board.mode);
-    const oldDay = !undated && (triple ? tripleDate() : board.id) !== today();
+    const oldDay = !undated && (triple?.date ? tripleDate() : board.id) !== today();
     $("today-link").hidden = !oldDay && !undated;
-    $("today-link").setAttribute("href", triple ? "#triple" : "./index.html");
-    $("today-link").textContent = triple ? "Play today’s Triple" : "Play today’s board";
+    $("today-link").setAttribute("href", triple?.date ? "#triple" : "./index.html");
+    $("today-link").textContent = triple?.date ? "Play today’s Triple" : "Play today’s board";
     $("daily-note").hidden = (oldDay || undated) && !tabOnly;
     $("daily-note").textContent = tabOnly ? "Progress saved for this tab" : "New board every day";
     let message = "";
@@ -75466,10 +75737,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       item.append(marker);
       return item;
     }));
-    $("triple-invite").hidden = complete;
+    $("triple-invite").hidden = complete || Boolean(groupSession);
     $("triple-results").hidden = !atFinal;
     $("share-button").hidden = !atFinal;
-    $("win-title").textContent = atFinal ? "Daily Triple cleared!" : "Round " + (tripleRound + 1) + " cleared!";
+    const finishTitle = groupSession ? "Group challenge cleared!" : "Daily Triple cleared!";
+    $("win-title").textContent = atFinal ? finishTitle : "Round " + (tripleRound + 1) + " cleared!";
     if (!atFinal) return;
     $("win-summary").textContent = "All three boards in " + guesses(total) + ".";
     $("best-possible").textContent += " for round 3";
@@ -75622,10 +75894,16 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       for (const text of [
         "Read the nine clues. Type one answer from the board’s theme.",
         duel ? "Take turns on one device. Each new tile your answer claims is worth one point." : "Every clue that fits your answer clears at once. Look for overlaps to save guesses.",
-        duel ? "Finish all nine tiles. The player who claimed more wins." : groupSession ? "Clear all nine tiles in as few guesses as possible, then add your score to the standings." : "Clear all nine tiles, then send a friend your challenge link. The lower score wins."
+        duel ? "Finish all nine tiles. The player who claimed more wins." :
+          groupSession && triple ? "Clear all three boards. The fewest total guesses wins, and tied players share a rank." :
+          groupSession ? "Clear all nine tiles in as few guesses as possible, then add your score to the standings." :
+          "Clear all nine tiles, then send a friend your challenge link. The lower score wins."
       ]) rules.append(element("li", "", text));
       content.append(rules);
       if (duel) content.append(element("p", "modal-note", "A new answer uses your turn, even if it earns zero points. Repeated or unrecognized guesses let you try again. Choose Rematch after the last tile and the other player goes first."));
+      else if (groupSession && triple) content.append(element("p", "modal-note", groupLive
+        ? "Copy the invite to share these three rounds. After the last board, choose a nickname and post your total. Standings shows everyone’s score for each round."
+        : "Copy the invite to share these three rounds. After the last board, add your nickname and copy the standings link. Open returned links to combine scores."));
       else if (groupSession) content.append(element("p", "modal-note", groupLive
         ? "Copy the invite so everyone starts on the same board. Finish the board, choose a nickname and post your score. Open Standings to follow the group."
         : "Copy the invite so everyone starts on the same board. After finishing, add your nickname and send back a standings link. Open each returned link in the same browser, then copy the combined standings for the group."));
@@ -75818,7 +76096,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   function shareTripleInvite() {
-    if (!triple) return;
+    if (!triple?.date) return;
     return copyGameLink("triple=" + triple.date, "triple-share-status", "Invite copied. It opens these same three boards.", "Copy your invite", "Daily Triple invite");
   }
 
@@ -75872,7 +76150,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   $("triple-invite").addEventListener("click", shareTripleInvite);
   $("duel-mode").addEventListener("click", showDuelSetup);
   $("triple-mode").addEventListener("click", () => {
-    if (!triple || tripleDate() !== today()) navigate("triple=" + today().replace(/-/g,""));
+    if (!triple?.date || tripleDate() !== today()) navigate("triple=" + today().replace(/-/g,""));
   });
   $("daily-mode").addEventListener("click", () => navigate(""));
   $("unlimited-mode").addEventListener("click", () => {
@@ -75985,10 +76263,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if (groupCode !== null) {
       const group = globalThis.BWGroup.decode(groupCode, themes);
       const scores = params.get("scores");
-      triple = null;
+      triple = group?.boards ? group : null;
       friend = null;
       invalidLink = !group;
-      board = group || engine.boardFor(today(), themes);
+      if (triple) {
+        tripleRound = firstUnfinished(tripleProgress());
+        board = triple.boards[tripleRound];
+      } else board = group || engine.boardFor(today(), themes);
       if (group) {
         groupSession = globalThis.BWGroupSession.open(group, () => {
           tabOnly = true;
@@ -75996,7 +76277,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         });
         if (scores !== null) {
           const incoming = globalThis.BWGroup.decodeEntries(group, scores);
-          groupNotice = incoming ? groupSession.record(incoming) || "" : "These standings couldn’t be verified. You can still play this group board.";
+          groupNotice = incoming ? groupSession.record(incoming) || "" : "These standings couldn’t be verified. You can still play this group challenge.";
         }
       }
       if (groupSession) {
@@ -76067,6 +76348,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const custom = board.mode === "custom";
     const duel = board.mode === "duel";
     const unlimited = !triple && board.seed !== undefined;
+    const groupSeries = Boolean(groupSession && triple);
+    const nextRound = Boolean(triple && tripleRound < triple.boards.length - 1);
     history = readHistory(board.id);
     $("guess").value = "";
     announce("");
@@ -76075,6 +76358,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     $("custom-share-status").textContent = "";
     $("custom-tools").hidden = !custom;
     $("group-tools").hidden = !groupSession;
+    $("round-tools").classList.toggle("series-tools", groupSeries);
     $("group-share-status").textContent = "";
     $("duel-bar").hidden = !duel;
     if (!duel) $("duel-bar").replaceChildren();
@@ -76094,7 +76378,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       $("theme-title").replaceChildren(picker);
     }
     let modeLabel = "Daily board";
-    if (groupSession) modeLabel = "Group challenge";
+    if (groupSeries) modeLabel = "Group challenge · Round " + (tripleRound + 1) + " of 3";
+    else if (groupSession) modeLabel = "Group challenge";
     else if (duel) modeLabel = "Tile Duel";
     else if (triple) modeLabel = "Daily Triple · Round " + (tripleRound + 1) + " of 3";
     else if (custom) modeLabel = "Custom board";
@@ -76106,17 +76391,18 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     $("board-number").textContent = daily ? "Nº " + String(board.number).padStart(3, "0") : "";
     $("daily-mode").setAttribute("aria-pressed", String(daily));
     $("unlimited-mode").setAttribute("aria-pressed", String(unlimited));
-    $("triple-mode").setAttribute("aria-pressed", String(Boolean(triple)));
+    $("triple-mode").setAttribute("aria-pressed", String(Boolean(triple?.date)));
     $("duel-mode").setAttribute("aria-pressed", String(duel));
     $("triple-bar").hidden = !triple;
+    $("triple-bar").setAttribute("aria-label", groupSeries ? "Group round progress" : "Daily Triple progress");
     $("triple-results").hidden = true;
-    $("board-goal").textContent = groupSession ? "Everyone plays these nine clues. Fewest guesses wins." : duel ? "Take turns. Claim more of the nine tiles to win." : triple ? "Clear three boards in the fewest total guesses." : "Clear all 9 clues in as few guesses as possible.";
+    $("board-goal").textContent = triple ? "Clear three boards in the fewest total guesses." : groupSession ? "Everyone plays these nine clues. Fewest guesses wins." : duel ? "Take turns. Claim more of the nine tiles to win." : "Clear all 9 clues in as few guesses as possible.";
     $("share-button").hidden = Boolean(triple) || duel;
     $("share-label").textContent = triple ? "Share Triple score" : custom ? "Share your score" : "Copy challenge link";
     $("win-title").textContent = "Board wiped!";
-    $("play-more").textContent = groupSession ? "Start another group" : duel ? "Rematch" : triple && tripleRound < 2 ? "Next round" : custom ? "Build another board" : unlimited ? "Play next board" : "Play Unlimited";
-    $("play-more").classList.toggle("primary", duel || (Boolean(triple) && tripleRound < 2));
-    const date = triple ? tripleDate() : board.id;
+    $("play-more").textContent = nextRound ? "Next round" : groupSession ? "Start another group" : duel ? "Rematch" : custom ? "Build another board" : unlimited ? "Play next board" : "Play Unlimited";
+    $("play-more").classList.toggle("primary", duel || nextRound);
+    const date = triple?.date ? tripleDate() : board.id;
     $("board-date").textContent = groupSession ? board.theme.title : duel ? "Two players · One device" : custom ? "Custom board" : unlimited ? "Board " + board.id.slice(2).toUpperCase() : boardDateText(date);
     if (unlimited || board.mode) $("board-date").removeAttribute("datetime");
     else $("board-date").dateTime = date;
@@ -76124,7 +76410,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const article = /^[aeiou]/i.test(board.theme.singular) ? "an" : "a";
     $("input-label").textContent = "Name " + article + " " + board.theme.singular + " that fits a clue.";
     $("guess").placeholder = "Type " + article + " " + board.theme.singular + "…";
-    const titleMode = triple ? "Daily Triple" : unlimited ? "Unlimited" : board.mode ? modeLabel : "";
+    const titleMode = triple?.date ? "Daily Triple" : unlimited ? "Unlimited" : board.mode ? modeLabel : "";
     document.title = [board.theme.title, titleMode, "Boardwipe"].filter(Boolean).join(" · ");
     updateNotice();
     render();
