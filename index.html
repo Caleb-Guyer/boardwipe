@@ -829,6 +829,42 @@ form .primary {
   font-size: 1.08rem;
 }
 
+.log-head {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.log-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 32px;
+  margin-left: auto;
+  padding: 4px 6px;
+  color: #284e38;
+  border: 1px solid #a3b198;
+  border-radius: 5px;
+  background: var(--paper);
+  font-size: .84rem;
+  font-weight: 720;
+}
+
+.log-replay .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.log-replay:hover {
+  border-color: var(--ink);
+  background: #f8e6ab;
+}
+
+#replay-best {
+  margin: 10px 0 3px;
+  padding: 7px 12px;
+}
+
 .count {
   font: 700 .77rem/1.1 var(--mono);
   background: #eeecdf;
@@ -849,12 +885,24 @@ form .primary {
 
 .history li {
   border-top: 1px dashed var(--line);
+  font-size: .92rem;
+}
+
+.replay-move {
   display: flex;
   gap: 10px;
   align-items: baseline;
   justify-content: space-between;
-  padding: 8px 0;
-  font-size: .92rem;
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 9px 0;
+}
+
+.replay-move:hover .move-name,.replay-move:focus-visible .move-name {
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
 
 .history:not(:empty) {
@@ -876,8 +924,8 @@ form .primary {
   color: var(--muted);
 }
 
-.history li:last-child {
-  padding-bottom: 1px;
+.history li:last-child .replay-move {
+  padding-bottom: 5px;
 }
 
 .finish-card {
@@ -2064,6 +2112,40 @@ dialog:has(.board-builder) {
   overflow-wrap: anywhere;
 }
 
+.group-replay {
+  display: inline;
+  padding: 3px 0;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: #285338;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+  overflow-wrap: anywhere;
+}
+
+.group-replay::before {
+  content: "";
+  display: inline-block;
+  border-block: .3em solid transparent;
+  border-left: .48em solid currentColor;
+  margin-inline-end: .38em;
+}
+
+.group-replay:hover {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+.replay-disclosure {
+  grid-column: 1/-1;
+  font-size: .86rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 .group-self {
   background: #e5edd7;
 }
@@ -2153,6 +2235,277 @@ dialog:has(.board-builder) {
   }
 }
 
+/* Guess replay */
+dialog:has(.replay-view) {
+  width: min(510px,calc(100% - 24px));
+  padding: clamp(12px,3.6vw,18px);
+}
+
+dialog:has(.replay-view) .dialog-head {
+  padding-bottom: 9px;
+  margin-bottom: 10px;
+}
+
+.replay-view {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+}
+
+.replay-view button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  font-size: .94rem;
+  font-weight: 740;
+}
+
+.replay-view button:disabled {
+  cursor: default;
+  opacity: .42;
+}
+
+.replay-view button:enabled:not([aria-pressed="true"]):hover {
+  background: #f8e6ab;
+}
+
+.replay-choices,.replay-controls {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
+  gap: 7px;
+}
+
+.replay-choices button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.replay-players bdi {
+  overflow-wrap: anywhere;
+  line-height: 1.18;
+}
+
+.replay-players strong,.replay-owner,.replay-gain {
+  padding: 4px 7px;
+  background: #e7e5d8;
+  color: var(--ink);
+  font: 750 .86rem/1.15 var(--mono);
+  white-space: nowrap;
+  border-radius: 4px;
+}
+
+.replay-players [aria-pressed="true"] strong,.replay-gain {
+  background: #ffe08c;
+}
+
+.replay-rounds button {
+  font: 700 .86rem/1.2 var(--mono);
+  border: 1px solid #8e8f80;
+  min-height: 34px;
+}
+
+.replay-head,.replay-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.replay-score,.replay-progress label {
+  font: 650 .84rem/1.2 var(--mono);
+  color: var(--muted);
+}
+
+.replay-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 7px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.replay-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 76px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  border: 1.5px solid #a5a898;
+  background: #f7f6ed;
+  color: #505448;
+}
+
+.replay-tile .icon {
+  width: 23px;
+  height: 23px;
+}
+
+.replay-clue {
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -.02em;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.replay-tile.is-cleared {
+  background: #cce8c4;
+  color: #253e2e;
+  border-color: #42774f;
+}
+
+.replay-tile.is-new {
+  background: #ffe08c;
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink),1px 2px var(--ink);
+}
+
+.replay-tile.is-overlap {
+  outline: 2px dashed #265438;
+  outline-offset: -4px;
+}
+
+.replay-badge:not(:empty) {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  padding: 2px 3px;
+  min-width: 16px;
+  text-align: center;
+  font: 750 .72rem/1.08 var(--mono);
+  border-radius: 4px;
+  background: #2f5d40;
+  color: white;
+}
+
+.is-new .replay-badge {
+  background: var(--ink);
+}
+
+.replay-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-height: 49px;
+  align-items: center;
+  align-content: center;
+}
+
+#replay-answer {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.replay-gain.is-miss {
+  background: #f7dacc;
+}
+
+#replay-detail {
+  flex-basis: 100%;
+  line-height: 1.3;
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+#replay-detail:empty {
+  display: none;
+}
+
+#replay-seek {
+  flex: 1 1 96px;
+  width: auto;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  height: 30px;
+  background: transparent;
+  accent-color: #2f5d40;
+  cursor: pointer;
+}
+
+#replay-play {
+  background: var(--orange);
+  box-shadow: 0 2px var(--ink);
+}
+
+#replay-play:enabled:hover {
+  background: #ff8559;
+}
+
+#replay-play::before {
+  content: "";
+  border-block: 6px solid transparent;
+  border-left: 10px solid currentColor;
+}
+
+#replay-play.is-playing::before {
+  border: none;
+  border-inline: 3px solid currentColor;
+  width: 4px;
+  height: 12px;
+}
+
+#replay-back {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media(max-width:425px),(max-height:700px) {
+  .replay-view {
+    gap: 7px;
+  }
+  .replay-grid {
+    gap: 6px;
+  }
+  .replay-tile {
+    min-height: 65px;
+    gap: 3px;
+    padding: 5px 3px;
+  }
+  .replay-tile .icon {
+    width: 20px;
+    height: 20px;
+  }
+  .replay-clue {
+    font-size: .81rem;
+  }
+  .replay-view button {
+    gap: 5px;
+    font-size: .86rem;
+  }
+  .replay-summary {
+    min-height: 43px;
+  }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .replay-tile.is-new {
+    animation: clear-tile .25s ease-out both;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2237,7 +2590,10 @@ dialog:has(.board-builder) {
           <p id="win-detail"><span id="win-summary"></span> <button class="solution-trigger" id="best-possible" type="button" aria-haspopup="dialog" aria-controls="panel" hidden>Best possible</button></p>
           <p class="result-comparison" id="comparison" hidden></p>
           <section class="triple-results" id="triple-results" aria-labelledby="triple-results-heading" hidden>
-            <h3 id="triple-results-heading">Round scores</h3>
+            <div class="log-head">
+              <h3 id="triple-results-heading">Round scores</h3>
+              <button type="button" class="log-replay" id="replay-rounds" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="replay"></span><span id="replay-rounds-label">Replay</span></button>
+            </div>
             <ol class="triple-splits" id="triple-splits"></ol>
           </section>
           <button class="primary" id="share-button" type="button"><span class="icon" data-icon="link"></span><span id="share-label">Copy challenge link</span></button>
@@ -2245,7 +2601,10 @@ dialog:has(.board-builder) {
           <button class="play-more-button" id="play-more" type="button">Play Unlimited</button>
         </section>
         <section class="log-section" id="guess-log" aria-labelledby="log-heading">
-          <div class="log-head"><h2 id="log-heading">Guess log</h2><span id="log-count" class="count">0</span></div>
+          <div class="log-head">
+            <h2 id="log-heading">Guess log</h2><span id="log-count" class="count">0</span>
+            <button type="button" class="log-replay" id="replay-log" aria-controls="panel" aria-haspopup="dialog" hidden><span class="icon" data-icon="replay"></span>Replay</button>
+          </div>
           <p class="log-empty" id="log-empty">Your guesses will appear here.</p>
           <ol id="history" class="history"></ol>
         </section>
@@ -73832,7 +74191,7 @@ globalThis.BWV8Layouts = {
     const parts = token.split(".");
     if (parts.length !== 8 || parts[0] !== "1" || parts[1] !== set.date) return null;
     const engine = globalThis.BoardwipeEngine;
-    const histories = [], scores = [];
+    const histories = [], scores = [], previousRows = [];
     for (let i = 0; i < info.solo.length; i++) {
       const board = info.solo[i], ids = parts[2 + 2 * i], checksum = parts[3 + 2 * i];
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(ids) || !/^[a-z0-9]{1,7}$/.test(checksum)) return null;
@@ -73841,8 +74200,9 @@ globalThis.BWV8Layouts = {
       if (!decoded || decoded.board.id !== board.id) return null;
       histories.push(decoded.history);
       scores.push(decoded.score);
+      previousRows.push(decoded.previousRows);
     }
-    return {date: set.date, histories, scores, total: scores[0] + scores[1] + scores[2]};
+    return {date: set.date, histories, scores, previousRows, total: scores[0] + scores[1] + scores[2]};
   }
 
   globalThis.BoardwipeTriple = Object.freeze({get, encodeScore, decodeScore});
@@ -73919,6 +74279,7 @@ globalThis.BWV8Layouts = {
     book: "M12 6.1c-2.7-2.4-6.2-2.7-9.4-1.9v14.1c3.4-.8 6.6-.3 9.4 1.7 2.8-2 6-2.5 9.4-1.7V4.2c-3.2-.8-6.7-.5-9.4 1.9z M12 6.3v13.4",
     flag: "M4.7 21V3.6 M4.7 4.3c4.6-3.3 9 2.6 15-.7v10c-6 3.4-10.4-2.6-15 .7 M9.6 4.1v4.7h4.9v5 M4.9 9h4.7v4.6 M14.6 4.8v4.1h4.8",
     qr: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M6.5 6.5h.1 M17.5 6.5h.1 M6.5 17.5h.1 M14 14h3v3h4v4h-3 M14 18v3 M21 14h.1",
+    replay: "M3.2 7.7A9.2 9.2 0 1 1 3 15 M3 3.1v5h5 M10 8.5v7l5.8-3.5z",
     link: "M9.6 15.1l4.8-6.2 M8.4 13.6l-2.2 2.7a3.3 3.3 0 0 0 5.2 4.1l3.2-3.9a3.4 3.4 0 0 0-.2-4.4 M15.6 10.4l2.2-2.7a3.3 3.3 0 0 0-5.2-4.1L9.4 7.5a3.4 3.4 0 0 0 .2 4.4",
     calendar: "M3.4 4.8h17.2v15.7H3.4z M3.4 9h17.2 M7.7 2.8v4 M16.3 2.8v4 M7.5 13.1h2.7 M14 13.1h2.7 M7.5 16.8h2.7",
     close: "M5.4 5.4l13.2 13.2 M18.6 5.4L5.4 18.6",
@@ -74638,7 +74999,7 @@ globalThis.BWV8Layouts = {
   const maxTokenLength = 24000;
   const playerIdPattern = /^[0-9a-f]{12}$/;
   const verified = new WeakMap();
-  const seriesRoots = new WeakSet();
+  const roomRoots = new WeakSet();
   const roundsPerSeries = 3;
   const maxScoreLength = 4200;
 
@@ -74647,10 +75008,12 @@ globalThis.BWV8Layouts = {
   function groupFromDuel(duel) {
     if (!duel) return null;
     const code = "1." + duel.code.slice("1.0.".length);
-    return Object.freeze({
+    const room = Object.freeze({
       id: "group-" + code, code, mode: "group", matchId: duel.matchId,
       source: duel.source, theme: duel.theme, clues: duel.clues
     });
+    roomRoots.add(room);
+    return room;
   }
 
   function create(source, matchId) {
@@ -74688,7 +75051,7 @@ globalThis.BWV8Layouts = {
       });
     });
     const series = Object.freeze({id, code, mode: "group", matchId, boards: Object.freeze(boards)});
-    seriesRoots.add(series);
+    roomRoots.add(series);
     return series;
   }
 
@@ -74725,8 +75088,7 @@ globalThis.BWV8Layouts = {
   }
 
   function isRoom(board) {
-    return board?.mode === "group" && typeof board.code === "string" &&
-      (board.code.startsWith("1.") || seriesRoots.has(board));
+    return roomRoots.has(board);
   }
 
   function cleanName(value) {
@@ -74820,28 +75182,47 @@ globalThis.BWV8Layouts = {
     return ["1", ...sorted.map(item => verified.get(item).record)].join("~");
   }
 
+  function decodeRounds(board, playerId, encodedName, parts, allowPrevious) {
+    const rounds = board.boards || [board];
+    if (parts.length !== 2 * rounds.length) return null;
+    const results = [];
+    for (const [i, round] of rounds.entries()) {
+      const proof = parts[i * 2] + "." + parts[i * 2 + 1];
+      const result = engine.decodeBoardScore(round, proof, scope(board, playerId, encodedName, i), allowPrevious);
+      if (!result) return null;
+      results.push(result);
+    }
+    return results;
+  }
+
+  // Rebuild only the selected player's moves, keeping standings free of guess logs.
+  function replay(board, item) {
+    const proof = verified.get(item);
+    if (!isRoom(board) || proof?.code !== board.code) return null;
+    const [playerId, encodedName, ...parts] = proof.record.split(".");
+    const results = decodeRounds(board, playerId, encodedName, parts, true);
+    if (!results) return null;
+    return results.map(({board, history, previousRows}) => ({
+      board, rows: previousRows || engine.summarize(board, history).rows, legacy: Boolean(previousRows)
+    }));
+  }
+
   function decodeEntries(board, token, allowPrevious = true) {
     if (!isRoom(board) || typeof token !== "string" || token.length > maxTokenLength) return null;
     const [version, ...records] = token.split("~");
     if (version !== "1" || records.length > maxEntries) return null;
     const players = new Set();
     const entries = [];
-    const rounds = board.boards || [board];
     for (const record of records) {
       const [playerId, encodedName, ...parts] = record.split(".");
-      if (parts.length !== 2 * rounds.length) return null;
       if (!playerIdPattern.test(playerId) || players.has(playerId)) return null;
       const name = decodeName(encodedName);
       if (!name) return null;
       const scoreToken = parts.join(".");
       if (scoreToken.length > maxScoreLength) return null;
-      const splits = [];
-      for (const [i, round] of rounds.entries()) {
-        const proof = parts[i * 2] + "." + parts[i * 2 + 1];
-        const result = engine.decodeBoardScore(round, proof, scope(board, playerId, encodedName, i), allowPrevious);
-        if (!result) return null;
-        splits.push(result.score);
-      }
+      const results = decodeRounds(board, playerId, encodedName, parts, allowPrevious);
+      if (!results) return null;
+      const splits = results.map(result => result.score);
       players.add(playerId);
       entries.push(entry(board, playerId, name, encodedName, splits, scoreToken));
     }
@@ -74849,7 +75230,7 @@ globalThis.BWV8Layouts = {
   }
 
   globalThis.BWGroup = Object.freeze({create, createSeries, parseSeriesCode, decode, cleanName, makeEntry,
-    encode, decodeEntries, merge, maxEntries, maxTokenLength});
+    encode, decodeEntries, replay, merge, maxEntries, maxTokenLength});
 })();
 
 </script>
@@ -75630,7 +76011,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     };
   }
 
-  function standings({getEntries, currentPlayer, won, openPanel, submit, share, live, series = false}) {
+  function standings({getEntries, currentPlayer, won, openPanel, submit, share, live, series = false, watch, restore}) {
     let refresh;
     openPanel("Group standings", content => {
       const table = element("div", series ? "group-table group-series-table" : "group-table");
@@ -75653,9 +76034,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       input.setAttribute("autocomplete", "off");
       input.setAttribute("dir", "auto");
       if (live) input.value = getEntries().find(row => row.playerId === currentPlayer())?.name || "";
+      if (restore) input.value = restore.draft;
       const add = button("group-add", "primary", live ? "Post score" : "Add my score");
       add.type = "submit";
-      form.append(label, input, add);
+      const disclosure = element("small", "replay-disclosure", "Players who finish can replay your submitted guesses.");
+      disclosure.id = "group-replay-note";
+      add.setAttribute("aria-describedby", disclosure.id);
+      form.append(label, input, add, disclosure);
       const copy = button("group-copy", "primary", "Copy standings");
       const shareHint = element("p", "modal-note group-share-hint");
       const status = element("p", "feedback");
@@ -75671,6 +76056,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       refresh = () => {
         if (!content.contains(list)) return;
         const entries = getEntries();
+        const finished = typeof won === "function" ? won() : won;
+        const focused = list.contains(document.activeElement) ? document.activeElement.id : null;
         const playerId = currentPlayer();
         const posted = live ? entries.filter(entry => live.hasPublished(entry.playerId)) : entries;
         const ordered = live ? posted.concat(entries.filter(entry => !live.hasPublished(entry.playerId))) : entries;
@@ -75681,7 +76068,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           const row = element("li", "group-columns");
           const you = entry.playerId === playerId;
           const player = element("span", "group-player");
-          player.append(element("bdi", "group-name", entry.name));
+          const name = element("bdi", "group-name", entry.name);
+          if (finished && watch) {
+            const play = button("watch-" + entry.playerId, "group-replay", "");
+            play.setAttribute("aria-label", "Replay " + (you ? "your guesses" : "guesses by " + entry.name));
+            play.append(name);
+            play.disabled = Boolean(live?.posting());
+            play.addEventListener("click", () => watch(entry, {
+              draft: input.value, focus: play.id, scroll: table.scrollTop
+            }));
+            player.append(play);
+          } else player.append(name);
           const savedOnly = live && !live.hasPublished(entry.playerId);
           const groupRank = savedOnly && posted.length ? null : rank;
           if (groupRank !== null) row.setAttribute("value", String(groupRank));
@@ -75710,10 +76107,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           row.append(element("span", "group-rank", groupRank ?? "—"), player, element("span", "group-score", entry.score));
           return row;
         }));
-        const finished = typeof won === "function" ? won() : won;
         const hasScores = entries.length > 0;
         table.hidden = !hasScores;
         table.tabIndex = entries.length > 6 ? 0 : -1;
+        if (focused) document.getElementById(focused)?.focus({preventScroll: true});
         empty.hidden = hasScores;
         const finishHint = series ? "Finish all three boards to add your score." : "Finish this board to add your score.";
         empty.textContent = finished ? "Be the first to add a score." : "No scores yet. " + finishHint;
@@ -75772,11 +76169,231 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         return share();
       });
       refresh();
+      if (restore) {
+        table.scrollTop = restore.scroll;
+        document.getElementById(restore.focus)?.focus({preventScroll: true});
+      }
     });
     return refresh;
   }
 
   globalThis.BWGroupUI = Object.freeze({setup, invite, standings});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(id, text, action) {
+    const node = element("button", "", text);
+    node.type = "button";
+    node.id = id;
+    node.addEventListener("click", action);
+    return node;
+  }
+
+  // Replays read only the supplied rows. They never apply guesses to the live board.
+  function render(content, {players, startPlayer = 0, startRound = 0, startStep = 1, back}) {
+    const view = element("div", "replay-view");
+    let player = startPlayer;
+    let round = startRound;
+    let step = startStep;
+    let track;
+    let tiles;
+    let timer;
+    let disposed = false;
+
+    function choices(title, items, kind, select) {
+      if (items.length < 2) return [];
+      const group = element("div", "replay-choices replay-" + kind + "s");
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", title);
+      const buttons = items.map((_, index) => {
+        const node = button("replay-" + kind + "-" + index, "", () => {
+          pause();
+          select(index);
+          loadTrack();
+        });
+        group.append(node);
+        return node;
+      });
+      view.append(group);
+      return buttons;
+    }
+
+    const names = choices("Compare guesses", players, "player", index => { player = index; });
+    const rounds = choices("Replay round", players[player].rounds, "round", index => {
+      round = index;
+      step = 1;
+    });
+    const top = element("div", "replay-head");
+    const category = element("strong");
+    const score = element("span", "replay-score");
+    top.append(category, score);
+    const grid = element("ul", "replay-grid");
+    grid.id = "replay-tiles";
+    grid.setAttribute("aria-label", "Clues at this guess");
+    const summary = element("div", "replay-summary");
+    summary.setAttribute("role", "status");
+    summary.setAttribute("aria-atomic", "true");
+    const owner = element("span", "replay-owner");
+    const answer = element("bdi");
+    answer.id = "replay-answer";
+    const gain = element("span", "replay-gain");
+    const detail = element("span");
+    detail.id = "replay-detail";
+    summary.append(owner, answer, gain, detail);
+    const progress = element("div", "replay-progress");
+    const count = element("label");
+    count.setAttribute("for", "replay-seek");
+    const seek = element("input");
+    seek.type = "range";
+    seek.id = "replay-seek";
+    seek.min = "0";
+    seek.step = "1";
+    seek.setAttribute("aria-label", "Replay position");
+    seek.addEventListener("input", () => move(Number(seek.value)));
+    progress.append(count, seek);
+    const controls = element("div", "replay-controls");
+    const previous = button("replay-prev", "Prev", () => move(step - 1));
+    previous.setAttribute("aria-label", "Previous guess");
+    const play = button("replay-play", "Play", toggle);
+    const next = button("replay-next", "Next", () => move(step + 1));
+    next.setAttribute("aria-label", "Next guess");
+    controls.append(previous, play, next);
+    view.append(top, grid, summary, progress, controls);
+    if (back) view.append(button("replay-back", back.label, () => {
+      pause();
+      back.action();
+    }));
+    content.append(view);
+
+    function loadTrack() {
+      track = players[player].rounds[round];
+      const {board, rows} = track;
+      names.forEach((node, index) => {
+        const {label, rounds} = players[index];
+        const moves = rounds[round].rows.length;
+        node.replaceChildren(element("bdi", "", label), element("strong", "", moves));
+        node.setAttribute("aria-label", label + ", " + moves + (moves === 1 ? " guess" : " guesses"));
+        node.setAttribute("aria-pressed", String(player === index));
+      });
+      rounds.forEach((node, index) => {
+        const item = players[player].rounds[index];
+        const moves = item.rows.length;
+        node.textContent = "R" + (index + 1) + " · " + moves;
+        node.setAttribute("aria-label", "Round " + (index + 1) + ", " + item.board.theme.title + ", " +
+          moves + (moves === 1 ? " guess" : " guesses"));
+        node.setAttribute("aria-pressed", String(round === index));
+      });
+      category.textContent = board.theme.title;
+      seek.max = String(rows.length);
+      // Keep the same nine canvases while scrubbing through a track.
+      tiles = board.clues.map(tag => {
+        const label = board.theme.clues[tag];
+        const tile = element("li", "replay-tile");
+        const icon = element("span", "icon");
+        icon.setAttribute("aria-hidden", "true");
+        globalThis.BoardwipeIcons.paint(icon, tag, board.theme.id);
+        const badge = element("span", "replay-badge");
+        badge.setAttribute("aria-hidden", "true");
+        tile.append(icon, element("span", "replay-clue", label), badge);
+        const at = rows.findIndex(row => row.gained.includes(tag)) + 1;
+        return {tag, label, tile, badge, at};
+      });
+      grid.replaceChildren(...tiles.map(item => item.tile));
+      draw(step);
+    }
+
+    function draw(position) {
+      const {board, rows, legacy} = track;
+      step = Math.min(rows.length, Math.max(0, position));
+      const row = rows[step - 1];
+      const matches = row && !legacy ? globalThis.BoardwipeEngine.matchAnswer(board.theme, row.name)?.tags : null;
+      let cleared = 0, first = 0;
+      const overlap = [];
+      for (const {tag, label, tile, badge, at} of tiles) {
+        const claim = at && at <= step ? rows[at - 1] : null;
+        const fresh = Boolean(claim && at === step);
+        const prior = Boolean(claim && !fresh && matches?.includes(tag));
+        if (claim) cleared++;
+        if (claim?.owner === "P1") first++;
+        if (prior) overlap.push(label);
+        tile.classList.toggle("is-cleared", Boolean(claim));
+        tile.classList.toggle("is-new", fresh);
+        tile.classList.toggle("is-overlap", prior);
+        badge.textContent = claim?.owner || (fresh ? "+" : claim ? "✓" : "");
+        tile.setAttribute("aria-label", label + (!claim ? ", open" :
+          (fresh ? ", just cleared" : prior ? ", also matched" : ", cleared") +
+          " by " + (claim.owner ? claim.owner + " with " : "") + claim.name));
+      }
+      score.textContent = rows[0]?.owner ? "P1 " + first + " · P2 " + (cleared - first) : cleared + " / " + tiles.length + " cleared";
+      owner.hidden = !row?.owner;
+      owner.textContent = row?.owner || "";
+      answer.textContent = row?.name || "Starting board";
+      gain.hidden = !row;
+      gain.classList.toggle("is-miss", !row?.gained.length);
+      gain.textContent = row ? "+" + row.gained.length + (row.gained.length === 1 ? " tile" : " tiles") : "";
+      detail.textContent = overlap.length ? "Already cleared · " + overlap.join(" · ") :
+        row && !row.gained.length ? (legacy ? "No new tiles" : "No matching clues") :
+        legacy ? "Scored with the original clue rules." : "";
+      count.textContent = "Guess " + step + " / " + rows.length;
+      seek.value = String(step);
+      seek.setAttribute("aria-valuetext", count.textContent);
+      previous.disabled = step === 0;
+      next.disabled = step === rows.length;
+      seek.disabled = play.disabled = !rows.length;
+    }
+
+    function move(position) {
+      pause();
+      draw(position);
+    }
+
+    function pause() {
+      window.clearTimeout(timer);
+      timer = undefined;
+      play.textContent = "Play";
+      play.classList.remove("is-playing");
+    }
+
+    function advance() {
+      if (disposed || document.hidden) return pause();
+      draw(step + 1);
+      if (step >= track.rows.length) pause();
+      else timer = window.setTimeout(advance, 1500);
+    }
+
+    function toggle() {
+      if (timer !== undefined) return pause();
+      if (disposed || !track.rows.length) return;
+      if (step >= track.rows.length) draw(track.rows.length === 1 ? 0 : 1);
+      play.textContent = "Pause";
+      play.classList.add("is-playing");
+      timer = window.setTimeout(advance, 1500);
+    }
+
+    function visibility() {
+      if (document.hidden) pause();
+    }
+    document.addEventListener("visibilitychange", visibility);
+    loadTrack();
+    return () => {
+      disposed = true;
+      pause();
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }
+
+  globalThis.BWReplay = Object.freeze({render});
 })();
 
 </script>
@@ -76001,7 +76618,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if ($("panel").open && $("group-ranks") && refreshStandings) refreshStandings();
   }
 
-  function showGroupStandings(trigger = $("group-standings")) {
+  function showGroupStandings(trigger = $("group-standings"), restore = null) {
     if (!groupSession) return;
     groupSession.refresh();
     const session = groupSession;
@@ -76011,8 +76628,21 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const finished = () => series ? tripleProgress().every(round => round.won) : progress.won;
     const getEntries = live?.entries || session.getEntries;
     refreshStandings = globalThis.BWGroupUI.standings({
-      getEntries, currentPlayer: session.currentPlayer, won: finished, live, series,
+      getEntries, currentPlayer: session.currentPlayer, won: finished, live, series, restore,
       openPanel: (title, build) => openPanel(title, build, trigger),
+      watch: (entry, state) => {
+        if (session !== groupSession || !finished()) return;
+        const rounds = globalThis.BWGroup.replay(match, entry);
+        if (!rounds) return;
+        const own = entry.playerId === session.currentPlayer();
+        const players = own
+          ? [{label: "You", rounds}]
+          : [localReplay(series), {label: entry.name, rounds}];
+        showReplay({
+          players, startPlayer: own ? 0 : 1,
+          back: {label: "Standings", action: () => showGroupStandings(trigger, state)}
+        }, trigger);
+      },
       submit: name => {
         if (!finished()) return series ? "Finish all three boards to add your score." : "Finish this board to add your score.";
         const logs = series ? match.boards.map(round => readHistory(round.id)) : history;
@@ -76195,12 +76825,20 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   function drawLog(target, rows, starter) {
+    const rival = target.id === "friend-history";
     const items = rows.map((row, index) => {
       const item = element("li");
+      const move = element("button", "replay-move");
+      move.type = "button";
+      move.setAttribute("aria-haspopup", "dialog");
+      move.setAttribute("aria-controls", "panel");
       const cleared = row.gained.length;
       const owner = starter === undefined ? "" : "P" + ((starter + index) % 2 + 1) + " · ";
-      item.append(element("span", "move-name", row.name),
-        element("span", "move-result" + (cleared ? "" : " miss"), owner + (cleared ? "+" + plural(cleared, "tile") : "0 tiles")));
+      const result = owner + (cleared ? "+" + plural(cleared, "tile") : "0 tiles");
+      move.setAttribute("aria-label", "Replay " + (rival ? "friend’s " : "") + "guess " + (index + 1) + ", " + row.name + ", " + result);
+      move.append(element("span", "move-name", row.name), element("span", "move-result" + (cleared ? "" : " miss"), result));
+      move.addEventListener("click", () => replayLog(move, index + 1, rival));
+      item.append(move);
       return item;
     });
     target.replaceChildren(...items);
@@ -76235,6 +76873,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     $("win-title").textContent = atFinal ? finishTitle : "Round " + (tripleRound + 1) + " cleared!";
     if (!atFinal) return;
     $("win-summary").textContent = "All three boards in " + guesses(total) + ".";
+    $("replay-rounds-label").textContent = tripleRival ? "Compare" : "Replay";
     $("best-possible").textContent += " for round 3";
     $("triple-splits").replaceChildren(...rounds.map((round, index) => {
       const item = element("li");
@@ -76261,6 +76900,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     drawTiles(newClues, duelResult);
     drawLog($("history"), progress.rows, board.starter);
     $("log-count").textContent = progress.moves;
+    $("replay-log").hidden = !progress.moves;
     $("log-empty").hidden = progress.moves > 0;
     $("guess-card").hidden = progress.won;
     $("finish-card").hidden = !progress.won;
@@ -76353,13 +76993,68 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     $("panel").close();
   }
 
+  function showReplay(options, trigger) {
+    openPanel("Guess replay", content => globalThis.BWReplay.render(content, options), trigger);
+    $("panel").scrollTop = 0;
+    $("close-panel").focus();
+  }
+
+  function localReplay(allRounds) {
+    if (allRounds) {
+      const rounds = tripleProgress().map((result, i) => ({board: triple.boards[i], rows: result.rows}));
+      return {label: "You", rounds};
+    }
+    if (board.mode === "duel") {
+      const rows = progress.rows.map((row, i) => ({...row, owner: "P" + ((board.starter + i) % 2 + 1)}));
+      return {label: "Duel", rounds: [{board, rows}]};
+    }
+    return {label: "You", rounds: [{board, rows: progress.rows}]};
+  }
+
+  function replayLog(trigger, startStep = 1, rival = false, firstRound = false) {
+    if (!progress.moves) return;
+    // Until the last round is clear, the viewer only gets this board's own moves.
+    const allRounds = triple && tripleProgress().every(round => round.won);
+    const players = [localReplay(allRounds)];
+    if (allRounds && tripleRival) {
+      const rounds = triple.boards.map((board, i) => {
+        const prior = tripleRival.previousRows[i];
+        return {board, rows: prior || engine.summarize(board, tripleRival.histories[i]).rows, legacy: Boolean(prior)};
+      });
+      players.push({label: "Friend", rounds});
+    } else if (progress.won && friend) {
+      const rows = friend.previousRows || engine.summarize(board, friend.history).rows;
+      players.push({label: "Friend", rounds: [{board, rows, legacy: Boolean(friend.previousRows)}]});
+    }
+    if (rival && players.length < 2) return;
+    showReplay({
+      players, startPlayer: rival ? 1 : 0,
+      startRound: allRounds && !firstRound ? tripleRound : 0, startStep
+    }, trigger);
+  }
+
   function showBestSolution() {
     if (!progress.won) return;
     const solution = engine.bestSolution(board);
     openPanel("Best possible", content => {
       content.append(element("p", "", "One way to clear all nine clues in " + guesses(solution.length) + "."));
+      const rows = engine.summarize(board, solution).rows;
+      const compare = element("button", "log-replay", "Compare replays");
+      compare.type = "button";
+      compare.id = "replay-best";
+      compare.addEventListener("click", () => {
+        if (!progress.won) return;
+        showReplay({
+          players: [localReplay(false), {label: "Best possible", rounds: [{board, rows}]}], startPlayer: 1,
+          back: {label: "Best possible", action: () => {
+            showBestSolution();
+            $("replay-best")?.focus();
+          }}
+        }, $("best-possible"));
+      });
+      content.append(compare);
       const list = element("ol", "solution-list");
-      for (const row of engine.summarize(board, solution).rows) {
+      for (const row of rows) {
         const step = element("li");
         step.append(element("strong", "solution-name", row.name));
         const clues = element("ul", "solution-clues");
@@ -76378,7 +77073,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         list.append(step);
       }
       content.append(list);
-    });
+    }, $("best-possible"));
   }
 
   function showHelp() {
@@ -76406,6 +77101,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         element("p", "", "In Daily Triple, everyone plays the same three boards for that date. The fewest total guesses wins. Copy an invite to play together, or share your score after round three."),
         element("p", "", "Build a board lets you pick nine clues from one category. Copy the board link to invite a classmate, or finish it first and share your score."),
         element("p", "modal-note", "Each new answer uses one guess, even if it clears no new tiles. Clear typos are corrected on submit. Repeats and unrecognized guesses cost nothing."));
+      content.append(element("p", "modal-note", "Tap a guess in the log to replay it. After finishing, compare your moves with Best possible or select a player in Group standings."));
       const source = board.source || board;
       if (source.theme.id === "sports" && (source.version >= 6 || source.mode === "custom")) {
         const sportsRules = element("details", "modal-note");
@@ -76636,6 +77332,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     globalThis.BoardwipeIcons.paint(node, node.dataset.icon);
   });
   $("guess-form").addEventListener("submit", submit);
+  $("replay-log").addEventListener("click", () => replayLog($("replay-log")));
+  $("replay-rounds").addEventListener("click", () => replayLog($("replay-rounds"), 1, false, true));
   $("best-possible").addEventListener("click", showBestSolution);
   $("share-button").addEventListener("click", share);
   $("build-board").addEventListener("click", () => showBuilder());
@@ -76677,7 +77375,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     panelCleanup = null;
     if (refreshStandings) groupLive?.view(false);
     refreshStandings = null;
-    if ($("panel-content").querySelector(".solution-list")) $("panel-content").replaceChildren();
+    if ($("panel-content").querySelector(".solution-list") || $("replay-tiles")) $("panel-content").replaceChildren();
     if (returnFocus === $("best-possible") && $("best-possible").hidden) $("theme-title").focus();
     else if (returnFocus?.classList.contains("clue-info")) ($(returnFocus.id) || $("theme-title")).focus();
     else if (returnFocus) returnFocus.focus();
@@ -76708,6 +77406,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       memory.delete(event.key.slice(prefix.length));
       if (event.key !== prefix + board.id && !triple?.boards.some(round => event.key === prefix + round.id)) return;
     } else return;
+    // An edit in another tab can invalidate both the snapshot and its unlock.
+    if ($("panel").open && $("replay-tiles")) {
+      returnFocus = $("theme-title");
+      closePanel();
+    }
     if (triple) {
       const available = firstUnfinished(tripleProgress());
       if (tripleRound > available) {
