@@ -2850,6 +2850,14 @@ dialog:has(.replay-view) .dialog-head {
 .league-head h3 { font:1rem var(--display); margin:0; }
 .league-head .icon { width:24px; height:24px; }
 .league-head strong { font:1.05rem var(--display); }
+#ranked-name { min-width:0; flex:1 1 125px; overflow-wrap:anywhere; unicode-bidi:isolate; }
+.nickname-choices { display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; margin-bottom:5px; }
+.nickname-choices label { flex:1 1 auto; margin:0; font-weight:750; }
+.nickname-choices .league-link { margin-left:0; }
+.nickname-editor input { width:100%; background:var(--paper); font-size:1rem; }
+.nickname-actions { display:grid; grid-template-columns:1fr 1.4fr; gap:10px; }
+.nickname-actions button { margin:0; padding-inline:8px; }
+#nickname-error:not(:empty) { margin:0 0 12px; font-size:.88rem; }
 .league-link { margin-left:auto; color:#354c3d; text-decoration:underline; text-underline-offset:3px; }
 .league-profile:not(:empty) { display:grid; grid-template-columns:repeat(3,1fr); margin-top:14px; }
 .league-profile div { display:grid; text-align:center; gap:3px; }
@@ -164446,6 +164454,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const colors = "Amber Coral Indigo Jade Lemon Lilac Mint Ruby Sky Copper Silver Blue Sunny Violet Peach Red".split(" ");
   const mascots = "Otter Fox Owl Gecko Panda Finch Tiger Lynx Shark Seal Raven Koala Kiwi Bear Orca Wolf".split(" ");
   const display = avatar => colors[avatar >> 4] + " " + mascots[avatar & 15];
+  // Ranked names are public. Keep the #tag separate and leave links and contact details out.
+  function cleanNickname(value) {
+    const name = globalThis.BWGroup.cleanName(value);
+    if (!name || !/^[\p{L}\p{M}\p{N} _'’-]+$/u.test(name) || !/[\p{L}\p{N}]/u.test(name)) return null;
+    return /\p{Nd}{7}/u.test(name.replace(/[ _-]/g, "")) ? null : name;
+  }
+  const nicknameHelp = "Use 1–20 characters. Letters, numbers, spaces, apostrophes, hyphens and underscores are allowed. Leave out contact details.";
   const tier = points => points >= 550 ? "Diamond" : points >= 375 ? "Gold" : points >= 175 ? "Silver" : "Bronze";
   const dayNumber = day => Date.parse(day + "T12:00:00Z") / 86400000 - 0.5;
   const fromNumber = n => new Date(n * 86400000).toISOString().slice(0, 10);
@@ -164474,7 +164489,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const verified = e.decodeBoardScore(board, token, board.id, false);
     return verified ? score(verified.score, e.bestPossible(board)) : null;
   }
-  globalThis.BWLeague = Object.freeze({display, tier, dayNumber, dayAt, daily, weekStart, score, proof, verify});
+  globalThis.BWLeague = Object.freeze({display, cleanNickname, nicknameHelp, tier, dayNumber, dayAt, daily, weekStart, score, proof, verify});
 })();
 
 </script>
@@ -164582,18 +164597,20 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     try {
       const profile = JSON.parse(localStorage.getItem(profileKey));
       if (/^[a-f0-9]{32}$/.test(profile?.key) && Number.isInteger(profile.avatar) && profile.avatar >= 0 && profile.avatar <= 255) {
-        return {key:profile.key, avatar:profile.avatar};
+        return {key:profile.key, avatar:profile.avatar, nickname:rules.cleanNickname(profile.nickname)};
       }
     } catch { /* Local storage may be unavailable on managed devices. */ }
     return temporary;
   }
-  function createProfile(avatar) {
-    const previous = savedProfile();
-    if (previous) return previous;
+  function newProfile(avatar) {
     const key = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2,"0")).join("");
-    const player = {avatar,key};
-    try { localStorage.setItem(profileKey,JSON.stringify(player)); }
-    catch { temporary = player; }
+    return {avatar,key,nickname:null};
+  }
+  function remember(player) {
+    try {
+      localStorage.setItem(profileKey,JSON.stringify(player));
+      temporary = null;
+    } catch { temporary = player; }
     return player;
   }
   function scoreboard(target, result) {
@@ -164604,7 +164621,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if (!result.leaders.length) target.append(el("p","community-note","No scores yet this week. Take the first spot."));
     for (const row of result.leaders) {
       const item = el("li",row.own ? "my-rank" : "");
-      const player = el("span","weekly-name",row.name);
+      const player = el("span","weekly-name");
+      player.append(el("bdi","",row.name));
       player.append(el("small","",row.tier + " · " + row.wins + (row.wins===1 ? " win" : " wins") + (row.own ? " · You" : "")));
       item.append(el("strong","","#" + row.rank),player,el("strong","",row.points + " pts"));
       table.append(item);
@@ -164614,7 +164632,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   function lobby(content, {themes, readHistory, play}) {
     let player = savedProfile();
     let day = rules.dayAt();
-    let selected = crypto.getRandomValues(new Uint8Array(1))[0];
+    const selected = crypto.getRandomValues(new Uint8Array(1))[0];
     let active = true, revision = 0;
     const summary = el("section","league-card");
     const title = el("div","league-head");
@@ -164622,16 +164640,67 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     globalThis.BoardwipeIcons.paint(badge,"trophy");
     const name = el("strong");
     name.id = "ranked-name";
-    const change = button("ranked-shuffle","league-link","Shuffle name",() => {
-      selected = (selected + 1 + crypto.getRandomValues(new Uint8Array(1))[0] % 255) % 256;
-      name.textContent = rules.display(selected);
-    });
+    const change = button("ranked-edit","league-link","Change name",() => edit(true));
+    change.setAttribute("aria-controls","ranked-editor");
+    change.setAttribute("aria-expanded","false");
     title.append(badge,name,change);
+    const editor = el("form","nickname-editor");
+    editor.id = "ranked-editor";
+    editor.hidden = true;
+    const label = el("label","","Ranked nickname");
+    label.setAttribute("for","ranked-nickname");
+    const input = el("input");
+    input.id = "ranked-nickname";
+    input.type = "text";
+    input.autocomplete = "off";
+    input.setAttribute("autocapitalize","off");
+    input.setAttribute("autocorrect","off");
+    input.spellcheck = false;
+    input.dir = "auto";
+    input.setAttribute("aria-describedby","nickname-help nickname-error");
+    const help = el("p","community-note","1–20 characters. Use a nickname without personal details. It appears on all your posted scores.");
+    help.id = "nickname-help";
+    const error = el("p","feedback error");
+    error.id = "nickname-error";
+    error.setAttribute("role","alert");
+    input.addEventListener("input", () => { error.textContent = ""; });
+    const choices = el("div","nickname-choices");
+    const shuffle = button("ranked-shuffle","league-link","Shuffle",() => {
+      const n = crypto.getRandomValues(new Uint8Array(1))[0];
+      input.value = rules.display(rules.display(n) === input.value ? (n+1)%256 : n);
+      input.focus();
+      input.select();
+    });
+    const reset = button("ranked-reset","league-link","Use original",() => {
+      input.value = rules.display(player.avatar);
+      input.focus();
+      input.select();
+    });
+    choices.append(label,shuffle,reset);
+    const controls = el("div","nickname-actions");
+    const save = el("button","primary","Save name");
+    save.type = "submit";
+    save.id = "ranked-save";
+    const cancel = button("ranked-cancel","play-more-button","Cancel",() => edit(false));
+    controls.append(cancel,save);
+    editor.append(choices,input,help,error,controls);
+    editor.addEventListener("submit", event => {
+      event.preventDefault();
+      if (save.disabled) return;
+      const nickname = rules.cleanNickname(input.value);
+      if (!nickname) {
+        error.textContent = rules.nicknameHelp;
+        input.focus();
+        return;
+      }
+      const identity = player || savedProfile() || newProfile(selected);
+      return update({rename:nickname === rules.display(identity.avatar) ? null : nickname},identity);
+    });
     const profile = el("div","league-profile");
     profile.id = "ranked-profile";
     const hint = el("p","community-note");
     const action = el("div","league-action");
-    summary.append(title,profile,hint,action);
+    summary.append(title,editor,profile,hint,action);
     const notice = el("p","feedback");
     notice.setAttribute("role","status");
     notice.id = "ranked-status";
@@ -164645,9 +164714,23 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       el("p","","Post a win each day to grow your streak. A loss or missed day resets it. Your first posted result counts. Boards change at midnight Central time."),
       el("p","","Weekly points reset on Mondays. Bronze starts at 0, Silver at 175, Gold at 375 and Diamond at 550. Ties share a place. Standings show the top 25 and your own place."));
     content.append(summary,notice,details,weekly,list);
+    function edit(open) {
+      editor.hidden = !open;
+      title.hidden = profile.hidden = hint.hidden = action.hidden = open;
+      change.setAttribute("aria-expanded",String(open));
+      refresh.hidden = open;
+      error.textContent = "";
+      if (open) {
+        notice.textContent = "";
+        input.value = player?.nickname || rules.display(player?.avatar ?? selected);
+        reset.hidden = !player?.nickname;
+        save.textContent = player ? "Save name" : "Save & join";
+        input.focus();
+        input.select();
+      } else change.focus();
+    }
     function render(me) {
-      name.textContent = me?.name || rules.display(player?.avatar ?? selected);
-      change.hidden = Boolean(player);
+      name.textContent = me?.name || player?.nickname || rules.display(player?.avatar ?? selected);
       profile.replaceChildren();
       if (me) {
         const metrics = [[me.rank ? "#"+me.rank : "—", "Weekly rank"],[String(me.points), me.tier],[String(me.streak),"Win streak"]];
@@ -164683,28 +164766,54 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       } else {
         const verb = !player ? "Join & play" : me?.today ? "Review" : progress.moves ? "Resume" : "Play";
         action.append(button("ranked-play","primary",verb + " · " + b.theme.title,() => {
-          player = player || createProfile(selected);
+          player = player || savedProfile() || remember(newProfile(selected));
           play(day);
         }));
       }
     }
-    async function update(post) {
+    async function update(post, identity = player) {
       const current = ++revision;
-      notice.textContent = post ? "Checking your score…" : "Loading standings…";
+      const renaming = post && Object.hasOwn(post,"rename");
+      const busy = value => {
+        change.disabled = value;
+        if (renaming) {
+          for (const node of [save,cancel,input,shuffle,reset]) node.disabled = value;
+          save.textContent = value ? "Saving…" : player ? "Save name" : "Save & join";
+        }
+      };
+      busy(true);
+      error.textContent = "";
+      notice.textContent = renaming ? "" : post ? "Checking your score…" : "Loading standings…";
       refresh.disabled = true;
       const btn = $("ranked-post");
       if (btn) btn.disabled = true;
       try {
-        const result = await request("ranked",player ? {...player,...post} : undefined);
-        if (!active || current !== revision) return;
+        // Refreshes and score retries never send a cached name over a newer edit.
+        const result = await request("ranked",identity ? {key:identity.key,avatar:identity.avatar,...post} : undefined);
+        if (renaming && result.profile?.nickname !== post.rename) throw new Error("Couldn’t save your name. Please try again.");
+        if (current !== revision || (!active && !renaming)) return;
+        if (identity && result.profile && (renaming || identity.nickname !== result.profile.nickname)) {
+          const stored = savedProfile();
+          if (!stored || stored.key === identity.key) {
+            player = remember({...identity,nickname:result.profile.nickname ?? null});
+          } else if (active) {
+            throw new Error("Your profile changed in another tab. Reopen Ranked.");
+          }
+        }
+        if (!active) return;
         day = result.day;
         render(result.profile);
         scoreboard(list,result);
-        notice.textContent = post ? "Score posted. Your place is #" + result.profile.rank + " this week." : "";
-      } catch (error) {
-        if (active && current === revision) notice.textContent = error.message;
+        if (renaming) {
+          busy(false);
+          edit(false);
+          notice.textContent = "Name saved.";
+        } else notice.textContent = post ? "Score posted. Your place is #" + result.profile.rank + " this week." : "";
+      } catch (problem) {
+        if (active && current === revision) (renaming ? error : notice).textContent = problem.message;
       } finally {
         if (current === revision) {
+          busy(false);
           refresh.disabled = false;
           if (btn) btn.disabled = false;
         }
