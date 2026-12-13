@@ -3999,6 +3999,163 @@ dialog:has(.bingo-panel) .dialog-head { margin-bottom:12px; border:0; padding:0;
 
 
 
+
+/* Friends & Rivalries */
+#friends-button {
+  position:relative; justify-content:center; background:#e0dbff;
+  border:1.5px solid var(--ink); border-radius:9px; width:34px; height:33px;
+}
+#friends-button:hover { background:#cbc1ff; box-shadow:1px 2px 0 var(--ink); }
+#friends-button .icon { width:21px; height:21px; flex:none; }
+#friends-count {
+  position:absolute; z-index:1; top:-7px; right:-5px; min-width:18px; padding:1px 3px;
+  border:1.5px solid var(--ink); border-radius:12px; background:#ff945c; font:800 .7rem var(--mono);
+}
+.rival-strip {
+  display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px;
+  padding:7px 13px; background:#eae5ff; border:1.5px solid var(--ink); border-radius:8px;
+  margin-bottom:12px; font-size:.9rem; overflow-wrap:anywhere;
+}
+#rival-view { margin-left:auto; }
+#friends-daily { margin:6px 0; }
+dialog:has(.fr-panel) { width:min(590px,calc(100% - 24px)); padding:19px; }
+dialog:has(.fr-panel) .dialog-head { padding:0; border:0; margin-bottom:14px; }
+.fr-panel,.fr-body { display:grid; gap:12px; grid-template-columns:minmax(0,1fr); }
+.fr-panel h3 { margin:0; font:750 1rem/1.25 var(--display); letter-spacing:-.035em; }
+#panel-content .fr-panel p { margin:0; font-size:.89rem; line-height:1.4; }
+#panel-content .fr-panel .fr-note { color:var(--muted); font-size:.84rem; }
+.fr-tabs,.fr-picker { margin:0; }
+.fr-line,.fr-row,.fr-codebox,.fr-rival,.fr-invite {
+  display:flex; align-items:center; gap:9px; justify-content:space-between; flex-wrap:wrap;
+}
+.fr-line .fr-line,.fr-row .fr-line { gap:7px; }
+.fr-button,.fr-hot,.fr-danger {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:37px; padding:7px 12px; background:var(--paper); font-weight:750; font-size:.87rem;
+  border-radius:6px; border:1.5px solid var(--ink); box-shadow:0 1.5px 0 var(--ink);
+}
+.fr-hot { background:var(--orange); }
+.fr-small { min-height:32px; font-size:.8rem; padding:6px 9px; }
+.fr-danger { color:#8b2518; border-color:currentColor; box-shadow:none; background:#fff4ef; }
+.fr-button:hover,.fr-hot:hover { background:#ffda91; }
+.fr-danger:hover { background:#ffdfd0; }
+.fr-panel button:disabled { opacity:.7; cursor:wait; }
+.fr-button:active,.fr-hot:active { box-shadow:none; transform:translateY(1px); }
+.fr-open { text-align:left; padding:0; background:none; border:none; flex:1 1 160px; min-width:0; }
+.fr-open:hover bdi { text-decoration:underline; text-underline-offset:3px; }
+.fr-person { display:flex; gap:11px; align-items:center; min-width:0; max-width:100%; }
+.fr-person .player-avatar { --sz:40px; }
+.fr-person-name { display:grid; gap:1px; line-height:1.25; min-width:0; overflow-wrap:anywhere; }
+.fr-person-name bdi,.fr-game bdi { font-weight:800; }
+.fr-person-name small { font-size:.79rem; color:var(--muted); }
+.fr-person-name .fr-title { color:#584291; font-weight:700; }
+.fr-intro,.fr-invite,.fr-codebox,.fr-rival {
+  padding:14px; border:1.5px solid var(--ink); border-radius:10px;
+  background:#eae5ff; box-shadow:2px 2px 0 var(--ink);
+}
+.fr-intro { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:5px 14px; }
+.fr-intro > span:first-child {
+  grid-row:span 2; background:#fff7cf; padding:9px; display:flex;
+  border:2px solid var(--ink); border-radius:30%; transform:rotate(-6deg);
+}
+.fr-intro > span:first-child { width:57px; height:57px; }
+#panel-content .fr-panel :is(.fr-caption,.fr-eyebrow),.fr-codebox small {
+  text-transform:uppercase; font:700 .74rem var(--mono); letter-spacing:.065em;
+}
+.fr-caption { margin-bottom:-5px!important; }
+.fr-checkbox { display:flex; gap:9px; align-items:center; font-weight:700; font-size:.9rem; cursor:pointer; }
+.fr-checkbox input { flex:none; width:19px; height:19px; padding:0; margin:0; accent-color:#463080; }
+.fr-codebox { background:#ffe59c; }
+.fr-codebox > div:first-child { display:grid; gap:3px; }
+.fr-codebox strong { font:800 1.23rem var(--mono); letter-spacing:.035em; }
+.fr-row,.fr-achievements { padding:12px; border-radius:8px; border:1.5px solid #b9baab; background:white; }
+.fr-add,.fr-deal { display:grid; gap:8px; }
+.fr-add label,.fr-deal label,.fr-achievements summary { font-size:.91rem; font-weight:730; }
+.fr-add input { flex:1 1 135px; }
+.fr-add button { min-height:43px; }
+.fr-rival .player-avatar { --sz:52px; }
+.fr-record { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; flex:1 1 190px; }
+.fr-record > div { border-radius:6px; background:#fffdf4; text-align:center; padding:6px 3px; }
+.fr-record strong { display:block; font:1.15rem var(--display); }
+.fr-record small { color:var(--muted); font-size:.77rem; font-weight:700; }
+.fr-deal select {
+  width:100%; min-width:0; font:inherit; color:inherit; background:white; border:1.5px solid #858779;
+  border-radius:6px; padding:9px;
+}
+.fr-deal button { flex:1 1 auto; }
+.fr-game > div:first-child { display:grid; justify-items:start; gap:4px; flex:1 1 175px; overflow-wrap:anywhere; }
+.fr-game strong { font-size:.87rem; }
+.fr-result { font:700 .8rem var(--mono); border-radius:5px; padding:3px 7px; background:#eee9d7; }
+.fr-win { background:#cff2d2; color:#19532d; }
+.fr-loss { background:#ffe1d4; color:#893509; }
+.fr-achievements summary { cursor:pointer; }
+.fr-badges { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+.fr-badges span { display:inline-flex; align-items:center; gap:5px; }
+.fr-badges > span { padding:5px 7px; background:#fff2c8; border-radius:6px; font-size:.81rem; font-weight:680; }
+.fr-badges .icon { width:18px; height:18px; }
+.fr-leaders { padding:0; margin:0; list-style:none; display:grid; gap:5px; }
+.fr-leaders li {
+  display:grid; grid-template-columns:2.2rem minmax(0,1fr) auto;
+  align-items:center; padding:9px; gap:8px; background:white; border:1px solid var(--line); border-radius:8px;
+}
+.fr-leaders .fr-own { background:#fff0bf; border-color:var(--ink); }
+.fr-leaders li > strong { font:750 .85rem var(--mono); text-align:center; }
+.fr-leaders li > b { font-size:.85rem; text-align:right; }
+.fr-leaders .player-avatar { --sz:33px; }
+.fr-feedback { color:#15523e; background:#dbf1df; padding:9px 11px; border-radius:6px; font-weight:650; overflow-wrap:anywhere; }
+.fr-feedback.is-error { background:#ffe3d5; color:#8b2518; }
+.fr-feedback:empty { display:none; }
+.fr-tools { border-top:1px dashed var(--line); padding-top:8px; }
+@media(min-width:1111px) {
+  .mast-inner { gap:10px; }
+  .mast-inner .mode-button { padding-inline:5px; }
+  .mast-inner:has(#new-board:not([hidden])) .mode-button { padding-inline:4px; gap:3px; }
+  .mast-inner #new-board { padding-inline:8px; }
+}
+@media(max-width:520px) {
+  .mast-inner nav { gap:3px; }
+  .mast-inner .nav-button { padding-inline:5px; }
+  #friends-button { width:30px; height:31px; }
+  #friends-button .icon { width:19px; height:19px; }
+  dialog:has(.fr-panel) { padding:14px; max-height:calc(100dvh - 22px); }
+  dialog:has(.fr-panel) .dialog-head h2 { font-size:clamp(1rem,5.2vw,1.32rem); }
+  .fr-panel,.fr-body { gap:10px; }
+  .fr-person { gap:8px; }
+  .fr-row,.fr-invite,.fr-codebox,.fr-rival,.fr-intro { padding:11px; }
+  .fr-open,.fr-row > .fr-person,.fr-rival > .fr-person { flex-basis:100%; }
+  .fr-row > .fr-line,.fr-codebox > .fr-line { width:100%; }
+  .fr-row > .fr-line button,.fr-codebox button { flex:1 auto; }
+  .fr-leaders li { grid-template-columns:1.85rem minmax(0,1fr) auto; padding:7px; gap:4px; }
+  .fr-leaders li > b { font-size:.79rem; max-width:85px; }
+  .fr-leaders .player-avatar { --sz:28px; }
+  .fr-leaders .fr-person-name { font-size:.87rem; }
+  .fr-intro > span:first-child { padding:6px; }
+  .fr-intro > span:first-child { width:43px; height:43px; }
+  .fr-intro > p { grid-column:1/-1; }
+  .fr-intro > span:first-child { grid-row:1; }
+  #rival-status { order:3; flex-basis:100%; font-size:.83rem; }
+}
+@media(max-width:470px) {
+  .mast-inner:has(#new-board:not([hidden])) #stats-button { display:none; }
+  .mast-inner .nav-button { padding-inline:4px; }
+  .mast-inner nav { gap:2px; }
+  .mast-inner:has(#new-board:not([hidden])) .brand { font-size:1.2rem; gap:5px; }
+  .mast-inner:has(#new-board:not([hidden])) { column-gap:4px; }
+}
+@media(max-width:400px) {
+  .mast-inner #new-board { font-size:0; }
+  .mast-inner #new-board::after { content:"New"; font-size:.75rem; }
+  .mast-inner nav { gap:1px; }
+  .fr-row > .fr-line button,.fr-add button,.fr-codebox button { font-size:.8rem; padding-inline:7px; }
+}
+@media(max-width:360px) {
+  .mast-inner .brand-mark { display:none; }
+  .mast-inner .nav-button { padding-inline:3px; }
+  .fr-record { flex-basis:100%; }
+  .fr-leaders li { grid-template-columns:1.8rem minmax(0,1fr); }
+  .fr-leaders li > b { grid-column:2; text-align:left; max-width:none; padding-left:36px; }
+}
+
 </style>
 </head>
 <body>
@@ -4021,6 +4178,7 @@ dialog:has(.bingo-panel) .dialog-head { margin-bottom:12px; border:0; padding:0;
         <button class="nav-button" id="build-board" type="button" aria-label="Build a board" title="Build a board" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="pencil"></span><span>Build a board</span></button>
         <button class="nav-button" id="help-button" type="button" title="How to play" aria-label="How to play"><span class="icon" data-icon="help"></span><span>How to play</span></button>
         <button class="nav-button" id="stats-button" type="button" title="Your stats" aria-label="Your stats"><span class="icon" data-icon="stats"></span><span>Stats</span></button>
+        <button id="friends-button" class="nav-button friends-button" type="button" title="Friends & Rivalries" aria-label="Friends & Rivalries" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="friendPair"></span><b id="friends-count" hidden></b></button>
         <button class="profile-button" id="profile-button" type="button" aria-label="Player profile" aria-haspopup="dialog" aria-controls="panel">Profile</button>
       </nav>
       <button id="race-exit" type="button" class="race-secondary" hidden>Back to game</button>
@@ -4043,6 +4201,10 @@ dialog:has(.bingo-panel) .dialog-head { margin-bottom:12px; border:0; padding:0;
       <button class="triple-invite" id="custom-invite" type="button"><span class="icon" data-icon="link" aria-hidden="true"></span>Copy board link</button>
       <button class="triple-invite" id="custom-group" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Group challenge</button>
       <span class="feedback" id="custom-share-status" role="status"></span>
+    </div>
+    <div id="rival-strip" class="rival-strip" hidden>
+      <strong id="rival-label"></strong><span id="rival-status" role="status"></span>
+      <button type="button" class="player-link" id="rival-view" aria-haspopup="dialog">View rivalry</button>
     </div>
     <div id="round-tools">
       <section class="triple-bar" id="triple-bar" aria-label="Daily Triple progress" hidden>
@@ -4092,6 +4254,7 @@ dialog:has(.bingo-panel) .dialog-head { margin-bottom:12px; border:0; padding:0;
             <span class="icon" data-icon="trophy"></span><span id="perfect-credit"></span>
           </button>
           <p class="result-comparison" id="comparison" hidden></p>
+          <button id="friends-daily" class="player-link" type="button" aria-haspopup="dialog" hidden>Compare with friends</button>
           <section id="daily-comparison" class="daily-comparison" aria-label="Daily results" aria-live="polite" aria-atomic="true" hidden></section>
           <section class="triple-results" id="triple-results" aria-labelledby="triple-results-heading" hidden>
             <div class="log-head">
@@ -163060,6 +163223,7 @@ authorization of the copyright holder.
 
   // All drawings share a 24-unit grid. A tiny stroke with round caps makes an eye or dot.
   const drawings = {
+    friendPair: "M14 21v-2a5.5 5.5 0 0 0-5.5-5.5h-1A5.5 5.5 0 0 0 2 19v2 M11.8 7A3.8 3.8 0 1 1 4.2 7a3.8 3.8 0 0 1 7.6 0Z M15 3.5a3.8 3.8 0 0 1 0 7.4 M16 13.5a6 6 0 0 1 6 6V21",
     profileLock: "M6 10V7a6 6 0 0 1 12 0v3M4 10h16v12H4ZM12 14v4",
     profileFox: "M3 3L9 6H15L21 3L20 13L12 21L4 13Z M4 11L9 13L12 18L15 13L20 11 M8 10h.3 M16 10h.3 M10.6 17h2.8",
     profileRocket: "M7 13Q9 4 21 3Q20 15 11 17Z M9 9L5 9L2 14L7 13 M15 15L15 19L10 22L11 17 M14 9a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0 M7 16L4 19 M8 19L6 21",
@@ -166094,6 +166258,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       localStorage.setItem(profileKey,JSON.stringify(player));
       temporary = null;
     } catch { temporary = player; }
+    globalThis.BWFriends?.changed();
     return player;
   }
   async function updatePlayer(name,look,updateName) {
@@ -166307,6 +166472,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         }
         if (!active) return;
         day = result.day;
+        if(post)globalThis.BWFriends?.changed();
         render(result.profile);
         scoreboard(list,result);
         if (renaming) {
@@ -166847,6 +167013,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const bingo=button("profile-bingo","player-goal profile-bingo","",()=>globalThis.BWBingoUI.open(trigger));
     bingo.append(globalThis.BWBingoUI.mini(s.bingo.mask),el("b","","Weekly Bingo"),el("span","",s.bingo.count+"/9 · "+s.bingo.xp+" XP"),el("b","","›"));
     host.append(bingo);
+    const people=button("profile-friends","player-goal profile-friends","",()=>globalThis.BWFriends.open(trigger));
+    people.append(icon("friendPair"),el("strong","","Friends & Rivalries"),el("b","","›"));
+    host.append(people);
     if(s.favorite) {
       const categories=el("div","player-categories");
       for(const [c,label,detail] of [[s.favorite,"Favorite",s.favorite.boards+" cleared"],
@@ -167766,6 +167935,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         </div>`,"Lobby");
       if(state.teams) $("race-lobby-title").textContent="Team Race lobby";
       $("race-meta").textContent=(state.teams?state.teams.length+" teams · ":"")+category(state.pool)+" · "+(state.format===5?"Best of 5":"Single race")+" · 90s";
+      if(state.privateRace) {
+        $("race-lobby-title").textContent="Friends only";
+        const ticket=root.querySelector(".race-ticket");
+        ticket.replaceChildren(icon("friendPair"),el("h2","","Private Live Race"),
+          el("p","race-fine","Only the invited pair can join. Find this room in Friends → Inbox. Each round counts toward your rivalry."),
+          el("p","race-fine","Leaving the room ends it for both players."));
+        makeControls();
+        return;
+      }
       const hash="race="+state.code;
       const url=gameLink(hash);
       const qr=url && globalThis.BWInviteQR.dataURL(url);
@@ -167922,6 +168100,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       $("race-wait").textContent=host ? !others.length?"Invite a friend to start racing.":
         waiting?"Waiting for "+missing+" to get ready.":"Everyone’s ready! Start the five-second countdown.":
         me.ready?"Waiting for the host to start.":"Mark yourself ready when you’re set.";
+      if(state.privateRace&&host&&!others.length)$("race-wait").textContent="Invite sent. Waiting for your friend to join.";
       if(host && vacant) $("race-wait").textContent=state.result?
         "A team is empty. Reopen the lobby to set up a new match.":
         "Every team needs a player. Invite more people or move someone to the empty team.";
@@ -168058,7 +168237,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           scorecard.append(el("b","",p.cleared+"/9"),el("small","",caption(p.guesses)));
           if(!teams && view==="finished" && !host)scorecard.append(el("small",p.ready?"is-set":"",p.ready?"Ready":"Waiting"));
         }
-        if(!teams && hosting() && !p.ready && view!=="running") scorecard.append(removeButton(p));
+        if(!state.privateRace && !teams && hosting() && !p.ready && view!=="running") scorecard.append(removeButton(p));
         if(!teams && lobby && p.look)number.hidden=true;
         item.append(number,main,scorecard);
         list.append(item);
@@ -168078,7 +168257,12 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     else home(initial,initial&&!codeOK(initial)?"Check the six characters on your invite.":"");
     return {dispose};
   }
-  globalThis.BWRace=Object.freeze({open});
+  function rememberRoom(code,key) {
+    if(!codeOK(code)||!/^[a-f0-9]{32}$/.test(key))throw Error("This race is no longer available.");
+    save(keyName(code),key);
+    save(lastKey,code);
+  }
+  globalThis.BWRace=Object.freeze({open,rememberRoom});
 })();
 
 </script>
@@ -168576,6 +168760,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           if(!active || session!==attempt || id!==boardRequest)return;
           write(prefix+"name",name);
           globalThis.BWPlayer.guestName(name);
+          globalThis.BWFriends?.changed();
           showLeaders(data);
           const best=data.leaders.find(r=>r.own);
           attempt.posted=S.compare(best,S.score(attempt.game))>0?"Your earlier weekly score is still your best.":
@@ -168687,6 +168872,655 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     return {dispose:shutdown};
   }
   globalThis.BWSurvivalUI=Object.freeze({open});
+})();
+
+</script>
+<script>
+// This private browser key is never used in a URL, player card or invitation.
+// Social sync starts only after the player explicitly enables it.
+(() => {
+  "use strict";
+  const P=globalThis.BWPlayer, C=globalThis.BWCommunity, K=globalThis.BWKit, E=globalThis.BoardwipeEngine;
+  const $=id=>document.getElementById(id), field="boardwipe.friends.v1";
+  let syncFailed=false, account=null, data=null, config, current, panel, poll, delay, last="", error="", serial=0, queue=Promise.resolve();
+  const valid=code=>typeof code==="string"&&/^F[A-HJ-NP-Z2-9]{10}$/.test(code);
+  const clean=value=>String(value).trim().split("#friend=").pop().toUpperCase().replace(/[\s-]/g,"");
+  const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
+  function load() {
+    const p=read(field);
+    return typeof p?.key==="string"&&/^[0-9a-f]{32}$/.test(p.key)?p:null;
+  }
+  function persist(next) {
+    try {
+      if(next)localStorage.setItem(field,JSON.stringify(next));
+      else localStorage.removeItem(field);
+    } catch {throw Error("Friends needs browser storage to remember your private profile. Allow site storage and try again.");}
+    account=next;
+  }
+  function snapshot() {
+    const s=P.stats();
+    return {name:P.name(),look:P.look(),level:s.level,week:s.bingo.week,bingo:s.bingo.mask,
+      badges:K.badges.reduce((bits,b,i)=>s.earned.includes(b.id)?bits|(1<<i):bits,0),
+      ranked:C.savedProfile()?.key||null,survival:read("boardwipe.survival.v1.player"),
+      daily:account?.daily===true};
+  }
+  function api(action,extra={}) {
+    return C.request("friends",{key:account?.key,day:config.today(),...extra,action});
+  }
+  const friend=code=>data?.friends.find(p=>p.code===code);
+  const room=code=>data?.rooms.find(r=>r.other===code);
+  const pending=code=>data?.games.find(g=>g.other===code&&!g.done);
+  function inboxCount() {
+    if(!data)return 0;
+    return data.incoming.length+data.rooms.filter(r=>!r.sent&&!r.joined).length+
+      data.games.filter(g=>!g.done&&!g.sent&&g.mine==null).length;
+  }
+  function showBoard(b,won) {
+    current={b,won};
+    const strip=$("rival-strip"), daily=$("friends-daily");
+    daily.hidden=!(won&&b.id===config.today());
+    const game=data?.games.find(g=>g.kind==="board"&&b.id==="u-"+g.board);
+    strip.hidden=!game;
+    if(!game)return;
+    const rival=friend(game.other);
+    $("rival-label").textContent="vs "+rival.name;
+    $("rival-status").textContent=game.done?game.result+" · "+game.mine+"–"+game.theirs+" guesses":
+      game.mine!=null?"Finished in "+game.mine+" · Waiting for your friend":
+      won?(error?"Saved here · Open rivalry to retry":"Verifying your finish…"):"Same board · Fewest guesses wins";
+    strip.dataset.other=game.other;
+  }
+  function update() {
+    const n=inboxCount(), badge=$("friends-count");
+    badge.hidden=n===0;
+    badge.textContent=n>9?"9+":String(n);
+    $("friends-button").setAttribute("aria-label","Friends & Rivalries"+(n?" · "+n+" new":""));
+    if(current)showBoard(current.b,current.won);
+    panel?.refresh();
+  }
+  // Only a completed board is encoded for verification. The server discards
+  // the proof and keeps a count. Offline finishes retry on the next sync.
+  function proof(b,scope) {
+    if(!b)return;
+    const history=config.readHistory(b.id);
+    if(!history.length)return;
+    const progress=E.summarize(b,history);
+    if(!progress.won||progress.moves!==history.length)return;
+    const code=E.encodeBoardScore(b,history,scope);
+    if(!code)throw Error("This guess log is too long to verify.");
+    return code;
+  }
+  async function pendingScores(list,version) {
+    let changed=false;
+    if(account.daily&&list.me.daily==null&&list.day===config.today()) {
+      const b=E.boardFor(list.day,[globalThis.BWAnimals,...globalThis.BWThemes]);
+      const code=proof(b,"friends."+list.day);
+      if(code&&version===serial){await api("daily",{proof:code});changed=true;}
+    }
+    for(const m of list.games) {
+      if(version!==serial)return false;
+      if(m.done||m.kind!=="board"||m.mine!=null||!config.readHistory("u-"+m.board).length)continue;
+      const code=proof(E.roundForCode(m.board,config.themes),"rival."+m.id);
+      if(!code)continue;
+      await api("score",{target:m.other,id:m.id,proof:code});
+      changed=true;
+    }
+    return changed;
+  }
+  function timed(){return document.body.classList.contains("in-race");}
+  function schedule() {
+    clearTimeout(poll);
+    if(!account||document.hidden)return;
+    poll=setTimeout(()=>{
+      if(!timed())sync();
+      else schedule();
+    },panel?12000:35000);
+  }
+  async function pull(version,enable=false) {
+    const profile=snapshot(), message=JSON.stringify(profile);
+    const list=await api(enable?"enable":"sync",message!==last||enable?{profile}:{});
+    if(version!==serial)return;
+    if(!account.code||account.code!==list.me.code)persist({...account,code:list.me.code});
+    last=message;
+    let next=list, warning="";
+    try {
+      if(await pendingScores(list,version)&&version===serial)next=await api("sync");
+    } catch(e) {
+      warning="A saved score hasn’t synced yet. "+e.message;
+    }
+    if(version!==serial)return;
+    const redraw=!data||error!==warning||JSON.stringify(data)!==JSON.stringify(next);
+    data=next;
+    syncFailed=false;
+    error=warning;
+    if(redraw)update();
+    else if(current)showBoard(current.b,current.won);
+  }
+  function sync(enable=false) {
+    if(!account)return Promise.resolve();
+    const version=serial;
+    clearTimeout(poll);
+    const task=queue.then(async()=>{
+      if(version!==serial)return;
+      try {await pull(version,enable);}
+      catch(e) {
+        if(version===serial) {
+          if(e.code==="profile_missing"&&!enable) {
+            persist(null);
+            data=null;last="";
+          }
+          syncFailed=true;
+          error=e.message;
+          update();
+        }
+        if(enable)throw e;
+      } finally {schedule();}
+    });
+    queue=task.catch(()=>{});
+    return task;
+  }
+  function changed() {
+    if(!account)return;
+    clearTimeout(delay);
+    delay=setTimeout(()=>{if(!document.hidden&&!timed())sync();},550);
+  }
+  async function enable(daily) {
+    const key=account?.key||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+    persist({key,daily});
+    try {await sync(true);}
+    catch(e){if(!account?.code){persist(null);clearTimeout(poll);}throw e;}
+  }
+  async function dailySharing(daily) {
+    const old=account;
+    persist({...old,daily});
+    await sync();
+    if(syncFailed) {
+      if(account)persist(old);
+      last="";
+      throw Error(error);
+    }
+  }
+  async function disable() {
+    await queue;
+    await api("disable");
+    serial++;
+    clearTimeout(delay);clearTimeout(poll);
+    persist(null);
+    data=null;error="";last="";
+    update();
+  }
+  async function mutate(action,fields) {
+    const result=await api(action,fields);
+    await sync();
+    return result;
+  }
+  function play(code) {config.navigate("u="+code);}
+  async function race(code,pool="mix") {
+    const existing=room(code);
+    const access=existing?await api("enter",{target:code,room:existing.code}):await api("race",{target:code,pool});
+    if(existing&&!access.sent) {
+      await C.request("race",{action:"join",code:access.code,key:access.key,name:P.name(),look:P.look()});
+    }
+    globalThis.BWRace.rememberRoom(access.code,access.key);
+    config.navigate("race="+access.code);
+  }
+  function open(trigger=$("friends-button"),page="",target="") {
+    config.openPanel("Friends & Rivalries",content=>{
+      const view=globalThis.BWFriendsUI.create(content,config,trigger,page,target);
+      panel=view;
+      view.start();
+      if(account)sync();
+      return ()=>{view.close();if(panel===view)panel=null;schedule();};
+    },trigger);
+  }
+  function init(opts) {
+    config=opts;
+    account=load();
+    $("friends-button").addEventListener("click",()=>open());
+    $("friends-daily").addEventListener("click",()=>open($("friends-daily"),"standings"));
+    $("rival-view").addEventListener("click",()=>open($("rival-view"),"detail",$("rival-strip").dataset.other));
+    P.listen(changed);
+    if(account)sync();
+    window.addEventListener("storage",event=>{
+      if(event.key!==field&&event.key!==null)return;
+      serial++;
+      account=load();last="";data=null;error="";
+      update();schedule();
+      if(account)sync();
+    });
+    const wake=()=>{if(document.hidden)clearTimeout(poll);else if(!timed())changed();};
+    document.addEventListener("visibilitychange",wake);
+    window.addEventListener("online",wake);
+    window.addEventListener("focus",wake);
+  }
+  globalThis.BWFriends=Object.freeze({init,open,showBoard,changed,valid,clean,friend,room,pending,
+    inboxCount,sync,enable,disable,dailySharing,mutate,play,race,
+    preview:target=>C.request("friends",{action:"preview",target}),
+    enabled:()=>!!account?.code,daily:()=>account?.daily===true,data:()=>data,error:()=>error});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const F=globalThis.BWFriends, P=globalThis.BWPlayer, UI=globalThis.BWPlayerUI;
+  const K=globalThis.BWKit, B=globalThis.BWBingo, $=id=>document.getElementById(id);
+  function el(tag,cls,text) {
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(text!=null)node.textContent=text;
+    return node;
+  }
+  function icon(key) {
+    const node=el("span");
+    node.setAttribute("aria-hidden","true");
+    globalThis.BoardwipeIcons.paint(node,key);
+    return node;
+  }
+  const note=t=>el("p","fr-note",t);
+  const stack=(...items)=>{const n=el("div","fr-line");n.append(...items);return n;};
+  const format=code=>code.slice(0,1)+"-"+code.slice(1,6)+"-"+code.slice(6);
+  const record=p=>p.record.wins+"W · "+p.record.losses+"L · "+p.record.ties+"T";
+  function identity(p,caption="") {
+    const box=el("span","fr-person"), label=el("span","fr-person-name");
+    label.append(el("bdi","",p.name));
+    const badge=K.decode(p.look)[3];
+    if(badge)label.append(el("small","fr-title",K.titles[badge][0]));
+    if(caption)label.append(el("small","",caption));
+    box.append(UI.avatar(p.look),label);
+    return box;
+  }
+  function create(content,config,trigger,initial,target) {
+    let active=true,busy=false,tab=initial||"friends",who=target||"",preview=null,confirming="",mode="daily";
+    let pool="mix",draft="";
+    const root=el("section","fr-panel"), main=el("div","fr-body"), message=el("p","fr-feedback");
+    message.setAttribute("role","status");
+    message.id="friends-status";
+    content.append(root);
+    function setNote(text,bad=false) {
+      message.textContent=text;
+      message.classList.toggle("is-error",bad);
+    }
+    function btn(id,text,handler,cls="fr-button") {
+      const b=el("button",cls,text);
+      b.type="button";
+      if(id)b.id=id;
+      b.addEventListener("click",()=>{if(!busy&&active&&!b.disabled)return handler(b);});
+      return b;
+    }
+    function go(page,code="",text="") {
+      tab=page;who=code;confirming="";pool="mix";
+      setNote(text);
+      draw();
+      $("panel").scrollTop=0;
+    }
+    async function run(button,fn) {
+      busy=true;
+      const label=button.textContent;
+      button.disabled=true;
+      button.textContent="Working…";
+      setNote("");
+      try {await fn();}
+      catch(e) {
+        if(active) {
+          setNote(e.message||"Please try again.",true);
+          $("panel").scrollTop=0;
+        }
+      } finally {
+        busy=false;
+        button.disabled=false;
+        button.textContent=label;
+      }
+    }
+    function act(id,label,action,other,text,after="inbox",cls="fr-button",extra={}) {
+      return btn(id,label,b=>run(b,async()=>{
+        await F.mutate(action,{target:other,...extra});
+        if(active)go(after,"",text);
+      }),cls);
+    }
+    const codeLabel=p=>format(p.code);
+    function enter() {
+      const flag=el("input");flag.type="checkbox";flag.id="friends-opt-daily";flag.checked=true;
+      const check=el("label","fr-checkbox");
+      check.append(flag,"Share my Daily results with accepted friends");
+      const intro=el("div","fr-intro");
+      intro.append(icon("friendPair"),el("h3","","Play against your friends"),
+        el("p","","Trade codes, send board challenges and race one-on-one. Track your wins, losses and ties."));
+      if(preview)main.append(el("p","fr-eyebrow","Profile invitation"),identity(preview,codeLabel(preview)));
+      main.append(intro,el("p","fr-caption","You’ll play as"),identity({name:P.name(),look:P.look()},"Level "+P.stats().level),
+        note("Anyone with your code can see your nickname and look. Only accepted friends see your level, achievements, Bingo progress and posted Ranked and Survival scores."),
+        check,note("Daily sharing is separate from the public average. Boardwipe verifies finishes and saves scores. Use a nickname without personal details. Access is tied to this browser."),
+        btn("friends-enable","Enable Friends",b=>run(b,async()=>{
+          await F.enable(flag.checked);
+          if(active)go(preview?"preview":tab==="standings"?"standings":"friends",preview?.code||"","Friends enabled.");
+        }),"primary"),
+        btn("friends-edit","Edit my profile",()=>P.open(trigger),"player-link"));
+    }
+    function codeBlock(p) {
+      const panel=el("div","fr-codebox");
+      const text=el("div");
+      text.append(el("small","","Your friend code"),el("strong","",codeLabel(p)));
+      const copy=btn("friends-copy","Copy code",async()=>{
+        try {await navigator.clipboard.writeText(p.code);if(active)setNote("Friend code copied.");}
+        catch {
+          setNote("Select and copy your friend code.");
+          const input=el("input","share-fallback");
+          input.value=p.code;input.readOnly=true;input.setAttribute("aria-label","Your friend code");
+          message.append(input);input.focus();input.select();
+        }
+      },"fr-button fr-small");
+      const link=btn("friends-link","Copy profile link",()=>{
+        setNote("");
+        return config.copyGameLink("friend="+p.code,"friends-status","Profile link copied. You decide which requests to accept.","Profile link","Your profile link");
+      },"fr-button fr-small");
+      panel.append(text,stack(copy,link));
+      return panel;
+    }
+    async function find(code) {
+      const id=F.clean(code);
+      if(!F.valid(id))throw Error("Use a friend code starting with F and ten more characters, or paste a profile link.");
+      if(id===F.data()?.me?.code)throw Error("That’s your code. Enter a friend’s code instead.");
+      const found=await F.preview(id);
+      if(!active)return;
+      preview=found;
+      go("preview",found.code);
+    }
+    function add() {
+      main.append(codeBlock(F.data().me));
+      const form=el("form","fr-add"),input=el("input");
+      form.id="friends-add-form";
+      const label=el("label","","Friend code or profile link");
+      label.setAttribute("for","friends-code");
+      input.id="friends-code";input.placeholder="F-XXXXX-XXXXX";input.maxLength=300;
+      input.spellcheck=false;input.autocomplete="off";input.value=draft;
+      input.addEventListener("input",()=>{draft=input.value;});
+      const submit=btn("friends-find","Find player",b=>run(b,()=>find(input.value)),"fr-hot");
+      form.addEventListener("submit",e=>{e.preventDefault();if(!busy)return run(submit,()=>find(input.value));});
+      form.append(label,stack(input,submit));
+      main.append(form,note("Ask for a friend’s code. Your friends list stays private."));
+    }
+    function inviteView(d) {
+      if(!preview) {add();return;}
+      const code=preview.code;
+      const card=el("div","fr-invite");
+      card.append(identity(preview,codeLabel(preview)));
+      if(d.me.code===code)card.append(note("This is your profile."));
+      else if(F.friend(code))card.append(btn("friends-view","View rivalry",()=>go("detail",code),"fr-hot"));
+      else if(d.blocked.some(p=>p.code===code))card.append(note("You’ve blocked this player."));
+      else if(d.incoming.some(p=>p.code===code))card.append(act("friends-accept","Accept request","accept",code,"Friend added.","friends","fr-hot"));
+      else if(d.outgoing.some(p=>p.code===code))card.append(note("Request already sent."));
+      else card.append(act("friends-send","Send friend request","request",code,"Friend request sent.","inbox","fr-hot"));
+      main.append(card,btn("friends-another","Enter another code",()=>go("add"),"player-link"));
+    }
+    function launchRace(code,label,id="friends-race") {
+      return btn(id,label,b=>run(b,()=>F.race(code,pool)),"fr-button");
+    }
+    function challenge(code,label,id) {
+      return btn(id,label,b=>run(b,async()=>{
+        const out=await F.mutate("challenge",{target:code,pool});
+        if(active)F.play(out.board);
+      }),"fr-hot");
+    }
+    function people(d) {
+      main.append(codeBlock(d.me));
+      const head=stack(el("h3","","My friends · "+d.friends.length),
+        btn("friends-add","+ Add friend",()=>{draft="";go("add");},"fr-hot"));
+      main.append(head);
+      if(!d.friends.length)main.append(note("Copy your link to invite a friend or enter their code. Requests land in Inbox."));
+      for(const p of d.friends) {
+        const row=el("div","fr-row");
+        const open=btn("friends-view-"+p.code,"",()=>go("detail",p.code),"fr-open");
+        open.append(identity(p,"Lv. "+p.level+" · "+record(p)));
+        row.append(open,stack(btn("friends-challenge-"+p.code,F.pending(p.code)?"View board":"Challenge",()=>go("detail",p.code),"fr-hot"),
+          launchRace(p.code,F.room(p.code)?"Open race":"Race","friends-race-"+p.code)));
+        main.append(row);
+      }
+      if(d.friends.length)main.append(note("Tap a friend to see their achievements and your rivalry record."));
+    }
+    function recordCard(p) {
+      const row=el("div","fr-record");
+      row.id="friends-record";
+      for(const [k,label] of [["wins","Wins"],["losses","Losses"],["ties","Ties"]]) {
+        const tile=el("div");
+        tile.append(el("strong","",p.record[k]),el("small","",label));
+        row.append(tile);
+      }
+      return row;
+    }
+    function boardTitle(code) {
+      const e=globalThis.BoardwipeEngine, parsed=e.parseRoundCode(code);
+      const id=parsed.pool==="mix"?e.mixedCategory(parsed.seed):parsed.pool;
+      return config.themes.find(t=>t.id===id)?.title||"Challenge";
+    }
+    function summary(g) {
+      return (g.kind==="race"?"Live Race":"Board")+" · "+boardTitle(g.board);
+    }
+    function matchRow(g,full) {
+      const row=el("div","fr-row fr-game"), person=F.friend(g.other);
+      const info=el("div");
+      if(full)info.append(el("bdi","",person.name));
+      info.append(el("strong","",summary(g)));
+      if(g.done) {
+        const caption=g.result+(g.kind==="race"?"":" · "+g.mine+"–"+g.theirs);
+        info.append(el("span","fr-result fr-"+g.result.toLowerCase(),caption));
+        row.append(info,btn("friends-history-"+g.id,"Rivalry",()=>go("detail",g.other),"fr-button fr-small"));
+      } else {
+        info.append(note((g.mine!=null?"Your score · "+g.mine+" guesses. Waiting for your friend.":g.sent?"Sent · Play your side.":"Your friend challenged you.")+
+          " Ends "+new Date(g.expires).toLocaleDateString(undefined,{month:"short",day:"numeric"})+"."));
+        const actions=stack(btn("friends-play-"+g.id,g.mine==null?"Play board":"Review",()=>F.play(g.board),"fr-hot"));
+        if(g.mine==null)actions.append(act("friends-dismiss-"+g.id,g.sent?"Cancel":"Decline","dismiss",g.other,"Challenge closed.","inbox","player-link",{id:g.id}));
+        row.append(info,actions);
+      }
+      return row;
+    }
+
+    function inbox(d) {
+      let groups=0;
+      function group(title,items,render) {
+        if(!items.length)return;
+        groups++;
+        main.append(el("h3","",title));
+        for(const item of items)main.append(render(item));
+      }
+      group("Friend requests",d.incoming,p=>{
+        const row=el("div","fr-row");
+        row.append(identity(p,codeLabel(p)),stack(
+          act("friends-accept-"+p.code,"Accept","accept",p.code,"Friend added.","friends","fr-hot"),
+          act("friends-decline-"+p.code,"Decline","decline",p.code,"Request declined."),
+          act("friends-block-"+p.code,"Block","block",p.code,"Player blocked.","inbox","player-link")));
+        return row;
+      });
+      group("Live Race",d.rooms,r=>{
+        const row=el("div","fr-row");
+        row.append(identity(F.friend(r.other),r.joined?"Private room":r.sent?"Invite sent":"Invited you to race"),
+          stack(launchRace(r.other,r.joined||r.sent?"Return":"Join","friends-enter-"+r.code),
+            act("friends-close-"+r.code,r.joined?"End room":r.sent?"Cancel":"Decline","closeRoom",r.other,"Room closed.","inbox","player-link",{room:r.code})));
+        return row;
+      });
+      group("Open challenges",d.games.filter(g=>!g.done),g=>matchRow(g,true));
+      group("Sent requests",d.outgoing,p=>{
+        const row=el("div","fr-row");
+        row.append(identity(p,codeLabel(p)),act("friends-cancel-"+p.code,"Cancel","cancel",p.code,"Request cancelled."));
+        return row;
+      });
+      group("Recent results",d.games.filter(g=>g.done).slice(0,8),g=>matchRow(g,true));
+      if(!groups)main.append(note("No invitations yet. Send a friend request or challenge someone from your list."));
+    }
+    function detail(d) {
+      const p=F.friend(who);
+      if(!p){main.append(note("This friend is no longer on your list."));return;}
+      const games=d.games.filter(g=>g.other===p.code), playing=F.pending(who);
+      const featured=el("div","fr-rival");
+      featured.append(identity(p,"Level "+p.level+" · "+codeLabel(p)),recordCard(p));
+      main.append(featured,note("Your record counts finished board challenges and private Live Race rounds against this friend."));
+      const controls=el("div","fr-deal");
+      const label=el("label","","Choose a category");
+      const select=el("select");
+      label.setAttribute("for","friends-category");
+      select.id="friends-category";
+      for(const t of [{id:"mix",title:"Shuffle all categories"},...config.themes]) {
+        const opt=el("option","",t.title);opt.value=t.id;select.append(opt);
+      }
+      select.value=pool;
+      select.addEventListener("change",()=>{pool=select.value;});
+      if(!playing||!F.room(who))controls.append(label,select);
+      const actions=stack();
+      if(!playing)actions.append(challenge(p.code,games.some(g=>g.kind==="board")?"Send rematch":"Send challenge","friends-deal"));
+      actions.append(launchRace(p.code,F.room(who)?"Return to race":"Invite to Live Race"));
+      controls.append(actions,note("Challenges last seven days. Play at your own pace. Fewest guesses wins. A race opens a private room immediately."));
+      main.append(controls);
+      if(playing)main.append(matchRow(playing,false));
+      const badges=K.badges.filter((b,i)=>p.badges&(1<<i));
+      const collection=el("details","fr-achievements");
+      collection.append(el("summary","","Achievements · "+badges.length+" / "+K.badges.length));
+      const list=el("div","fr-badges");
+      for(const b of badges) {
+        const chip=el("span");
+        chip.append(icon(b.icon),b.name);
+        chip.title=b.description;
+        list.append(chip);
+      }
+      collection.append(list);
+      if(!badges.length)collection.append(note("No achievements unlocked yet."));
+      main.append(collection);
+      const recent=games.filter(g=>g.done);
+      if(recent.length) {
+        main.append(el("h3","","Recent results"));
+        for(const g of recent) {
+          const row=stack(el("span","",summary(g)),el("strong","fr-result fr-"+g.result.toLowerCase(),
+            g.result+(g.kind==="race"?"":" · "+g.mine+"–"+g.theirs)));
+          main.append(row);
+        }
+      }
+      if(confirming) {
+        main.append(note((confirming==="block"?"Block this player?":"Remove this friend?")+" This also clears your shared rivalry and invitations for both players."),
+          stack(act("friends-confirm","Confirm "+(confirming==="block"?"block":"removal"),confirming,p.code,"Connection removed.","friends","fr-danger"),
+            btn("friends-keep","Cancel",()=>{confirming="";draw();},"player-link")));
+      } else main.append(stack(btn("friends-remove","Remove friend",()=>{confirming="remove";draw();},"player-link"),
+        btn("friends-block","Block player",()=>{confirming="block";draw();},"player-link")));
+    }
+    function standings(d) {
+      const picker=el("div","player-picker fr-picker");
+      for(const [k,title] of [["daily","Daily"],["ranked","Ranked"],["survival","Survival"],["bingo","Bingo"]]) {
+        const b=btn("friends-"+k+"-tab",title,()=>{mode=k;draw();});
+        b.setAttribute("aria-pressed",String(k===mode));
+        picker.append(b);
+      }
+      const help={daily:"Today’s Daily · Fewest guesses wins. Compare only the scores shared with friends.",
+        ranked:"Weekly Ranked · Points from posted scores.",survival:"Weekly Survival · Most tiles, then fewest guesses. Only posted runs count.",
+        bingo:"Weekly Bingo · Most squares, then most lines."};
+      main.append(picker,note(help[mode]));
+      if(mode==="daily"&&!F.daily())main.append(note("Your own Daily sharing is off. Change it in Settings."));
+      const rows=[d.me,...d.friends].map(p=>{
+        let metric=p[mode],primary=null,second=0,score="—";
+        if(metric!=null)switch(mode) {
+          case "daily":primary=metric;score=metric+(metric===1?" guess":" guesses");break;
+          case "ranked":primary=-metric;score=metric+" pts";break;
+          case "survival":primary=-metric.tiles;second=metric.guesses;score=metric.tiles+" tiles · "+second+" guesses";break;
+          case "bingo":{
+            const n=B.lines(metric).length;
+            primary=-metric.toString(2).split("1").length+1;
+            second=-n;
+            score=(-primary)+"/9 · "+n+(n===1?" line":" lines");
+          }
+        }
+        return {p,primary,second,score};
+      });
+      rows.sort((a,b)=>(a.primary??Infinity)-(b.primary??Infinity)||a.second-b.second||a.p.name.localeCompare(b.p.name));
+      const list=el("ol","fr-leaders");list.id="friends-leaders";
+      let place=0;
+      rows.forEach(({p,primary,second,score},i)=>{
+        if(!i||rows[i-1].primary!==primary||rows[i-1].second!==second)place=i+1;
+        const own=p.code===d.me.code;
+        const row=el("li",own?"fr-own":"");
+        row.append(el("strong","",primary===null?"—":"#"+place),identity(p,own?"You":null),el("b","",score));
+        list.append(row);
+      });
+      main.append(list);
+      if(!d.friends.length)main.append(btn("friends-add-standings","Add a friend",()=>go("add"),"fr-hot"));
+    }
+    function settings(d) {
+      main.append(el("h3","","Privacy"),note("Your code shows your nickname and look. Accepted friends can also see your level, unlocked achievements, Bingo progress and posted Ranked and Survival scores."),
+        btn("friends-daily-toggle",F.daily()?"Stop sharing Daily scores":"Share Daily scores",b=>run(b,async()=>{
+          await F.dailySharing(!F.daily());
+          if(active)go("settings","",F.daily()?"Daily sharing enabled.":"Daily sharing off. Friends can no longer see your Daily scores.");
+        })),note("Your anonymous Daily comparison is controlled separately in Play options."));
+      if(d.blocked.length)main.append(el("h3","","Blocked players"));
+      for(const p of d.blocked)main.append(stack(identity(p),act("friends-unblock-"+p.code,"Unblock","unblock",p.code,"Player unblocked.","settings")));
+      main.append(el("h3","","Turn off Friends"),note("This deletes your friend code, connections, invitations and rivalry results for both sides. Your local XP, cosmetics and posted scores stay intact."));
+      if(confirming==="disable")main.append(stack(btn("friends-delete","Delete Friends data",b=>run(b,async()=>{
+        await F.disable();if(active){preview=null;go("friends","","Friends is off. Your local profile is unchanged.");}
+      }),"fr-danger"),btn("friends-keep","Cancel",()=>go("settings"),"player-link")));
+      else main.append(btn("friends-disable","Turn off Friends",()=>{confirming="disable";draw();},"fr-danger"));
+    }
+
+    function draw() {
+      const d=F.data();
+      main.replaceChildren();
+      root.replaceChildren();
+      if(d&&F.enabled()) {
+        const tabs=el("div","player-tabs fr-tabs");
+        const count=F.inboxCount();
+        for(const [page,label] of [["friends","Friends"],["inbox","Inbox"+(count?" ("+count+")":"")],["standings","Standings"]]) {
+          const b=btn("friends-"+page,label,()=>go(page));
+          b.setAttribute("aria-pressed",String(tab===page));
+          tabs.append(b);
+        }
+        root.append(tabs);
+      }
+      root.append(message);
+      if(F.error()&&F.enabled())root.append(note(F.error()));
+      if(!F.enabled())enter();
+      else if(!d)main.append(note(F.error()?"Your profile is saved. Try refreshing.":"Loading your friends…"));
+      else if(tab==="friends")people(d);
+      else if(tab==="inbox")inbox(d);
+      else if(tab==="standings")standings(d);
+      else if(tab==="add")add();
+      else if(tab==="preview")inviteView(d);
+      else if(tab==="settings")settings(d);
+      else detail(d);
+      root.append(main);
+      if(F.enabled()) {
+        const tools=stack(btn("friends-refresh","Refresh",b=>run(b,async()=>{
+          await F.sync();
+          if(active){setNote(F.error()||"Up to date.",!!F.error());draw();}
+        }),"player-link"));
+        if(d)tools.append(btn("friends-settings","Settings",()=>go("settings"),"player-link"));
+        tools.classList.add("fr-tools");
+        root.append(tools);
+      }
+    }
+    function start() {
+      if(tab==="preview") {
+        const id=F.clean(who);
+        if(!F.valid(id))go("add","","This profile link is invalid. Check the code.");
+        else {
+          setNote("Checking this profile…");
+          const initialTab=tab;
+          F.preview(id).then(p=>{
+            if(active&&tab===initialTab){preview=p;setNote("");draw();}
+          }).catch(e=>{if(active&&tab===initialTab)go("add","",e.message);});
+        }
+      } else if(!initial&&F.inboxCount())tab="inbox";
+      draw();
+      $("panel").scrollTop=0;
+    }
+    return {start,refresh(){
+      if(!active||busy)return;
+      const field=document.activeElement;
+      const editing=field?.id==="friends-code"||field?.id==="friends-category";
+      const expanded=main.querySelector(".fr-achievements")?.open;
+      const position=$("panel").scrollTop;
+      draw();
+      if(expanded&&main.querySelector(".fr-achievements"))main.querySelector(".fr-achievements").open=true;
+      const replacement=editing&&$(field.id);
+      if(replacement) {
+        replacement.focus();
+        if(field.id==="friends-code"&&replacement.setSelectionRange)replacement.setSelectionRange(field.selectionStart,field.selectionEnd);
+      }
+      $("panel").scrollTop=position;
+    },close(){active=false;}};
+  }
+  globalThis.BWFriendsUI=Object.freeze({create});
 })();
 
 </script>
@@ -169246,6 +170080,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     $("finish-card").hidden = !progress.won;
     if (!progress.won || $("xp-board").dataset.board !== board.id) $("xp-board").hidden = true;
     updateDailyComparison();
+    globalThis.BWFriends.showBoard(board,progress.won);
     $("best-possible").hidden = !progress.won;
     $("new-board").hidden = Boolean(triple) || progress.won || board.seed === undefined;
     $("friend-section").hidden = !progress.won || !friend;
@@ -169484,7 +170319,12 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       bingoHelp.append(element("summary", "", "Weekly Bingo"),
         element("p", "", "Tap Weekly Bingo on the orange banner. Pick a square to see its goal and jump to the right mode. Everyone gets the same card each Monday at midnight Central time."),
         element("p", "", "Earn 100 XP for each row, column or diagonal. Complete all nine squares to keep the weekly frame. Share a snapshot to compare squares without revealing your answers."));
-      content.append(playerHelp,bingoHelp);
+      const friendHelp=element("details","modal-note");
+      friendHelp.append(element("summary","","Friends & Rivalries"),
+        element("p","","Tap the two people in the top bar. Enable Friends and copy your code or profile link. Requests need approval. Only accepted friends can see your level, achievements and shared scores."),
+        element("p","","Choose Challenge for a seven-day puzzle or Race for a private live room. Your first verified finish counts. Head-to-head wins, losses and ties include completed challenges and private race rounds."),
+        element("p","","Use Friends settings to hide your Daily score, manage blocked players or turn off Friends. This browser remembers your private key. Clearing site data removes your access."));
+      content.append(playerHelp,bingoHelp,friendHelp);
       const more = element("details", "modal-note");
       more.append(element("summary", "", "Ranked and private reports"),
         element("p", "", "Open the trophy to play a separate daily Ranked board. Post your result to join this week’s standings. All other modes are available without joining Ranked."),
@@ -169889,12 +170729,19 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       });
       return;
     }
+    if(force)globalThis.BWFriends.changed();
     if (routeHash === "#unlimited") {
       navigate("u=" + (recentCode() ?? freshCode("mix", true)), true);
       return;
     }
     if (routeHash === "#triple") {
       navigate("triple=" + today().replace(/-/g,""), true);
+      return;
+    }
+    if (routeHash === "#friends" || routeHash.startsWith("#friend=")) {
+      const target=routeHash==="#friends"?null:routeHash.slice(8);
+      navigate("",true);
+      globalThis.BWFriends.open($("friends-button"),target===null?"":"preview",target||"");
       return;
     }
     if (routeHash === "#bingo" || routeHash.startsWith("#bingo=")) {
@@ -170115,6 +170962,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     render();
   }
   globalThis.BWPlayer.init({themes, readHistory, savedBoardIds, openPanel, stats});
+  globalThis.BWFriends.init({themes,readHistory,today,openPanel,copyGameLink,navigate});
   globalThis.BWBingoUI.init({openPanel,copyGameLink,
     start(mode) {
       if(mode==="ranked")return showRanked($("bingo-button"));
