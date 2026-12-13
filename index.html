@@ -2951,6 +2951,223 @@ dialog:has(.replay-view) .dialog-head {
   .league-card { padding:10px; }
 }
 
+/* Live Race */
+#race-mode { white-space:nowrap; background:#ffdf88; }
+#race-mode:hover { background:#ffc34b; }
+.race-flag { width:18px; height:18px; }
+.mast-inner .mode-switch { max-width:100%; }
+.mast-inner .mode-button { white-space:nowrap; }
+@media(min-width:1111px) {
+  .mast-inner { gap:14px; }
+  .mast-inner .mode-button { padding-inline:7px; }
+  .mast-inner .mode-bar { gap:8px; }
+  .mast-inner nav { gap:12px; white-space:nowrap; }
+  .mast-inner:has(#new-board:not([hidden])) #help-button span:not(.icon),
+  .mast-inner:has(#new-board:not([hidden])) #stats-button span:not(.icon) { display:none; }
+}
+@media(min-width:891px) and (max-width:1030px) {
+  .mast-inner { gap:10px; }
+  .mast-inner .mode-button { padding-inline:6px; }
+  .mast-inner .mode-bar { gap:6px; }
+}
+@media(max-width:680px) {
+  .mast-inner .mode-button { flex:1 auto; padding-inline:5px; gap:3px; font-size:.82rem; }
+  .mast-inner .mode-switch { flex:1; }
+}
+@media(min-width:431px) and (max-width:550px) {
+  .mast-inner { grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"brand new tools" "modes modes modes"; column-gap:6px; }
+  .mast-inner .mode-bar { display:contents; }
+  .mast-inner .mode-switch { grid-area:modes; }
+  .mast-inner .new-board-button { grid-area:new; padding-inline:7px; min-height:29px; font-size:.79rem; }
+}
+@media(max-width:550px) {
+  .mast-inner .mode-button .icon { display:none; }
+  .mast-inner .mode-button { padding-inline:4px; font-size:.8rem; }
+}
+@media(max-width:460px) {
+  .mast-inner .infinity-mark { display:none; }
+  .mast-inner .mode-button { padding-inline:2px; font-size:clamp(.67rem,3.36vw,.84rem); }
+}
+.in-race .mast-inner { display:flex; flex-wrap:nowrap; min-height:58px; gap:6px; justify-content:space-between; }
+.in-race .mast-inner .mode-bar,.in-race .mast-inner nav { display:none; }
+#race-screen { --gold:#ffe497; --leaf:#c2edc9; padding-block:clamp(20px,4vw,46px) 48px; }
+#race-screen h1,#race-screen h2 { font-family:var(--display); margin:0; text-wrap:balance; letter-spacing:-.045em; line-height:1.09; }
+#race-screen h1 { font-size:clamp(1.85rem,4.2vw,3rem); }
+#race-screen h2 { font-size:1.5rem; }
+#race-screen p { margin:0; line-height:1.45; }
+#race-screen [data-art] { display:inline-flex; }
+#race-screen .race-fine,#race-setup small { color:var(--muted); line-height:1.45; font-size:.86rem; }
+#race-screen .race-kicker,.race-tag,.race-facts span { display:inline-flex; align-items:center; gap:8px; font:800 .81rem/1.2 var(--mono); letter-spacing:.085em; text-transform:uppercase; }
+#race-screen .race-kicker { margin-bottom:8px; }
+.race-kicker .icon { width:26px; height:26px; }
+.race-card { min-width:0; background:#fffef9; padding:clamp(18px,2.35vw,30px); border:2px solid var(--ink); border-radius:14px; box-shadow:4px 5px 0 var(--ink); }
+#race-connection,.race-loading { text-align:center; font-weight:700; }
+#race-connection { border:1.5px solid var(--ink); border-radius:8px; background:#fff1c5; padding:10px; margin-bottom:14px; }
+.race-secondary,.race-tabs button,#race-formats button {
+  display:flex; align-items:center; justify-content:center; gap:7px; font-size:.96rem; font-weight:750; padding:9px 12px; min-height:42px;
+  background:white; border:1.5px solid var(--ink); border-radius:6px;
+}
+.race-secondary { box-shadow:0 2px 0 var(--ink); }
+.race-secondary:hover,.race-tabs button:hover,#race-formats button:hover { background:#fff1c8; }
+.race-secondary:active { transform:translateY(2px); box-shadow:none; }
+#race-screen button:disabled { background:#e5e3d8; color:#625f55; border-color:#aaaa9e; cursor:default; box-shadow:none; transform:none; }
+.race-text { border:0; background:transparent; padding:8px 4px; font-size:.9rem; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.race-text:hover { color:#185e58; }
+.race-intro,.race-columns,.race-play { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(22px,3vw,38px); align-items:start; }
+.race-intro { margin:clamp(0px,4vh,45px) auto 0; max-width:975px; gap:clamp(30px,6vw,84px); align-items:center; }
+.race-poster { font-size:clamp(1.1rem,2vw,1.36rem); }
+#race-screen .race-poster h1 { font-size:clamp(3rem,6.3vw,4.9rem); letter-spacing:-.065em; margin-bottom:13px; }
+#race-screen .race-poster .race-kicker { padding:4px 12px; border:1.6px solid; border-radius:30px; background:var(--gold); }
+#race-screen .race-poster .race-fine { font-size:.96rem; }
+.race-track {
+  position:relative; margin:28px 2px; padding:3px 0; border:2px solid var(--ink); border-radius:13px;
+  box-shadow:3px 3px 0 var(--ink); transform:rotate(-3deg); background:#d3e6fd; overflow:hidden;
+}
+.race-track i { position:relative; display:block; height:42px; --spot:77%; --dot:var(--orange); }
+.race-track i+i { border-top:2px dashed #25272188; --spot:52%; --dot:#f9db70; }
+.race-track i:nth-child(3) { --spot:68%; --dot:#9fdbb2; }
+.race-track i::before,.race-track i::after { position:absolute; content:""; top:50%; left:var(--spot); transform:translate(-50%,-50%); }
+.race-track i::before { width:27%; height:7px; margin-left:-16%; border-block:2px solid var(--ink); }
+.race-track i::after { width:26px; height:26px; background:var(--dot); border:2px solid var(--ink); border-radius:50%; box-shadow:1px 2px 0 var(--ink); }
+.race-track b,.race-checkers { background:conic-gradient(var(--ink) 25%,white 0 50%,var(--ink) 0 75%,white 0) 0 0 / 20px 20px; }
+.race-track b { position:absolute; inset:0 6% 0 auto; width:20px; }
+.race-config { display:grid; gap:18px; }
+.race-tabs,#race-formats { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.race-tabs { border-radius:9px; padding:4px; gap:3px; background:#edece3; }
+.race-tabs button { border:0; background:none; }
+.race-tabs button[aria-pressed="true"] { background:var(--ink); color:white; }
+#race-formats { margin-top:16px; }
+#race-formats button[aria-pressed="true"] { background:var(--gold); box-shadow:inset 0 0 0 1px var(--ink); }
+#race-setup label { font-size:.94rem; font-weight:750; display:block; margin-bottom:6px; }
+#race-setup small { display:block; margin-top:5px; }
+#race-create-fields,#race-code-fields { margin-top:16px; }
+#race-pool { appearance:none; -webkit-appearance:none; width:100%; padding:11px 36px 11px 12px; font:inherit; font-size:1rem; color:inherit; background:white; border:1.5px solid #858779; border-radius:5px; }
+#race-pool:focus-visible { outline:3px solid #116967; outline-offset:3px; }
+.race-select { position:relative; }
+.race-select::after { content:""; pointer-events:none; position:absolute; right:17px; top:35%; width:8px; height:8px; border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); }
+#race-code { text-transform:uppercase; font:800 1.24rem var(--mono); letter-spacing:.16em; }
+#race-enter { margin-top:22px; min-height:48px; font-size:1.08rem; }
+#race-setup-status { font-size:.91rem; color:#9a3014; font-weight:650; }
+#race-setup-status:empty,#race-resume-slot:empty,#race-copy-note:empty { display:none; }
+#race-resume-slot { text-align:center; }
+.race-heading,.race-own,.race-invite,.race-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.race-heading { margin-bottom:24px; flex-wrap:wrap; align-items:end; }
+.race-meta { padding:7px 12px; font-weight:700; border:1.5px solid; border-radius:8px; background:#dceafb; font-size:.94rem; }
+.race-ticket,.race-finish,.race-countdown { overflow:hidden; position:relative; padding-top:46px; }
+.race-ticket { background:#fff2c9; }
+.race-checkers { position:absolute; top:0; left:0; width:100%; height:20px; }
+.race-invite { margin:18px auto; justify-content:start; gap:clamp(14px,2vw,26px); }
+#race-qr { display:block; width:min(46%,185px); height:auto; image-rendering:pixelated; background:white; border:1.6px solid var(--ink); border-radius:8px; }
+#race-room-code { display:block; font:900 clamp(1.65rem,3vw,2.5rem)/1.25 var(--mono); letter-spacing:.06em; margin:3px 0 13px; user-select:all; }
+#race-copy-note { padding-top:7px; }
+.race-roster { padding:20px; }
+#race-table h2 { font-size:1.2rem; }
+.race-own { font-size:.94rem; margin-bottom:12px; }
+.race-own>span { color:var(--muted); font:700 .8rem var(--mono); white-space:nowrap; }
+.race-list { list-style:none; padding:0 3px 3px 0; margin:0; display:grid; gap:8px; overflow-y:auto; max-height:min(45vh,400px); }
+.race-list li { display:flex; align-items:center; gap:10px; background:#f2f2e9; border:1px solid #dbdbc9; padding:10px; border-radius:8px; }
+.race-list .is-you { background:#ecf6fe; border-color:#5084a8; }
+.race-place { flex:0 0 auto; display:grid; place-items:center; height:31px; width:31px; background:white; border:1.5px solid; border-radius:50%; font:800 .86rem var(--display); }
+.race-play .race-list li:first-child .race-place,.race-results .race-list li:first-child .race-place { background:var(--gold); }
+.race-person { flex:1; min-width:0; }
+.race-names { display:flex; align-items:center; flex-wrap:wrap; gap:3px 6px; font-weight:750; font-size:.96rem; line-height:1.25; overflow-wrap:anywhere; }
+.race-names .race-tag,.race-tally { padding:3px 5px; font:700 .71rem var(--mono); border-radius:4px; background:#bedefa; letter-spacing:0; }
+.race-tally { background:var(--gold); }
+.race-bars { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:3px; margin-top:6px; }
+.race-bars i { background:white; border-radius:2px; height:10px; border:1px solid #979b8c; }
+.race-bars .on { background:#66c78e; border-color:#245b41; }
+.race-counts { display:grid; gap:1px; justify-items:end; font-size:.9rem; }
+.race-counts small { font-size:.73rem; color:var(--muted); }
+.race-counts .is-set { color:#176338; font-weight:750; }
+.race-remove { font-size:.75rem; color:#93351a; padding:3px 0; }
+#race-controls { border-top:1px solid var(--line); margin-top:18px; padding-top:14px; text-align:center; }
+#race-controls .primary { margin:10px 0 8px; }
+#race-controls .primary.is-ready { background:var(--leaf); }
+.race-tools { justify-content:center; flex-wrap:wrap; gap:0 18px; }
+.race-countdown { text-align:center; background:#fff3cb; max-width:525px; margin:5vh auto; }
+#race-count { display:block; font:900 clamp(6rem,17vw,10rem)/1.2 var(--display); text-shadow:4px 5px 0 var(--orange); }
+.race-live-heading { align-items:center; flex-wrap:nowrap; margin-bottom:10px; }
+#race-screen #race-title { font-size:clamp(1.55rem,3.3vw,2.4rem); }
+#race-screen #race-leg { margin-bottom:4px; }
+#race-clock { border-radius:8px; background:var(--gold); border:2px solid; padding:6px 11px; font:900 clamp(1.5rem,3vw,2rem)/1.12 var(--mono); }
+#race-clock.urgent { color:white; background:#ac341a; border-color:var(--ink); }
+#race-runner { height:8px; margin-bottom:22px; border:1.4px solid var(--ink); border-radius:4px; background:linear-gradient(to right,var(--orange) var(--remaining,100%),#eeeee5 0); }
+.race-play { grid-template-columns:minmax(0,1.55fr) minmax(318px,1fr); }
+.race-board { min-width:0; }
+.race-play .race-roster>.race-fine { margin-top:14px; }
+#race-guess-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; margin:17px 0 8px; }
+#race-guess { min-height:46px; border:1.6px solid var(--ink); font-size:1.06rem; }
+#race-feedback { overflow-wrap:anywhere; min-height:1.5em; }
+.race-finish { text-align:center; }
+.race-finish.victory { background:#fff2c9; }
+.race-medal .icon { width:55px; height:55px; }
+#race-screen #race-winner { font-size:clamp(1.75rem,3vw,2.4rem); margin:10px 0; overflow-wrap:anywhere; }
+#race-reason { overflow-wrap:anywhere; }
+.race-facts { display:grid; grid-template-columns:repeat(3,1fr); margin-top:24px; }
+.race-facts div+div { border-left:1px solid #969887; }
+.race-facts span { font-size:.71rem; }
+.race-facts b { display:block; font:800 clamp(1.28rem,2.3vw,1.7rem) var(--display); }
+#race-review { margin-top:16px; border-top:1px solid var(--line); padding-top:13px; }
+#race-review summary { cursor:pointer; font-weight:750; }
+#race-review .race-own,#race-own-log { margin-top:14px; overflow-wrap:anywhere; }
+#race-review .board { gap:6px; }
+#race-review .tile { min-height:78px; gap:5px; padding:7px 3px; }
+#race-review .tile-name { font-size:.83rem; }
+#race-review .clue-icon { width:24px; height:24px; }
+@media(max-width:900px) {
+  .race-invite { flex-direction:column; text-align:center; }
+  #race-qr { width:min(68%,190px); }
+  .race-play { gap:15px; grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr); }
+  .race-roster { padding:14px; }
+  #race-table h2 { font-size:1.05rem; }
+  .race-list li { gap:7px; padding:8px; }
+  .race-play .tile-name { font-size:.93rem; }
+}
+@media(max-height:760px) {
+  #race-screen { padding-top:16px; }
+  .race-play .tile { min-height:87px; gap:5px; padding-block:7px; }
+  #race-runner { margin-bottom:13px; }
+}
+@media(max-width:740px) {
+  #race-screen { max-width:530px; padding-top:18px; }
+  .race-intro,.race-columns,.race-play { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .race-intro { margin-top:0; }
+  .race-poster { font-size:1rem; }
+  #race-screen .race-poster h1 { font-size:2.55rem; margin-bottom:6px; }
+  #race-screen .race-poster .race-fine { font-size:.86rem; margin-top:6px; }
+  .race-track { display:none; }
+  .race-heading { gap:8px; margin-bottom:16px; }
+  #race-screen .race-kicker { font-size:.71rem; margin-bottom:4px; }
+  .race-meta { font-size:.84rem; padding:4px 8px; }
+  .race-invite { flex-direction:row; text-align:left; margin:12px auto; }
+  #race-qr { width:43%; }
+  .race-secondary,.race-tabs button,#race-formats button { padding:8px; font-size:.87rem; min-height:38px; }
+  #race-copy { font-size:.81rem; }
+  .race-card { box-shadow:2px 3px 0 var(--ink); }
+  .race-live-heading { margin-bottom:7px; }
+  #race-runner { margin-bottom:12px; }
+  .race-board .race-own { margin-bottom:7px; }
+  .race-board .board { gap:6px; }
+  .race-play .tile { min-height:clamp(71px,10vh,93px); padding:6px 3px; gap:4px; }
+  .race-play .tile-name { font-size:clamp(.79rem,3.5vw,.96rem); }
+  .race-play .clue-icon { width:25px; height:25px; }
+  #race-guess-form { margin:12px 0 5px; }
+  #race-submit { gap:5px; padding:9px 10px; }
+  #race-feedback { font-size:.91rem; }
+  .race-play { gap:10px; }
+  .race-list { max-height:324px; }
+}
+@media(max-width:390px) {
+  #race-copy [data-art],#race-submit [data-art] { display:none; }
+  .race-config { padding:14px; gap:13px; }
+  #race-room-code { font-size:1.44rem; }
+  .race-facts span { font-size:.63rem; }
+  #race-review .tile-name { font-size:.76rem; }
+  #race-clock { font-size:1.32rem; padding:6px; }
+  .race-kicker { letter-spacing:.04em; }
+  #race-exit { font-size:.79rem; }
+}
+
 </style>
 </head>
 <body>
@@ -2963,18 +3180,20 @@ dialog:has(.replay-view) .dialog-head {
           <button class="mode-button" id="unlimited-mode" type="button" aria-pressed="false"><span class="infinity-mark" aria-hidden="true">∞</span>Unlimited</button>
           <button class="mode-button" id="triple-mode" type="button" aria-pressed="false"><span class="icon triple-mark" data-icon="triple" aria-hidden="true"></span>Daily Triple</button>
           <button class="mode-button" id="duel-mode" type="button" aria-pressed="false" aria-label="Tile Duel" aria-haspopup="dialog" aria-controls="panel"><span class="icon duel-mark" data-icon="versus" aria-hidden="true"></span>Duel</button>
+          <button class="mode-button" type="button" id="race-mode" aria-label="Live Race"><span class="icon race-flag" data-icon="raceFlag" aria-hidden="true"></span><span>Live Race</span></button>
         </div>
         <button class="new-board-button" id="new-board" type="button" hidden>New board</button>
       </div>
       <nav aria-label="Game tools">
         <button class="nav-button" id="ranked-mode" type="button" aria-label="Ranked" title="Ranked" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy"></span><span>Ranked</span></button>
         <button class="nav-button" id="build-board" type="button" aria-label="Build a board" title="Build a board" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="pencil"></span><span>Build a board</span></button>
-        <button class="nav-button" id="help-button" type="button" aria-label="How to play"><span class="icon" data-icon="help"></span><span>How to play</span></button>
-        <button class="nav-button" id="stats-button" type="button" aria-label="Your stats"><span class="icon" data-icon="stats"></span><span>Stats</span></button>
+        <button class="nav-button" id="help-button" type="button" title="How to play" aria-label="How to play"><span class="icon" data-icon="help"></span><span>How to play</span></button>
+        <button class="nav-button" id="stats-button" type="button" title="Your stats" aria-label="Your stats"><span class="icon" data-icon="stats"></span><span>Stats</span></button>
       </nav>
+      <button id="race-exit" type="button" class="race-secondary" hidden>Back to game</button>
     </div>
   </header>
-  <main class="shell">
+  <main id="normal-game" class="shell">
     <section class="hero" aria-labelledby="theme-title">
       <div class="hero-copy">
         <div class="edition" id="edition"><span class="edition-label" id="mode-label">Daily board</span><span class="edition-number" id="board-number"></span></div>
@@ -3073,6 +3292,10 @@ dialog:has(.replay-view) .dialog-head {
       </div>
       <a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note">New board every day</span>
     </footer>
+  </main>
+  <main class="shell" id="race-screen" hidden>
+    <div id="race-connection" role="status" hidden></div>
+    <div id="race-scene"></div>
   </main>
   <dialog id="panel" aria-labelledby="panel-title">
     <div class="dialog-head"><h2 id="panel-title"></h2><button type="button" class="close-button" id="close-panel" aria-label="Close dialog"><span class="icon" data-icon="close"></span></button></div>
@@ -162000,6 +162223,7 @@ authorization of the copyright holder.
 
   // All drawings share a 24-unit grid. A tiny stroke with round caps makes an eye or dot.
   const drawings = {
+    raceFlag: "M4 22V3M4 4Q8 1 13 4T21 4V16Q17 19 13 16T4 16 M4 8Q8 5 13 8T21 8 M4 12Q8 9 13 12T21 12 M8 3V15 M13 4V16 M17 5V17",
     dexBook: "M4 4Q4 2 6 2H19V22H6Q3 22 3 19V5Q3 3 5 3 M3 19Q3 16 6 16H19 M7 3V16 M13 5L10 10H13L12 14L16 8H13Z M7 19H16",
     typeBolt: "M14 2L4 14H11L9 22L20 9H13Z",
     tvIcon: "M3 7h18v13H3z M8 3l4 4 4-4 M17 7v13 M19 10v1 M19 14v1 M6 20v2 M18 20v2",
@@ -164617,6 +164841,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   "use strict";
   const rotation = ["v9-foods","v4-games","v9-people","v6-sports","v9-tv","v8-countries",
     "v9-artists","v7-animals","v9-states","v5-movies","v9-elements","v8-instruments"];
+  const editions = {mix: "v11-", pokemon: "v11-", states: "v9-", elements: "v9-", foods: "v9-", artists: "v9-", tv: "v9-", people: "v9-", countries: "v8-", instruments: "v8-", animals: "v7-", sports: "v6-", movies: "v5-", games: "v4-"};
+  function roundCode(pool,seed) {
+    return Object.hasOwn(editions,pool) ? editions[pool]+pool+"-"+seed.toString(36) : null;
+  }
   const colors = "Amber Coral Indigo Jade Lemon Lilac Mint Ruby Sky Copper Silver Blue Sunny Violet Peach Red".split(" ");
   const mascots = "Otter Fox Owl Gecko Panda Finch Tiger Lynx Shark Seal Raven Koala Kiwi Bear Orca Wolf".split(" ");
   const display = avatar => colors[avatar >> 4] + " " + mascots[avatar & 15];
@@ -164660,7 +164888,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const verified = e.decodeBoardScore(board, token, board.id, false);
     return verified ? score(verified.score, e.bestPossible(board)) : null;
   }
-  globalThis.BWLeague = Object.freeze({display, cleanNickname, nicknameHelp, tier, dayNumber, dayAt, daily, weekStart, score, proof, verify});
+  globalThis.BWLeague = Object.freeze({roundCode, display, cleanNickname, nicknameHelp, tier, dayNumber, dayAt, daily, weekStart, score, proof, verify});
 })();
 
 </script>
@@ -164698,10 +164926,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     target.append(label);
     return input;
   }
-  async function request(path, body) {
+  async function request(path, body, timeout = 15000, controller = new AbortController()) {
     if (!globalThis.BWStandingsOrigin || !globalThis.fetch) throw new Error("You’re offline. Reconnect and try again.");
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 15000);
+    const timer = setTimeout(() => controller.abort(), timeout);
     try {
       const opts = {method:body ? "POST" : "GET", credentials:"omit", cache:"no-store", referrerPolicy:"no-referrer", signal:controller.signal};
       if (body) {
@@ -164713,7 +164940,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         response = await fetch(globalThis.BWStandingsOrigin + "/v1/" + path, opts);
         result = await response.json();
       } catch { throw new Error("Can’t reach Boardwipe. Reconnect and try again."); }
-      if (!response.ok) throw new Error(result?.error || "Try again in a moment.");
+      if (!response.ok) {
+        const error = new Error(result?.error || "Try again in a moment.");
+        error.code = result?.code;
+        throw error;
+      }
       return result;
     } finally { clearTimeout(timer); }
   }
@@ -165074,7 +165305,649 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     update();
     return () => { active = false; };
   }
-  globalThis.BWCommunity = Object.freeze({lobby,report,savedProfile,dailyComparison});
+  globalThis.BWCommunity = Object.freeze({lobby,report,savedProfile,dailyComparison,request});
+})();
+
+</script>
+<script>
+// The shared server owns the clock, round transitions and standings.
+// Only this player's move indexes are sent back to their browser.
+(() => {
+  "use strict";
+  const E=globalThis.BoardwipeEngine;
+  const league=globalThis.BWLeague;
+  const community=globalThis.BWCommunity;
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,label)=>{
+    const node=document.createElement(tag);
+    if(cls) node.className=cls;
+    if(label!=null) node.textContent=label;
+    return node;
+  };
+  function icon(key) {
+    const node=el("span","icon");
+    node.setAttribute("aria-hidden","true");
+    globalThis.BoardwipeIcons.paint(node,key);
+    return node;
+  }
+  function action(id,cls,text,handler) {
+    const button=el("button",cls,text);
+    button.id=id;
+    button.type="button";
+    button.addEventListener("click",handler);
+    return button;
+  }
+  const storage=new Map();
+  function read(field) {
+    try {return localStorage.getItem(field) || storage.get(field);} catch {return storage.get(field);}
+  }
+  function save(field,value) {
+    if(value) storage.set(field,value);
+    else storage.delete(field);
+    try {
+      if (value) localStorage.setItem(field,value);
+      else localStorage.removeItem(field);
+    } catch { /* A blocked storage policy still permits the current tab. */ }
+  }
+  const keyName=code=>"boardwipe.race.room."+code;
+  const lastKey="boardwipe.race.recent";
+  const nameKey="boardwipe.race.nickname";
+  const randomKey=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+  const codeOf=s=>(s||"").toUpperCase().replace(/[\s-]/g,"");
+  const codeOK=s=>/^R[A-HJ-NP-Z2-9]{5}$/.test(s);
+  const caption=n=>n===1 ? "1 guess" : n+" guesses";
+  const timeString=ms=>{
+    const seconds=Math.max(0,Math.ceil(ms/1000));
+    return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+  };
+
+  function open({roomCode,themes,preferences,startPool,makeTiles,openPanel,closePanel,gameLink,copyGameLink,setRoute}) {
+    const root=$("race-scene"), connection=$("race-connection");
+    const category=pool=>themes.find(t=>t.id===pool)?.title || "Shuffle all";
+    const controllers=new Set();
+    let active=true, session=0, timer, pollTimer, state, secret, board, history=[], ids=[];
+    let lastRevision=0, offset=0, bestDelay=Infinity, view="", running=false, posting=false, polling=false;
+    let countdown=null, lastTable="", changing=false, pendingNetwork=false;
+    const localNow=()=>Date.now()+offset;
+    const player=()=>state.players.find(p=>p.id===state.you);
+    const hosting=()=>state && state.host===state.you;
+    const phase=()=>state.result?"finished":!state.board?"lobby":localNow()<state.start?"countdown":"running";
+    function notice(message="") {
+      connection.hidden=!message;
+      connection.textContent=message;
+    }
+    function cancel() {
+      session++;
+      clearTimeout(timer);
+      clearTimeout(pollTimer);
+      for(const controller of controllers) controller.abort();
+      controllers.clear();
+      state=null;
+      board=null;
+      ids=[];
+      history=[];
+      view=lastTable="";
+      lastRevision=0;
+      bestDelay=Infinity;
+      offset=0;
+      posting=polling=changing=pendingNetwork=running=false;
+      if ($("panel").open) closePanel();
+      notice();
+    }
+    function dispose() {
+      active=false;
+      cancel();
+      root.replaceChildren();
+      document.removeEventListener("visibilitychange",wake);
+      window.removeEventListener("online",wake);
+    }
+    function screen(markup,title) {
+      if ($("panel").open) closePanel();
+      root.innerHTML=markup;
+      document.title=title+" · Live Race · Boardwipe";
+      lastTable="";
+      for(const node of root.querySelectorAll("[data-art]")) {
+        node.append(icon(node.getAttribute("data-art")));
+      }
+    }
+
+    function home(code="",message="",joining=false) {
+      cancel();
+      view="setup";
+      screen(`
+        <div class="race-intro">
+          <div class="race-poster">
+            <div class="race-kicker"><span data-art="raceFlag"></span> 2–32 players</div>
+            <h1>Live Race</h1>
+            <p>First to clear all nine tiles wins. You have <strong>90 seconds.</strong></p>
+            <div class="race-track" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            <p class="race-fine">When time runs out, the player with the most tiles wins. Fewer guesses break a tie. Other players can’t see your guesses.</p>
+          </div>
+          <div class="race-card race-config">
+            <div class="race-tabs" role="group" aria-label="Race setup">
+              <button id="race-host-tab" type="button">Host a race</button>
+              <button id="race-join-tab" type="button">Join by code</button>
+            </div>
+            <form id="race-setup" autocomplete="off">
+              <label for="race-name">Nickname</label>
+              <input id="race-name" maxlength="20" type="text" required spellcheck="false" aria-describedby="race-privacy">
+              <small id="race-privacy">Visible to the room. Leave out personal details.</small>
+              <div id="race-create-fields">
+                <label for="race-pool">Category</label>
+                <div class="race-select"><select id="race-pool"></select></div>
+                <div id="race-formats" role="group" aria-label="Match format">
+                  <button type="button" id="race-format-1">Single race</button>
+                  <button type="button" id="race-format-5">Best of 5</button>
+                </div>
+                <small id="race-format-help"></small>
+              </div>
+              <div id="race-code-fields">
+                <label for="race-code">Live Race code</label>
+                <input id="race-code" type="text" placeholder="R • • • • •" maxlength="12" spellcheck="false" autocapitalize="characters">
+                <small>Ask the host for the six characters on their invite.</small>
+              </div>
+              <button id="race-enter" class="primary" type="submit"></button>
+            </form>
+            <p class="race-error" id="race-setup-status" role="status"></p>
+            <div id="race-resume-slot"></div>
+          </div>
+        </div>`,"Play");
+      const nickname=$("race-name");
+      nickname.value=read(nameKey) || community.savedProfile()?.nickname ||
+        league.display(crypto.getRandomValues(new Uint8Array(1))[0]);
+      $("race-code").value=code;
+      for(const t of [{id:"mix",title:"Shuffle all categories"},...themes]){
+        const option=el("option","",t.title);
+        option.value=t.id;
+        $("race-pool").append(option);
+      }
+      $("race-pool").value=startPool||"mix";
+      let format=1;
+      function length(n) {
+        format=n;
+        for(const x of [1,5]) $("race-format-"+x).setAttribute("aria-pressed",String(n===x));
+        $("race-format-help").textContent=n===1 ? "One board. Rematch in the same room." :
+          "First to three wins, or most wins after five races.";
+      }
+      function tab(join) {
+        if (changing) return;
+        joining=join;
+        $("race-host-tab").setAttribute("aria-pressed",String(!join));
+        $("race-join-tab").setAttribute("aria-pressed",String(join));
+        $("race-create-fields").hidden=join;
+        $("race-code-fields").hidden=!join;
+        $("race-code").disabled=!join;
+        $("race-code").required=join;
+        $("race-enter").textContent=join?"Join race":"Create room";
+        $("race-setup-status").textContent="";
+      }
+      $("race-host-tab").addEventListener("click",()=>tab(false));
+      $("race-join-tab").addEventListener("click",()=>tab(true));
+      for(const n of [1,5]) $("race-format-"+n).addEventListener("click",()=>length(n));
+      length(1);
+      tab(joining||!!code);
+      $("race-setup-status").textContent=message;
+      $("race-setup").addEventListener("submit",async event=>{
+        event.preventDefault();
+        if(changing) return;
+        const name=league.cleanNickname(nickname.value);
+        const invite=codeOf($("race-code").value);
+        const status=$("race-setup-status");
+        if(!name) {status.textContent=league.nicknameHelp; nickname.focus(); return;}
+        if(joining && !codeOK(invite)) {
+          status.textContent="Enter the six-character Live Race code starting with R.";
+          $("race-code").focus();return;
+        }
+        const body=joining?{action:"join",code:invite,name}:{action:"create",pool:$("race-pool").value,format,name};
+        secret=joining && read(keyName(invite)) || randomKey();
+        $("race-enter").disabled=true;
+        status.textContent=joining?"Joining the room…":"Creating a room…";
+        await send(body,"enter");
+        if (active && view==="setup") $("race-enter").disabled=false;
+      });
+      const last=read(lastKey);
+      if(!code && last && read(keyName(last))) $("race-resume-slot").append(
+        action("race-resume","race-text","Return to room "+last,()=>resume(last)));
+    }
+
+    async function resume(code) {
+      cancel();
+      view="resume";
+      secret=read(keyName(code));
+      screen('<div class="race-card race-loading" role="status">Reconnecting to your race…</div>',"Rejoining");
+      await send({action:"sync",code},"enter");
+    }
+    function forget(code) {
+      save(keyName(code),null);
+      if(read(lastKey)===code) save(lastKey,null);
+    }
+    function command(action,extra={}) {
+      if(!active || changing || !state) return;
+      return send({action,code:state.code,turn:state.turn,...extra},"action");
+    }
+    function schedule(delay) {
+      clearTimeout(pollTimer);
+      if(active && state && !document.hidden) pollTimer=setTimeout(poll,delay ?? (state.result?1800:state.board?900:1250));
+    }
+    function poll() {
+      if(!active||!state||polling) return;
+      return send({action:"sync",code:state.code},"poll");
+    }
+    function wake() {
+      if(document.hidden) { clearTimeout(pollTimer); clearTimeout(timer); }
+      else if(active && state) { tick(); poll(); }
+    }
+    function flush() {
+      if(!active || !state || state.result || posting || !board || localNow()<state.start || localNow()>=state.end ||
+          ids.length<=state.moves.length) return;
+      return send({action:"play",code:state.code,turn:state.turn,moves:ids.slice()},"play");
+    }
+    async function send(payload, kind) {
+      const epoch=session, sent=Date.now(), controller=new AbortController();
+      controllers.add(controller);
+      const current=()=>active && epoch===session;
+      if(kind==="play") posting=true;
+      else if(kind==="poll") polling=true;
+      else changing=true;
+      let failed=false;
+      try {
+        const data=await community.request("race",{...payload,key:secret},kind==="enter"?12000:5500,controller);
+        if(!current())return;
+        if(data.left) {
+          forget(payload.code);
+          setRoute("");
+          home();
+          return;
+        }
+        if(!data.players?.some(p=>p.id===data.you) || !Number.isFinite(data.now)) throw Error("Invalid race response.");
+        if(data.revision<lastRevision)return;
+        const received=Date.now(), latency=received-sent;
+        const changedTurn=state && state.turn!==data.turn;
+        if(latency<=bestDelay+40 || changedTurn) {
+          bestDelay=changedTurn?latency:Math.min(bestDelay,latency);
+          offset=data.now-(sent+received)/2;
+        }
+        if(kind==="enter") {
+          save(keyName(data.code),secret);
+          save(lastKey,data.code);
+          save(nameKey,data.players.find(p=>p.id===data.you).name);
+          setRoute(data.code);
+        }
+        if (pendingNetwork || kind!=="poll") notice();
+        pendingNetwork=false;
+        accept(data);
+      } catch(error) {
+        if(!current())return;
+        failed=true;
+        if(error.code==="expired" || error.code==="not_member") {
+          forget(payload.code);
+          setRoute("");
+          home(payload.code,error.message,true);
+          return;
+        }
+        if(kind==="enter") {
+          if(view==="resume") home(payload.code,error.message,true);
+          else $("race-setup-status").textContent=error.message;
+        } else if(kind==="poll" || kind==="play") {
+          if(kind==="play" && error.code==="invalid_moves") {
+            ids=state.moves.slice();
+            rebuild();
+            showOwn();
+            feedback("A guess could not be verified. Try it again.",true);
+          } else {
+            pendingNetwork=true;
+            notice(error.code==="too_early"?"Synchronizing start…":"Reconnecting… Only guesses received before the buzzer count.");
+          }
+        } else notice(error.message);
+      } finally {
+        controllers.delete(controller);
+        if(current()) {
+          if(kind==="play") posting=false;
+          else if(kind==="poll") polling=false;
+          else changing=false;
+          if(state) {
+            controls();
+            if(!failed) flush();
+            schedule(failed?1150:undefined);
+          }
+        }
+      }
+    }
+
+    function rebuild() {
+      history=ids.map(n=>board.theme.answers[n].name);
+    }
+    function accept(data) {
+      const newRound=!state || data.turn!==state.turn;
+      state=data;
+      lastRevision=state.revision;
+      if(newRound) {
+        if ($("panel").open) closePanel();
+        board=data.board?E.roundForCode(data.board,themes):null;
+        if (data.board && !board) throw Error("Reload Boardwipe to play this race.");
+        ids=[];history=[];
+        view="";running=false;
+      }
+      // Preserve any local guesses still in flight. A finished race or a
+      // different browser tab's confirmed branch supersedes that local log.
+      if(board && (data.result || !data.moves.every((n,i)=>ids[i]===n))) {
+        ids=data.moves.slice();
+        rebuild();
+        if(view==="running"&&!data.result) showOwn();
+      }
+      const prev=view;
+      tick();
+      if(view===prev && view!=="countdown" && !document.hidden) drawTable();
+    }
+
+    function tick() {
+      clearTimeout(timer);
+      if(!active || !state || document.hidden) return;
+      const current=phase();
+      if(current!==view) {
+        view=current;
+        if(view==="lobby") lobby();
+        if(view==="countdown") countdownScreen();
+        if(view==="running") playScreen();
+        if(view==="finished") results();
+        if(view!=="countdown") drawTable();
+      }
+      if(current==="countdown") {
+        const left=Math.max(1,Math.ceil((state.start-localNow())/1000));
+        if(left!==countdown) {
+          $("race-count").textContent=String(left);
+          countdown=left;
+        }
+        timer=setTimeout(tick,Math.max(12,Math.min(120,state.start-localNow())));
+      } else if(current==="running") {
+        const remaining=Math.min(90000,Math.max(0,state.end-localNow()));
+        const clock=$("race-clock");
+        clock.textContent=timeString(remaining);
+        clock.classList.toggle("urgent",remaining<=10000);
+        $("race-runner").style.setProperty("--remaining",remaining/900+"%");
+        if(!remaining && running) {
+          running=false;
+          lockInput(true);
+          feedback("Time’s up! Checking the results…");
+          schedule(0);
+        }
+        if(remaining) timer=setTimeout(tick,Math.max(20,Math.min(180,remaining)));
+      }
+      controls();
+    }
+    function feedback(message,bad=false) {
+      const node=$("race-feedback");
+      if(node) {node.textContent=message;node.classList.toggle("error",bad);}
+    }
+    function lockInput(disabled) {
+      $("race-guess").disabled=disabled;
+      $("race-submit").disabled=disabled;
+    }
+    function showOwn(gained=[]) {
+      const progress=E.summarize(board,history);
+      $("race-tiles").replaceChildren(...makeTiles(board,progress,gained,null,"race-info-"));
+      $("race-own").textContent=progress.cleared.length+" / 9 cleared";
+      $("race-guesses").textContent=caption(progress.moves);
+      if(view==="running")lockInput(!running||progress.won);
+      return progress;
+    }
+    function submit(event) {
+      event.preventDefault();
+      if(!running || !board || state.result || localNow()>=state.end || localNow()<state.start) {tick();return;}
+      const input=$("race-guess");
+      if(input.disabled || !input.value.trim()) return;
+      const move=E.applyGuess(board,history,input.value,{autocorrect:preferences.autocorrect});
+      if(move.status==="unknown"||move.status==="duplicate") {
+        const message=move.status==="duplicate"?"You already tried that.":board.theme.id==="pokemon" && E.normalize(input.value)==="nidoran" ?
+          "Add F or M after Nidoran." : "Guess not recognized. Try another.";
+        feedback(message,true);
+        input.focus();input.select();return;
+      }
+      if(move.status==="complete") return;
+      history=move.history;
+      const name=history[history.length-1];
+      ids.push(board.theme.answers.indexOf(E.matchAnswer(board.theme,name)));
+      input.value="";
+      const progress=showOwn(move.gained);
+      const label=move.correction?"Autocorrected to "+name:name;
+      feedback(progress.won?"All nine! Checking your finish…":label+(move.gained.length?" · +"+move.gained.length+" cleared":" · no new tiles"));
+      if(!progress.won)input.focus();
+      drawTable();
+      return flush();
+    }
+
+    function lobby() {
+      screen(`<div class="race-heading">
+        <div><p class="race-kicker"><span data-art="raceFlag"></span>Live Race</p><h1>Race lobby</h1></div>
+        <p class="race-meta" id="race-meta"></p></div>
+        <div class="race-columns">
+          <section class="race-card race-ticket">
+            <div class="race-checkers" aria-hidden="true"></div>
+            <h2>Invite your friends</h2>
+            <div class="race-invite">
+              <img id="race-qr" width="180" height="180" alt="Scan to join this Live Race">
+              <div>
+                <span class="race-tag">Room code</span>
+                <strong id="race-room-code"></strong>
+                <button type="button" class="race-secondary" id="race-copy"><span data-art="link"></span>Copy invite link</button>
+                <p class="race-fine" id="race-copy-note" role="status"></p>
+              </div>
+            </div>
+            <p class="race-fine">Scan the QR code or open Live Race and choose <b>Join by code</b>. Anyone with the invite can join until the host starts.</p>
+          </section>
+          <section class="race-card race-roster">
+            <div id="race-table"></div><div id="race-controls"></div>
+          </section>
+        </div>`,"Lobby");
+      $("race-meta").textContent=category(state.pool)+" · "+(state.format===5?"Best of 5":"Single race")+" · 90s";
+      const hash="race="+state.code;
+      const url=gameLink(hash);
+      const qr=url && globalThis.BWInviteQR.dataURL(url);
+      if(qr) $("race-qr").src=qr;
+      else $("race-qr").hidden=true;
+      $("race-room-code").textContent=state.code;
+      $("race-copy").addEventListener("click",()=>copyGameLink(hash,"race-copy-note","Invite copied!","Copy race invite","Live Race invite"));
+      makeControls();
+    }
+    function roundName() {
+      return state.format===5?"Round "+state.round+" of 5":"Single race";
+    }
+    function countdownScreen() {
+      countdown=null;
+      screen(`<section class="race-countdown race-card">
+        <div class="race-checkers" aria-hidden="true"></div>
+        <p class="race-kicker" id="race-next-round"></p><h1>Get ready!</h1>
+        <strong id="race-count" role="timer" aria-live="polite"></strong>
+        <p>90 seconds. First to clear all nine wins.</p>
+      </section>`,"Get ready");
+      $("race-next-round").textContent=board.theme.title+" · "+roundName();
+    }
+    function playScreen() {
+      running=true;
+      screen(`<div class="race-heading race-live-heading">
+        <div><p class="race-kicker" id="race-leg"></p><h1 id="race-title"></h1></div>
+        <strong id="race-clock" role="timer" aria-label="Time remaining"></strong></div>
+        <div id="race-runner" aria-hidden="true"></div>
+        <div class="race-play">
+          <section class="race-board">
+            <div class="race-own"><b id="race-own"></b><span id="race-guesses"></span></div>
+            <ul class="board" id="race-tiles" aria-label="Your nine race clues"></ul>
+            <form id="race-guess-form" autocomplete="off">
+              <input id="race-guess" aria-label="Your guess" maxlength="160" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" required>
+              <button type="submit" id="race-submit" class="primary">Guess<span data-art="enter"></span></button>
+            </form>
+            <p id="race-feedback" class="feedback" role="status"></p>
+          </section>
+          <section class="race-card race-roster" aria-label="Live race standings"><div id="race-table"></div>
+          <p class="race-fine">Clear nine tiles first or lead when time runs out. Fewer guesses break a tie. Other players can’t see your guesses.</p></section>
+        </div>`,board.theme.title);
+      $("race-leg").textContent="Live Race · "+roundName();
+      $("race-title").textContent=board.theme.title;
+      const noun=board.theme.singular;
+      $("race-guess").placeholder="Name "+(/^[aeiou]/i.test(noun)?"an ":"a ")+noun+"…";
+      $("race-guess-form").addEventListener("submit",submit);
+      const progress=showOwn();
+      if(!progress.won && !document.hidden && localNow()<state.end)$("race-guess").focus();
+    }
+    function winnerText(ids, champion=false) {
+      const names=ids.map(id=>state.result.names[id]);
+      if(!names.length) return "Time’s up!";
+      if(names.length>1) return champion?"Series tied!":"Tied for first!";
+      if(ids.includes(state.you)) return champion?"You won the series!":"You won!";
+      return names[0]+(champion?" won the series!":" won!");
+    }
+    function results() {
+      running=false;
+      const result=state.result, series=state.format===5 && result.complete;
+      screen(`<div class="race-heading">
+        <div><p class="race-kicker"><span data-art="raceFlag"></span>Live Race</p><h1 id="race-summary"></h1></div>
+        <p class="race-meta" id="race-meta"></p>
+        </div>
+        <div class="race-columns race-results">
+          <section class="race-card race-finish" id="race-finish">
+            <div class="race-checkers" aria-hidden="true"></div>
+            <div class="race-medal" data-art="trophy"></div>
+            <h2 id="race-winner"></h2>
+            <p id="race-reason"></p>
+            <div class="race-facts"><div><span>Your tiles</span><b id="race-score"></b></div>
+              <div><span>Guesses</span><b id="race-attempts"></b></div>
+              <div><span>Time</span><b id="race-duration"></b></div></div>
+            <div id="race-controls"></div>
+          </section>
+          <section class="race-card race-roster"><div id="race-table"></div>
+            <details id="race-review">
+              <summary>Review your board</summary>
+              <div class="race-own"><b id="race-own"></b><span id="race-guesses"></span></div>
+              <ul class="board" id="race-tiles" aria-label="Your final race board"></ul>
+              <p class="race-fine" id="race-own-log"></p>
+              <button id="race-solution" type="button" class="race-text">Best possible</button>
+            </details>
+          </section>
+        </div>`,"Results");
+      $("race-summary").textContent=series?"Series results":"Race results";
+      $("race-meta").textContent=board.theme.title+" · "+roundName();
+      $("race-winner").textContent=winnerText(series?result.champions:result.winners,series);
+      $("race-finish").classList.toggle("victory",(series?result.champions:result.winners).includes(state.you));
+      const who=result.winners.map(id=>result.names[id]).join(", ");
+      const detail=!who?"No tiles cleared. No point awarded.":result.reason==="clear"?who+" cleared all nine first.":
+        result.winners.length>1?who+" shared the win at the buzzer.":who+" led at the buzzer.";
+      $("race-reason").textContent=(series?"Final round · ":"")+detail;
+      $("race-score").textContent=player().cleared+"/9";
+      $("race-attempts").textContent=String(player().guesses);
+      $("race-duration").textContent=((result.time-state.start)/1000).toFixed(1)+"s";
+      showOwn();
+      $("race-own-log").textContent=history.length?history.join(" · "):"You made no guesses.";
+      $("race-solution").addEventListener("click",()=>openPanel("Best possible",content=>{
+        const solution=E.bestSolution(board);
+        const log=E.summarize(board,solution);
+        content.append(el("p","race-fine","One solution in "+caption(solution.length)+"."));
+        for(const row of log.rows)content.append(el("h3","",row.name),el("p","",row.gained.map(tag=>board.theme.clues[tag]).join(" · ")));
+      },$("race-solution")));
+      makeControls();
+    }
+    function makeControls() {
+      const slot=$("race-controls");
+      const line=el("p","race-fine");
+      line.id="race-wait";
+      const button=action("race-action","primary","",()=>{
+        if(changing) return;
+        return hosting()?command("start"):command("ready",{ready:!player().ready});
+      });
+      const extra=el("div","race-tools");
+      extra.append(action("race-claim","race-text","Take over as host",()=>command("claim")),
+        action("race-reopen","race-text","Reopen lobby",()=>command("reopen")),
+        action("race-leave","race-text","Leave room",()=>command("leave")));
+      slot.replaceChildren(line,button,extra);
+    }
+    function controls() {
+      const button=$("race-action");
+      if(!button || !state) return;
+      const me=player(), host=hosting();
+      const others=state.players.filter(p=>p.id!==state.host);
+      const waiting=others.filter(p=>!p.ready).length;
+      const next=!state.result ? "Start race" : state.result.complete ? "Start rematch" : "Start round "+(state.round+1);
+      button.textContent=host?next:me.ready?"Ready ✓ · Undo":state.result?"Ready to race again":"I’m ready";
+      button.classList.toggle("is-ready",!host && me.ready);
+      button.disabled=changing || (host && (!others.length || !!waiting));
+      const missing=waiting===1?"1 player":waiting+" players";
+      $("race-wait").textContent=host ? !others.length?"Invite a friend to start racing.":
+        waiting?"Waiting for "+missing+" to get ready.":"Everyone’s ready! Start the five-second countdown.":
+        me.ready?"Waiting for the host to start.":"Mark yourself ready when you’re set.";
+      $("race-claim").hidden=host || !state.canHost;
+      $("race-reopen").hidden=!host || !state.result || (!state.result.complete && others.length>0);
+      $("race-reopen").textContent=state.result&&!state.result.complete?"Reset series and reopen lobby":"Reopen lobby";
+      for(const id of ["race-leave","race-claim","race-reopen"]) $(id).disabled=changing;
+    }
+    function drawTable() {
+      const target=$("race-table");
+      if(!target)return;
+      const lobby=view==="lobby";
+      const people=state.players.map(p=>({...p}));
+      if(view==="running" && ids.length>state.moves.length) {
+        const me=people.find(p=>p.id===state.you);
+        me.cleared=E.summarize(board,history).cleared.length;
+        me.guesses=ids.length;
+      }
+      const final=state.result?.complete && state.format===5;
+      if(!lobby) people.sort((a,b)=>(final?b.wins-a.wins:0)||b.cleared-a.cleared||a.guesses-b.guesses||a.id-b.id);
+      const signature=JSON.stringify([state.host,people]);
+      if(lastTable===signature) return;
+      lastTable=signature;
+      const heading=el("div","race-own");
+      heading.append(el("h2","",lobby?"Players":final?"Series standings":view==="running"?"Live standings":"Round standings"),
+        el("span","",lobby?people.length+" / 32":people.length+" racers"));
+      const list=el("ol","race-list");
+      const prev=target.querySelector("ol")?.scrollTop || 0;
+      let rank=1, last="";
+      people.forEach((p,i)=>{
+        const you=p.id===state.you, host=p.id===state.host;
+        const item=el("li",you?"is-you":"");
+        const score=final?String(p.wins):p.cleared+"."+p.guesses;
+        if(last!==score)rank=i+1;
+        last=score;
+        const number=el("span","race-place",lobby?p.name[0].toUpperCase():String(rank));
+        const main=el("div","race-person");
+        const line=el("div","race-names");
+        line.append(el("bdi","",p.name));
+        if(you)line.append(el("span","race-tag","You"));
+        if(!lobby && state.format===5)line.append(el("span","race-tally",p.wins+(p.wins===1?" win":" wins")));
+        main.append(line);
+        if(!lobby) {
+          const bars=el("div","race-bars");
+          bars.setAttribute("aria-hidden","true");
+          for(let n=0;n<9;n++)bars.append(el("i",n<p.cleared?"on":""));
+          main.append(bars);
+        }
+        const scorecard=el("div","race-counts");
+        if(lobby) {
+          scorecard.append(el("b",p.ready?"is-set":"",host?"Host":p.ready?"Ready ✓":"Waiting"));
+        } else {
+          scorecard.append(el("b","",p.cleared+"/9"),el("small","",caption(p.guesses)));
+          if(view==="finished" && !host)scorecard.append(el("small",p.ready?"is-set":"",p.ready?"Ready":"Waiting"));
+        }
+        if(hosting() && !p.ready && view!=="running") {
+          const remove=action("race-remove-"+p.id,"race-text race-remove","Remove",()=>openPanel("Remove player?",content=>{
+            content.append(el("p","",p.name+" will leave this room."),
+              action("race-confirm-remove","primary","Remove player",()=>{closePanel();return command("remove",{player:p.id});}));
+          },remove));
+          remove.setAttribute("aria-label","Remove "+p.name);
+          scorecard.append(remove);
+        }
+        item.append(number,main,scorecard);
+        list.append(item);
+      });
+      target.replaceChildren(heading,list);
+      list.scrollTop=prev;
+    }
+
+    document.addEventListener("visibilitychange",wake);
+    window.addEventListener("online",wake);
+    const initial=codeOf(roomCode);
+    if(codeOK(initial) && read(keyName(initial))) resume(initial);
+    else home(initial,initial&&!codeOK(initial)?"Check the six characters on your invite.":"");
+    return {dispose};
+  }
+  globalThis.BWRace=Object.freeze({open});
 })();
 
 </script>
@@ -165138,6 +166011,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   let board;
+  let race = null, beforeRace = "";
   let friend;
   // Daily Triple and three-board groups share round navigation and review.
   // Only the daily sequence has a date. A group has a stable invite code.
@@ -165247,8 +166121,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       dealtCategories.push(engine.mixedCategory(seed));
       saveOptions();
     }
-    const version = {mix: "v11-", pokemon: "v11-", states: "v9-", elements: "v9-", foods: "v9-", artists: "v9-", tv: "v9-", people: "v9-", countries: "v8-", instruments: "v8-", animals: "v7-", sports: "v6-", movies: "v5-", games: "v4-"}[pool] ?? "";
-    return version + pool + "-" + seed.toString(36);
+    return globalThis.BWLeague.roundCode(pool,seed);
   }
 
   function navigate(hash, replace = false) {
@@ -165476,6 +166349,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   function updateNotice() {
+    if (race || !board) return;
     const unlimited = !triple && board.seed !== undefined;
     const undated = unlimited || Boolean(board.mode);
     const oldDay = !undated && (triple?.date ? tripleDate() : board.id) !== today();
@@ -165497,8 +166371,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     $("notice").hidden = !message;
   }
 
-  function drawTiles(newClues, duelResult) {
-    const tiles = board.clues.map(tag => {
+  function makeTiles(board, progress, newClues, duelResult, prefix = "clue-info-") {
+    return board.clues.map(tag => {
       const label = board.theme.clues[tag];
       const row = progress.rows.find(move => move.gained.includes(tag));
       const tile = element("li", "tile" + (row ? " cleared" : "") + (newClues.includes(tag) ? " pop" : ""));
@@ -165510,7 +166384,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if (definition) {
         const button = element("button", "clue-info");
         button.type = "button";
-        button.id = "clue-info-" + tag;
+        button.id = prefix + tag;
         button.setAttribute("aria-label", "Definition for " + label);
         button.setAttribute("aria-haspopup", "dialog");
         button.setAttribute("aria-controls", "panel");
@@ -165533,7 +166407,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       }
       return tile;
     });
-    $("tiles").replaceChildren(...tiles);
+  }
+
+  function drawTiles(newClues, duelResult) {
+    $("tiles").replaceChildren(...makeTiles(board, progress, newClues, duelResult));
     $("progress-text").textContent = progress.cleared.length + " / 9 cleared";
     $("meter").replaceChildren(...board.clues.map((_, index) =>
       element("i", index < progress.cleared.length ? "on" : "")));
@@ -165840,6 +166717,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       else content.append(
         element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
         element("p", "", "Finish Daily to see your rank and the average guesses for that board, including yours. Ties share a rank. Switch off anonymous comparisons in Play options."),
+        element("p", "", "Live Race starts everyone on the same 90-second clock. Choose a nickname, invite friends with a room code or QR code, then race to clear nine tiles."),
         element("p", "", "In Daily Triple, everyone plays the same three boards for that date. The fewest total guesses wins. Copy an invite to play together, or share your score after round three."),
         element("p", "", "Build a board lets you pick nine clues from one category. Copy the board link to invite a classmate, or finish it first and share your score."),
         element("p", "modal-note", "Each new answer uses one guess, even if it clears no new tiles. Clear typos are corrected on submit. Repeats and unrecognized guesses cost nothing."));
@@ -166088,6 +166966,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     globalThis.BoardwipeIcons.paint(node, node.dataset.icon);
   });
   $("guess-form").addEventListener("submit", submit);
+  $("race-mode").addEventListener("click", () => navigate("race"));
+  $("race-exit").addEventListener("click", () => navigate(beforeRace.slice(1), true));
   $("ranked-mode").addEventListener("click", () => showRanked());
   $("report-guess").addEventListener("click", () => {
     openPanel("Report an issue", content => community.report(content,board,history,rejectedGuess), $("report-guess"));
@@ -166142,6 +167022,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     else if (returnFocus) returnFocus.focus();
   });
   window.addEventListener("storage", event => {
+    if (race) {
+      if (event.key === optionsKey || event.key === null) readOptions();
+      if (!event.key || event.key.startsWith(prefix)) { memory.clear(); stats.refresh(); }
+      return;
+    }
     if (event.key === null || event.key === optionsKey) {
       readOptions();
       if (event.key !== null) {
@@ -166205,7 +167090,29 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if (!force && routeHash === location.hash) return;
     groupLive?.dispose();
     groupLive = null;
+    const enteringRace = location.hash === "#race" || location.hash.startsWith("#race=");
+    if (enteringRace && !race) beforeRace = routeHash || "";
+    if (race) race.dispose();
+    race = null;
     routeHash = location.hash;
+    if ($("panel").open) closePanel();
+    document.body.classList.toggle("in-race", enteringRace);
+    $("normal-game").hidden = enteringRace;
+    $("race-screen").hidden = $("race-exit").hidden = !enteringRace;
+    if (enteringRace) {
+      const roomCode = new URLSearchParams(routeHash.slice(1)).get("race");
+      race = globalThis.BWRace.open({
+        roomCode, themes, preferences, startPool:board?.theme.id,
+        makeTiles, openPanel, closePanel, gameLink, copyGameLink,
+        setRoute(code) {
+          const url = new URL(location.href);
+          url.hash = code ? "race=" + code : "race";
+          window.history.replaceState(null, "", url.href);
+          routeHash = location.hash;
+        }
+      });
+      return;
+    }
     if (routeHash === "#unlimited") {
       navigate("u=" + (recentCode() ?? freshCode("mix", true)), true);
       return;
