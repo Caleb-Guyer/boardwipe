@@ -3168,6 +3168,109 @@ dialog:has(.replay-view) .dialog-head {
   #race-exit { font-size:.79rem; }
 }
 
+/* Team Race shares Live Race's invite, game board and clock. */
+.race-kinds,.rt-count,.rt-tools,.rt-member,.rt-group h3,.rt-badge {
+  display:flex; align-items:center; gap:8px;
+}
+.race-kinds { margin-bottom:15px; }
+.race-kinds button,.rt-count button {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:40px; background:#fff; border:1.5px solid var(--ink);
+  font-size:.94rem; font-weight:750; border-radius:7px;
+}
+.race-kinds button { flex:1; padding:8px 4px; }
+.race-kinds button:hover,.rt-count button:hover { background:#e6f4ee; }
+.race-kinds button[aria-pressed="true"],.rt-count button[aria-pressed="true"] {
+  background:#c6ecd4; box-shadow:inset 0 0 0 1px var(--ink);
+}
+.rt-pair { width:23px; height:16px; position:relative; }
+.rt-pair::before,.rt-pair::after {
+  content:""; width:12px; height:12px; position:absolute; top:0;
+  background:#8cbff5; border:1.5px solid var(--ink); border-radius:50%;
+}
+.rt-pair::before { right:0; }
+.rt-pair::after { left:0; background:#ff8962; top:2px; }
+#race-team-options { margin:0 0 16px; }
+.rt-count span { flex:1; font-weight:750; font-size:.93rem; }
+.rt-count button { width:16%; min-height:36px; }
+.race-poster.with-teams .race-track i::after {
+  box-shadow:1px 2px 0 var(--ink),-20px 0 0 -2px var(--dot),-20px 0 0 0 var(--ink);
+}
+.race-poster.with-teams .race-track i:nth-child(2) { --dot:#faf9f2; }
+.rt-1 { --team:#ff9c7b; --tint:#ffede7; }
+.rt-2 { --team:#92bfff; --tint:#e9f2ff; }
+.rt-3 { --team:#8bdfb3; --tint:#e1f8ed; }
+.rt-4 { --team:#f8d255; --tint:#fff5d0; }
+.rt-tools { justify-content:space-between; margin-bottom:6px; flex-wrap:wrap; }
+.rt-badge {
+  display:inline-flex; background:var(--tint); font-size:.9rem; font-weight:750;
+  padding:6px 10px; border:1.5px solid; border-radius:24px;
+}
+.rt-badge::before,#race-leg[class*="rt-"]::before,.rt-callout::before {
+  content:""; display:inline-block; width:12px; height:12px; flex:none;
+  background:var(--team); border-radius:50%; border:1.5px solid var(--ink);
+}
+.rt-callout::before { width:.56em; height:.56em; vertical-align:.08em; margin-right:.22em; border-width:2px; }
+.rt-scroll { display:grid; gap:10px; max-height:min(42vh,390px); overflow-y:auto; padding:1px 4px 2px 0; margin-top:12px; }
+.race-play .rt-scroll { max-height:210px; }
+.race-results .rt-scroll { max-height:232px; }
+.rt-group { border:1.5px solid var(--ink); border-radius:8px; background:white; min-width:0; }
+.rt-group h3 {
+  margin:0; justify-content:space-between; border-radius:6px 6px 0 0; padding:7px 10px;
+  border-bottom:1px solid var(--ink); background:var(--team); font-size:.94rem;
+}
+.rt-group h3 span { font:700 .74rem var(--mono); }
+.rt-empty { padding:9px 10px; }
+.rt-member { min-width:0; padding:7px 10px; justify-content:space-between; }
+.rt-member+.rt-member { border-top:1px solid #deded3; }
+.rt-member.is-you { background:var(--tint); }
+.rt-member:last-child { border-radius:0 0 6px 6px; }
+.rt-member .race-names { flex:1; min-width:0; font-size:.89rem; }
+.rt-member .race-tag { background:white; border:1px solid var(--ink); padding:1px 4px; font-size:.64rem; }
+.rt-member .race-counts { font-size:.77rem; min-width:57px; }
+.rt-member .race-remove { font-size:.72rem; padding-block:2px; }
+.rt-assign {
+  color:var(--ink); font:650 .81rem system-ui,sans-serif; max-width:125px;
+  background:white; padding:6px 3px; border:1.4px solid #74786d; border-radius:5px;
+}
+.rt-assign:focus-visible { outline:3px solid #116967; outline-offset:2px; }
+.rt-contribution { margin-left:auto; font:700 .8rem var(--mono); color:#474d41; }
+.race-results .rt-contribution { margin-right:6px; }
+.rt-scores.race-list { overflow:visible; max-height:none; }
+.rt-scores.race-list li { border:1px solid #babcad; background:#faf9f2; }
+.rt-scores.race-list li.is-you { background:var(--tint); border:1.5px solid var(--ink); }
+.rt-scores.race-list li .race-place,.rt-scores.race-list li:first-child .race-place,.rt-scores.race-list li .race-bars .on { background:var(--team); }
+.rt-scores .race-bars .on { border-color:var(--ink); }
+.rt-scores .race-tag { background:white; color:var(--ink); }
+#race-tiles .rt-shared-tile,#race-tiles .rt-own-tile { background:var(--tint); }
+#race-tiles .rt-shared-tile .tile-check,#race-tiles .rt-own-tile .tile-check { color:var(--ink); background:var(--team); }
+#race-tiles .rt-shared-tile .tile-credit,#race-tiles .rt-own-tile .tile-credit {
+  padding:2px 6px; border-radius:4px; background:var(--team); font-size:.76rem;
+  line-height:1.2; color:var(--ink); font-weight:750; max-width:100%;
+}
+#race-tiles .rt-own-tile .tile-credit { background:#ffffffbc; }
+#race-finish.victory[class*="rt-"] { background:var(--tint); }
+@media (max-width:740px) {
+  .race-kinds button,.rt-count button { font-size:.88rem; min-height:38px; }
+  .rt-scroll { max-height:348px; }
+  .rt-member .race-names { font-size:.86rem; }
+  .rt-member { padding:6px 7px; gap:5px; }
+  .rt-assign { font-size:1rem; max-width:124px; }
+  .rt-scores .race-counts { font-size:.84rem; }
+  #race-tiles .rt-shared-tile .tile-credit,#race-tiles .rt-own-tile .tile-credit { padding:1px 4px; font-size:.67rem; }
+  .rt-scores.race-list { gap:5px; }
+  .rt-scores.race-list li { padding:7px; }
+}
+@media (max-width:430px),(min-width:741px) and (max-width:865px) {
+  .rt-member:has(.rt-assign) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px; }
+  .rt-member:has(.rt-assign) .race-names { grid-area:1/1; }
+  .rt-member:has(.rt-assign) .rt-assign { grid-area:2/1; }
+  .rt-member:has(.rt-assign) .race-counts { grid-area:1/2/3/3; }
+  .rt-scores .race-names { font-size:.84rem; }
+  .rt-pair { display:none; }
+  .race-facts span { letter-spacing:0; }
+}
+
 </style>
 </head>
 <body>
@@ -165361,7 +165464,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
   };
 
-  function open({roomCode,themes,preferences,startPool,makeTiles,openPanel,closePanel,gameLink,copyGameLink,setRoute}) {
+  function open({roomCode,themes,preferences,preferTeams=false,startPool,makeTiles,openPanel,closePanel,gameLink,copyGameLink,setRoute}) {
     const root=$("race-scene"), connection=$("race-connection");
     const category=pool=>themes.find(t=>t.id===pool)?.title || "Shuffle all";
     const controllers=new Set();
@@ -165371,6 +165474,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const localNow=()=>Date.now()+offset;
     const player=()=>state.players.find(p=>p.id===state.you);
     const hosting=()=>state && state.host===state.you;
+    const myTeam=()=>state.teams?.find(t=>t.id===player().team);
+    const myScore=()=>myTeam() || player();
+    const hasVacancy=()=>state.teams?.some(t=>!state.players.some(p=>p.team===t.id));
+    const tileCount=n=>n+(n===1?" tile":" tiles");
     const phase=()=>state.result?"finished":!state.board?"lobby":localNow()<state.start?"countdown":"running";
     function notice(message="") {
       connection.hidden=!message;
@@ -165416,12 +165523,12 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       view="setup";
       screen(`
         <div class="race-intro">
-          <div class="race-poster">
+          <div class="race-poster" id="race-poster">
             <div class="race-kicker"><span data-art="raceFlag"></span> 2–32 players</div>
-            <h1>Live Race</h1>
-            <p>First to clear all nine tiles wins. You have <strong>90 seconds.</strong></p>
+            <h1 id="race-headline"></h1>
+            <p id="race-introduction"></p>
             <div class="race-track" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-            <p class="race-fine">When time runs out, the player with the most tiles wins. Fewer guesses break a tie. Other players can’t see your guesses.</p>
+            <p id="race-rule" class="race-fine"></p>
           </div>
           <div class="race-card race-config">
             <div class="race-tabs" role="group" aria-label="Race setup">
@@ -165433,6 +165540,19 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
               <input id="race-name" maxlength="20" type="text" required spellcheck="false" aria-describedby="race-privacy">
               <small id="race-privacy">Visible to the room. Leave out personal details.</small>
               <div id="race-create-fields">
+                <div class="race-kinds" role="group" aria-label="Who is racing?">
+                  <button type="button" id="race-type-solo">Individual</button>
+                  <button type="button" id="race-type-team"><span class="rt-pair" aria-hidden="true"></span>Team Race</button>
+                </div>
+                <div id="race-team-options" hidden>
+                  <div class="rt-count" role="group" aria-label="Number of teams">
+                    <span>Teams</span>
+                    <button type="button" id="race-team-2">2</button>
+                    <button type="button" id="race-team-3">3</button>
+                    <button type="button" id="race-team-4">4</button>
+                  </div>
+                  <small>Teams fill evenly. Pick your team or shuffle in the lobby.</small>
+                </div>
                 <label for="race-pool">Category</label>
                 <div class="race-select"><select id="race-pool"></select></div>
                 <div id="race-formats" role="group" aria-label="Match format">
@@ -165462,7 +165582,27 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         $("race-pool").append(option);
       }
       $("race-pool").value=startPool||"mix";
-      let format=1;
+      let format=1, teamCount=preferTeams?2:0;
+      function setupStyle(count) {
+        teamCount=count;
+        const teamRace=count>0 && !joining;
+        $("race-type-solo").setAttribute("aria-pressed",String(!count));
+        $("race-type-team").setAttribute("aria-pressed",String(!!count));
+        $("race-team-options").hidden=!count;
+        for(const n of [2,3,4]) $("race-team-"+n).setAttribute("aria-pressed",String(count===n));
+        $("race-poster").classList.toggle("with-teams",teamRace);
+        $("race-headline").textContent=teamRace?"Team Race":"Live Race";
+        $("race-introduction").textContent=teamRace?
+          "One board per team. Guess together and clear all nine tiles before your rivals do.":
+          "First to clear all nine tiles wins. You have 90 seconds.";
+        $("race-rule").textContent=teamRace?
+          "You have 90 seconds. Teammates see who cleared each tile. Guesses stay private and repeat answers count once per team.":
+          "When time runs out, most tiles wins. Fewer guesses break a tie. Your guesses stay private.";
+        $("race-enter").textContent=joining?"Join race":teamRace?"Create team room":"Create room";
+      }
+      $("race-type-solo").addEventListener("click",()=>setupStyle(0));
+      $("race-type-team").addEventListener("click",()=>setupStyle(teamCount||2));
+      for(const n of [2,3,4]) $("race-team-"+n).addEventListener("click",()=>setupStyle(n));
       function length(n) {
         format=n;
         for(const x of [1,5]) $("race-format-"+x).setAttribute("aria-pressed",String(n===x));
@@ -165478,7 +165618,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         $("race-code-fields").hidden=!join;
         $("race-code").disabled=!join;
         $("race-code").required=join;
-        $("race-enter").textContent=join?"Join race":"Create room";
+        setupStyle(teamCount);
         $("race-setup-status").textContent="";
       }
       $("race-host-tab").addEventListener("click",()=>tab(false));
@@ -165498,7 +165638,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           status.textContent="Enter the six-character Live Race code starting with R.";
           $("race-code").focus();return;
         }
-        const body=joining?{action:"join",code:invite,name}:{action:"create",pool:$("race-pool").value,format,name};
+        const body=joining?{action:"join",code:invite,name}:{action:"create",pool:$("race-pool").value,format,name,teams:teamCount};
         secret=joining && read(keyName(invite)) || randomKey();
         $("race-enter").disabled=true;
         status.textContent=joining?"Joining the room…":"Creating a room…";
@@ -165568,6 +165708,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           offset=data.now-(sent+received)/2;
         }
         if(kind==="enter") {
+          preferTeams=!!data.teams;
           save(keyName(data.code),secret);
           save(lastKey,data.code);
           save(nameKey,data.players.find(p=>p.id===data.you).name);
@@ -165619,6 +165760,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     function accept(data) {
       const newRound=!state || data.turn!==state.turn;
+      const incoming=board&&!newRound&&data.claims ? board.clues.filter((tag,i)=>data.claims[i]&&!state.claims[i]) : [];
       state=data;
       lastRevision=state.revision;
       if(newRound) {
@@ -165630,10 +165772,18 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       }
       // Preserve any local guesses still in flight. A finished race or a
       // different browser tab's confirmed branch supersedes that local log.
-      if(board && (data.result || !data.moves.every((n,i)=>ids[i]===n))) {
+      const rebuildMoves=board && (data.result || !data.moves.every((n,i)=>ids[i]===n));
+      if(rebuildMoves) {
         ids=data.moves.slice();
         rebuild();
-        if(view==="running"&&!data.result) showOwn();
+      }
+      if(view==="running"&&!data.result && (rebuildMoves||incoming.length)) {
+        const assisted=incoming.filter(tag=>state.claims[board.clues.indexOf(tag)].id!==state.you);
+        showOwn(assisted);
+        if(assisted.length) {
+          const names=[...new Set(assisted.map(tag=>state.claims[board.clues.indexOf(tag)].name))];
+          feedback(names.join(" & ")+" cleared "+tileCount(assisted.length)+" for your team.");
+        }
       }
       const prev=view;
       tick();
@@ -165685,9 +165835,36 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     function showOwn(gained=[]) {
       const progress=E.summarize(board,history);
-      $("race-tiles").replaceChildren(...makeTiles(board,progress,gained,null,"race-info-"));
+      const team=myTeam();
+      if(team) {
+        // Confirmed team credits take precedence over overlapping guesses in
+        // flight. Only the local player has the answer behind their own tile.
+        const rows=[];
+        board.clues.forEach((tag,i)=>{
+          const claim=state.claims[i];
+          const local=progress.rows.find(row=>row.gained.includes(tag));
+          if(claim?.id && claim.id!==state.you) rows.push({name:claim.name,gained:[tag]});
+          else if(local) rows.push({name:"You · "+local.name,gained:[tag]});
+          else if(claim) rows.push({name:"You",gained:[tag]});
+        });
+        progress.rows=rows;
+        progress.cleared=rows.map(row=>row.gained[0]);
+        progress.won=rows.length===board.clues.length;
+      }
+      const tiles=makeTiles(board,progress,gained,null,"race-info-");
+      if(team) {
+        tiles.forEach((node,i)=>{
+          const tag=board.clues[i], credit=node.querySelector(".tile-credit");
+          if(!credit)return;
+          const claim=state.claims[i], personal=!claim||claim.id===state.you;
+          node.classList.add("rt-"+team.id,personal?"rt-own-tile":"rt-shared-tile");
+          node.setAttribute("aria-label",board.theme.clues[tag]+", cleared by "+(personal?"you":claim.name));
+          credit.setAttribute("dir","auto");
+        });
+      }
+      $("race-tiles").replaceChildren(...tiles);
       $("race-own").textContent=progress.cleared.length+" / 9 cleared";
-      $("race-guesses").textContent=caption(progress.moves);
+      $("race-guesses").textContent=team?"You · "+tileCount(player().cleared):caption(progress.moves);
       if(view==="running")lockInput(!running||progress.won);
       return progress;
     }
@@ -165708,9 +165885,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       const name=history[history.length-1];
       ids.push(board.theme.answers.indexOf(E.matchAnswer(board.theme,name)));
       input.value="";
-      const progress=showOwn(move.gained);
+      const gained=move.gained.filter(tag=>!state.claims?.[board.clues.indexOf(tag)]);
+      const progress=showOwn(gained);
       const label=move.correction?"Autocorrected to "+name:name;
-      feedback(progress.won?"All nine! Checking your finish…":label+(move.gained.length?" · +"+move.gained.length+" cleared":" · no new tiles"));
+      feedback(progress.won?"All nine! Checking your finish…":label+(gained.length?" · +"+gained.length+" cleared":" · no new tiles"));
       if(!progress.won)input.focus();
       drawTable();
       return flush();
@@ -165718,7 +165896,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
     function lobby() {
       screen(`<div class="race-heading">
-        <div><p class="race-kicker"><span data-art="raceFlag"></span>Live Race</p><h1>Race lobby</h1></div>
+        <div><p class="race-kicker"><span data-art="raceFlag"></span>Live Race</p><h1 id="race-lobby-title">Race lobby</h1></div>
         <p class="race-meta" id="race-meta"></p></div>
         <div class="race-columns">
           <section class="race-card race-ticket">
@@ -165739,7 +165917,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             <div id="race-table"></div><div id="race-controls"></div>
           </section>
         </div>`,"Lobby");
-      $("race-meta").textContent=category(state.pool)+" · "+(state.format===5?"Best of 5":"Single race")+" · 90s";
+      if(state.teams) $("race-lobby-title").textContent="Team Race lobby";
+      $("race-meta").textContent=(state.teams?state.teams.length+" teams · ":"")+category(state.pool)+" · "+(state.format===5?"Best of 5":"Single race")+" · 90s";
       const hash="race="+state.code;
       const url=gameLink(hash);
       const qr=url && globalThis.BWInviteQR.dataURL(url);
@@ -165761,6 +165940,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         <p>90 seconds. First to clear all nine wins.</p>
       </section>`,"Get ready");
       $("race-next-round").textContent=board.theme.title+" · "+roundName();
+      if(state.teams) {
+        const title=root.querySelector("h1");
+        title.textContent=myTeam().name;
+        title.classList.add("rt-"+myTeam().id,"rt-callout");
+      }
     }
     function playScreen() {
       running=true;
@@ -165779,9 +165963,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             <p id="race-feedback" class="feedback" role="status"></p>
           </section>
           <section class="race-card race-roster" aria-label="Live race standings"><div id="race-table"></div>
-          <p class="race-fine">Clear nine tiles first or lead when time runs out. Fewer guesses break a tie. Other players can’t see your guesses.</p></section>
+          <p class="race-fine" id="race-rules">Clear nine tiles first or lead when time runs out. Fewer guesses break a tie. Other players can’t see your guesses.</p></section>
         </div>`,board.theme.title);
       $("race-leg").textContent="Live Race · "+roundName();
+      if(state.teams) {
+        $("race-leg").classList.add("rt-"+myTeam().id);
+        $("race-leg").textContent=myTeam().name+" · "+roundName();
+        $("race-rules").textContent="Work together to clear all nine. At the buzzer, most tiles wins, then fewest distinct answers. Only you can see your guesses.";
+        $("race-tiles").setAttribute("aria-label",myTeam().name+" shared board");
+      }
       $("race-title").textContent=board.theme.title;
       const noun=board.theme.singular;
       $("race-guess").placeholder="Name "+(/^[aeiou]/i.test(noun)?"an ":"a ")+noun+"…";
@@ -165793,7 +165983,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       const names=ids.map(id=>state.result.names[id]);
       if(!names.length) return "Time’s up!";
       if(names.length>1) return champion?"Series tied!":"Tied for first!";
-      if(ids.includes(state.you)) return champion?"You won the series!":"You won!";
+      if(ids.includes(myScore().id)) return champion?(state.teams?"Your team won the series!":"You won the series!"):(state.teams?"Your team won!":"You won!");
       return names[0]+(champion?" won the series!":" won!");
     }
     function results() {
@@ -165824,19 +166014,26 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             </details>
           </section>
         </div>`,"Results");
-      $("race-summary").textContent=series?"Series results":"Race results";
+      $("race-summary").textContent=series?"Series results":state.teams?"Team results":"Race results";
       $("race-meta").textContent=board.theme.title+" · "+roundName();
       $("race-winner").textContent=winnerText(series?result.champions:result.winners,series);
-      $("race-finish").classList.toggle("victory",(series?result.champions:result.winners).includes(state.you));
+      $("race-finish").classList.toggle("victory",(series?result.champions:result.winners).includes(myScore().id));
       const who=result.winners.map(id=>result.names[id]).join(", ");
       const detail=!who?"No tiles cleared. No point awarded.":result.reason==="clear"?who+" cleared all nine first.":
         result.winners.length>1?who+" shared the win at the buzzer.":who+" led at the buzzer.";
       $("race-reason").textContent=(series?"Final round · ":"")+detail;
-      $("race-score").textContent=player().cleared+"/9";
-      $("race-attempts").textContent=String(player().guesses);
+      $("race-score").textContent=myScore().cleared+"/9";
+      $("race-attempts").textContent=String(myScore().guesses);
+      if(state.teams) {
+        $("race-score").parentNode.querySelector("span").textContent="Team tiles";
+        $("race-attempts").parentNode.querySelector("span").textContent="Team guesses";
+        $("race-review").querySelector("summary").textContent="Review your team’s board";
+        $("race-meta").textContent=myTeam().name+" · "+board.theme.title+" · "+roundName();
+        $("race-finish").classList.add("rt-"+myTeam().id);
+      }
       $("race-duration").textContent=((result.time-state.start)/1000).toFixed(1)+"s";
       showOwn();
-      $("race-own-log").textContent=history.length?history.join(" · "):"You made no guesses.";
+      $("race-own-log").textContent=history.length?(state.teams?"Your guesses · ":"")+history.join(" · "):"You made no guesses.";
       $("race-solution").addEventListener("click",()=>openPanel("Best possible",content=>{
         const solution=E.bestSolution(board);
         const log=E.summarize(board,solution);
@@ -165868,40 +166065,126 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       const next=!state.result ? "Start race" : state.result.complete ? "Start rematch" : "Start round "+(state.round+1);
       button.textContent=host?next:me.ready?"Ready ✓ · Undo":state.result?"Ready to race again":"I’m ready";
       button.classList.toggle("is-ready",!host && me.ready);
-      button.disabled=changing || (host && (!others.length || !!waiting));
+      const vacant=hasVacancy();
+      button.disabled=changing || (host && (!others.length || !!waiting || !!vacant));
+      if($("race-shuffle")) $("race-shuffle").disabled=changing||state.players.length<2;
+      for(const menu of root.querySelectorAll(".rt-assign")) menu.disabled=changing;
       const missing=waiting===1?"1 player":waiting+" players";
       $("race-wait").textContent=host ? !others.length?"Invite a friend to start racing.":
         waiting?"Waiting for "+missing+" to get ready.":"Everyone’s ready! Start the five-second countdown.":
         me.ready?"Waiting for the host to start.":"Mark yourself ready when you’re set.";
+      if(host && vacant) $("race-wait").textContent=state.result?
+        "A team is empty. Reopen the lobby to set up a new match.":
+        "Every team needs a player. Invite more people or move someone to the empty team.";
       $("race-claim").hidden=host || !state.canHost;
-      $("race-reopen").hidden=!host || !state.result || (!state.result.complete && others.length>0);
+      $("race-reopen").hidden=!host || !state.result || (!state.result.complete && others.length>0 && !vacant);
       $("race-reopen").textContent=state.result&&!state.result.complete?"Reset series and reopen lobby":"Reopen lobby";
       for(const id of ["race-leave","race-claim","race-reopen"]) $(id).disabled=changing;
+    }
+    function removeButton(p) {
+      const remove=action("race-remove-"+p.id,"race-text race-remove","Remove",()=>openPanel("Remove player?",content=>{
+        content.append(el("p","",p.name+" will leave this room."),
+          action("race-confirm-remove","primary","Remove player",()=>{closePanel();return command("remove",{player:p.id});}));
+      },remove));
+      remove.setAttribute("aria-label","Remove "+p.name);
+      return remove;
+    }
+    function teamPicker(p) {
+      const picker=el("select","rt-assign");
+      picker.id="race-assign-"+p.id;
+      picker.setAttribute("aria-label","Team for "+p.name);
+      for(const team of state.teams) {
+        const option=el("option","",team.name);
+        option.value=String(team.id);
+        picker.append(option);
+      }
+      picker.value=String(p.team);
+      picker.addEventListener("change",async()=>{
+        const team=Number(picker.value);
+        picker.value=String(p.team);
+        if(changing || team===p.team) return;
+        picker.disabled=true;
+        await command("assign",{player:p.id,team});
+      });
+      return picker;
+    }
+    function teamRoster(lobby) {
+      const live=view==="running", own=myTeam();
+      const box=el("div","rt-roster");
+      box.id="race-team-roster";
+      if(lobby) {
+        const top=el("div","rt-tools");
+        const badge=el("span","rt-badge rt-"+own.id,"You’re on "+own.name);
+        badge.id="race-my-team";
+        top.append(badge);
+        if(hosting()) top.append(action("race-shuffle","race-text","Shuffle teams",()=>command("shuffle")));
+        box.append(top,el("p","race-fine",hosting()?"Use the menus to move players. Anyone moved will need to ready up again.":
+          player().ready?"Undo ready to choose another team.":"Choose your team below, then mark yourself ready."));
+      }
+      const panel=el("div","rt-scroll");
+      const groups=live?[own]:[own,...state.teams.filter(t=>t.id!==own.id)];
+      for(const t of groups) {
+        const members=state.players.filter(p=>p.team===t.id).sort((a,b)=>Number(b.id===state.you)-Number(a.id===state.you)||b.cleared-a.cleared||a.id-b.id);
+        const section=el("section","rt-group rt-"+t.id);
+        const heading=el("h3","");
+        heading.append(el("b","",live?"Your team":t.name),el("span","",members.length+(members.length===1?" player":" players")));
+        section.append(heading);
+        if(!members.length) section.append(el("p","race-fine rt-empty",lobby?"Waiting for a teammate":"No players left"));
+        for(const p of members) {
+          const you=p.id===state.you,host=p.id===state.host;
+          const row=el("div","rt-member"+(you?" is-you":""));
+          const who=el("div","race-names");
+          who.append(el("bdi","",p.name));
+          if(you) who.append(el("span","race-tag","You"));
+          if(!lobby) who.append(el("small","rt-contribution",tileCount(p.cleared)));
+          row.append(who);
+          if(lobby && (hosting() || (you&&!p.ready))) row.append(teamPicker(p));
+          if(!live) {
+            const status=el("div","race-counts");
+            status.append(el("b",p.ready?"is-set":"",host?"Host":p.ready?"Ready ✓":"Waiting"));
+            if(hosting()&&!p.ready) status.append(removeButton(p));
+            row.append(status);
+          }
+          section.append(row);
+        }
+        panel.append(section);
+      }
+      box.append(panel);
+      return box;
     }
     function drawTable() {
       const target=$("race-table");
       if(!target)return;
       const lobby=view==="lobby";
-      const people=state.players.map(p=>({...p}));
-      if(view==="running" && ids.length>state.moves.length) {
+      const teams=!!state.teams;
+      const people=(state.teams||state.players).map(p=>({...p}));
+      if(!teams && view==="running" && ids.length>state.moves.length) {
         const me=people.find(p=>p.id===state.you);
         me.cleared=E.summarize(board,history).cleared.length;
         me.guesses=ids.length;
       }
       const final=state.result?.complete && state.format===5;
       if(!lobby) people.sort((a,b)=>(final?b.wins-a.wins:0)||b.cleared-a.cleared||a.guesses-b.guesses||a.id-b.id);
-      const signature=JSON.stringify([state.host,people]);
+      const signature=JSON.stringify([state.host,people,teams?state.players:null]);
       if(lastTable===signature) return;
       lastTable=signature;
       const heading=el("div","race-own");
-      heading.append(el("h2","",lobby?"Players":final?"Series standings":view==="running"?"Live standings":"Round standings"),
-        el("span","",lobby?people.length+" / 32":people.length+" racers"));
-      const list=el("ol","race-list");
+      const previousScroll=target.querySelector(".rt-scroll")?.scrollTop||0;
+      heading.append(el("h2","",lobby?(teams?"Teams":"Players"):final?"Series standings":view==="running"?"Live standings":"Round standings"),
+        el("span","",lobby?state.players.length+" / 32":people.length+(teams?" teams":" racers")));
+      if(lobby && teams) {
+        target.replaceChildren(heading,teamRoster(true));
+        target.querySelector(".rt-scroll").scrollTop=previousScroll;
+        controls();
+        return;
+      }
+      const list=el("ol",teams?"race-list rt-scores":"race-list");
       const prev=target.querySelector("ol")?.scrollTop || 0;
       let rank=1, last="";
       people.forEach((p,i)=>{
-        const you=p.id===state.you, host=p.id===state.host;
+        const you=p.id===myScore().id, host=!teams && p.id===state.host;
         const item=el("li",you?"is-you":"");
+        if(teams) item.classList.add("rt-"+p.id);
         const score=final?String(p.wins):p.cleared+"."+p.guesses;
         if(last!==score)rank=i+1;
         last=score;
@@ -165909,7 +166192,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         const main=el("div","race-person");
         const line=el("div","race-names");
         line.append(el("bdi","",p.name));
-        if(you)line.append(el("span","race-tag","You"));
+        if(you)line.append(el("span","race-tag",teams?"Your team":"You"));
         if(!lobby && state.format===5)line.append(el("span","race-tally",p.wins+(p.wins===1?" win":" wins")));
         main.append(line);
         if(!lobby) {
@@ -165923,20 +166206,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           scorecard.append(el("b",p.ready?"is-set":"",host?"Host":p.ready?"Ready ✓":"Waiting"));
         } else {
           scorecard.append(el("b","",p.cleared+"/9"),el("small","",caption(p.guesses)));
-          if(view==="finished" && !host)scorecard.append(el("small",p.ready?"is-set":"",p.ready?"Ready":"Waiting"));
+          if(!teams && view==="finished" && !host)scorecard.append(el("small",p.ready?"is-set":"",p.ready?"Ready":"Waiting"));
         }
-        if(hosting() && !p.ready && view!=="running") {
-          const remove=action("race-remove-"+p.id,"race-text race-remove","Remove",()=>openPanel("Remove player?",content=>{
-            content.append(el("p","",p.name+" will leave this room."),
-              action("race-confirm-remove","primary","Remove player",()=>{closePanel();return command("remove",{player:p.id});}));
-          },remove));
-          remove.setAttribute("aria-label","Remove "+p.name);
-          scorecard.append(remove);
-        }
+        if(!teams && hosting() && !p.ready && view!=="running") scorecard.append(removeButton(p));
         item.append(number,main,scorecard);
         list.append(item);
       });
       target.replaceChildren(heading,list);
+      if(teams) {
+        target.append(teamRoster(false));
+        target.querySelector(".rt-scroll").scrollTop=previousScroll;
+      }
       list.scrollTop=prev;
     }
 
@@ -166717,7 +166997,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       else content.append(
         element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
         element("p", "", "Finish Daily to see your rank and the average guesses for that board, including yours. Ties share a rank. Switch off anonymous comparisons in Play options."),
-        element("p", "", "Live Race starts everyone on the same 90-second clock. Choose a nickname, invite friends with a room code or QR code, then race to clear nine tiles."),
+        element("p", "", "In Live Race, race individually or pick Team Race to share a board with teammates. Invite friends with a room code or QR code. The first player or team to clear nine tiles in 90 seconds wins."),
         element("p", "", "In Daily Triple, everyone plays the same three boards for that date. The fewest total guesses wins. Copy an invite to play together, or share your score after round three."),
         element("p", "", "Build a board lets you pick nine clues from one category. Copy the board link to invite a classmate, or finish it first and share your score."),
         element("p", "modal-note", "Each new answer uses one guess, even if it clears no new tiles. Clear typos are corrected on submit. Repeats and unrecognized guesses cost nothing."));
@@ -167090,7 +167370,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if (!force && routeHash === location.hash) return;
     groupLive?.dispose();
     groupLive = null;
-    const enteringRace = location.hash === "#race" || location.hash.startsWith("#race=");
+    const enteringRace = location.hash === "#race" || location.hash === "#teams" || location.hash.startsWith("#race=");
     if (enteringRace && !race) beforeRace = routeHash || "";
     if (race) race.dispose();
     race = null;
@@ -167102,7 +167382,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if (enteringRace) {
       const roomCode = new URLSearchParams(routeHash.slice(1)).get("race");
       race = globalThis.BWRace.open({
-        roomCode, themes, preferences, startPool:board?.theme.id,
+        roomCode, themes, preferences, preferTeams:routeHash === "#teams", startPool:board?.theme.id,
         makeTiles, openPanel, closePanel, gameLink, copyGameLink,
         setRoute(code) {
           const url = new URL(location.href);
