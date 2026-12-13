@@ -3271,6 +3271,150 @@ dialog:has(.replay-view) .dialog-head {
   .race-facts span { letter-spacing:0; }
 }
 
+/* Survival */
+#survival-mode { background:#ffcec7; }
+#survival-mode:hover { background:#ffaca0; }
+.survival-mark { width:18px; height:18px; }
+@media(min-width:1111px) {
+  .mast-inner #help-button span:not(.icon),.mast-inner #stats-button span:not(.icon),
+  .mast-inner:has(#new-board:not([hidden])) nav .nav-button span:not(.icon) { display:none; }
+  .mast-inner:has(#new-board:not([hidden])) nav { gap:6px; }
+  .mast-inner .mode-button { padding-inline:6px; }
+}
+@media(min-width:891px) and (max-width:1110px) {
+  .mast-inner { flex-wrap:wrap; gap:6px; padding-block:6px; }
+  .mast-inner .mode-bar { order:3; flex-basis:100%; justify-content:space-between; }
+}
+@media(min-width:551px) and (max-width:680px) {
+  .mast-inner .nav-button span:not(.icon) { display:none; }
+  .mast-inner .mode-button { padding-inline:4px; }
+  .mast-inner { grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"brand new tools" "modes modes modes"; column-gap:5px; }
+  .mast-inner .mode-bar { display:contents; }
+  .mast-inner .mode-switch { grid-area:modes; }
+  .mast-inner #new-board { grid-area:new; padding-inline:7px; font-size:.82rem; }
+}
+@media(max-width:550px) {
+  .mast-inner .mode-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; }
+  .mast-inner .mode-button { min-height:31px; padding:4px 2px; font-size:.83rem; }
+  .mast-inner .mode-button .icon { display:inline-flex; }
+  .mast-inner .mode-button .infinity-mark { display:inline; }
+}
+@media(max-width:355px) {
+  .mast-inner .mode-button { font-size:.76rem; gap:2px; }
+  .mast-inner .mode-button .icon { width:14px; height:14px; }
+}
+#survival-screen { --heart:#ff5f58; --pink:#ffe0de; }
+.sv-columns { display:grid; grid-template-columns:minmax(0,1.09fr) minmax(0,1fr); gap:clamp(22px,3vw,34px); align-items:start; }
+.sv-home { margin:clamp(0px,3vh,32px) auto; }
+.sv-poster { padding:8px clamp(0px,2vw,24px); }
+#race-screen .sv-poster h1 { margin:12px 0; font-size:clamp(3rem,6vw,4.8rem); letter-spacing:-.065em; }
+#race-screen .sv-intro { font-size:clamp(1.06rem,1.6vw,1.24rem); margin-block:10px; line-height:1.34; }
+.sv-row,.sv-gauges,.sv-hearts,.sv-recipe li,.sv-buttons { display:flex; align-items:center; gap:10px; }
+.sv-row { justify-content:space-between; flex-wrap:wrap; }
+.sv-gauges { gap:18px; }
+.sv-hearts { --heart-size:clamp(23px,3vw,32px); gap:calc(var(--heart-size)*.22); }
+.sv-hearts i {
+  position:relative; display:block; width:var(--heart-size); aspect-ratio:13/12;
+  --outline:polygon(0 18%,15% 18%,15% 0,38% 0,38% 9%,46% 9%,46% 18%,54% 18%,54% 9%,62% 9%,62% 0,85% 0,85% 18%,100% 18%,100% 51%,92% 51%,92% 59%,84% 59%,84% 67%,76% 67%,76% 75%,68% 75%,68% 83%,60% 83%,60% 91%,54% 91%,54% 100%,46% 100%,46% 91%,40% 91%,40% 83%,32% 83%,32% 75%,24% 75%,24% 67%,16% 67%,16% 59%,8% 59%,8% 51%,0 51%);
+  background:var(--ink); clip-path:var(--outline);
+}
+.sv-hearts i::before { content:""; position:absolute; inset:8% 7% 11%; background:#dddcd3; clip-path:var(--outline); }
+.sv-hearts i.full::before { background:linear-gradient(165deg,#ff918b 15%,var(--heart) 16% 68%,#de3d38 69%); }
+.sv-hearts i.full::after { content:""; position:absolute; top:22%; left:21%; width:13%; height:17%; background:#fff4d4; }
+.sv-hearts.sv-big { --heart-size:clamp(38px,5.1vw,60px); filter:drop-shadow(2px 3px 0 var(--ink)); transform:rotate(-3deg); transform-origin:left center; }
+.sv-big i:nth-child(2) { transform:translateY(-7%); }
+.sv-recipe { display:grid; list-style:none; margin:22px 0; padding:0; gap:14px; }
+.sv-recipe li { line-height:1.4; gap:12px; }
+.sv-recipe [data-art] { background:var(--gold); border:1.5px solid var(--ink); border-radius:8px; justify-content:center; align-items:center; width:40px; height:40px; flex:none; box-shadow:1px 2px 0 var(--ink); }
+.sv-recipe li:nth-child(2) [data-art] { background:var(--pink); }
+.sv-recipe li:last-child [data-art] { background:var(--leaf); }
+.sv-recipe .icon { width:25px; height:25px; }
+#sv-start,#sv-next { font-size:1.09rem; min-height:48px; }
+.sv-small-row { margin:12px 0 2px; }
+.sv-callout,.sv-rank,.sv-chip { border:1.5px solid var(--ink); background:var(--gold); padding:9px 11px; border-radius:7px; font-weight:730; }
+.sv-chip { font:800 1rem var(--mono); }
+#race-screen .sv-leaders h2 { display:flex; align-items:center; gap:10px; font-size:clamp(1.2rem,2vw,1.45rem); }
+.sv-leaders .icon { width:25px; height:25px; }
+#race-screen .sv-leaders p { margin-top:10px; }
+.sv-rank { background:#d8edff; font-size:.92rem; }
+.sv-rank:empty,.sv-message:empty { display:none; }
+#sv-leaders { max-height:min(52vh,465px); overflow-y:auto; }
+#sv-leaders li { font-size:1rem; padding:11px 7px; }
+#sv-leaders li:first-child { border-top:none; }
+#sv-leaders li strong { font-size:.93rem; }
+#sv-leaders li:nth-child(-n+3) strong:first-child { padding:3px; background:var(--gold); border-radius:4px; text-align:center; }
+#sv-leaders li:nth-child(2) strong:first-child { background:#dfe5ec; }
+#sv-leaders li:nth-child(3) strong:first-child { background:#ffcdac; }
+#sv-clock { font:900 clamp(1.4rem,3vw,2rem) var(--mono); border:2px solid; padding:5px 10px; border-radius:8px; background:var(--gold); }
+#sv-clock.urgent { color:white; background:#ae3122; border-color:var(--ink); }
+#race-screen #sv-title { font-size:clamp(1.6rem,3.4vw,2.45rem); }
+#sv-meter { height:9px; margin:0 0 18px; border-radius:5px; border:1.5px solid var(--ink); background:linear-gradient(to right,var(--heart) var(--remaining,100%),#edebe1 0); }
+#sv-guess-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; margin-top:17px; }
+#sv-guess { border:1.6px solid var(--ink); font-size:1.06rem; min-height:46px; }
+#race-screen #sv-feedback { min-height:1.55em; margin-top:7px; overflow-wrap:anywhere; }
+#race-screen #sv-goal { margin:7px 0 19px; }
+#sv-log { list-style:none; padding:0; margin:7px 0 16px; max-height:min(34vh,275px); overflow-y:auto; }
+#sv-log li { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:9px 2px; border-top:1px solid var(--line); line-height:1.35; }
+#sv-log span { overflow-wrap:anywhere; }
+#sv-log b { font:750 .85rem var(--mono); padding:4px 6px; background:var(--leaf); white-space:nowrap; border-radius:4px; }
+#sv-log .sv-miss b { background:var(--pink); }
+.sv-clear { background:#e4f7e1; }
+.sv-clear .sv-hearts { margin-bottom:22px; }
+.sv-clear .race-facts,.sv-finish .race-facts { text-align:center; margin-block:24px; }
+.sv-buttons { flex-direction:column; gap:6px; }
+.sv-review { min-width:0; }
+#race-screen .sv-review h2 { margin:0 0 15px; }
+.sv-review .board { gap:7px; margin-bottom:12px; }
+.sv-review .tile { padding:9px 4px; gap:5px; min-height:86px; }
+.sv-review .tile-name { font-size:.88rem; }
+.sv-review .clue-icon { width:24px; height:24px; }
+.sv-last { padding:15px 0 9px; border-top:1px solid var(--line); margin-top:19px; }
+.sv-last summary { font-weight:750; cursor:pointer; }
+.sv-last .sv-review { margin-top:14px; }
+.sv-actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; margin-top:10px; }
+#sv-post-form { border-top:1px solid var(--line); margin-top:20px; padding-top:16px; }
+#sv-post-form label { font-weight:700; margin:0; }
+#sv-post-form small { display:block; margin-top:8px; }
+#race-screen .sv-message,#race-screen .sv-finish #sv-state { font-size:.9rem; font-weight:650; margin-top:12px; }
+@media(max-width:900px) {
+  .sv-actions { gap:6px; }
+  .sv-actions button { padding-inline:8px; font-size:.89rem; }
+  .sv-side { padding:16px; }
+  .sv-gauges { gap:10px; }
+  .sv-poster { padding:0; }
+}
+@media(max-width:740px) {
+  .sv-columns { grid-template-columns:minmax(0,1fr); gap:20px; }
+  #race-screen .sv-poster h1 { font-size:2.65rem; margin-block:8px; }
+  .sv-hearts.sv-big { --heart-size:36px; margin-top:7px; }
+  .sv-recipe { margin:16px 0; gap:11px; }
+  .sv-recipe li { font-size:.96rem; }
+  .sv-home { margin-top:3px; }
+  #sv-guess-form { gap:6px; margin-top:12px; }
+  #sv-submit { padding:8px 10px; }
+  #sv-submit [data-art] { display:none; }
+  #race-screen #sv-leg { margin-bottom:3px; }
+  #race-screen #sv-title { font-size:clamp(1.32rem,5.8vw,1.7rem); }
+  .sv-gauges { gap:6px; }
+  #sv-clock { font-size:1.25rem; padding:4px 7px; }
+  #sv-meter { margin-bottom:11px; }
+  .sv-play .race-own { margin-bottom:8px; }
+  .sv-review .tile-name { font-size:.81rem; }
+  .sv-review .tile { min-height:74px; padding-inline:3px; }
+  .sv-finish #sv-share [data-art] { display:none; }
+}
+@media(max-width:460px) {
+  .sv-gauges { flex-direction:column; flex-shrink:0; }
+  .sv-gauges .sv-hearts { --heart-size:18px; }
+  .sv-actions button { font-size:.88rem; }
+  .sv-leaders.race-card,.sv-finish.race-card { padding:15px; }
+}
+@media(max-width:350px) {
+  .sv-actions { grid-template-columns:1fr; }
+  #sv-leaders li strong { font-size:.82rem; }
+  .sv-review .tile-name { font-size:.76rem; }
+}
+
 </style>
 </head>
 <body>
@@ -3282,6 +3426,7 @@ dialog:has(.replay-view) .dialog-head {
           <button class="mode-button" id="daily-mode" type="button" aria-pressed="true">Daily</button>
           <button class="mode-button" id="unlimited-mode" type="button" aria-pressed="false"><span class="infinity-mark" aria-hidden="true">∞</span>Unlimited</button>
           <button class="mode-button" id="triple-mode" type="button" aria-pressed="false"><span class="icon triple-mark" data-icon="triple" aria-hidden="true"></span>Daily Triple</button>
+          <button class="mode-button" id="survival-mode" type="button" aria-label="Survival"><span class="icon survival-mark" data-icon="survivalHeart" aria-hidden="true"></span>Survival</button>
           <button class="mode-button" id="duel-mode" type="button" aria-pressed="false" aria-label="Tile Duel" aria-haspopup="dialog" aria-controls="panel"><span class="icon duel-mark" data-icon="versus" aria-hidden="true"></span>Duel</button>
           <button class="mode-button" type="button" id="race-mode" aria-label="Live Race"><span class="icon race-flag" data-icon="raceFlag" aria-hidden="true"></span><span>Live Race</span></button>
         </div>
@@ -3399,6 +3544,7 @@ dialog:has(.replay-view) .dialog-head {
   <main class="shell" id="race-screen" hidden>
     <div id="race-connection" role="status" hidden></div>
     <div id="race-scene"></div>
+    <div id="survival-screen" hidden></div>
   </main>
   <dialog id="panel" aria-labelledby="panel-title">
     <div class="dialog-head"><h2 id="panel-title"></h2><button type="button" class="close-button" id="close-panel" aria-label="Close dialog"><span class="icon" data-icon="close"></span></button></div>
@@ -162326,6 +162472,7 @@ authorization of the copyright holder.
 
   // All drawings share a 24-unit grid. A tiny stroke with round caps makes an eye or dot.
   const drawings = {
+    survivalHeart: "M12 21L3.8 13C-2.1 6.5 6.5 0 12 6.2C17.5 0 26.1 6.5 20.2 13Z M5 11H9L10 9L12.3 14.5L14.4 10L15.5 11.5H19",
     raceFlag: "M4 22V3M4 4Q8 1 13 4T21 4V16Q17 19 13 16T4 16 M4 8Q8 5 13 8T21 8 M4 12Q8 9 13 12T21 12 M8 3V15 M13 4V16 M17 5V17",
     dexBook: "M4 4Q4 2 6 2H19V22H6Q3 22 3 19V5Q3 3 5 3 M3 19Q3 16 6 16H19 M7 3V16 M13 5L10 10H13L12 14L16 8H13Z M7 19H16",
     typeBolt: "M14 2L4 14H11L9 22L20 9H13Z",
@@ -164996,6 +165143,93 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
 </script>
 <script>
+// The game and the weekly score service replay the same rules.
+(() => {
+  "use strict";
+  const E=globalThis.BoardwipeEngine;
+  const league=globalThis.BWLeague;
+  const pools=["animals","games","sports","movies","instruments","countries","elements","states","foods","tv","people","artists","pokemon"];
+  const duration=round=>Math.max(30,60-5*round);
+  const maxLives=3, extra=5;
+
+  // A seeded shuffle visits all 13 categories once before cycling. The board
+  // seed continues to change every round, including on subsequent cycles.
+  function mix(n) {
+    n=Math.imul(n^(n>>>16),0x7feb352d);
+    n=Math.imul(n^(n>>>15),0x846ca68b);
+    return (n^(n>>>16))>>>0;
+  }
+  function code(seed,round) {
+    const order=pools.slice();
+    for(let i=order.length-1;i>0;i--) {
+      const j=mix(seed+Math.imul(i,0x9e3779b1))%(i+1);
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    return league.roundCode(order[round%order.length],mix(seed+Math.imul(round+1,0x85ebca6b)));
+  }
+  function deal(seed,round,lives,prior,perfects,now) {
+    return {seed,round,lives,initial:lives,prior,perfects,stage:"active",reason:"",
+      started:now,end:now+duration(round)*1000,bonus:0,moves:[],tiles:0,perfect:false};
+  }
+  const start=(seed,now)=>deal(seed,0,maxLives,0,0,now);
+  const score=s=>({tiles:9*s.round+s.tiles,guesses:s.prior+s.moves.length});
+  const livesWord=n=>n===1?"1 life":n+" lives";
+  const compare=(a,b)=>a.tiles-b.tiles||b.guesses-a.guesses;
+  function next(s,now) {
+    if(s.stage!=="cleared") return null;
+    return deal(s.seed,s.round+1,s.lives,score(s).guesses,s.perfects+Number(s.perfect),now);
+  }
+  const stop=(s,reason,now)=>({...s,stage:"over",reason,finished:reason==="time"?s.end:now});
+  const expire=(s,now)=>s.stage==="active"&&now>=s.end ? stop(s,"time",now) : s;
+  function names(s,board) {
+    return s.moves.map(i=>board.theme.answers[i].name);
+  }
+
+  // No answer text or client-calculated score is needed by the verifier.
+  function play(s,board,ids,now) {
+    if(s.stage!=="active" || now>=s.end) return expire(s,now);
+    if(!Array.isArray(ids)||ids.length>11||!ids.length||!ids.every(i=>Number.isSafeInteger(i)&&i>=0&&i<board.theme.answers.length))return null;
+    if(ids.length<=s.moves.length || !s.moves.every((id,i)=>ids[i]===id))return s;
+    const answers=ids.map(i=>board.theme.answers[i]);
+    if(answers.some(a=>E.matchAnswer(board.theme,a.name)!==a))return null;
+    const progress=E.summarize(board,answers.map(a=>a.name));
+    if(progress.moves!==ids.length)return null;
+    let lives=s.initial, bonus=0;
+    for(const row of progress.rows) {
+      if(!lives)return null;
+      if(!row.gained.length) lives--;
+      if(row.gained.length>=3) bonus+=extra;
+    }
+    const perfect=progress.won && progress.moves===E.bestPossible(board);
+    if(perfect)lives=Math.min(maxLives,lives+1);
+    const result={...s,lives,tiles:progress.cleared.length,moves:ids.slice(),bonus,perfect,
+      end:s.started+(duration(s.round)+bonus)*1000,stage:progress.won?"cleared":"active"};
+    return lives?result:stop(result,"lives",now);
+  }
+
+  // Challenge links carry the route and the target, never any guesses. They
+  // are local competitions and are never accepted by the weekly board.
+  function checksum(str) {
+    let h=2166136261;
+    for(const c of str) h=Math.imul(h^c.charCodeAt(0),16777619);
+    return (h>>>0).toString(36);
+  }
+  function challenge(seed,{tiles,guesses}) {
+    const data=["1",seed.toString(36),tiles.toString(36),guesses.toString(36)].join(".");
+    return data+"."+checksum(data);
+  }
+  function parse(str) {
+    if(typeof str!=="string" || !/^1(?:\.[0-9a-z]{1,7}){4}$/.test(str))return null;
+    const [,seed,tiles,guesses]=str.split(".").map(x=>parseInt(x,36));
+    if(seed>0xffffffff||tiles>0xffffffff||guesses>0xffffffff||guesses<Math.ceil(tiles/9)||
+       guesses>tiles+Math.floor(tiles/9)+3||challenge(seed,{tiles,guesses})!==str) return null;
+    return {seed,tiles,guesses};
+  }
+  globalThis.BWSurvival=Object.freeze({code,duration,maxLives,extra,score,compare,livesWord,start,next,play,expire,stop,names,challenge,parse});
+})();
+
+</script>
+<script>
 (() => {
   "use strict";
   const profileKey = "boardwipe.ranked.profile.v1";
@@ -166232,6 +166466,607 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
 </script>
 <script>
+// Single-player Survival is playable locally. Fresh online attempts have a
+// server-owned clock. Sharing a challenge never shares an answer or a key.
+(() => {
+  "use strict";
+  const S=globalThis.BWSurvival, E=globalThis.BoardwipeEngine, community=globalThis.BWCommunity;
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,text)=>{
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(text!=null)node.textContent=text;
+    return node;
+  };
+  const storage=new Map();
+  function read(key) {
+    try {return JSON.parse(localStorage.getItem(key)) ?? storage.get(key);} catch {return storage.get(key);}
+  }
+  function write(key,value) {
+    storage.set(key,value);
+    try {localStorage.setItem(key,JSON.stringify(value));} catch { /* In-memory play when browser storage is blocked. */ }
+  }
+  const prefix="boardwipe.survival.v1.";
+  const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");
+  const tiles=n=>n+(n===1?" tile":" tiles");
+  const guesses=n=>n+(n===1?" guess":" guesses");
+  const boards=n=>n+(n===1?" board":" boards");
+  const targetText=s=>tiles(s.tiles)+" in "+guesses(s.guesses);
+  function hearts(node,n) {
+    node.setAttribute("role","img");
+    node.setAttribute("aria-label",S.livesWord(n)+" left");
+    node.replaceChildren(...[1,2,3].map(i=>el("i",i<=n?"full":"empty")));
+  }
+  function open({themes,preferences,makeTiles,openPanel,closePanel,copyGameLink,challenge,leaveChallenge}) {
+    const root=$("survival-screen");
+    const target=S.parse(challenge);
+    const saveKey=prefix+(target?"challenge":"current");
+    const playerKey=prefix+"player";
+    let key=read(playerKey);
+    if(!/^[a-f0-9]{32}$/.test(key||"")) {
+      key=token();
+      write(playerKey,key);
+    }
+    let active=true, view="", roundKey="", board, session, timer, sending=false, pendingEnd=false;
+    let boardRequest=0, lastSeen=null;
+    const controls=new Set();
+    const now=()=>Date.now()+(session?.offset||0);
+    const current=()=>session.game;
+    const save=()=>write(saveKey,session);
+    const on=(id,fn)=>$(id).addEventListener("click",fn);
+    const text=(id,message)=>{const node=$(id);if(node)node.textContent=message;};
+    function screen(markup,label) {
+      clearTimeout(timer);
+      boardRequest++;
+      if($("panel").open)closePanel();
+      root.innerHTML=markup;
+      document.title=label+" · Boardwipe";
+      for(const node of root.querySelectorAll("[data-art]")){
+        const symbol=el("span","icon");
+        symbol.setAttribute("aria-hidden","true");
+        globalThis.BoardwipeIcons.paint(symbol,node.getAttribute("data-art"));
+        node.append(symbol);
+      }
+    }
+    function api(body,delay=6500) {
+      const controller=new AbortController();
+      controls.add(controller);
+      return community.request("survival",{key,...body},delay,controller).finally(()=>controls.delete(controller));
+    }
+    function shutdown() {
+      active=false;
+      clearTimeout(timer);
+      for(const c of controls)c.abort();
+      document.removeEventListener("visibilitychange",wake);
+      window.removeEventListener("pageshow",wake);
+      root.replaceChildren();
+    }
+    const leaderboard=`
+      <section class="sv-leaders race-card">
+        <div class="sv-row"><h2><span data-art="trophy"></span> Weekly top 25</h2><button type="button" id="sv-refresh" class="race-text">Refresh</button></div>
+        <p class="race-fine">Most tiles wins. Fewer guesses break a tie. Resets Monday at midnight Central time.</p>
+        <p id="sv-rank" role="status" class="sv-rank"></p>
+        <ol id="sv-leaders" class="standings-week" aria-label="Weekly Survival leaderboard"></ol>
+      </section>`;
+    function showLeaders(data) {
+      const table=$("sv-leaders");
+      table.replaceChildren();
+      const own=data.leaders.find(row=>row.own);
+      text("sv-rank",own?"You’re #"+own.rank+" this week · "+targetText(own):data.leaders.length?"":"No scores yet. Set this week’s first score!");
+      for(const row of data.leaders) {
+        const item=el("li",row.own?"my-rank":"");
+        const person=el("span","weekly-name");
+        person.append(el("bdi","",row.name),el("small","",guesses(row.guesses)+(row.own?" · You":"")));
+        item.append(el("strong","","#"+row.rank),person,el("strong","",tiles(row.tiles)));
+        table.append(item);
+      }
+    }
+    async function leaders() {
+      const id=++boardRequest;
+      $("sv-refresh").disabled=true;
+      text("sv-rank","Loading scores…");
+      try {
+        const data=await api({action:"leaders"});
+        if(active && id===boardRequest)showLeaders(data);
+      } catch {
+        if(active && id===boardRequest)text("sv-rank","Can’t reach the leaderboard. You can still play.");
+      } finally {
+        if(active && id===boardRequest)$("sv-refresh").disabled=false;
+      }
+    }
+    function attachLeaders() {
+      on("sv-refresh",leaders);
+      void leaders();
+    }
+    function home() {
+      view="home";
+      screen(`<div class="sv-columns sv-home">
+        <section class="sv-poster">
+          <div class="sv-hearts sv-big" id="sv-emblem"></div>
+          <h1>Survival</h1>
+          <p class="sv-intro" id="sv-intro">Three lives. A fresh category every board. How far can you go?</p>
+          <p class="sv-callout" id="sv-target" hidden></p>
+          <ul class="sv-recipe">
+            <li><span data-art="stopwatch"></span><span>Start with <b>60 seconds</b>. Each board gets 5 seconds less, down to 30.</span></li>
+            <li><span data-art="survivalHeart"></span><span>A guess that clears nothing costs <b>one life</b>. Repeats and unknown words are free.</span></li>
+            <li><span data-art="typeBolt"></span><span>Clear 3+ tiles at once for <b>5 extra seconds</b>. Match Best Possible to recover a life.</span></li>
+          </ul>
+          <button type="button" id="sv-start" class="primary">Start run</button>
+          <div class="sv-row sv-small-row">
+            <span class="race-fine" id="sv-record"></span>
+            <button type="button" id="sv-private" class="race-text">Practice offline</button>
+          </div>
+          <button type="button" id="sv-previous" class="race-text" hidden>Last result</button>
+          <p class="race-fine" id="sv-privacy">Online runs are checked by the score service. Only scores you choose to post are public.</p>
+        </section>`+leaderboard+"</div>","Survival");
+      hearts($("sv-emblem"),3);
+      const record=read(prefix+"best");
+      text("sv-record",record?"Personal best · "+tiles(record.tiles):"All 13 categories");
+      if(target) {
+        text("sv-intro","A friend challenged you to beat their run.");
+        $("sv-target").hidden=false;
+        text("sv-target","Beat "+targetText(target)+" on the same boards.");
+        text("sv-start","Play challenge");
+        text("sv-private","Fresh run");
+        text("sv-privacy","Challenges use your friend’s board order and stay off the weekly leaderboard.");
+      } else if(challenge!==null) {
+        $("sv-target").hidden=false;
+        text("sv-target","That challenge link is incomplete. You can start a fresh run here.");
+      }
+      on("sv-start",()=>begin(false));
+      on("sv-private",()=>target?leaveChallenge():begin(true));
+      if(session?.game.stage==="over") {
+        $("sv-previous").hidden=false;
+        on("sv-previous",()=>render());
+      }
+      attachLeaders();
+    }
+    function prepareBoard() {
+      const s=current(),id=S.code(s.seed,s.round);
+      if(roundKey!==id) {
+        board=E.roundForCode(id,themes);
+        if(!board)throw Error("Unknown board.");
+        roundKey=id;
+      }
+    }
+    function adopt(data) {
+      const {game,revision}=data;
+      if(!game || !Number.isFinite(data.now) || !Number.isInteger(revision))throw Error("Invalid result.");
+      session.offset=data.now-Date.now();
+      session.game=game;
+      session.revision=revision;
+      session.confirmed=game.moves.length;
+    }
+    function localOnly() {
+      const before=now();
+      session.mode="practice";
+      session.token=null;
+      session.offline=true;
+      session.offset=before-Date.now();
+    }
+    function loading(message) {
+      view="loading";
+      screen('<p class="race-card race-loading" id="sv-loading" role="status"></p>',"Survival");
+      text("sv-loading",message);
+    }
+    async function begin(privatePlay) {
+      if(sending||view==="loading")return;
+      loading("Dealing your first board…");
+      lastSeen=null;
+      pendingEnd=false;
+      const online=!privatePlay&&!target;
+      session={mode:target?"challenge":online?"weekly":"practice",link:target?challenge:null,
+        token:online?token():null,confirmed:0,offset:0,revision:0,privatePlay};
+      if(online) {
+        try {
+          const data=await api({action:"start",run:session.token},5000);
+          if(!active)return;
+          adopt(data);
+        } catch {
+          if(!active)return;
+          localOnly();
+        }
+      }
+      if(!session.game)session.game=S.start(target?.seed??crypto.getRandomValues(new Uint32Array(1))[0],now());
+      save();
+      render();
+    }
+    function modeText() {
+      return target?"Beat My Run":session.mode==="weekly"?"Survival":"Practice";
+    }
+    function drawBoard(gained=[]) {
+      const s=current(), log=E.summarize(board,S.names(s,board));
+      $("sv-tiles").replaceChildren(...makeTiles(board,log,gained,null,"sv-info-"));
+      if(view!=="active")return;
+      const history=$("sv-log");
+      history.replaceChildren();
+      if(!log.rows.length)history.append(el("li","race-fine","Your guesses will appear here."));
+      for(const row of [...log.rows].reverse()) {
+        const n=row.gained.length;
+        const item=el("li",n?"":"sv-miss");
+        item.append(el("span","",row.name),el("b","",n?"+"+n+(n>=3?" · +5s":""):"−1 life"));
+        history.append(item);
+      }
+      text("sv-count",s.tiles+" / 9 cleared");
+      text("sv-total",tiles(S.score(s).tiles));
+      text("sv-guesses",guesses(s.moves.length));
+      text("sv-bonus",s.bonus?"+"+s.bonus+"s earned":"3+ tiles = +5s");
+      hearts($("sv-lives"),s.lives);
+    }
+    function feedback(message,bad=false) {
+      const node=$("sv-feedback");
+      if(node) {node.textContent=message;node.classList.toggle("error",bad);}
+    }
+    function activeScreen() {
+      const s=current();
+      screen(`<div class="race-heading race-live-heading">
+          <div><p class="race-kicker" id="sv-leg"></p><h1 id="sv-title"></h1></div>
+          <div class="sv-gauges"><div class="sv-hearts" id="sv-lives"></div><strong id="sv-clock" role="timer" aria-label="Time remaining"></strong></div>
+        </div>
+        <div id="sv-meter" aria-hidden="true"></div>
+        <div class="race-play sv-play">
+          <section class="race-board">
+            <div class="race-own"><b id="sv-count"></b><span id="sv-bonus"></span></div>
+            <ul class="board" id="sv-tiles" aria-label="Survival clues"></ul>
+            <form id="sv-guess-form" autocomplete="off">
+              <input id="sv-guess" aria-label="Your guess" maxlength="160" autocapitalize="words" autocorrect="off" spellcheck="false" required>
+              <button class="primary" id="sv-submit" type="submit">Guess<span data-art="enter"></span></button>
+            </form>
+            <p id="sv-feedback" class="feedback" role="status"></p>
+          </section>
+          <section class="race-card sv-side">
+            <div class="sv-row"><h2>Run total</h2><b class="sv-chip" id="sv-total"></b></div>
+            <p id="sv-goal" class="race-fine"></p>
+            <div class="sv-row"><b>This board</b><span id="sv-guesses" class="race-fine"></span></div>
+            <ol id="sv-log" aria-label="Guesses this board"></ol>
+            <p id="sv-state" class="race-fine"></p>
+            <button class="race-text" type="button" id="sv-end">End run</button>
+          </section>
+        </div>`,board.theme.title+" · Survival");
+      text("sv-title",board.theme.title);
+      text("sv-leg",modeText()+" · Board "+(s.round+1));
+      text("sv-goal",target?"Target · "+targetText(target):boards(s.round)+" cleared so far");
+      const noun=board.theme.singular;
+      $("sv-guess").placeholder="Name "+(/^[aeiou]/i.test(noun)?"an ":"a ")+noun+"…";
+      $("sv-guess-form").addEventListener("submit",submit);
+      on("sv-end",confirmEnd);
+      drawBoard();
+      if(!document.hidden)$("sv-guess").focus();
+    }
+    function tick() {
+      clearTimeout(timer);
+      if(!active||view!=="active")return;
+      const s=current();
+      const ms=Math.max(0,s.end-now()),secs=Math.ceil(ms/1000);
+      const clock=$("sv-clock");
+      clock.textContent=Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0");
+      clock.classList.toggle("urgent",ms<=10000);
+      $("sv-meter").style.setProperty("--remaining",Math.min(100,100*ms/(s.end-s.started))+"%");
+      if(!ms && s.stage==="active") {
+        session.game=S.expire(s,now());
+        save();
+        lock("Time’s up!");
+        void flush();
+      } else if(s.stage==="active"&&!document.hidden)timer=setTimeout(tick,Math.min(180,ms%1000||1000,ms));
+    }
+    function lock(message) {
+      clearTimeout(timer);
+      $("sv-guess").disabled=$("sv-submit").disabled=$("sv-end").disabled=true;
+      if($("panel").open)closePanel();
+      feedback(message);
+    }
+    function submit(event) {
+      event.preventDefault();
+      const s=current();
+      if(view!=="active" || s.stage!=="active" || pendingEnd)return;
+      if(now()>=s.end){tick();return;}
+      const input=$("sv-guess"), guess=input.value.trim();
+      if(!guess)return;
+      // A held key must not turn into a different one-letter title and spend a life.
+      // Exact answers (including titles like Z) are always checked first.
+      const heldKey=/^(\p{L})\1{2,}$/iu.test(E.normalize(guess));
+      const move=E.applyGuess(board,S.names(s,board),guess,{autocorrect:preferences.autocorrect&&!heldKey});
+      if(move.status==="duplicate"||move.status==="unknown"){
+        feedback(move.status==="duplicate"?"Already guessed. No life lost.":
+          board.theme.id==="pokemon"&&E.normalize(guess)==="nidoran"?"Add F or M after Nidoran.":"Not recognized. No life lost.",true);
+        input.focus();input.select();return;
+      }
+      if(move.status==="complete")return;
+      const name=move.history[move.history.length-1];
+      const index=board.theme.answers.indexOf(E.matchAnswer(board.theme,name));
+      const next=S.play(s,board,[...s.moves,index],now());
+      if(!next){feedback("Try another answer. No life lost.",true);return;}
+      session.game=next;
+      input.value="";
+      save();
+      drawBoard(move.gained);
+      const n=move.gained.length;
+      const label=(move.correction?"Autocorrected to ":"")+name;
+      if(next.stage!=="active") lock(next.stage==="cleared"?"Board cleared!":"Run finished.");
+      else {
+        feedback(label+(n?" · +"+tiles(n)+(n>=3?" · +5 seconds!":""):" · −1 life · "+S.livesWord(next.lives)+" left"),!n);
+        input.focus();tick();
+      }
+      return flush();
+    }
+    function confirmEnd() {
+      openPanel("End this run?",content=>{
+        content.append(el("p","","Your current score will be final. The timer is still running."));
+        const button=el("button","primary","End run");
+        button.id="sv-confirm-end";button.type="button";
+        button.addEventListener("click",()=>{closePanel();return bank();});
+        content.append(button);
+      },$("sv-end"));
+    }
+    async function bank() {
+      if(pendingEnd || current().stage==="over")return;
+      pendingEnd=true;
+      if(view==="active")lock("Finishing your run…");
+      else $("sv-next").disabled=$("sv-bank").disabled=true;
+      return flush();
+    }
+    async function nextBoard() {
+      if(sending||pendingEnd||current().stage!=="cleared")return;
+      const s=current();
+      loading("Dealing board "+(s.round+2)+"…");
+      if(session.mode==="weekly") {
+        try {
+          const data=await api({action:"next",run:session.token,round:s.round});
+          if(!active)return;
+          adopt(data);
+        } catch {
+          if(!active)return;
+          localOnly();
+        }
+      }
+      if(session.mode!=="weekly")session.game=S.next(s,now());
+      save();
+      render();
+    }
+    // One request in flight, with a cumulative guess list. A second fast Enter
+    // is painted immediately and sent once the previous prefix is confirmed.
+    async function flush(resume=false) {
+      if(!active||sending)return;
+      sending=true;
+      try {
+        while(active&&session.mode==="weekly"){
+          const s=current();
+          const hasNew=s.moves.length>session.confirmed;
+          const action=hasNew?"play":pendingEnd?"end":resume||s.reason==="time"?"sync":null;
+          if(!action)break;
+          const payload={action,run:session.token,round:s.round,revision:session.revision};
+          if(hasNew)payload.moves=s.moves;
+          const data=await api(payload);
+          if(!active)return;
+          const local=current(), remote=data.game;
+          const more=remote.stage==="active" && local.round===remote.round &&
+            local.moves.length>remote.moves.length && remote.moves.every((m,i)=>local.moves[i]===m);
+          const ended=local.stage==="over"&&local.reason==="time";
+          const unchanged=remote.round===local.round&&remote.moves.length===local.moves.length&&remote.moves.every((m,i)=>local.moves[i]===m);
+          const prevOffset=session.offset;
+          adopt(data);
+          if(more)session.game=local;
+          if(action==="play" && !resume)session.offset=prevOffset;
+          if(!unchanged && !more && view==="active")view="reconciled";
+          save();
+          if(action==="end"||remote.stage!=="active"&&!pendingEnd||remote.stage==="over")break;
+          if(action==="sync" && !more && !pendingEnd)break;
+          resume=false;
+          if(!more && !pendingEnd && !ended)break;
+        }
+      } catch {
+        if(!active)return;
+        localOnly();
+      } finally {
+        sending=false;
+      }
+      if(!active)return;
+      if(pendingEnd && session.mode!=="weekly" && current().stage!=="over")
+        session.game=S.stop(current(),"banked",now());
+      pendingEnd=false;
+      save();
+      render();
+    }
+    function wake() {
+      if(!active||view!=="active")return;
+      if(document.hidden){clearTimeout(timer);return;}
+      tick();
+      if(view==="active" && current().stage==="active" && !sending && session.mode==="weekly")void flush(true);
+    }
+    function bestSolution() {
+      openPanel("Best possible",content=>{
+        const answers=E.bestSolution(board);
+        const log=E.summarize(board,answers);
+        content.append(el("p","",board.theme.title+" · "+guesses(answers.length)));
+        for(const row of log.rows)content.append(el("h3","",row.name),el("p","",row.gained.map(tag=>board.theme.clues[tag]).join(" · ")));
+      },$("sv-best"));
+    }
+    const stats=`<div class="race-facts">
+      <div><span>Boards</span><b id="sv-boards"></b></div>
+      <div><span>Tiles</span><b id="sv-points"></b></div>
+      <div><span>Guesses</span><b id="sv-attempts"></b></div>
+    </div>`;
+    function fillStats() {
+      const total=S.score(current());
+      text("sv-boards",Math.floor(total.tiles/9));
+      text("sv-points",total.tiles);
+      text("sv-attempts",total.guesses);
+    }
+    const review=`<div class="sv-review">
+      <h2 id="sv-category"></h2>
+      <ul class="board" id="sv-tiles" aria-label="Final board"></ul>
+      <div class="sv-row"><span id="sv-log-count" class="race-fine"></span><button type="button" id="sv-best" class="race-text">Best possible</button></div>
+    </div>`;
+    function fillReview() {
+      text("sv-category",board.theme.title);
+      text("sv-log-count",guesses(current().moves.length)+" on this board");
+      drawBoard();
+      on("sv-best",bestSolution);
+    }
+    function clearedScreen() {
+      const s=current();
+      screen(`<div class="sv-columns">
+        <section class="race-card sv-clear">
+          <div id="sv-lives" class="sv-hearts"></div>
+          <p class="race-kicker" id="sv-round-label"></p>
+          <h1 id="sv-clear-title"></h1>
+          <p class="sv-intro" id="sv-reward"></p>`+stats+`
+          <div class="sv-buttons">
+            <button id="sv-next" type="button" class="primary"></button>
+            <button id="sv-bank" type="button" class="race-text">Finish with this score</button>
+          </div>
+          <p class="race-fine" id="sv-state"></p>
+        </section>
+        <section class="race-card">`+review+`</section>
+      </div>`,"Board cleared");
+      hearts($("sv-lives"),s.lives);
+      text("sv-round-label",modeText()+" · Board "+(s.round+1));
+      text("sv-clear-title",s.perfect?"Perfect clear!":"Board cleared!");
+      text("sv-reward",s.perfect?(s.lives>s.initial?"You matched Best Possible and recovered a life!":"You matched Best Possible. Full lives!"):
+        "You cleared all nine in "+guesses(s.moves.length)+". "+S.livesWord(s.lives)+" left.");
+      text("sv-next","Board "+(s.round+2)+" · "+S.duration(s.round+1)+" seconds");
+      text("sv-state","Take a breather. The next clock starts when you play.");
+      fillStats();fillReview();
+      on("sv-next",nextBoard);
+      on("sv-bank",bank);
+    }
+    function wirePost() {
+      const input=$("sv-name");
+      input.value=read(prefix+"name")||community.savedProfile()?.nickname||
+        globalThis.BWLeague.display(crypto.getRandomValues(new Uint8Array(1))[0]);
+      const form=$("sv-post-form");
+      form.hidden=session.mode!=="weekly"||!S.score(current()).tiles||!!session.posted;
+      if(session.posted)text("sv-post-note",session.posted);
+      form.addEventListener("submit",async event=>{
+        event.preventDefault();
+        if(form.hidden||$("sv-post").disabled)return;
+        const name=globalThis.BWLeague.cleanNickname(input.value);
+        if(!name) {
+          text("sv-post-note",globalThis.BWLeague.nicknameHelp);
+          input.focus();return;
+        }
+        const attempt=session;
+        const id=++boardRequest;
+        $("sv-post").disabled=true;
+        $("sv-refresh").disabled=true;
+        text("sv-post-note","Verifying your run…");
+        try {
+          const data=await api({action:"post",run:attempt.token,name});
+          if(!active || session!==attempt || id!==boardRequest)return;
+          write(prefix+"name",name);
+          showLeaders(data);
+          const best=data.leaders.find(r=>r.own);
+          attempt.posted=S.compare(best,S.score(attempt.game))>0?"Your earlier weekly score is still your best.":
+            "Posted! You’re #"+best.rank+" this week.";
+          form.hidden=true;
+          text("sv-post-note",attempt.posted);
+          save();
+        } catch(error) {
+          if(active&&session===attempt&&id===boardRequest)text("sv-post-note",error.message);
+        } finally {
+          if(active&&session===attempt&&id===boardRequest) {
+            $("sv-post").disabled=false;$("sv-refresh").disabled=false;
+          }
+        }
+      });
+    }
+    function results() {
+      const s=current(), score=S.score(s);
+      const record=read(prefix+"best");
+      const personal=!target&&score.tiles&&(!record||S.compare(score,record)>0);
+      if(personal)write(prefix+"best",score);
+      const perfects=s.perfects+Number(s.perfect);
+      screen(`<div class="sv-columns">
+        <section class="race-card sv-finish">
+          <p class="race-kicker" id="sv-outcome"></p>
+          <h1 id="sv-result"></h1>
+          <p class="sv-intro" id="sv-summary"></p>`+stats+`
+          <div class="sv-actions">
+            <button type="button" class="primary" id="sv-replay">Play again</button>
+            <button type="button" class="race-secondary" id="sv-share"><span data-art="link"></span>Beat My Run</button>
+          </div>
+          <p class="sv-message" id="sv-share-note" role="status"></p>
+          <form id="sv-post-form" autocomplete="off" hidden>
+            <label for="sv-name">Public leaderboard nickname</label>
+            <div class="sv-actions">
+              <input type="text" id="sv-name" maxlength="20" autocomplete="off" spellcheck="false" required>
+              <button class="race-secondary" type="submit" id="sv-post">Post score</button>
+            </div>
+            <small class="race-fine">Only your nickname and score are public. Leave out personal details.</small>
+          </form>
+          <p class="sv-message" id="sv-post-note" role="status"></p>
+          <p class="race-fine" id="sv-state"></p>
+          <details class="sv-last"><summary>Review last board</summary>`+review+`</details>
+          <button class="race-text" type="button" id="sv-home">Survival home</button>
+        </section>`+leaderboard+"</div>","Survival results");
+      text("sv-outcome",s.reason==="time"?"Time’s up":s.reason==="lives"?"Out of lives":"Run complete");
+      text("sv-result",personal?"Personal best!":"Run over");
+      text("sv-summary",perfects?perfects+(perfects===1?" perfect board":" perfect boards")+" · "+targetText(score):
+        score.tiles?targetText(score):"Try another run. Every tile counts.");
+      if(target) {
+        const outcome=S.compare(score,target);
+        text("sv-result",outcome>0?"You beat it!":outcome===0?"It’s a tie!":"Try again!");
+        text("sv-summary","Friend’s run · "+targetText(target));
+        text("sv-replay","Retry challenge");
+        text("sv-home","Play a fresh run");
+      }
+      if(session.mode!=="weekly")text("sv-state",target?"Challenge results stay off the weekly leaderboard.":"Practice run · Saved on this device only.");
+      else if(!score.tiles)text("sv-state","Clear a tile to enter the leaderboard.");
+      fillStats();fillReview();
+      on("sv-share",()=>copyGameLink("survival="+S.challenge(s.seed,score),"sv-share-note","Link copied! Send it to a friend.","Beat My Run","Challenge link"));
+      on("sv-replay",()=>begin(!!session.privatePlay));
+      on("sv-home",()=>target?leaveChallenge():home());
+      session.complete=true;
+      save();
+      wirePost();
+      attachLeaders();
+    }
+    function render() {
+      if(!active)return;
+      prepareBoard();
+      const s=current();
+      const changed=view!==s.stage || lastSeen!==roundKey;
+      view=s.stage;
+      lastSeen=roundKey;
+      if(view==="active") {
+        if(changed)activeScreen();
+        $("sv-guess").disabled=$("sv-submit").disabled=$("sv-end").disabled=false;
+        text("sv-state",session.mode==="weekly"?"The clock keeps running if you leave the board.":target?"Challenge · Same boards as your friend.":"Practice · Scores stay on this device.");
+        if(session.offline)text("sv-state","Connection lost. Keep playing as a private practice run.");
+        tick();
+      } else if(view==="cleared") {
+        if(changed)clearedScreen();
+        if(session.offline)text("sv-state","Connection lost. Your run will continue as practice.");
+      } else if(changed)results();
+    }
+    function resume() {
+      const cached=read(saveKey);
+      if(cached?.link!==(target?challenge:null) || !cached?.game || !["weekly","practice","challenge"].includes(cached.mode))return home();
+      session=cached;
+      const s=current();
+      if(!Number.isInteger(s.seed)||!Number.isSafeInteger(s.round)||!Array.isArray(s.moves)||!Number.isFinite(s.end)||
+         !["active","cleared","over"].includes(s.stage)) {session=null;return home();}
+      if(s.stage==="over"&&session.complete)return home();
+      if(session.mode==="weekly") {
+        loading("Checking your saved run…");
+        void flush(true);
+      } else if(s.stage==="over")home();
+      else {
+        session.game=S.expire(s,now());
+        save();
+        render();
+      }
+    }
+    document.addEventListener("visibilitychange",wake);
+    window.addEventListener("pageshow",wake);
+    try {resume();} catch {session=null;home();}
+    return {dispose:shutdown};
+  }
+  globalThis.BWSurvivalUI=Object.freeze({open});
+})();
+
+</script>
+<script>
 (() => {
   "use strict";
 
@@ -166291,7 +167126,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   let board;
-  let race = null, beforeRace = "";
+  let timedMode = null, beforeTimed = "";
   let friend;
   // Daily Triple and three-board groups share round navigation and review.
   // Only the daily sequence has a date. A group has a stable invite code.
@@ -166629,7 +167464,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
 
   function updateNotice() {
-    if (race || !board) return;
+    if (timedMode || !board) return;
     const unlimited = !triple && board.seed !== undefined;
     const undated = unlimited || Boolean(board.mode);
     const oldDay = !undated && (triple?.date ? tripleDate() : board.id) !== today();
@@ -166997,6 +167832,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       else content.append(
         element("p", "", "Daily gives everyone the same puzzle. In Unlimited, select the category name to switch themes or keep playing new boards."),
         element("p", "", "Finish Daily to see your rank and the average guesses for that board, including yours. Ties share a rank. Switch off anonymous comparisons in Play options."),
+        element("p", "", "Survival starts with three lives and a minute. A recognized guess that clears nothing costs a life. Clear at least three tiles in one guess for five extra seconds. Match Best Possible to recover a life."),
         element("p", "", "In Live Race, race individually or pick Team Race to share a board with teammates. Invite friends with a room code or QR code. The first player or team to clear nine tiles in 90 seconds wins."),
         element("p", "", "In Daily Triple, everyone plays the same three boards for that date. The fewest total guesses wins. Copy an invite to play together, or share your score after round three."),
         element("p", "", "Build a board lets you pick nine clues from one category. Copy the board link to invite a classmate, or finish it first and share your score."),
@@ -167246,8 +168082,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     globalThis.BoardwipeIcons.paint(node, node.dataset.icon);
   });
   $("guess-form").addEventListener("submit", submit);
+  $("survival-mode").addEventListener("click", () => navigate("survival"));
   $("race-mode").addEventListener("click", () => navigate("race"));
-  $("race-exit").addEventListener("click", () => navigate(beforeRace.slice(1), true));
+  $("race-exit").addEventListener("click", () => navigate(beforeTimed.slice(1), true));
   $("ranked-mode").addEventListener("click", () => showRanked());
   $("report-guess").addEventListener("click", () => {
     openPanel("Report an issue", content => community.report(content,board,history,rejectedGuess), $("report-guess"));
@@ -167302,7 +168139,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     else if (returnFocus) returnFocus.focus();
   });
   window.addEventListener("storage", event => {
-    if (race) {
+    if (timedMode) {
       if (event.key === optionsKey || event.key === null) readOptions();
       if (!event.key || event.key.startsWith(prefix)) { memory.clear(); stats.refresh(); }
       return;
@@ -167371,17 +168208,29 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     groupLive?.dispose();
     groupLive = null;
     const enteringRace = location.hash === "#race" || location.hash === "#teams" || location.hash.startsWith("#race=");
-    if (enteringRace && !race) beforeRace = routeHash || "";
-    if (race) race.dispose();
-    race = null;
+    const survival = location.hash === "#survival" || location.hash.startsWith("#survival=");
+    const timed = survival || enteringRace;
+    if (timed && !timedMode) beforeTimed = routeHash || "";
+    timedMode?.dispose();
+    timedMode = null;
     routeHash = location.hash;
     if ($("panel").open) closePanel();
-    document.body.classList.toggle("in-race", enteringRace);
-    $("normal-game").hidden = enteringRace;
-    $("race-screen").hidden = $("race-exit").hidden = !enteringRace;
+    document.body.classList.toggle("in-race", timed);
+    $("normal-game").hidden = timed;
+    $("race-screen").hidden = $("race-exit").hidden = !timed;
+    $("survival-screen").hidden = !survival;
+    $("race-scene").hidden = !enteringRace;
+    if (survival) {
+      timedMode = globalThis.BWSurvivalUI.open({
+        themes, preferences, makeTiles, openPanel, closePanel, copyGameLink,
+        challenge: routeHash === "#survival" ? null : routeHash.slice(10),
+        leaveChallenge: () => navigate("survival", true)
+      });
+      return;
+    }
     if (enteringRace) {
       const roomCode = new URLSearchParams(routeHash.slice(1)).get("race");
-      race = globalThis.BWRace.open({
+      timedMode = globalThis.BWRace.open({
         roomCode, themes, preferences, preferTeams:routeHash === "#teams", startPool:board?.theme.id,
         makeTiles, openPanel, closePanel, gameLink, copyGameLink,
         setRoute(code) {
