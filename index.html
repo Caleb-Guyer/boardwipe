@@ -2115,7 +2115,7 @@ dialog:has(.board-builder) {
   flex-wrap: wrap;
 }
 
-#group-launch, #play-options, #leagues-button, #tournament-mode, #party-mode {
+#night-quick, #together-shortcut, #play-options {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2952,8 +2952,8 @@ dialog:has(.replay-view) .dialog-head {
 }
 
 /* Live Race */
-#race-mode { white-space:nowrap; background:#ffdf88; }
-#race-mode:hover { background:#ffc34b; }
+#together-mode { white-space:nowrap; background:#ffdf88; }
+#together-mode:hover { background:#ffc34b; }
 .race-flag { width:18px; height:18px; }
 .mast-inner .mode-switch { max-width:100%; }
 .mast-inner .mode-button { white-space:nowrap; }
@@ -4671,6 +4671,139 @@ dialog:has(.acct-panel) { width:min(460px,calc(100% - 24px)); }
   #party-locked { font-size:.8rem; }
 }
 
+/* Play with Friends and Game Night */
+#together-shortcut,#night-quick { min-height:36px; padding:6px 12px; }
+#night-quick { background:#ded4ff; }
+#night-quick:hover { background:#c9b7ff; }
+#together-shortcut:hover { background:#ffe292; }
+#together-menu { width:min(590px,calc(100% - 24px)); }
+#together-menu .dialog-head { border:0; padding:0; }
+#together-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; }
+#together-code { min-width:0; }
+#together-form button { min-width:82px; }
+#together-error { font-weight:650; font-size:.9rem; color:#9e351e; margin:10px 0; }
+#together-error:empty,#night-note:empty,#night-tally:empty,#night-host-tools:empty,#night-log:empty,#night-resume:empty,#night-style:empty { display:none; }
+.night-feature,.together-modes button {
+  display:flex; text-align:left; min-width:0; align-items:center; gap:12px; width:100%; min-height:72px;
+  background:#fffefa; padding:12px; border:1.6px solid var(--ink); border-radius:10px; box-shadow:1px 2px var(--ink);
+}
+.together-modes { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+.night-feature { margin:17px 0 13px; background:radial-gradient(#7e61ac38 .8px,transparent 1px) 0 0/10px 10px,#dfd4ff; }
+.night-feature:hover { background-color:#cbbcff; }
+.night-feature > b { margin-left:auto; font-size:1.4rem; }
+.night-feature span b { font:1.35rem var(--display); letter-spacing:-.045em; }
+.together-modes button b { font-size:1rem; }
+#together-menu button small { display:block; font-family:inherit; font-size:.82rem; font-weight:550; line-height:1.3; margin-top:2px; }
+.together-modes button:hover { background-color:#fff1c1; }
+#together-menu .together-modes button:active,#together-menu .night-feature:active { box-shadow:none; transform:translateY(2px); }
+#together-menu .together-modes .icon,.night-feature .icon,.night-choice .icon {
+  width:39px; height:39px; padding:7px; border:1.5px solid; border-radius:10px; background:#ffe18d;
+}
+.night-feature .icon { width:49px; height:49px; padding:8px; transform:rotate(-7deg); box-shadow:1px 2px var(--ink); }
+#together-menu .together-modes #teams-mode .icon,#night-teams .icon { background:#a8e6cd; }
+#together-menu .together-modes #party-mode .icon,#night-party .icon { background:#ffb8d4; }
+#together-menu .together-modes #tournament-mode .icon,#night-tournament .icon { background:#c0a8ff; }
+#together-menu .together-modes #leagues-button .icon { background:#d2c8ff; }
+#together-menu .together-modes #group-launch .icon { background:#b5dcff; }
+#together-menu .together-modes button { color:var(--ink); font-family:inherit; }
+#together-menu .together-modes button:hover { background-color:#fff0bd; }
+#together-menu #party-mode,#together-menu #tournament-mode { background:#fffefa; }
+.frame-neon { box-shadow:0 0 0 1.5px #932ed1,0 0 0 3px #92f6ee; border-radius:32%; }
+.frame-neon::before { background:conic-gradient(from 45deg,#962ed3,#fe7dba,#ffeb6a,#50ffde,#5184ff,#962ed3); }
+.frame-neon::after { content:""; position:absolute; inset:12%; border:1px solid var(--ink); border-radius:27%; background:var(--paint); }
+.frame-neon .icon { width:61%; height:61%; }
+#race-screen .night-home .race-kicker { background:#dfd6ff; }
+#race-screen .night-home h1 { font-size:clamp(2.4rem,5.5vw,4.1rem); }
+.night-poster {
+  display:flex; align-items:center; justify-content:center; min-height:166px; gap:3%; margin:26px 5px;
+  border:2px solid; border-radius:15px; box-shadow:4px 4px var(--ink); transform:rotate(-2deg);
+  background:radial-gradient(#fffaca96 1px,transparent 1.3px) 0 0/27px 27px,radial-gradient(#b78ffb 1px,transparent 1.4px) 12px 9px/27px 27px,#34275e;
+}
+.night-poster i {
+  display:flex; width:19%; aspect-ratio:4/5; align-items:center; justify-content:center;
+  border-radius:12%; border:2px solid; box-shadow:2px 3px var(--ink); transform:rotate(-13deg) translateY(6px); background:#ffe18b;
+}
+.night-poster i:nth-child(2) { transform:rotate(-4deg) translateY(-8px); background:#96ebca; }
+.night-poster i:nth-child(3) { transform:rotate(6deg) translateY(-8px); background:#ffaccf; }
+.night-poster i:last-child { transform:rotate(15deg) translateY(6px); background:#d1baff; }
+.night-poster i .icon { width:62%; height:auto; aspect-ratio:1; }
+.night-prizes { display:flex; align-items:center; gap:14px; padding:4px; }
+#night-look .player-avatar { --sz:40px; transform:rotate(-4deg); }
+#night-return { width:100%; }
+.night-columns { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr); gap:clamp(22px,3vw,40px); align-items:start; }
+.night-ticket,#night-strip,.night-bar-title,.night-points,#night-tally { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#night-room { font:800 clamp(1.18rem,2.2vw,1.65rem) var(--mono); letter-spacing:.055em; user-select:all; }
+.night-qr-image { display:block; max-width:252px; width:100%; margin:10px auto; border:1.6px solid; border-radius:10px; image-rendering:pixelated; }
+#race-screen #night-note { margin:-11px 0 15px; color:#155c45; }
+.night-vote { display:grid; gap:17px; min-width:0; }
+#night-count,#night-votes { font:700 .84rem var(--mono); background:#e8dfff; padding:6px 9px; border:1px solid; border-radius:6px; }
+.night-ballot { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.night-choice {
+  position:relative; display:grid; gap:6px; justify-items:start; text-align:left; background:#fffefb;
+  padding:14px; min-height:115px; border:1.5px solid var(--ink); border-radius:10px; box-shadow:0 2px var(--ink);
+}
+.night-choice b { font:1.07rem/1.15 var(--display); letter-spacing:-.04em; }
+.night-choice small { font:650 .8rem var(--mono); }
+.night-choice:hover { background:#fff2be; }
+.night-choice[aria-pressed=true] { background:#e4dcff; box-shadow:inset 0 0 0 1px var(--ink),1px 2px var(--ink); }
+.night-choice[aria-pressed=true]::after { content:"✓"; position:absolute; top:10px; right:12px; font-size:1.22rem; font-weight:900; }
+.night-choice:disabled .icon { opacity:.63; }
+#night-tally { gap:7px; }
+#night-tally b { padding:5px 8px; background:#fff0bd; border-radius:6px; font-size:.83rem; }
+.night-status { padding:12px; background:#f0eee5; border-radius:6px; text-align:center; font-size:.95rem; font-weight:650; }
+#night-roster { max-height:52vh; overflow:auto; }
+.night-row > b { white-space:nowrap; font-size:.91rem; }
+.night-row > small { font-size:.7rem; }
+.night-history { border-top:1px solid var(--line); padding-top:12px; }
+.night-history summary { cursor:pointer; font-weight:750; font-size:.94rem; }
+.night-history p,.night-history .cup-fields,.night-history .cup-actions { margin-top:10px; }
+#race-screen .night-history p { font-size:.9rem; margin-top:9px; }
+.night-entry { display:grid; grid-template-columns:22px 1fr auto; gap:3px 7px; padding:11px 0; border-bottom:1px solid var(--line); font-size:.88rem; }
+.night-entry .icon { grid-row:1/3; width:20px; height:20px; }
+.night-entry span:not(.icon) { grid-column:2; overflow-wrap:anywhere; color:var(--muted); }
+.night-entry > b:last-child { grid-column:3; grid-row:1/3; font:800 .95rem var(--mono); align-self:center; }
+#night-end,#night-remove { color:#923812; }
+#night-strip {
+  background:#e4dcff; justify-content:space-between; border:1.6px solid; border-radius:9px; font-size:.94rem;
+  padding:8px 12px; margin-bottom:15px; box-shadow:1px 2px var(--ink);
+}
+.night-bar-title .icon { width:23px; height:23px; }
+.night-points { font:700 .88rem var(--mono); }
+.night-points b { background:#ffea91; border-radius:4px; padding:4px 7px; }
+.night-score { background:white; border:1.5px solid; border-radius:6px; padding:7px 10px; font-weight:750; font-size:.86rem; }
+.night-score:hover { background:#fff2bc; }
+.night-celebrate { text-align:center; display:grid; gap:16px; background:radial-gradient(#9a66322e 1px,transparent 1px) 0 0/12px 12px,#ffedac; }
+.night-celebrate > div[data-art] { justify-content:center; }
+.night-celebrate .icon { width:60px; height:60px; }
+#night-leaders,#night-winner { overflow-wrap:anywhere; }
+#night-style button { margin:auto; }
+#night-reward .icon { width:20px; height:20px; }
+@media(max-width:740px) {
+  .night-columns { grid-template-columns:minmax(0,1fr); gap:20px; }
+  .night-poster { display:none; }
+  .night-prizes { font-size:.86rem; padding-top:14px; }
+  #night-look .player-avatar { --sz:34px; }
+  .night-choice { min-height:100px; padding:10px; }
+  .night-choice b { font-size:clamp(.86rem,3.45vw,1rem); }
+  .night-choice small { font-size:.74rem; }
+  #night-strip { gap:5px; font-size:.82rem; padding:6px 8px; margin-bottom:10px; }
+  .night-bar-title { gap:5px; }
+  .night-bar-title > span:not(.icon) { display:none; }
+  .night-score { font-size:.77rem; padding:7px; }
+  .night-points { order:3; width:100%; justify-content:center; font-size:.8rem; }
+  #night-roster { max-height:none; }
+}
+@media(max-width:500px) {
+  #together-menu { padding:15px; }
+  .together-modes { gap:9px; }
+  #together-menu .together-modes button { flex-direction:column; text-align:center; padding:10px 5px; gap:6px; }
+  #together-menu .together-modes b { font-size:.93rem; }
+  #together-menu .together-modes small { font-size:.76rem; }
+  .night-feature { gap:9px; padding:10px; }
+  .night-feature span b { font-size:1.19rem; }
+  .night-feature .icon { width:38px; height:38px; padding:5px; }
+}
+
 </style>
 </head>
 <body>
@@ -4684,7 +4817,7 @@ dialog:has(.acct-panel) { width:min(460px,calc(100% - 24px)); }
           <button class="mode-button" id="triple-mode" type="button" aria-pressed="false"><span class="icon triple-mark" data-icon="triple" aria-hidden="true"></span>Daily Triple</button>
           <button class="mode-button" id="survival-mode" type="button" aria-label="Survival"><span class="icon survival-mark" data-icon="survivalHeart" aria-hidden="true"></span>Survival</button>
           <button class="mode-button" id="duel-mode" type="button" aria-pressed="false" aria-label="Tile Duel" aria-haspopup="dialog" aria-controls="panel"><span class="icon duel-mark" data-icon="versus" aria-hidden="true"></span>Duel</button>
-          <button class="mode-button" type="button" id="race-mode" aria-label="Live Race"><span class="icon race-flag" data-icon="raceFlag" aria-hidden="true"></span><span>Live Race</span></button>
+          <button class="mode-button" type="button" id="together-mode" aria-label="Play with Friends" aria-haspopup="dialog" aria-controls="together-menu"><span class="icon race-flag" data-icon="friendPair" aria-hidden="true"></span><span>Together</span></button>
         </div>
         <button class="new-board-button" id="new-board" type="button" hidden>New board</button>
       </div>
@@ -4802,10 +4935,8 @@ dialog:has(.acct-panel) { width:min(460px,calc(100% - 24px)); }
     <footer id="board-footer">
       <div><span class="icon" id="footer-icon" data-icon="calendar"></span><time id="board-date"></time></div>
       <div class="footer-tools">
-        <button id="group-launch" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Group challenge</button>
-        <button id="party-mode" type="button"><span class="icon" data-icon="partyPop" aria-hidden="true"></span>Party Mode</button>
-        <button id="tournament-mode" type="button"><span class="icon" data-icon="bracket" aria-hidden="true"></span>Tournament</button>
-        <button id="leagues-button" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="profileCrown" aria-hidden="true"></span>Leagues</button>
+        <button type="button" id="night-quick"><span class="icon" data-icon="nightSky"></span>Game Night</button>
+        <button type="button" id="together-shortcut" aria-haspopup="dialog" aria-controls="together-menu"><span class="icon" data-icon="friendPair"></span>Play with Friends</button>
         <button id="play-options" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="settings" aria-hidden="true"></span>Play options</button>
       </div>
       <a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note">New board every day</span>
@@ -4813,10 +4944,28 @@ dialog:has(.acct-panel) { width:min(460px,calc(100% - 24px)); }
   </main>
   <main class="shell" id="race-screen" hidden>
     <div id="race-connection" role="status" hidden></div>
+    <div id="night-strip" hidden></div>
     <div id="race-scene"></div>
     <div id="survival-screen" hidden></div>
   </main>
   <div id="bingo-toast" class="bingo-toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="together-menu" aria-labelledby="together-title">
+    <div class="dialog-head"><h2 id="together-title">Play with Friends</h2><button class="close-button" id="together-close" type="button" aria-label="Close multiplayer menu"><span class="icon" data-icon="close"></span></button></div>
+    <form id="together-form" autocomplete="off">
+      <input id="together-code" aria-label="Room code or invite link" placeholder="Room code or invite link" spellcheck="false" autocapitalize="characters" required>
+      <button type="submit" class="race-secondary">Join</button>
+    </form>
+    <p id="together-error" role="status"></p>
+    <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, four games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
+    <div class="together-modes">
+      <button id="race-mode" type="button"><span class="icon" data-icon="raceFlag" aria-hidden="true"></span><span><b>Live Race</b><small>2–32 · First to nine</small></span></button>
+      <button id="teams-mode" type="button"><span class="icon" data-icon="coopHandshake" aria-hidden="true"></span><span><b>Team Race</b><small>2–4 teams · Shared tiles</small></span></button>
+      <button id="party-mode" type="button"><span class="icon" data-icon="partyPop" aria-hidden="true"></span><span><b>Party Mode</b><small>3–32 · Unique picks</small></span></button>
+      <button id="tournament-mode" type="button"><span class="icon" data-icon="bracket" aria-hidden="true"></span><span><b>Tournament</b><small>4–32 · Knockout</small></span></button>
+      <button id="group-launch" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span><span><b>Group challenge</b><small>Play at your own pace</small></span></button>
+      <button id="leagues-button" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="profileCrown" aria-hidden="true"></span><span><b>Leagues</b><small>Weekly standings</small></span></button>
+    </div>
+  </dialog>
   <dialog id="panel" aria-labelledby="panel-title">
     <div class="dialog-head"><h2 id="panel-title"></h2><button type="button" class="close-button" id="close-panel" aria-label="Close dialog"><span class="icon" data-icon="close"></span></button></div>
     <div id="panel-content"></div>
@@ -163744,6 +163893,8 @@ authorization of the copyright holder.
   // All drawings share a 24-unit grid. A tiny stroke with round caps makes an eye or dot.
   const drawings = {
     cloudSave: "M6 18H5a4 4 0 0 1-.8-7.9A7.25 7.25 0 0 1 18.4 9 4.6 4.6 0 0 1 19 18h-1 M12 21V10 M8 14l4-4 4 4",
+    discoBall: "M12 2v3 M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z M12 5c-5 5-5 11 0 16 5-5 5-11 0-16z M5 10h14 M5 16h14 M20 2v4 M18 4h4",
+    nightSky: "M20 15A9 9 0 0 1 9 3a9.2 9.2 0 1 0 11 12Z M17 2l1.2 3.8L22 7l-3.8 1.2L17 12l-1.2-3.8L12 7l3.8-1.2Z",
     partyPop: "M3 21l4-13 9 9-13 4z M6 12l6 6 M5 16l3 3 M11 7l1-2-1-2 M15 9l5-5 M17 13l3-1 2 1 M6 4h.4 M19 8h.4 M16 3h.4 M20 18h.4",
     uniquePick: "M3 13l5-8 8 1 5 7-9 8-9-8z M3 13h18 M8 5l4 8 4-7 M12 13v8 M20 2v4 M18 4h4",
     bracket: "M2 3h5v6H2 M2 15h5v6H2 M7 6h6v12H7 M13 12h8 M18 9l3 3-3 3",
@@ -164909,7 +165060,7 @@ authorization of the copyright holder.
   const V=globalThis.BWVault, listeners=new Set();
   const fx="boardwipe.", games=fx+"v1.", xp=fx+"xp.v1.", profile=fx+"player.v1";
   const leagueFrames=fx+"leagues.frames.v1", survivor=fx+"survival.v1.best";
-  const privateFiles=new Set([fx+"party.v1.player",fx+"party.v1.recent",fx+"tournament.v1.player",fx+"tournament.v1.recent",fx+"tournament.v1.prize",profile,leagueFrames,survivor,fx+"leagues.v1",fx+"friends.v1",fx+"ranked.profile.v1",
+  const privateFiles=new Set([fx+"night.v1.player",fx+"night.v1.recent",fx+"party.v1.player",fx+"party.v1.recent",fx+"tournament.v1.player",fx+"tournament.v1.recent",fx+"tournament.v1.prize",profile,leagueFrames,survivor,fx+"leagues.v1",fx+"friends.v1",fx+"ranked.profile.v1",
     fx+"survival.v1.player",fx+"survival.v1.name",fx+"race.nickname",fx+"options.v1",fx+"unlimited.active.v1"]);
   const transferable=k=>typeof k==="string"&&(privateFiles.has(k)||k.startsWith(xp)||k.startsWith(fx+"bingo.v1.")||
     k.startsWith(fx+"daily.compare.")||k.startsWith(games)&&!k.startsWith(games+"duel-"));
@@ -167080,14 +167231,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["pokemon","Pokémon Master","pokemon",10,150,"Perfect 10 Pokémon boards","dexBook"],
     ["original","One of a Kind","partyBest",1,25,"Score with a unique answer in Party Mode","uniquePick"],
     ["party","Party Star","partyWins",1,50,"Win a game of Party Mode","partyPop"],
-    ["unmatched","Unmatched","partyBest",5,100,"Score in all five rounds of a single party","star"]
+    ["unmatched","Unmatched","partyBest",5,100,"Score in all five rounds of a single party","star"],
+    ["nightShift","Night Shift","nightModes",3,75,"Score in three modes in one completed Game Night","discoBall"],
+    ["headliner","Headliner","nightWins",1,100,"Win a Game Night after scoring in at least two games","nightSky"]
   ].map(([id,name,metric,goal,xp,description,icon])=>({id,name,metric,goal,xp,description,icon}));
   // A numeric gate means a player level. A string means an achievement.
   const avatars=[
     ["Cat","cat"],["Pup","dog"],["Controller","controller"],["Planet","planet"],
     ["Ghost","hauntingGhost","first"],["Alien","arcadeInvader",2],["Wizard","wizardHat","accurate"],
     ["Fox","profileFox",4],["Rocket","profileRocket","race"],["Dino","fossilPrint","survivor"],
-    ["Crown","profileCrown",8],["Phoenix","profilePhoenix","destroy"],["Victory Cup","victoryCup",{cup:true}]
+    ["Crown","profileCrown",8],["Phoenix","profilePhoenix","destroy"],["Victory Cup","victoryCup",{cup:true}],
+    ["Disco Ball","discoBall","nightShift"]
   ];
   const colors=[
     ["Tangerine","#ff9967"],["Blueberry","#99c6ff"],["Mint","#9de4bc"],["Lilac","#c8b4ff"],
@@ -167099,7 +167253,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["Classic","classic"],["Double","double",2],["Checkered","checkered","team"],
     ["Orbit","orbit","ten"],["Gold","gold","perfect"],["Prism","prism",12],
     ["Bronze Laurel","laurel",{league:0}],["Silver Wings","wings",{league:1}],["Gold Crown","crown",{league:2}],
-    ["Knockout","knockout",{cup:true}]
+    ["Knockout","knockout",{cup:true}],["Neon","neon","headliner"]
   ];
   const titles=[["Rookie",""],...badges.map(b=>[b.name,b.icon,b.id])];
   const options=[avatars,colors,frames,titles];
@@ -167765,11 +167919,16 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   // also handles simultaneous tabs, reloaded results and repeat server polls.
   function compute() {
     const s={xp:0,boards:0,perfect:0,guesses:0,daily:0,ranked:0,triples:0,races:0,raceWins:0,
-      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,earned:[]};
+      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,nightWins:0,nightModes:0,earned:[]};
     const prior=read(sv+"best")?.tiles;
     if(Number.isSafeInteger(prior)&&prior>0)s.survival=Math.floor(prior/9);
     const sets=new Map(), categories=new Map();
     for(const [id,[category,kind,moves,perfect,win,run]] of finished) {
+      if(kind==="night") {
+        s.nightModes=Math.max(s.nightModes,run);
+        if(win)s.nightWins++;
+        continue;
+      }
       if(kind==="party") {
         s.partyBest=Math.max(s.partyBest,run);
         if(win)s.partyWins++;
@@ -167886,8 +168045,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   function loadRecord(id) {
     const row=read(prefix+id);
     if(!Array.isArray(row)||(row.length!==6&&(row.length!==7||!K.isWeekly(row[6])))||
-        !options.themes.some(t=>t.id===row[0])||
-        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party"].includes(row[1])||
+        (row[1]==="night"?row[0]!=="session":!options.themes.some(t=>t.id===row[0]))||
+        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party","night"].includes(row[1])||
         !row.slice(2).every(n=>Number.isSafeInteger(n)&&n>=0))return false;
     finished.set(id,row);
     return true;
@@ -167926,6 +168085,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if(s.tiles!==9)return;
     return record("survival:"+s.seed+":"+s.round,board.theme.id,"survival",s.moves.length,s.perfect,false,s.round+1,false,
       !s.end||B.edition(Math.min(s.end,Date.now()))===B.edition());
+  }
+  function night(s) {
+    const p=s.players.find(p=>p.id===s.me);
+    if(s.stage!=="ended"||!p?.played)return;
+    // Session awards don't count as another cleared board or Bingo entry.
+    return record("night:"+s.id,"session","night",0,false,
+      s.champions.includes(p.id)&&p.played>=2,p.modes,false,false);
   }
   function party({game,category,rounds,win,time}) {
     if(!Number.isInteger(rounds)||rounds<1||rounds>5)return;
@@ -168019,7 +168185,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     checkWeek();
     globalThis.BWPlayerUI.open(options,trigger,frames);
   }
-  globalThis.BWPlayer=Object.freeze({init,reload,open,cupAward,leagueAwards,clear,party,race,survival,save,name,guestName,look,play,checkWeek,
+  globalThis.BWPlayer=Object.freeze({init,reload,open,cupAward,leagueAwards,clear,night,party,race,survival,save,name,guestName,look,play,checkWeek,
     defaultAvatar:()=>profile.avatar,stats:()=>stats,tabOnly:()=>tabOnly,importing:()=>importing,
     listen(fn){listeners.add(fn);return ()=>listeners.delete(fn);}
   });
@@ -168594,7 +168760,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
   };
 
-  function open({roomCode,themes,preferences,preferTeams=false,startPool,makeTiles,openPanel,closePanel,gameLink,copyGameLink,setRoute}) {
+  function open({roomCode,night,themes,preferences,preferTeams=false,startPool,makeTiles,openPanel,closePanel,gameLink,copyGameLink,setRoute}) {
     const root=$("race-scene"), connection=$("race-connection");
     const category=pool=>themes.find(t=>t.id===pool)?.title || "Shuffle all";
     const controllers=new Set();
@@ -168799,7 +168965,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     function schedule(delay) {
       clearTimeout(pollTimer);
-      if(active && state && !document.hidden) pollTimer=setTimeout(poll,delay ?? (state.result?1800:state.board?900:1250));
+      if(active && state && !document.hidden && !(night&&state.result)) pollTimer=setTimeout(poll,delay ?? (state.result?1800:state.board?900:1250));
     }
     function poll() {
       if(!active||!state||polling) return;
@@ -168807,7 +168973,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     function wake() {
       if(document.hidden) { clearTimeout(pollTimer); clearTimeout(timer); }
-      else if(active && state) { tick(); poll(); }
+      else if(active && state) { tick(); if(!night||!state.result)poll(); }
     }
     function flush() {
       if(!active || !state || state.result || posting || !board || localNow()<state.start || localNow()>=state.end ||
@@ -168823,7 +168989,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       else changing=true;
       let failed=false;
       try {
-        const data=await community.request("race",{...payload,key:secret},kind==="enter"?12000:5500,controller);
+        const data=night?await night.request(payload,controller):await community.request("race",{...payload,key:secret},kind==="enter"?12000:5500,controller);
         if(!current())return;
         if(data.left) {
           forget(payload.code);
@@ -169197,6 +169363,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       makeControls();
     }
     function makeControls() {
+      if(night)return;
       const slot=$("race-controls");
       const line=el("p","race-fine");
       line.id="race-wait";
@@ -169362,9 +169529,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           scorecard.append(el("b",p.ready?"is-set":"",host?"Host":p.ready?"Ready ✓":"Waiting"));
         } else {
           scorecard.append(el("b","",p.cleared+"/9"),el("small","",caption(p.guesses)));
-          if(!teams && view==="finished" && !host)scorecard.append(el("small",p.ready?"is-set":"",p.ready?"Ready":"Waiting"));
+          if(!night && !teams && view==="finished" && !host)scorecard.append(el("small",p.ready?"is-set":"",p.ready?"Ready":"Waiting"));
         }
-        if(!state.privateRace && !teams && hosting() && !p.ready && view!=="running") scorecard.append(removeButton(p));
+        if(!night && !state.privateRace && !teams && hosting() && !p.ready && view!=="running") scorecard.append(removeButton(p));
         if(!teams && lobby && p.look)number.hidden=true;
         item.append(number,main,scorecard);
         list.append(item);
@@ -169380,7 +169547,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     document.addEventListener("visibilitychange",wake);
     window.addEventListener("online",wake);
     const initial=codeOf(roomCode);
-    if(codeOK(initial) && read(keyName(initial))) resume(initial);
+    if(night){offset=night.offset;accept(night.initial);schedule();}
+    else if(codeOK(initial) && read(keyName(initial))) resume(initial);
     else home(initial,initial&&!codeOK(initial)?"Check the six characters on your invite.":"");
     return {dispose};
   }
@@ -169442,7 +169610,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     return key;
   }
 
-  function open({roomCode,themes,preferences,makeTiles,openPanel,closePanel,gameLink,copyGameLink,setRoute}) {
+  function open({roomCode,night,themes,preferences,makeTiles,openPanel,closePanel,gameLink,copyGameLink,setRoute}) {
     const root=$("race-scene"),connection=$("race-connection");
     const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
     let state,screenId="",epoch=0,offset=0,delay=Infinity,pending=false,polling=false;
@@ -169452,7 +169620,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const player=id=>state.players.find(p=>p.id===id);
     const myPair=()=>state.rounds.at(-1)?.find(m=>m.ids.includes(state.me));
     const isHost=()=>state.me===state.host;
-    const settings=()=>state.size+" players · "+category(state.pool)+" · "+state.seconds+"s";
+    const settings=()=>state.players.length+" players · "+category(state.pool)+" · "+state.seconds+"s";
     function notice(text="") {
       connection.textContent=text;connection.hidden=!text;
     }
@@ -169480,6 +169648,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       const c=new AbortController();
       controllers.add(c);
       try {
+        if(night)return await night.request({action,...data},c);
         return await globalThis.BWCommunity.request("tournaments",{action,key:identity(),...data},10000,c);
       } finally {controllers.delete(c);}
     }
@@ -169634,9 +169803,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           offset=next.now+ms/2-Date.now();delay=ms;
         }
         if(!sync||connection.dataset.offline==="yes"||next.rounds.length!==state?.rounds.length){notice();connection.dataset.offline="";}
-        if(next.code&&next.me&&!next.finished&&read("recent")!==next.code)write("recent",next.code);
-        else if(next.code&&next.code===read("recent")&&(next.finished||!next.me))write("recent","");
-        if(next.code&&state?.code!==next.code)setRoute(next.code);
+        if(!night&&next.code&&next.me&&!next.finished&&read("recent")!==next.code)write("recent",next.code);
+        else if(!night&&next.code&&next.code===read("recent")&&(next.finished||!next.me))write("recent","");
+        if(!night&&next.code&&state?.code!==next.code)setRoute(next.code);
         reward(next);
         state=next;
         render(action==="play"?data.moves:null);
@@ -169835,8 +170004,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         $("race-clock").hidden=final;
         $("cup-caption").textContent=settings()+(state.code?" · "+state.code:"");
         const tools=$("cup-tools");
-        if(state.code)tools.append(button("cup-copy","race-text",final?"Share bracket":"Copy spectator link",copy));
-        tools.append(button("cup-back","race-text","All tournaments",()=>home()));
+        if(!night&&state.code)tools.append(button("cup-copy","race-text",final?"Share bracket":"Copy spectator link",copy));
+        if(!night)tools.append(button("cup-back","race-text","All tournaments",()=>home()));
         const headline=$("cup-headline"),detail=$("cup-outcome"),banner=$("cup-banner"),next=$("cup-next");
         if(final) {
           const mine=champ&&state.me===champ.id;
@@ -169846,13 +170015,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             headline.textContent=mine?"You’re the champion!":champ.name+" wins!";
             const tally=state.rounds.filter(r=>r.some(p=>p.winner===state.me&&p.reason!=="bye")).length;
             detail.textContent=mine?"Victory Cup avatar and Knockout frame unlocked.":state.me?
-              "You won "+tally+" match"+(tally===1?"":"es")+". View this bracket in your tournament record.":"Champion of the "+state.size+"-player bracket.";
+              "You won "+tally+" match"+(tally===1?"":"es")+(night?".":". View this bracket in your tournament record."):"Champion of the "+state.players.length+"-player bracket.";
             if(mine)next.append(button("cup-customize","race-secondary","Customize",()=>P.open($("cup-customize"),true)));
           } else {
             headline.textContent="No champion this time";
             detail.textContent="No one scored in the final. This bracket won’t count toward your record.";
           }
-          next.append(button("cup-again","race-secondary","Host another",()=>home("",state)));
+          if(!night)next.append(button("cup-again","race-secondary","Host another",()=>home("",state)));
         } else {
           const other=alive&&player(m.ids.find(n=>n!==state.me));
           $("cup-stamp").append(other?UI.avatar(other.look):art(won?"victoryCup":"bracket"));
@@ -169986,7 +170155,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     document.addEventListener("visibilitychange",wake);
     window.addEventListener("online",wake);
-    if(valid(codeOf(roomCode)))enter(roomCode);
+    if(night) {
+      state=night.initial;offset=night.offset;reward(state);render();schedule();
+    }else if(valid(codeOf(roomCode)))enter(roomCode);
     else home(roomCode?"That invite is incomplete. Enter a tournament code.":"");
     return {dispose};
   }
@@ -170036,7 +170207,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
   const codeOf=raw=>(raw||"").split(/#party=/i).pop().trim().toUpperCase().replace(/[\s-]/g,"");
   const valid=code=>/^P[A-HJ-NP-Z2-9]{5}$/.test(code);
-  function open({roomCode,themes,preferences,makeTiles,closePanel,gameLink,copyGameLink,setRoute}) {
+  function open({roomCode,night,themes,preferences,makeTiles,closePanel,gameLink,copyGameLink,setRoute}) {
     const root=$("race-scene"),connection=$("race-connection"),controllers=new Set();
     const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
     let epoch=0,state,view="",offset=0,delay=Infinity,busy=false,polling=false,pollTimer,timer;
@@ -170137,6 +170308,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       clearTimeout(pollTimer);
       if(!state||document.hidden)return;
       const final=state.phase==="final";
+      if(final&&night)return;
       if(final&&now()-state.end>180000) {
         pollTimer=setTimeout(()=>send("sync"),15000);return;
       }
@@ -170159,8 +170331,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       controllers.add(c);
       let retry=false;
       try {
-        const body={action,key:identity(),game:state?.game,code:state?.code,...data};
-        const next=await globalThis.BWCommunity.request("party",body,action==="pick"?4000:9000,c);
+        const body={action,key:night?null:identity(),game:state?.game,code:state?.code,...data};
+        const next=night?await night.request(body,c):await globalThis.BWCommunity.request("party",body,action==="pick"?4000:9000,c);
         if(epoch!==serial)return;
         if(next.left||action==="leave"&&!next.me) {
           if(read("recent")===body.code)save("recent","");
@@ -170172,8 +170344,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           offset=next.now+elapsed/2-Date.now();delay=elapsed;
         }
         if(!sync||state?.phase!==next.phase||connection.dataset.reconnecting==="yes"){notice();connection.dataset.reconnecting="";}
-        if(next.me)save("recent",next.code);
-        else if(read("recent")===next.code)save("recent","");
+        if(!night&&next.me)save("recent",next.code);
+        else if(!night&&read("recent")===next.code)save("recent","");
         if(!state)setRoute(next.code);
         if(next.game!==state?.game)reward=null;
         if(next.me&&state?.game===next.game&&next.history.length>state.history.length) {
@@ -170462,12 +170634,12 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             champion?"You won the party!":player(winners[0]).name+" wins!";
           const actions=$("party-actions");
           if(reward)actions.append(el("b","party-reward","+"+reward.xp+" XP"+(reward.rewards.length?" · "+reward.rewards.join(" · "):"")));
-          if(host())actions.append(button("party-again","primary","Play again",()=>send("again")));
-          else if(me()) {
+          if(!night&&host())actions.append(button("party-again","primary","Play again",()=>send("again")));
+          else if(!night&&me()) {
             actions.append(el("span","race-fine","The host can reopen this room for a rematch."),
               button("party-claim","race-secondary","Take over as host",()=>send("claim")));
           }
-          actions.append(button("party-home","race-secondary","Other parties",()=>home()));
+          if(!night)actions.append(button("party-home","race-secondary","Other parties",()=>home()));
           for(let i=0;i<5;i++){
             const b=button("party-round-"+i,"","R"+(i+1),()=>{review=i;reveal(i);});
             b.setAttribute("aria-label","Review round "+(i+1));
@@ -170507,7 +170679,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     document.addEventListener("visibilitychange",wake);
     window.addEventListener("online",wake);
-    if(valid(codeOf(roomCode)))enter(roomCode);
+    if(night) {
+      state=night.initial;offset=night.offset;
+      if(state.receipt)reward=P.party(state.receipt);
+      render();schedule();
+    }else if(valid(codeOf(roomCode)))enter(roomCode);
     else home(roomCode?"That invite is incomplete. Enter a party code.":"");
     return {dispose(){
       reset();root.replaceChildren();
@@ -170516,6 +170692,506 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }};
   }
   globalThis.BWParty=Object.freeze({open,resetPlayer:()=>fallback.clear()});
+})();
+
+</script>
+<script>
+// Game Night owns the room, standings and vote. Active games use the same
+// screens and guess flows as standalone play with a session-scoped transport.
+(() => {
+  "use strict";
+  const P=globalThis.BWPlayer,UI=globalThis.BWPlayerUI,cloud=globalThis.BWCloud;
+  const prefix="boardwipe.night.v1.",fallback=new Map();
+  const modes={
+    race:["Live Race","raceFlag",2],
+    teams:["Team Race","coopHandshake",4],
+    party:["Party Mode","partyPop",3],
+    tournament:["Tournament","bracket",4]
+  };
+  const title=mode=>modes[mode][0];
+  const $=id=>document.getElementById(id);
+  const on=(id,fn)=>$(id).addEventListener("click",fn);
+  function el(tag,cls,text) {
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(text!=null)n.textContent=text;
+    return n;
+  }
+  function button(id,cls,text,fn) {
+    const b=el("button",cls,text);
+    b.type="button";b.id=id;b.addEventListener("click",fn);return b;
+  }
+  function art(key) {
+    const n=el("span","icon");n.setAttribute("aria-hidden","true");
+    globalThis.BoardwipeIcons.paint(n,key);return n;
+  }
+  function read(k) {
+    if(fallback.has(k))return fallback.get(k);
+    try{return cloud.storage.getItem(prefix+k);}catch{return null;}
+  }
+  function save(k,v) {
+    if(read(k)===v)return;
+    try{
+      if(v)cloud.storage.setItem(prefix+k,v);
+      else cloud.storage.removeItem(prefix+k);
+      fallback.delete(k);
+    }catch{fallback.set(k,v);}
+  }
+  function identity() {
+    const old=read("player");
+    if(/^[a-f0-9]{32}$/.test(old))return old;
+    const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+    save("player",key);return key;
+  }
+  const codeOf=raw=>(raw||"").split(/#night=/i).pop().trim().toUpperCase().replace(/[\s-]/g,"");
+  const valid=code=>/^N[A-HJ-NP-Z2-9]{5}$/.test(code);
+  function open(config) {
+    const {roomCode,themes,gameLink,copyGameLink,setRoute,openPanel,closePanel}=config;
+    const root=$("race-scene"),strip=$("night-strip"),connection=$("race-connection");
+    const controllers=new Set();
+    const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
+    let state,child,view="",epoch=0,busy=false,polling=false,offline=false;
+    let offset=0,delay=Infinity,pollTimer,timer,tableKey="",barKey="";
+    const now=()=>Date.now()+offset;
+    const me=()=>state.players.find(p=>p.id===state.me);
+    const host=()=>state.me===state.host;
+    const rankings=()=>state.players.slice().sort((a,b)=>b.points-a.points||a.id-b.id);
+    function notice(text=""){connection.hidden=!text;connection.textContent=text;}
+    function endGame(){
+      child?.dispose();child=null;
+      clearTimeout(timer);
+      strip.hidden=true;strip.replaceChildren();barKey="";
+    }
+    function reset() {
+      epoch++;endGame();clearTimeout(pollTimer);
+      for(const c of controllers)c.abort();
+      controllers.clear();state=null;view=tableKey="";offset=0;delay=Infinity;
+      polling=busy=offline=false;notice();
+    }
+    function screen(id,heading,markup) {
+      if($("panel").open&&!cloud.switching())closePanel();
+      view=id;tableKey="";root.innerHTML=markup;
+      document.title=heading+" · Game Night · Boardwipe";
+      for(const node of root.querySelectorAll("[data-art]"))node.append(art(node.getAttribute("data-art")));
+      if(window.scrollY>80)root.scrollIntoView?.({block:"start"});
+    }
+    function home(message="") {
+      reset();setRoute("");
+      screen("home","Play",`
+        <div class="cup-home night-home">
+          <section class="cup-intro">
+            <div class="race-kicker"><span data-art="nightSky"></span>2–32 players · Live</div>
+            <h1>Game Night</h1>
+            <p>One invite keeps everyone together. Vote on the next game and chase the top spot all night.</p>
+            <div class="night-poster" aria-hidden="true">
+              <i data-art="raceFlag"></i><i data-art="coopHandshake"></i><i data-art="partyPop"></i><i data-art="bracket"></i>
+            </div>
+            <div class="night-prizes" id="night-prizes"><span id="night-look"></span>
+              <span>Unlock the <b>Disco Ball</b> avatar and <b>Neon</b> frame.</span></div>
+          </section>
+          <section class="race-card race-config">
+            <div class="race-tabs" role="group" aria-label="Game Night setup">
+              <button type="button" id="night-host">Host</button>
+              <button type="button" id="night-join">Join by code</button>
+            </div>
+            <form id="night-form" class="cup-fields" autocomplete="off">
+              <label id="night-name-box">Nickname<input id="night-name" required maxlength="20" spellcheck="false"></label>
+              <label id="night-code-box" hidden>Code or invite link<input id="night-code" placeholder="NXXXXX" autocapitalize="characters" spellcheck="false"></label>
+              <p class="race-fine" id="night-hint"></p>
+              <button type="submit" id="night-enter" class="primary">Create Game Night</button>
+            </form>
+            <div id="night-resume"></div>
+          </section>
+        </div>
+        <section class="party-guide">
+          <div><span data-art="friendPair"></span><b>Invite your group</b><p>Friends can join before the first game or between games. No account needed.</p></div>
+          <div><span data-art="partyPop"></span><b>Everyone votes</b><p>Race with 2 players, play Party Mode with 3, or try teams and tournaments with 4 or more.</p></div>
+          <div><span data-art="trophy"></span><b>Win the night</b><p>Build up points across games. The host ends the night to crown the champion.</p></div>
+        </section>`);
+      $("night-look").append(UI.avatar("13.4.10.0"));
+      $("night-name").value=P.name();
+      const tab=join=>{
+        $("night-name-box").hidden=join;$("night-code-box").hidden=!join;
+        $("night-name").required=!join;$("night-code").required=join;
+        $("night-host").setAttribute("aria-pressed",String(!join));$("night-join").setAttribute("aria-pressed",String(join));
+        $("night-enter").textContent=join?"Open room":"Create Game Night";
+        $("night-hint").textContent=join?"Paste a Game Night link or a code starting with N.":"Your friends see your nickname, votes and score. Leave out personal details.";
+        if(join)$("night-code").focus();
+        notice();
+      };
+      tab(false);notice(message);
+      on("night-host",()=>tab(false));on("night-join",()=>tab(true));
+      $("night-form").addEventListener("submit",e=>{
+        e.preventDefault();
+        return $("night-name-box").hidden?enter($("night-code").value):send("create",{name:$("night-name").value,look:P.look()});
+      });
+      const code=read("recent");
+      if(valid(code))$("night-resume").append(button("night-return","race-secondary","Return to "+code,()=>enter(code)));
+    }
+    function enter(raw) {
+      const code=codeOf(raw);
+      if(!valid(code))return notice("Enter the six-character Game Night code starting with N.");
+      reset();setRoute(code);
+      screen("loading","Joining",'<div class="race-card race-loading" role="status">Opening Game Night…</div>');
+      return send("sync",{code});
+    }
+    function schedule(retry=false) {
+      clearTimeout(pollTimer);
+      if(!state||document.hidden||state.stage==="ended"||child&&state.stage==="playing")return;
+      const ms=state.stage==="results"?Math.max(100,state.back-now()+60):1400;
+      pollTimer=setTimeout(()=>send("sync"),retry?2000:ms);
+    }
+    function wake() {
+      clearTimeout(pollTimer);clearTimeout(timer);
+      if(!document.hidden&&state&&state.stage!=="ended"&&(!child||state.stage==="results")) {
+        if(child)countdown();
+        return send("sync");
+      }
+    }
+    async function request(body,controller,timeout=9000) {
+      controllers.add(controller);
+      try {
+        return await globalThis.BWCommunity.request("night",{id:state?.id,game:state?.game,code:state?.code,
+          ...body,key:identity()},timeout,controller);
+      }finally{controllers.delete(controller);}
+    }
+    function closed(error) {
+      if(!["expired","removed"].includes(error.code))return false;
+      if((state?.code||codeOf(roomCode))===read("recent"))save("recent","");
+      home(error.message);return true;
+    }
+    async function send(action,data={}) {
+      const sync=action==="sync",serial=epoch,start=Date.now();
+      if(sync?polling:busy)return;
+      if(sync)polling=true;else busy=true;
+      if($("night-enter"))$("night-enter").disabled=true;
+      if(action==="vote")voteDisabled(true);
+      let retry=false;
+      try {
+        const next=await request({action,...data},new AbortController());
+        if(serial!==epoch)return;
+        if(next.left||action==="leave"&&!next.me) {
+          if(read("recent")===state.code)save("recent","");
+          return home("You left Game Night.");
+        }
+        if(offline||!sync||state?.stage!==next.stage){notice();offline=false;}
+        accept(next,start);
+      } catch(e) {
+        if(serial!==epoch||closed(e))return;
+        if(view==="loading")return home(e.message);
+        offline=retry=!!state&&(!e.code||e.code==="busy"||e.code==="unavailable");
+        notice(e.message+(retry?" Reconnecting…":""));
+      } finally {
+        if(serial===epoch) {
+          if(sync)polling=false;else busy=false;
+          if(action==="vote")voteDisabled(false);
+          if($("night-enter"))$("night-enter").disabled=false;
+          schedule(retry);
+        }
+      }
+    }
+    // Forward just the controls needed by a board. A late guess can never
+    // become a vote, open another room or act on a later game.
+    function gameTransport(id,game) {
+      return async({action,index,round,turn,moves},controller)=>{
+        const serial=epoch,start=Date.now();
+        if(!["play","pick","sync"].includes(action))throw Error("Use the Game Night lobby between games.");
+        let next;
+        try {next=await request({action,id,game,index,round,turn,moves},controller,action==="pick"?4000:6000);}
+        catch(e) {
+          if(epoch!==serial||closed(e))return;
+          throw e;
+        }
+        if(epoch!==serial)return;
+        accept(next,start);
+        if(state?.stage==="results")schedule();
+        return state?.game===game?state.match:null;
+      };
+    }
+    function accept(next,start) {
+      if(state&&(next.revision<state.revision||next.revision===state.revision&&next.now<state.now))return;
+      const elapsed=Date.now()-start;
+      if(elapsed<=delay||Math.abs(now()-next.now)>elapsed+1200){
+        offset=next.now+elapsed/2-Date.now();delay=elapsed;
+      }
+      if(!state)setRoute(next.code);
+      if(next.me)save("recent",next.code);
+      else if(read("recent")===next.code)save("recent","");
+      if(child&&(!next.match||state.game!==next.game))endGame();
+      state=next;
+      if(state.match) {
+        if(!child){
+          view="game";
+          const mode=state.mode==="party"?globalThis.BWParty:state.mode==="tournament"?globalThis.BWTournament:globalThis.BWRace;
+          const night={initial:state.match,offset,request:gameTransport(state.id,state.game)};
+          child=mode.open({...config,night,roomCode:null,setRoute:()=>{}});
+          if(window.scrollY>80)strip.parentNode.scrollIntoView?.({block:"start"});
+        }
+        gameBar();
+      }else if(state.stage==="ended")finale();
+      else if(state.stage==="lobby"&&state.me)lobby();
+      else preview();
+    }
+    function countdown() {
+      clearTimeout(timer);
+      if(state?.stage!=="results"||document.hidden||!$("night-time"))return;
+      $("night-time").textContent="Vote in "+Math.max(0,Math.ceil((state.back-now())/1000))+"s";
+      timer=setTimeout(countdown,250);
+    }
+    function gameBar() {
+      const key=state.stage+state.game;
+      if(key===barKey)return;
+      barKey=key;strip.hidden=false;
+      const summary=el("div","night-bar-title");
+      summary.append(art("nightSky"),el("b","","Game Night · "+state.game),el("span","",title(state.mode)));
+      const total=button("night-table","night-score",me().points+" pts · Standings",()=>{
+        openPanel("Game Night standings",content=>standings(content),$("night-table"));
+      });
+      strip.replaceChildren(summary);
+      if(state.stage==="results"){
+        const gain=state.log.at(-1).awards[state.me]||0;
+        const status=el("div","night-points");
+        status.append(el("b","","+"+gain+" pts"));
+        const time=el("span");time.id="night-time";status.append(time);strip.append(status);
+        countdown();
+      }
+      strip.append(total);
+    }
+    function standings(list) {
+      const sorted=rankings();
+      list.replaceChildren(...sorted.map(p=>{
+        const rank=sorted.findIndex(q=>q.points===p.points)+1;
+        const row=el("div","party-line night-row"+(p.id===state.me?" cup-me":"")+(state.champions.includes(p.id)?" party-win":""));
+        row.append(el("span","party-rank",state.game?rank:"·"));
+        UI.person(row,p);
+        if(p.id===state.host)row.append(el("small","night-host","Host"));
+        if(state.stage==="lobby"&&p.vote){
+          const icon=art(modes[p.vote][1]);icon.title=title(p.vote);row.append(icon);
+        }
+        row.append(el("b","",p.points+" pts"));
+        return row;
+      }));
+    }
+    function history(container) {
+      container.replaceChildren();
+      if(!state.log.length)return;
+      const details=el("details","night-history");
+      details.append(el("summary","",state.game>8?"Last 8 games":"Game history"));
+      for(const row of [...state.log].reverse()){
+        const line=el("div","night-entry");
+        line.append(art(modes[row.mode][1]),el("b","",row.game+". "+title(row.mode)+" · "+category(row.pool)),
+          el("span","",row.winners.join(", ")||"No winner"));
+        if(state.me)line.append(el("b","","+"+(row.awards[state.me]||0)));
+        details.append(line);
+      }
+      container.append(details);
+    }
+    function preview() {
+      const waiting=state.stage!=="lobby";
+      const id=waiting?"wait-"+state.game:"join";
+      if(view!==id) {
+        screen(id,"Join",`
+          <div class="race-heading"><div><div class="race-kicker"><span data-art="nightSky"></span>Game Night</div><h1 id="night-invite"></h1></div></div>
+          <div class="race-columns">
+            <section class="race-card cup-fields">
+              <h2 id="night-message"></h2>
+              <p class="race-fine" id="night-about"></p>
+              <form id="night-register" class="cup-fields" autocomplete="off">
+                <label>Nickname<input maxlength="20" id="night-alias" required spellcheck="false"></label>
+                <button id="night-seat" class="primary" type="submit">Join Game Night</button>
+              </form>
+              <button class="race-text" id="night-other" type="button">Other rooms</button>
+            </section>
+            <section class="race-card cup-roster"><h2>Session standings</h2><div id="night-roster"></div></section>
+          </div>`);
+        $("night-invite").textContent="Room "+state.code;
+        $("night-register").hidden=waiting;
+        $("night-alias").value=P.name();
+        $("night-register").addEventListener("submit",e=>{
+          e.preventDefault();return send("join",{name:$("night-alias").value,look:P.look()});
+        });
+        on("night-other",()=>home());
+        $("night-message").textContent=waiting?title(state.mode)+" in progress":"Join the next vote";
+        $("night-about").textContent=waiting?"Stay here. You’ll be able to join when the game ends.":"Your friends will see your nickname, votes and points.";
+      }
+      $("night-seat").disabled=state.players.length>=32;
+      $("night-seat").textContent=state.players.length>=32?"Room full":"Join Game Night";
+      updateStandings();
+    }
+    function updateStandings(){
+      const key=JSON.stringify(state.players);
+      if(tableKey===key)return;
+      tableKey=key;standings($("night-roster"));
+    }
+    function voteDisabled(wait) {
+      if(!$("night-pool")||state?.stage!=="lobby"||!state.me)return;
+      $("night-pool").disabled=wait;
+      if(!wait)$("night-pool").value=me().category||"";
+      if(host())$("night-start").disabled=wait||state.players.length<2;
+      for(const [mode,[,,min]] of Object.entries(modes))$("night-"+mode).disabled=wait||state.players.length<min;
+    }
+    function confirmAction(label,detail,action,data={}) {
+      const scope=state.game;
+      openPanel(label,content=>{
+        content.append(el("p","",detail),button("night-confirm","primary",label,()=>{
+          closePanel();
+          if(state?.game===scope&&state.stage==="lobby")return send(action,data);
+        }));
+      });
+    }
+    function lobby() {
+      const id="lobby-"+state.host+"-"+state.game;
+      if(view!==id) {
+        screen(id,"Lobby",`
+          <div class="race-heading">
+            <div><div class="race-kicker"><span data-art="nightSky"></span>Game Night</div><h1 id="night-title"></h1></div>
+            <div class="night-ticket">
+              <b id="night-room"></b>
+              <button class="race-secondary" id="night-copy" type="button">Copy invite</button>
+              <button class="race-secondary" id="night-qr" type="button">QR</button>
+            </div>
+          </div>
+          <p class="race-fine" id="night-note" role="status"></p>
+          <div class="night-columns">
+            <section class="race-card night-vote">
+              <div class="cup-line"><h2>Pick a game</h2><span id="night-votes"></span></div>
+              <div class="night-ballot" id="night-ballot" role="group" aria-label="Game vote"></div>
+              <div class="cup-fields"><label>Category vote<select id="night-pool"></select></label></div>
+              <div id="night-tally"></div>
+              <p class="race-fine">Most votes wins. Ties are drawn at random. Without votes, you’ll race on Shuffle all.</p>
+              <div id="night-controls" class="cup-fields"></div>
+            </section>
+            <section class="race-card cup-roster">
+              <div class="cup-line"><h2>Standings</h2><b id="night-count"></b></div>
+              <div id="night-roster"></div>
+              <div id="night-log"></div>
+              <details class="night-history">
+                <summary>Scoring and prizes</summary>
+                <p>Winners get 5 points. Second place earns 3 in individual games. Other scorers get 1.</p>
+                <p>Team Race splits players into two teams by score. Submit a valid guess to earn 5 for a team win or 1 otherwise. A tournament may give some players a first-round bye.</p>
+                <p>Score in three different modes to earn the Disco Ball avatar. Win the night after scoring in at least two games for the Neon frame. The host ends the night to award prizes.</p>
+              </details>
+              <div id="night-host-tools"></div>
+              <div class="cup-line"><button type="button" class="race-text" id="night-leave">Leave room</button>
+              <button type="button" class="race-text" id="night-end">End night</button></div>
+            </section>
+          </div>`);
+        $("night-title").textContent=state.game?"Vote for game "+(state.game+1):"Game Night lobby";
+        $("night-room").textContent=state.code;
+        on("night-copy",()=>copyGameLink("night="+state.code,"night-note","Invite copied!","Share Game Night","Game Night link"));
+        const url=gameLink("night="+state.code);
+        $("night-qr").hidden=!url;
+        on("night-qr",()=>openPanel("Join "+state.code,content=>{
+          const qr=el("img","night-qr-image");qr.id="night-image";
+          qr.src=globalThis.BWInviteQR.dataURL(url);qr.alt="Scan to join Game Night "+state.code;
+          content.append(qr,el("p","player-note","Scan to join. The same link works for every game."));
+        },$("night-qr")));
+        for(const [mode,[label,icon,min]] of Object.entries(modes)){
+          const b=button("night-"+mode,"night-choice","",()=>send("vote",{
+            vote:me().vote===mode?null:mode,category:me().category}));
+          b.append(art(icon),el("b","",label),el("small","",min+"+ players"));
+          $("night-ballot").append(b);
+        }
+        const pool=$("night-pool");
+        for(const [value,name] of [["","No vote"],["mix","Shuffle all"],...themes.map(t=>[t.id,t.title])]) {
+          const option=el("option","",name);option.value=value;pool.append(option);
+        }
+        pool.value=me().category||"";
+        pool.addEventListener("change",()=>send("vote",{vote:me().vote,category:pool.value||null}));
+        const controls=$("night-controls");
+        if(host())controls.append(button("night-start","primary","Start game",()=>send("start")));
+        else controls.append(el("p","night-status","Waiting for the host to start…"),
+          button("night-claim","race-secondary","Take over as host",()=>send("claim")));
+        on("night-leave",()=>send("leave"));
+        $("night-end").hidden=!host()||!state.game;
+        on("night-end",()=>confirmAction("End night","Close voting and crown the player with the most points? Tied leaders share the title.","end"));
+        history($("night-log"));
+      }
+      if($("night-claim"))$("night-claim").hidden=!state.claim;
+      if(tableKey===JSON.stringify(state.players))return;
+      updateStandings();
+      const n=state.players.length,votes=state.players.filter(p=>p.vote).length;
+      $("night-count").textContent=n+" / 32";
+      $("night-votes").textContent=votes+" of "+n+" voted";
+      for(const [mode,[,,min]] of Object.entries(modes)) {
+        const b=$("night-"+mode),total=state.players.filter(p=>p.vote===mode).length;
+        b.setAttribute("aria-pressed",String(me().vote===mode));
+        b.querySelector("small").textContent=n<min?"Needs "+min+" players":total===1?"1 vote":total+" votes";
+      }
+      voteDisabled(false);
+      const categories=new Map();
+      for(const p of state.players)if(p.category)categories.set(p.category,1+(categories.get(p.category)||0));
+      $("night-tally").replaceChildren(...[...categories].sort((a,b)=>b[1]-a[1]).map(([v,n])=>el("b","",category(v)+" · "+n)));
+      if(host()){
+        $("night-start").textContent=n<2?"Invite another player":"Start game "+(state.game+1);
+        manage();
+      }
+    }
+    function manage() {
+      const tools=$("night-host-tools"),guests=state.players.filter(p=>p.id!==state.host);
+      const old=$("night-manage"),selected=$("night-guest")?.value;
+      if(!guests.length){tools.replaceChildren();return;}
+      if(old&&$("night-guest").children.length===guests.length&&guests.every((p,i)=>$("night-guest").children[i].value===String(p.id)))return;
+      const box=el("details","night-history");box.id="night-manage";box.open=old?.open||false;
+      box.innerHTML=`<summary>Manage players</summary>
+        <div class="cup-fields"><label>Player<select id="night-guest"></select></label></div>
+        <div class="cup-actions">
+          <button type="button" id="night-pass" class="race-secondary">Make host</button>
+          <button type="button" id="night-remove" class="race-secondary">Remove</button>
+        </div>`;
+      tools.replaceChildren(box);
+      const picker=$("night-guest");
+      for(const p of guests) {
+        const option=el("option","",p.name);option.value=String(p.id);picker.append(option);
+      }
+      picker.value=guests.some(p=>String(p.id)===selected)?selected:String(guests[0].id);
+      const change=remove=>{
+        const p=guests.find(o=>String(o.id)===picker.value);
+        if(!p)return;
+        if(remove)confirmAction("Remove player","Remove "+p.name+" and their points? This player won’t be able to rejoin this room.","remove",{player:p.id});
+        else confirmAction("Make host","Give "+p.name+" control of Game Night? You’ll keep your score and seat.","transfer",{player:p.id});
+      };
+      on("night-pass",()=>change(false));on("night-remove",()=>change(true));
+    }
+    function finale(){
+      if(view==="final")return;
+      const reward=P.night(state);
+      screen("final","Results",`
+        <div class="race-heading"><div><div class="race-kicker"><span data-art="nightSky"></span>Game Night · Final</div>
+          <h1 id="night-winner"></h1></div><b class="race-meta" id="night-total"></b></div>
+        <div class="race-columns">
+          <section class="race-card night-celebrate">
+            <div data-art="trophy"></div><h2 id="night-leaders"></h2><p id="night-place"></p>
+            <div id="night-reward" class="xp-result" hidden></div>
+            <div id="night-style"></div>
+            <button id="night-new" class="primary" type="button">New Game Night</button>
+          </section>
+          <section class="race-card cup-roster"><h2>Final standings</h2>
+            <div id="night-roster"></div><div id="night-log"></div></section>
+        </div>`);
+      const winners=state.players.filter(p=>state.champions.includes(p.id));
+      $("night-total").textContent=state.game+(state.game===1?" game":" games");
+      $("night-winner").textContent=!winners.length?"No champion this time":winners.length>1?"A tie for first!":
+        winners[0].id===state.me?"You won Game Night!":winners[0].name+" wins Game Night!";
+      $("night-leaders").textContent=winners.length?winners.map(p=>p.name).join(" & ")+" · "+winners[0].points+" pts":"No points scored";
+      const p=me();
+      $("night-place").textContent=p?"You earned "+p.points+" points and won "+p.wins+(p.wins===1?" game.":" games."):"Game Night has ended.";
+      if(reward?.xp)UI.reward($("night-reward"),reward);
+      if(p&&(P.stats().nightModes>=3||P.stats().nightWins))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
+      on("night-new",()=>{if(read("recent")===state.code)save("recent","");home();});
+      updateStandings();history($("night-log"));
+    }
+    document.addEventListener("visibilitychange",wake);
+    window.addEventListener("online",wake);
+    if(valid(codeOf(roomCode)))enter(roomCode);
+    else home(roomCode?"Enter a valid Game Night invite.":"");
+    return {dispose(){
+      reset();root.replaceChildren();
+      document.removeEventListener("visibilitychange",wake);
+      window.removeEventListener("online",wake);
+    }};
+  }
+  globalThis.BWNight=Object.freeze({open,resetPlayer:()=>fallback.clear()});
 })();
 
 </script>
@@ -173344,9 +174020,10 @@ globalThis.BWCloud.boot(() => {
         element("p", "", "Earn 100 XP for each row, column or diagonal. Complete all nine squares to keep the weekly frame. Share a snapshot to compare squares without revealing your answers."));
       const friendHelp=element("details","modal-note");
       friendHelp.append(element("summary","","Friends, Rivalries & Leagues"),
+        element("p","","Open Together to host Game Night or join a room. Vote on each game, bring friends in between games and earn points across Live Race, Team Race, Party Mode and Tournament. The host ends the night to crown the champion."),
         element("p","","In Party Mode, 3–32 people vote on a category and play five boards. Lock in one answer in 20 seconds. If anyone else picks it you both score zero. A unique answer earns one point per matching clue."),
         element("p","","Tournament starts a live knockout bracket for 4, 8, 16 or 32 players. Share your code, ready up and clear nine clues before your opponent. Players who are knocked out can watch the bracket."),
-        element("p","","Open Leagues below the board to create a private league or join with a code. Your best five Daily results count each week. The leaders earn champion frames at Monday’s reset."),
+        element("p","","Open Together and choose Leagues to create a private league or join with a code. Your best five Daily results count each week. The leaders earn champion frames at Monday’s reset."),
         element("p","","Tap the two people in the top bar. Enable Friends and copy your code or profile link. Requests need approval. Only accepted friends can see your level, achievements and shared scores."),
         element("p","","Choose Challenge for a seven-day puzzle or Race for a private live room. Your first verified finish counts. Head-to-head wins, losses and ties include completed challenges and private race rounds."),
         element("p","","Use Friends settings to hide your Daily score, manage blocked players or turn off Friends. Create a Boardwipe account to keep your connections across devices."));
@@ -173596,6 +174273,28 @@ globalThis.BWCloud.boot(() => {
   });
   $("guess-form").addEventListener("submit", submit);
   $("survival-mode").addEventListener("click", () => navigate("survival"));
+  const together=$("together-menu");
+  function hideTogether(){if(together.open)together.close();}
+  for(const id of ["together-mode","together-shortcut"])$(id).addEventListener("click",()=>{
+    $("together-code").value="";
+    $("together-error").textContent="";
+    together.showModal();
+  });
+  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode"])
+    $(id).addEventListener("click",hideTogether);
+  $("together-form").addEventListener("submit",e=>{
+    e.preventDefault();
+    const code=$("together-code").value.split("#").pop().split("=").pop().trim().toUpperCase().replace(/[\s-]/g,"");
+    const mode=({N:"night",R:"race",P:"party",T:"tournament"})[code[0]];
+    if(!mode||!/^.[A-HJ-NP-Z2-9]{5}$/.test(code)){
+      $("together-error").textContent="Enter a six-character Game Night, Race, Party or Tournament code.";
+      return;
+    }
+    hideTogether();navigate(mode+"="+code);
+  });
+  $("night-mode").addEventListener("click",()=>navigate("night"));
+  $("night-quick").addEventListener("click",()=>navigate("night"));
+  $("teams-mode").addEventListener("click",()=>navigate("teams"));
   $("party-mode").addEventListener("click", () => navigate("party"));
   $("tournament-mode").addEventListener("click", () => navigate("tournament"));
   $("race-mode").addEventListener("click", () => navigate("race"));
@@ -173727,7 +174426,9 @@ globalThis.BWCloud.boot(() => {
     const survival = location.hash === "#survival" || location.hash.startsWith("#survival=");
     const tournament = location.hash === "#tournament" || location.hash.startsWith("#tournament=");
     const party = location.hash === "#party" || location.hash.startsWith("#party=");
-    const timed = survival || enteringRace || tournament || party;
+    hideTogether();
+    const night = location.hash === "#night" || location.hash.startsWith("#night=");
+    const timed = survival || enteringRace || tournament || party || night;
     if (timed && !timedMode) beforeTimed = routeHash || "";
     timedMode?.dispose();
     timedMode = null;
@@ -173737,10 +174438,10 @@ globalThis.BWCloud.boot(() => {
     $("normal-game").hidden = timed;
     $("race-screen").hidden = $("race-exit").hidden = !timed;
     $("survival-screen").hidden = !survival;
-    $("race-scene").hidden = !enteringRace && !tournament && !party;
-    if (tournament || party) {
-      const mode = party ? "party" : "tournament";
-      timedMode = (party ? globalThis.BWParty : globalThis.BWTournament).open({
+    $("race-scene").hidden = !enteringRace && !tournament && !party && !night;
+    if (night || tournament || party) {
+      const mode = night ? "night" : party ? "party" : "tournament";
+      timedMode = (night ? globalThis.BWNight : party ? globalThis.BWParty : globalThis.BWTournament).open({
         roomCode: new URLSearchParams(routeHash.slice(1)).get(mode),
         themes, preferences, makeTiles, openPanel, closePanel, gameLink, copyGameLink,
         setRoute(code) {
@@ -174030,7 +174731,7 @@ globalThis.BWCloud.boot(() => {
       memory.clear();
       tabOnly=false;lastUnlimitedCode=null;lastDuelCode=null;rankedDay=null;
       community.resetPlayer();
-      globalThis.BWParty.resetPlayer();globalThis.BWTournament.resetPlayer();globalThis.BWRace.resetPlayer();globalThis.BWSurvivalUI.resetPlayer();
+      globalThis.BWNight.resetPlayer();globalThis.BWParty.resetPlayer();globalThis.BWTournament.resetPlayer();globalThis.BWRace.resetPlayer();globalThis.BWSurvivalUI.resetPlayer();
       globalThis.BWGroupSession.storageChanged(null);
       readOptions();stats.refresh();
       $("guess").value="";$("xp-board").replaceChildren();$("xp-board").hidden=true;
