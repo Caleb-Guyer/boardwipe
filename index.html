@@ -2115,7 +2115,7 @@ dialog:has(.board-builder) {
   flex-wrap: wrap;
 }
 
-#group-launch, #play-options {
+#group-launch, #play-options, #leagues-button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -4156,6 +4156,152 @@ dialog:has(.fr-panel) .dialog-head { padding:0; border:0; margin-bottom:14px; }
   .fr-leaders li > b { grid-column:2; text-align:left; max-width:none; padding-left:36px; }
 }
 
+
+/* Private Leagues */
+#leagues-button,.profile-leagues { background:#d8f0e4; }
+#leagues-button:hover,.profile-leagues:hover { background:#bdebd7; }
+#league-result { display:block; color:#175641; margin:4px auto; }
+dialog:has(.lg-panel) { width:min(578px,calc(100% - 24px)); }
+.lg-panel .fr-line,.lg-panel .fr-person,.lg-name,.lg-heading h3,.lg-recap summary { min-width:0; overflow-wrap:anywhere; }
+.lg-intro {
+  display:flex; align-items:center; gap:17px; padding:17px 16px;
+  background:radial-gradient(#456d6029 .85px, transparent 1px) 0 0/10px 10px,#d8f0e4;
+  border:1.7px solid var(--ink); border-radius:10px; box-shadow:2px 2px 0 var(--ink);
+}
+.lg-intro h3 { font-size:1.17rem; margin-bottom:5px; }
+.lg-emblem {
+  display:grid; place-items:center; flex:none; width:60px; aspect-ratio:1;
+  background:#ffdf75; transform:rotate(-10deg); border:2px solid var(--ink); border-radius:50%;
+  box-shadow:0 0 0 4px #ffe898,0 0 0 6px var(--ink),1px 3px 0 6px var(--ink);
+  margin:4px 6px;
+}
+.lg-emblem .icon { width:65%; height:65%; }
+.lg-action > button { flex:1; min-height:43px; }
+.lg-entry,.lg-table li {
+  display:grid; grid-template-columns:2.4rem minmax(0,1fr) auto auto;
+  text-align:left; align-items:center; gap:12px; padding:12px;
+  border:1px solid var(--line); border-radius:9px; background:#fff;
+}
+.lg-entry { border:1.5px solid var(--ink); box-shadow:0 2px 0 var(--ink); }
+.lg-entry:hover { background:#f5f2dc; }
+.lg-entry:active { transform:translateY(1px); box-shadow:none; }
+.lg-entry .lg-rank,.lg-place { text-align:center; font:800 .91rem var(--mono); }
+.lg-rank { background:#ffdf84; border-radius:7px; padding:9px 0; }
+.lg-name,.lg-points { display:grid; gap:2px; }
+.lg-points { justify-items:end; font-size:.93rem; }
+.lg-name small,.lg-points small,.lg-period { font-size:.8rem; color:var(--muted); }
+.lg-period { font-weight:650; }
+.lg-arrow { font-size:1.5rem; }
+.lg-records { display:grid; gap:8px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.lg-records > div { display:grid; align-content:start; gap:3px; border-radius:8px; border:1.5px solid var(--ink); background:#d8f0e4; padding:10px 12px; }
+.lg-records > div+div { background:#ffe79f; }
+.lg-records span { font-size:.88rem; overflow-wrap:anywhere; }
+.lg-records small { font-size:.78rem; font-weight:700; }
+.lg-records strong { font:1.32rem var(--display); }
+.fr-tabs .fr-button { box-shadow:none; min-height:32px; }
+.lg-rules,.lg-recap {
+  border-radius:9px; border:1px solid var(--line); background:#fff; padding:12px;
+}
+.lg-panel summary { cursor:pointer; font-size:.91rem; font-weight:750; }
+.lg-panel details[open] > :not(summary) { margin-top:9px!important; }
+.lg-recap summary span { display:block; color:#16533c; margin-top:4px; }
+.lg-prizes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.lg-prize {
+  display:grid; justify-items:center; align-content:start; grid-template-rows:auto 1fr auto; gap:5px;
+  background:#f6f4ea; border:1px solid var(--line); border-radius:8px; padding:9px 3px;
+  font-size:.8rem; line-height:1.24;
+}
+.lg-prize.won { background:#fff2b8; border-color:var(--ink); }
+.lg-prize:hover { box-shadow:0 2px 0 var(--ink); }
+.lg-prize .player-avatar { --sz:46px; margin:5px 0; }
+.lg-heading { display:flex; align-items:center; gap:9px; }
+.lg-heading .icon { width:30px; height:30px; border-radius:7px; background:#ffdb70; border:1.5px solid var(--ink); padding:4px; }
+.lg-heading h3 { font-size:1.2rem; }
+.lg-heading small { margin-left:auto; white-space:nowrap; }
+.lg-week {
+  display:grid; gap:10px; background:#e0f4ea; border:1.5px solid var(--ink); border-radius:9px;
+  padding:13px; font-size:.9rem;
+}
+.lg-week > .fr-line strong { font:700 .88rem var(--mono); }
+.lg-days {
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px;
+  margin:0; padding:0; list-style:none;
+}
+.lg-days li {
+  display:grid; text-align:center; gap:1px; background:#fbfffa; border-radius:6px;
+  border:1px solid #b8cfc3; padding:5px 1px;
+}
+.lg-days li span { font:700 .73rem/1.4 var(--mono); text-transform:uppercase; }
+.lg-days li strong { font-size:1rem; font-variant-numeric:tabular-nums; }
+.lg-days .lg-counted { background:#ffdc74; border-color:var(--ink); }
+.lg-days .lg-dropped strong { text-decoration:line-through; color:#697165; }
+.lg-days [aria-current] { outline:2px solid #096646; outline-offset:1px; }
+.lg-table { display:grid; gap:6px; margin:0; padding:0; list-style:none; }
+.lg-table li { grid-template-columns:2rem minmax(0,1fr) auto; padding:9px 12px; }
+.lg-table .lg-you { background:#fff1bf; border-color:var(--ink); }
+.lg-table .player-avatar { --sz:36px; }
+.lg-first { background:#ffdb70; border-radius:50%; line-height:2rem; }
+.lg-codebox { background:#ffebaf; }
+.lg-panel .fr-add .fr-note { margin-bottom:4px!important; }
+
+/* Championship trim is drawn around the player's chosen icon and color. */
+.frame-laurel,.frame-wings,.frame-crown { border-radius:34%; }
+.frame-laurel::before {
+  background:repeating-conic-gradient(from 8deg,#864222 0 9deg,#f7b36c 9deg 25deg,#ffd2a2 25deg 30deg);
+}
+.frame-wings::before {
+  background:linear-gradient(120deg,#355276,#d9eafb 27%,#fff 35%,#6a8bad 45%,#ceeaff 62%,#fff 68%,#365273);
+}
+.frame-crown::before { background:repeating-conic-gradient(from 10deg,#ffdb56 0 25deg,#fff6ad 25deg 40deg,#bd7516 40deg 60deg); }
+.frame-laurel::after,.frame-crown::after,.frame-wings::after {
+  content:""; position:absolute; inset:12%; background:var(--paint); border-radius:29%; border:1px solid var(--ink);
+}
+.frame-laurel .icon,.frame-crown .icon,.frame-wings .icon { width:61%; height:61%; }
+.frame-laurel { transform:rotate(-3deg); }
+.frame-wings { box-shadow:-3px 0 0 #617d9c,3px 0 0 #617d9c; }
+.frame-crown { box-shadow:0 0 0 1px #f8ca48,0 0 0 2px #935c10; }
+.frame-crown .icon::after {
+  content:""; position:absolute; left:24%; top:-16%; width:52%; height:31%; background:#ed9b0a;
+  clip-path:polygon(0 16%,28% 48%,50% 0,72% 48%,100% 16%,90% 100%,10% 100%);
+  background-image:linear-gradient(110deg,#e3960d,#fff9b3 32%,#e6a308 85%);
+}
+@media(max-width:520px) {
+  .lg-intro { padding:13px; gap:14px; }
+  .lg-intro .lg-emblem { width:40px; }
+  .lg-intro h3 { font-size:1rem; }
+  .lg-table li,.lg-entry { gap:8px; padding:8px; }
+  .lg-entry { grid-template-columns:2rem minmax(0,1fr) auto auto; }
+  .lg-heading { gap:6px; }
+  .lg-heading h3 { font-size:1rem; }
+  .lg-heading small { font-size:.74rem; }
+  .lg-days { gap:4px; }
+  .lg-week { padding:10px; }
+  .lg-days li span { font-size:.67rem; }
+  .lg-days li strong { font-size:.87rem; }
+  .lg-table .fr-person-name,.lg-points,.lg-name { font-size:.87rem; }
+  .lg-name small,.lg-points small,.lg-table .fr-person-name small { font-size:.75rem; }
+  .lg-table .player-avatar { --sz:30px; }
+  .lg-panel .fr-tabs button { font-size:clamp(.71rem,3.2vw,.86rem); }
+  .lg-panel .fr-tabs { gap:2px; }
+  .lg-action button { padding-inline:6px; }
+  .lg-prizes { gap:5px; }
+  .lg-prize { font-size:.76rem; }
+  .lg-prize .player-avatar { --sz:37px; }
+  .fr-tabs:has(#friends-leagues) button { font-size:clamp(.68rem,3.1vw,.85rem); padding-inline:2px; }
+}
+@media(max-width:375px) {
+  .lg-panel .lg-table li { padding:7px 4px; grid-template-columns:1.75rem minmax(0,1fr) auto; gap:5px; }
+  .lg-heading { flex-wrap:wrap; }
+  .lg-heading small { margin-left:36px; }
+  .lg-panel .lg-heading small { flex-basis:100%; }
+  .lg-table .fr-person { gap:5px; }
+  .lg-table .player-avatar { --sz:26px; }
+  .lg-rules,.lg-recap { padding:8px; }
+  .lg-intro .lg-emblem { display:none; }
+  .lg-days li span { font-size:.6rem; }
+  .lg-week > .fr-line { font-size:.82rem; }
+}
+
 </style>
 </head>
 <body>
@@ -4255,6 +4401,7 @@ dialog:has(.fr-panel) .dialog-head { padding:0; border:0; margin-bottom:14px; }
           </button>
           <p class="result-comparison" id="comparison" hidden></p>
           <button id="friends-daily" class="player-link" type="button" aria-haspopup="dialog" hidden>Compare with friends</button>
+          <button id="league-result" class="player-link" type="button" aria-haspopup="dialog" hidden>League standings</button>
           <section id="daily-comparison" class="daily-comparison" aria-label="Daily results" aria-live="polite" aria-atomic="true" hidden></section>
           <section class="triple-results" id="triple-results" aria-labelledby="triple-results-heading" hidden>
             <div class="log-head">
@@ -4286,6 +4433,7 @@ dialog:has(.fr-panel) .dialog-head { padding:0; border:0; margin-bottom:14px; }
       <div><span class="icon" id="footer-icon" data-icon="calendar"></span><time id="board-date"></time></div>
       <div class="footer-tools">
         <button id="group-launch" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="trophy" aria-hidden="true"></span>Group challenge</button>
+        <button id="leagues-button" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="profileCrown" aria-hidden="true"></span>Leagues</button>
         <button id="play-options" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="settings" aria-hidden="true"></span>Play options</button>
       </div>
       <a href="./index.html" id="today-link" hidden>Play today’s board</a><span id="daily-note">New board every day</span>
@@ -166024,7 +166172,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   ];
   const frames=[
     ["Classic","classic"],["Double","double",2],["Checkered","checkered","team"],
-    ["Orbit","orbit","ten"],["Gold","gold","perfect"],["Prism","prism",12]
+    ["Orbit","orbit","ten"],["Gold","gold","perfect"],["Prism","prism",12],
+    ["Bronze Laurel","laurel",{league:0}],["Silver Wings","wings",{league:1}],["Gold Crown","crown",{league:2}]
   ];
   const titles=[["Rookie",""],...badges.map(b=>[b.name,b.icon,b.id])];
   const options=[avatars,colors,frames,titles];
@@ -166046,12 +166195,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const decode=look=>valid(look)?look.split(".").map(Number):[0,0,0,0];
   function unlocked(option,stats) {
     const gate=option[2];
+    if(gate?.league!=null)return !!stats.leagueFrames?.includes(6+gate.league);
     if(gate?.edition)return !!stats.bingoFrames?.includes(gate.edition);
     return !gate || (typeof gate==="number"?stats.level>=gate:stats.earned.includes(gate));
   }
   const available=(look,stats)=>decode(look).map((n,i)=>unlocked(option(i,n),stats)?n:0).join(".");
   const byId=id=>badges.find(b=>b.id===id);
-  const hint=opt=>opt[2]?.edition?"Complete this week’s Bingo card":!opt[2]?"Available now":typeof opt[2]==="number"?"Reach level "+opt[2]:byId(opt[2]).description;
+  const hint=opt=>opt[2]?.league!=null?"Win a Private League week in "+["Bronze","Silver","Gold"][opt[2].league]:opt[2]?.edition?"Complete this week’s Bingo card":!opt[2]?"Available now":typeof opt[2]==="number"?"Reach level "+opt[2]:byId(opt[2]).description;
   globalThis.BWKit=Object.freeze({badges,options,avatars,colors,frames,titles,byId,valid,decode,available,unlocked,hint,
     firstWeek,firstFrame,weekId,weekOf,isWeekly,frame,option});
 })();
@@ -166613,6 +166763,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   "use strict";
   const K=globalThis.BWKit, E=globalThis.BoardwipeEngine, league=globalThis.BWLeague;
   const community=globalThis.BWCommunity;
+  const leaguePrizes="boardwipe.leagues.frames.v1";
   const profileKey="boardwipe.player.v1", prefix="boardwipe.xp.v1.", sv="boardwipe.survival.v1.";
   const B=globalThis.BWBingo, notePrefix="boardwipe.bingo.v1.", activity=new Set();
   let week,weekTimer;
@@ -166725,9 +166876,16 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     s.strongest=all.sort((a,b)=>b.perfect/b.boards-a.perfect/a.boards||most(a,b))[0];
     for(const b of K.badges)if(s[b.metric]>=b.goal) {s.earned.push(b.id);s.xp+=b.xp;}
     Object.assign(s,B.totals(finished,activity,week));
+    const frames=read(leaguePrizes);
+    s.leagueFrames=Array.isArray(frames)?frames.filter(i=>[6,7,8].includes(i)):[];
     s.xp+=s.bingoXP;
     s.level=1+Math.floor(s.xp/100);
     return s;
+  }
+  function leagueAwards(frames) {
+    if(JSON.stringify(stats.leagueFrames)===JSON.stringify(frames))return;
+    store(leaguePrizes,frames);
+    refresh();
   }
   function notify() {
     globalThis.BWPlayerUI.header();
@@ -166896,7 +167054,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       else if(event.key?.startsWith(prefix)) {
         const id=event.key.slice(prefix.length);
         if(!loadRecord(id))finished.delete(id);
-      } else if(event.key!=="boardwipe.ranked.profile.v1"&&event.key!==sv+"best")return;
+      } else if(event.key!==leaguePrizes&&event.key!=="boardwipe.ranked.profile.v1"&&event.key!==sv+"best")return;
       refresh();
     });
   }
@@ -166904,7 +167062,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     checkWeek();
     globalThis.BWPlayerUI.open(options,trigger,frames);
   }
-  globalThis.BWPlayer=Object.freeze({init,open,clear,race,survival,save,name,guestName,look,play,checkWeek,
+  globalThis.BWPlayer=Object.freeze({init,open,leagueAwards,clear,race,survival,save,name,guestName,look,play,checkWeek,
     defaultAvatar:()=>profile.avatar,stats:()=>stats,tabOnly:()=>tabOnly,importing:()=>importing,
     listen(fn){listeners.add(fn);return ()=>listeners.delete(fn);}
   });
@@ -167016,6 +167174,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const people=button("profile-friends","player-goal profile-friends","",()=>globalThis.BWFriends.open(trigger));
     people.append(icon("friendPair"),el("strong","","Friends & Rivalries"),el("b","","›"));
     host.append(people);
+    const leagues=button("profile-leagues","player-goal profile-leagues","",()=>globalThis.BWClubs.open(trigger));
+    leagues.append(icon("profileCrown"),el("strong","","Private Leagues"),el("b","","›"));
+    host.append(leagues);
     if(s.favorite) {
       const categories=el("div","player-categories");
       for(const [c,label,detail] of [[s.favorite,"Favorite",s.favorite.boards+" cleared"],
@@ -169465,11 +169626,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           b.setAttribute("aria-pressed",String(tab===page));
           tabs.append(b);
         }
+        tabs.append(btn("friends-leagues","Leagues",()=>globalThis.BWClubs.open(trigger)));
         root.append(tabs);
       }
       root.append(message);
       if(F.error()&&F.enabled())root.append(note(F.error()));
-      if(!F.enabled())enter();
+      if(!F.enabled()){
+        main.append(btn("friends-leagues","Private Leagues  ›",()=>globalThis.BWClubs.open(trigger),"fr-button"));
+        enter();
+      }
       else if(!d)main.append(note(F.error()?"Your profile is saved. Try refreshing.":"Loading your friends…"));
       else if(tab==="friends")people(d);
       else if(tab==="inbox")inbox(d);
@@ -169521,6 +169686,550 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     },close(){active=false;}};
   }
   globalThis.BWFriendsUI=Object.freeze({create});
+})();
+
+</script>
+<script>
+// A league identity is created only when someone chooses Create or Join.
+// Invitation links never carry the browser key or enroll a visitor.
+(() => {
+  "use strict";
+  const P=globalThis.BWPlayer,C=globalThis.BWCommunity,E=globalThis.BoardwipeEngine,L=globalThis.BWLeague;
+  const field="boardwipe.leagues.v1", $=id=>document.getElementById(id);
+  let config,account,home=null,view=null,notice="",busy=Promise.resolve(),timer,soon,current,version=0,previous="";
+  const codeOK=s=>/^L[A-HJ-NP-Z2-9]{8}$/.test(s);
+  const clean=s=>String(s).trim().split("#league=").pop().toUpperCase().replace(/[\s-]/g,"");
+  const mine=g=>g.rows.find(p=>p.tag===g.me);
+  const club=id=>home?.leagues.find(g=>g.id===id);
+  const dayIndex=h=>L.dayNumber(h.day)-L.dayNumber(h.week);
+  const profile=()=>({name:P.name(),look:P.look()});
+  function read() {
+    try {
+      const val=JSON.parse(localStorage.getItem(field));
+      if(typeof val?.key==="string"&&/^[a-f0-9]{32}$/.test(val.key))return val;
+    }catch{}
+    return null;
+  }
+  function save(next) {
+    try {localStorage.setItem(field,JSON.stringify(next));}
+    catch {throw Error("Allow site storage to remember your private league membership.");}
+    account=next;
+  }
+  function api(action,extra={}) {
+    return C.request("leagues",{action,key:account?.key,...extra});
+  }
+  function preview(value) {
+    const invite=clean(value);
+    if(!codeOK(invite))throw Error("Enter a league code starting with L and eight characters, or paste an invite link.");
+    return C.request("leagues",{action:"preview",invite}).then(({title})=>({title,invite}));
+  }
+  function proof(day) {
+    const log=config.readHistory(day);
+    if(!log.length)return null;
+    const board=E.boardFor(day,config.themes),status=E.summarize(board,log);
+    if(!status.won||status.moves!==log.length)return null;
+    return E.encodeBoardScore(board,log,"leagues."+day);
+  }
+  function showBoard(board,won) {
+    current={board,won};
+    const btn=$("league-result");
+    btn.hidden=!(won&&account?.active&&board.id===L.dayAt());
+    if(btn.hidden)return;
+    const group=home?.day===board.id&&home.leagues[0];
+    const score=group&&mine(group).scores[dayIndex(home)];
+    btn.textContent=score?"Leagues · "+score.points+" pts · View standings":
+      notice?"League score pending · Retry":"Checking league score…";
+  }
+  function update() {
+    if(current)showBoard(current.board,current.won);
+    view?.refresh();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if(!account?.active||document.hidden)return;
+    if(view||notice)timer=setTimeout(()=>{if(!document.body.classList.contains("in-race"))sync();},view?20000:60000);
+  }
+  async function pull(v,forceScore=false) {
+    const day=L.dayAt(), info=profile(), fields={...info};
+    const need=forceScore||home?.day!==day||home.leagues.some(g=>!mine(g).scores[dayIndex(home)]);
+    let warning="";
+    if(need&&account.active) {
+      const token=proof(day);
+      if(token)Object.assign(fields,{day,proof:token});
+      else if(token==="")warning="Your Daily guess log is too long to verify.";
+    }
+    let next;
+    try {next=await api("sync",fields);}
+    catch(e) {
+      if(e.code!=="league_day"&&e.code!=="league_score")throw e;
+      warning=e.message;
+      next=await api("sync",info);
+    }
+    if(v!==version)return;
+    const redraw=notice!==warning||JSON.stringify(home)!==JSON.stringify(next);
+    notice=warning;
+    home=next;
+    previous=JSON.stringify(info);
+    const active=!!next.leagues.length;
+    if(account.active!==active)save({...account,active});
+    P.leagueAwards(next.prizes.map(p=>p.frame));
+    if(redraw)update();
+  }
+  function queue(fn) {
+    const v=version;
+    const task=busy.then(async()=>{
+      if(v!==version)return;
+      try {return await fn(v);}finally {schedule();}
+    });
+    busy=task.catch(()=>{});
+    return task;
+  }
+  async function refresh(v,score=false) {
+    try {await pull(v,score);}
+    catch(e) {
+      if(v!==version)return;
+      notice=e.message;
+      update();
+    }
+  }
+  function sync() {
+    if(!account)return Promise.resolve();
+    return queue(v=>refresh(v));
+  }
+  function act(action,extra) {
+    return queue(async v=>{
+      const joining=action==="join"||action==="create";
+      if(joining&&!account) {
+        const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+        save({key,active:false});
+      }
+      if(!account)throw Error("Reopen Private Leagues and try again.");
+      const result=await api(action,{...extra,...(joining?profile():{})});
+      if(v!==version)throw Error("Your profile changed in another tab.");
+      if(joining&&!account.active)save({...account,active:true});
+      await refresh(v,joining);
+      return result;
+    });
+  }
+  function changed(force=false) {
+    if(!account?.active)return;
+    if(!force&&home?.day===L.dayAt()&&previous===JSON.stringify(profile()))return;
+    clearTimeout(soon);
+    soon=setTimeout(()=>{if(!document.hidden&&!document.body.classList.contains("in-race"))sync();},350);
+  }
+  function open(trigger=$("leagues-button"),invite="") {
+    config.openPanel("Private Leagues",content=>{
+      const panel=globalThis.BWClubsUI.create(content,config,trigger,invite);
+      view=panel;
+      panel.start();
+      if(account)sync();
+      return ()=>{panel.close();if(view===panel)view=null;schedule();};
+    },trigger);
+  }
+  function init(opts) {
+    config=opts;
+    account=read();
+    $("leagues-button").addEventListener("click",()=>open());
+    $("league-result").addEventListener("click",()=>open($("league-result")));
+    P.listen(()=>changed());
+    if(account?.active)sync();
+    window.addEventListener("storage",e=>{
+      if(e.key!==field&&e.key!==null)return;
+      version++;account=read();home=null;notice="";previous="";
+      update();schedule();
+      if(account?.active)sync();
+    });
+    const wake=()=>{if(document.hidden)clearTimeout(timer);else changed(true);};
+    document.addEventListener("visibilitychange",wake);
+    window.addEventListener("online",wake);
+    window.addEventListener("focus",wake);
+  }
+  globalThis.BWClubs=Object.freeze({init,open,showBoard,changed,preview,sync,act,club,mine,dayIndex,
+    history:(id,before)=>api("history",{id,before}),data:()=>home,notice:()=>notice,active:()=>!!account?.active});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const A=globalThis.BWClubs,P=globalThis.BWPlayer,UI=globalThis.BWPlayerUI,K=globalThis.BWKit,L=globalThis.BWLeague;
+  const $=id=>document.getElementById(id), tiers=["Bronze","Silver","Gold"];
+  const dateText=(day,add=0)=>new Date((L.dayNumber(day)+add)*86400000)
+    .toLocaleDateString(undefined,{month:"short",day:"numeric",timeZone:"UTC"});
+  const range=week=>dateText(week)+" – "+dateText(week,6);
+  const place=p=>p.place?"#"+p.place:"—";
+  const count=g=>g.rows.length+(g.rows.length===1?" player":" players");
+  const spaced=code=>code[0]+"-"+code.slice(1,5)+"-"+code.slice(5);
+  function el(tag,style,text) {
+    const n=document.createElement(tag);
+    if(style)n.className=style;
+    if(text!=null)n.textContent=text;
+    return n;
+  }
+  const note=t=>el("p","fr-note",t);
+  function row(...items) {
+    const line=el("div","fr-line");
+    line.append(...items);
+    return line;
+  }
+  function icon(name) {
+    const node=el("span");
+    node.setAttribute("aria-hidden","true");
+    globalThis.BoardwipeIcons.paint(node,name);
+    return node;
+  }
+  function create(content,config,trigger,invite) {
+    let active=true,busy=false,page="home",id="",tab="table",check=null,draft="",confirm="",hist=[],records=[],more=false,historyWeek="";
+    const root=el("section","fr-panel lg-panel"), main=el("div","fr-body lg-body"), status=el("p","fr-feedback");
+    status.setAttribute("role","status");status.id="league-status";
+    content.append(root);
+    function say(text="",error=false) {
+      status.textContent=text;
+      status.classList.toggle("is-error",error);
+    }
+    function btn(key,text,fn,style="fr-button") {
+      const b=el("button",style,text);
+      if(key)b.id="league-"+key;
+      b.type="button";
+      b.addEventListener("click",()=>{if(active&&!busy&&!b.disabled)return fn(b);});
+      return b;
+    }
+    async function run(b,fn) {
+      busy=true;
+      say();
+      if(b)b.disabled=true;
+      try {await fn();}
+      catch(e) {
+        if(active){say(e.message||"Please try again.",true);$("panel").scrollTop=0;}
+      } finally {busy=false;if(b)b.disabled=false;}
+    }
+    function go(to,next="",message="") {
+      page=to;id=next;tab="table";draft="";confirm="";hist=[];more=false;
+      say(message);
+      draw();
+      $("panel").scrollTop=0;
+    }
+    const back=()=>btn("back","‹ My leagues",()=>go("home"),"player-link");
+    const refresh=()=>btn("refresh","Refresh",b=>run(b,async()=>{
+      await A.sync();
+      if(active){if(!A.notice())say("Standings updated.");draw();}
+    }),"player-link");
+    function person(p,caption) {
+      const box=el("span","fr-person"),name=el("span","fr-person-name");
+      name.append(el("bdi","",p.name));
+      if(caption)name.append(el("small","",caption));
+      box.append(UI.avatar(p.look),name);
+      return box;
+    }
+    function prizes() {
+      const showcase=el("div","lg-prizes");
+      const look=K.decode(P.look());
+      for(const [i,title] of tiers.entries()) {
+        const frame=i+6,won=P.stats().leagueFrames.includes(frame);
+        const card=btn("frame-"+frame,"",()=>P.open(trigger,true),"lg-prize"+(won?" won":""));
+        const token=look.slice();token[2]=frame;
+        card.append(UI.avatar(token.join(".")),el("strong","",K.frame(frame)[0]),
+          el("small","",look[2]===frame?"Equipped":won?"Unlocked":title+" title"));
+        card.title=won?"Open profile frames":"Win a league week in "+title;
+        showcase.append(card);
+      }
+      return showcase;
+    }
+    function rules() {
+      const box=el("details","lg-rules");
+      box.id="league-rules";
+      box.append(el("summary","","Scoring, divisions & rewards"),
+        note("Play the regular Daily. Your first verified finish each day counts in every league you’ve joined. Only results from your joining day onward count. Days and weeks follow Central time."),
+        note("Match Best Possible for 100 points. Each extra guess costs 15 points, down to 10. The best five days add up to 500. Equal totals share a rank."),
+        note("Everyone starts in Bronze. Each Monday, the top third of scoring players move up one division and the bottom third move down one. We round up and keep ties together. Players with no scores stay put."),
+        note("At least two players must score for divisions to change or titles to be awarded. All first-place finishers unlock the frame for the division they played in. Tap a frame to customize your profile."),
+        prizes());
+      return box;
+    }
+    function intro(title,caption) {
+      const hero=el("div","lg-intro");
+      const art=el("span","lg-emblem");
+      art.append(icon("profileCrown"));
+      const copy=el("div");
+      copy.append(el("h3","",title),el("p","",caption));
+      hero.append(art,copy);
+      return hero;
+    }
+    function home() {
+      const data=A.data(),groups=data?.leagues||[];
+      if(!groups.length) {
+        if(!data&&A.active()&&!A.notice())main.append(note("Loading your leagues…"));
+        else main.append(intro("Your best five count","Compete with classmates on the Daily board. Climb from Bronze to Gold and collect champion frames."));
+      } else {
+        main.append(row(el("h3","","My leagues"),el("small","lg-period",range(data.week))));
+        for(const g of groups) {
+          const p=A.mine(g);
+          const card=btn("open-"+g.id,"",()=>go("detail",g.id),"lg-entry");
+          const label=el("span","lg-name");
+          label.append(el("strong","",g.title),el("small","",count(g)+" · "+tiers[p.division]+(g.invite?" · Host":"")));
+          const score=el("span","lg-points");
+          score.append(el("b","",p.points+" pts"),el("small","","Best "+p.counted.length+"/5"));
+          card.append(el("span","lg-rank",place(p)),label,score,el("span","lg-arrow","›"));
+          main.append(card);
+        }
+        main.append(note("The best five Daily scores count. The week resets Monday at midnight Central time."));
+      }
+      const actions=row(btn("create","Create league",()=>go("create"),"fr-hot"),btn("join","Join with code",()=>go("join")));
+      actions.classList.add("lg-action");
+      main.append(actions);
+      if(!groups.length)main.append(note("Up to 64 players per league. You can join up to 8 leagues. No Friends account is needed."));
+      if(P.stats().leagueFrames.length)main.append(btn("awards","View champion frames",()=>P.open(trigger,true),"player-link"));
+      main.append(rules());
+      if(A.active()||A.notice())main.append(refresh());
+    }
+    function privacy() {
+      main.append(person({name:P.name(),look:P.look()},"Your player profile"),
+        note("Members see your nickname, look and Daily scores starting today. Finished weeks stay in league history. Guesses are checked by Boardwipe and aren’t shown to players. Friends and public sharing stay separate."),
+        note("Use a nickname without personal details. League access stays in this browser."),
+        btn("edit","Edit my profile",()=>P.open(trigger),"player-link"));
+    }
+    async function enter(fields) {
+      const creating=page==="create",result=await A.act(creating?"create":"join",fields);
+      if(!active)return;
+      if(!A.club(result.id))return go("home","","Membership saved. Refresh to see your league.");
+      go("detail",result.id,creating?"League created. Share your code or link to invite players.":"You’re in! Today’s Daily counts.");
+    }
+    async function find(input) {
+      check=await A.preview(input);
+      if(active)go("preview");
+    }
+    function entry() {
+      main.append(back());
+      if(page==="preview") {
+        main.append(intro(check.title,"You’ve been invited to a private league."));
+        privacy();
+        main.append(btn("accept","Join league",b=>run(b,()=>enter({invite:check.invite})),"primary"));
+        return;
+      }
+      const making=page==="create";
+      const form=el("form","fr-add"),input=el("input");
+      const label=el("label","",making?"League name":"League code or invite link");
+      label.setAttribute("for","league-input");
+      form.id="league-form";input.id="league-input";
+      input.placeholder=making?"Lunch Club":"L-XXXX-XXXX";
+      input.autocomplete="off";input.spellcheck=false;input.value=draft;input.maxLength=making?20:300;
+      input.addEventListener("input",()=>{draft=input.value;});
+      const submit=btn("submit",making?"Create league":"Check invite",()=>start(),"primary");
+      function start(){
+        if(busy||!active)return;
+        draft=input.value;
+        return run(submit,async()=>{
+          if(!making)return find(draft);
+          const title=L.cleanNickname(draft);
+          if(!title)throw Error("Use a short name with 1–20 letters, numbers or spaces.");
+          await enter({title});
+        });
+      }
+      form.addEventListener("submit",e=>{e.preventDefault();return start();});
+      form.append(label,input);
+      if(making)form.append(note("Choose a short name without personal information. Anyone with the code can join."));
+      main.append(form);
+      if(making)privacy();
+      else main.append(note("Ask the host for the code. You’ll see the league name before joining."));
+      main.append(submit);
+    }
+    function inviteBox(g) {
+      const card=el("div","fr-codebox lg-codebox"),text=el("div");
+      text.append(el("small","","Invite code"),el("strong","",spaced(g.invite)));
+      const copy=btn("copy","Copy code",async()=>{
+        try {await navigator.clipboard.writeText(g.invite);if(active)say("League code copied.");}
+        catch {
+          say("Select and copy this code.");
+          const field=el("input","share-fallback");
+          field.readOnly=true;field.value=g.invite;field.setAttribute("aria-label","League invite code");
+          status.append(field);field.focus();field.select();
+        }
+      },"fr-button fr-small");
+      const link=btn("link","Copy invite link",()=>{
+        say();
+        return config.copyGameLink("league="+g.invite,"league-status","Invite link copied.","Invite link","Private league invitation");
+      },"fr-button fr-small");
+      card.append(text,row(copy,link));
+      return card;
+    }
+    function weekStrip(g,p) {
+      const area=el("div","lg-week"), week=el("ol","lg-days");
+      week.setAttribute("aria-label","Your Daily points, Monday through Sunday");
+      const top=row(el("b","","Your week · "+p.counted.length+"/5"),el("strong","",p.points+" / 500 pts"));
+      const index=A.dayIndex(A.data());
+      ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach((d,i)=>{
+        const score=p.scores[i], kept=p.counted.includes(i);
+        const day=el("li",kept?"lg-counted":score?"lg-dropped":"");
+        if(i===index)day.setAttribute("aria-current","date");
+        const caption=score?score.points+" points, "+score.moves+" guesses"+(kept?", counted":", dropped"):i===index?"Play today":i>index?"Upcoming":"No score";
+        day.title=d+" · "+caption;day.setAttribute("aria-label",day.title);
+        day.append(el("span","",d),el("strong","",score?score.points:"–"));
+        week.append(day);
+      });
+      area.append(top,week);
+      if(p.scores.some((s,i)=>s&&!p.counted.includes(i)))area.append(note("Crossed-out scores fell outside your best five."));
+      if(!p.scores[index])area.append(btn("play","Play today’s Daily",()=>{
+        config.navigate(config.today()===L.dayAt()?"":"league-daily");
+      },"fr-hot"));
+      return area;
+    }
+    function movement(p) {
+      return tiers[p.division]+(p.next>p.division?" ↑ "+tiers[p.next]:p.next<p.division?" ↓ "+tiers[p.next]:"");
+    }
+    function standings(g,rows,past=false) {
+      const list=el("ol","lg-table");
+      if(!past)list.id="league-standings";
+      const competitive=rows.filter(p=>p.place).length>=2;
+      for(const p of rows) {
+        const own=p.tag===g.me, row=el("li",own?"lg-you":"");
+        const winner=p.place===1&&competitive;
+        let subtitle=(own?"You · ":"")+movement(p);
+        if(winner&&past)subtitle+=" · Champion";
+        const label=el("span","lg-place",place(p));
+        if(winner)label.classList.add("lg-first");
+        const score=el("span","lg-points");
+        score.append(el("b","",p.points+" pts"),el("small","",(past?p.days:p.counted.length)+"/5 days"));
+        row.append(label,person(p,subtitle),score);
+        list.append(row);
+      }
+      return list;
+    }
+    function table(g) {
+      if(g.invite&&g.rows.length===1)main.append(inviteBox(g));
+      main.append(weekStrip(g,A.mine(g)),row(el("h3","","Standings"),el("small","lg-period",count(g))),standings(g,g.rows));
+      main.append(note(g.active<2?"Two players must score for a title or division changes.":"Arrows show which division you’d play in next week if these scores hold."));
+      main.append(rules());
+    }
+    async function history(g,b,older=false) {
+      return run(b,async()=>{
+        const week=A.data().week;
+        const data=await A.history(g.id,older?hist.at(-1)?.week:undefined);
+        if(!active)return;
+        if(week!==A.data()?.week)throw Error("The week changed. Reopen History to see the final standings.");
+        hist=older?hist.concat(data.history):data.history;
+        more=data.more;records=data.records;historyWeek=week;tab="history";confirm="";
+        draw();
+      });
+    }
+    function archive(g) {
+      if(records.length) {
+        const box=el("div","lg-records");
+        for(const [key,title] of [["wins","Most titles"],["best","Best week"]]) {
+          const value=Math.max(...records.map(p=>p[key]));
+          const leaders=records.filter(p=>p[key]===value);
+          const part=el("div");
+          part.append(el("small","",title),el("strong","",value+(key==="best"?" pts":"")),
+            el("span","",leaders.map(p=>p.name).join(", ")));
+          box.append(part);
+        }
+        main.append(box);
+      }
+      if(!hist.length)main.append(note("The first week with scores will appear here on Monday. Weeks with no scores are skipped."));
+      for(const [i,item] of hist.entries()) {
+        const card=el("details","lg-recap");
+        const heads=item.rows.filter(r=>r.place===1);
+        const winners=item.rows.length>1;
+        const summary=el("summary");
+        summary.append(el("strong","",range(item.week)+" · "+item.week.slice(0,4)),
+          el("span","",winners?heads.map(p=>p.name).join(", ")+" · "+heads[0].points+" pts":"Solo week · No champion"));
+        card.append(summary);
+        if(winners&&heads.some(p=>p.tag===g.me)) {
+          const prize=heads.find(p=>p.tag===g.me);
+          card.append(btn("prize-"+i,"You won "+K.frame(6+prize.division)[0]+" · View frames",()=>P.open(trigger,true),"player-link"));
+        }
+        card.append(standings(g,item.rows,true));
+        if(i===0)card.open=true;
+        main.append(card);
+      }
+      if(more)main.append(btn("older","Earlier weeks",b=>history(g,b,true)));
+      main.append(prizes());
+    }
+    function ask(g,action,person) {
+      confirm={action,person};
+      draw();
+      $("panel").scrollTop=0;
+    }
+    function manage(g) {
+      if(confirm) {
+        const {action,person}=confirm;
+        const text=action==="rotate"?"Replace this invite? All old codes and links stop working.":
+          action==="remove"?"Remove "+person.name+" from this league? The invite will also change.":
+          g.rows.length===1?"Leave and close this league? This deletes its history. Your champion frames stay unlocked.":
+          "Leave this league? Finished weeks stay in history."+(g.invite?" The longest-standing remaining member becomes the host.":"");
+        const label=action==="rotate"?"Replace invite":action==="remove"?"Remove player":g.rows.length===1?"Close league":"Leave league";
+        main.append(note(text),row(btn("confirm",label,b=>run(b,async()=>{
+          await A.act(action,{id:g.id,target:person?.tag});
+          if(!active)return;
+          if(action==="leave")return go("home","","You left the league.");
+          confirm="";
+          say(action==="rotate"?"Invite replaced.":"Player removed and invite replaced.");
+          draw();
+        }),"fr-danger"),btn("cancel","Cancel",()=>{confirm="";draw();},"player-link")));
+        return;
+      }
+      if(g.invite) {
+        main.append(inviteBox(g),note("Anyone with the invite can join. Only you can see the code here. Replacing it keeps your current players."),
+          btn("rotate","Replace invite",()=>ask(g,"rotate"),"player-link"));
+      } else {
+        main.append(note("The host is "+g.rows.find(p=>p.tag===g.captain)?.name+". Ask them for an invite to share."));
+      }
+      main.append(btn("leave",g.rows.length===1?"Close league":"Leave league",()=>ask(g,"leave"),"fr-danger"));
+      if(g.invite&&g.rows.length>1) {
+        main.append(el("h3","","Manage players"));
+        for(const p of g.rows.filter(p=>p.tag!==g.me))main.append(row(person(p,tiers[p.division]+" · "+p.points+" pts"),
+          btn("remove-"+p.tag,"Remove",()=>ask(g,"remove",p),"player-link")));
+      }
+    }
+    function detail(g) {
+      main.append(row(back(),refresh()));
+      if(!g) {main.append(note("You’re no longer in this league."));return;}
+      const head=el("div","lg-heading");
+      head.append(icon("profileCrown"),el("h3","",g.title),el("small","lg-period",range(A.data().week)));
+      main.append(head);
+      if(tab==="history"&&historyWeek!==A.data().week)tab="table";
+      const tabs=el("div","player-tabs fr-tabs");
+      for(const [name,label] of [["table","This week"],["history","History"],["manage",g.invite?"Invite & manage":"League info"]]) {
+        const option=btn(name,label,b=>{
+          if(name==="history")return history(g,b);
+          confirm="";tab=name;say();draw();
+        });
+        option.setAttribute("aria-pressed",String(name===tab));tabs.append(option);
+      }
+      main.append(tabs);
+      if(tab==="table")table(g);
+      else if(tab==="history")archive(g);
+      else manage(g);
+    }
+    function draw() {
+      root.replaceChildren(status);
+      if(A.notice())root.append(note(A.notice()));
+      main.replaceChildren();
+      if(page==="home")home();
+      else if(page==="detail")detail(A.club(id));
+      else if(page==="loading")main.append(note("Checking the invitation…"));
+      else entry();
+      root.append(main);
+    }
+    function start() {
+      if(invite) {
+        page="loading";
+        run(null,async()=>{
+          try {await find(invite);}
+          catch(e){if(active){go("join");say(e.message,true);}}
+        });
+      }
+      draw();$("panel").scrollTop=0;
+    }
+    return {start,close(){active=false;},refresh(){
+      if(!active||busy||!["home","detail"].includes(page))return;
+      const scroll=$("panel").scrollTop,open=$("league-rules")?.open;
+      if(tab==="history"&&A.club(id)&&historyWeek===A.data().week)return;
+      draw();
+      if(open&&$("league-rules"))$("league-rules").open=true;
+      $("panel").scrollTop=scroll;
+    }};
+  }
+  globalThis.BWClubsUI=Object.freeze({create});
 })();
 
 </script>
@@ -170081,6 +170790,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if (!progress.won || $("xp-board").dataset.board !== board.id) $("xp-board").hidden = true;
     updateDailyComparison();
     globalThis.BWFriends.showBoard(board,progress.won);
+    globalThis.BWClubs.showBoard(board,progress.won);
+    if(progress.won&&newClues.length&&board.id===globalThis.BWLeague.dayAt())globalThis.BWClubs.changed(true);
     $("best-possible").hidden = !progress.won;
     $("new-board").hidden = Boolean(triple) || progress.won || board.seed === undefined;
     $("friend-section").hidden = !progress.won || !friend;
@@ -170320,7 +171031,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         element("p", "", "Tap Weekly Bingo on the orange banner. Pick a square to see its goal and jump to the right mode. Everyone gets the same card each Monday at midnight Central time."),
         element("p", "", "Earn 100 XP for each row, column or diagonal. Complete all nine squares to keep the weekly frame. Share a snapshot to compare squares without revealing your answers."));
       const friendHelp=element("details","modal-note");
-      friendHelp.append(element("summary","","Friends & Rivalries"),
+      friendHelp.append(element("summary","","Friends, Rivalries & Leagues"),
+        element("p","","Open Leagues below the board to create a private league or join with a code. Your best five Daily results count each week. The leaders earn champion frames at Monday’s reset."),
         element("p","","Tap the two people in the top bar. Enable Friends and copy your code or profile link. Requests need approval. Only accepted friends can see your level, achievements and shared scores."),
         element("p","","Choose Challenge for a seven-day puzzle or Race for a private live room. Your first verified finish counts. Head-to-head wins, losses and ties include completed challenges and private race rounds."),
         element("p","","Use Friends settings to hide your Daily score, manage blocked players or turn off Friends. This browser remembers your private key. Clearing site data removes your access."));
@@ -170738,6 +171450,12 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       navigate("triple=" + today().replace(/-/g,""), true);
       return;
     }
+    if (routeHash === "#leagues" || routeHash.startsWith("#league=")) {
+      const code=routeHash==="#leagues"?"":routeHash.slice(8);
+      navigate("",true);
+      globalThis.BWClubs.open($("leagues-button"),code);
+      return;
+    }
     if (routeHash === "#friends" || routeHash.startsWith("#friend=")) {
       const target=routeHash==="#friends"?null:routeHash.slice(8);
       navigate("",true);
@@ -170788,6 +171506,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     invalidSharedScore = false;
     groupSession = null;
     groupNotice = "";
+    if (routeHash === "#league-daily") {
+      friend=null;
+      invalidLink=false;
+      board=engine.boardFor(globalThis.BWLeague.dayAt(),themes);
+      presentBoard();
+      return;
+    }
     if (routeHash === "#ranked-play") {
       friend = null;
       invalidLink = false;
@@ -170962,6 +171687,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     render();
   }
   globalThis.BWPlayer.init({themes, readHistory, savedBoardIds, openPanel, stats});
+  globalThis.BWClubs.init({themes,readHistory,today,openPanel,copyGameLink,navigate});
   globalThis.BWFriends.init({themes,readHistory,today,openPanel,copyGameLink,navigate});
   globalThis.BWBingoUI.init({openPanel,copyGameLink,
     start(mode) {
