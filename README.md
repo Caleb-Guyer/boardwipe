@@ -2,6 +2,8 @@
 
 ## [▶ Play Boardwipe](https://caleb-guyer.github.io/boardwipe/)
 
+**[Play Hot Seat](https://caleb-guyer.github.io/boardwipe/#hotseat)** · 2–12 players, one device or online. Answer before your clock runs out and pass the turn. Last player standing wins.
+
 **[Play Turf War](https://caleb-guyer.github.io/boardwipe/#turf)** · 4–32 players on 2–4 teams. Capture tiles, steal them back and score for every second you hold them.
 
 **[Play Undercover](https://caleb-guyer.github.io/boardwipe/#undercover)** · 4–16 players. Answer a private clue, compare answers and vote on who got a different clue. Five rounds, with optional Big Screen reveals.
