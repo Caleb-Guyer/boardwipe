@@ -2,6 +2,8 @@
 
 ## [▶ Play Boardwipe](https://caleb-guyer.github.io/boardwipe/)
 
+**[Play Undercover](https://caleb-guyer.github.io/boardwipe/#undercover)** · 4–16 players. Answer a private clue, compare answers and vote on who got a different clue. Five rounds, with optional Big Screen reveals.
+
 **[Play Crew Wars](https://caleb-guyer.github.io/boardwipe/#crews)** · Create a private championship, invite friends and compete for the Friday title.
 
 **[Host or join Game Night](https://caleb-guyer.github.io/boardwipe/#night)** · [Lunch Break · 10 min](https://caleb-guyer.github.io/boardwipe/#lunch) · [Big Screen](https://caleb-guyer.github.io/boardwipe/#screen)

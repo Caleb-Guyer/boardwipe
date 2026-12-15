@@ -5464,6 +5464,227 @@ body.on-projector {
   #cw-colors { grid-template-columns:repeat(4,minmax(0,1fr)); }
 }
 
+/* Undercover */
+#together-menu #undercover-mode {
+  grid-column:1/-1; min-height:60px; background:#ded3ff; flex-direction:row;
+  text-align:left; gap:12px; padding:9px 12px;
+}
+#together-menu #undercover-mode .icon,#night-undercover .icon { background:#ffda7c; }
+#together-menu #undercover-mode:hover { background:#fff5ca; }
+#night-undercover {
+  grid-column:1/-1; min-height:65px; grid-template-columns:auto 1fr auto;
+  gap:12px; align-items:center; padding:10px 14px;
+}
+#night-undercover[aria-pressed=true]::after { content:none; }
+#night-undercover[aria-pressed=true] b::after { content:" ✓"; }
+.uc-poster {
+  display:flex; align-items:center; justify-content:center; position:relative; isolation:isolate;
+  padding:8% 4% 6%; margin:24px 4px 20px; border-radius:15px;
+  background:radial-gradient(#857ab066 1.2px,transparent 1.4px) 0 0/12px 12px,#302945;
+  border:2px solid; box-shadow:3px 4px 0 var(--ink); transform:rotate(-1.5deg);
+}
+.uc-poster::before {
+  content:""; position:absolute; z-index:-1; inset:7px; border:1px dashed #dbd3f584; border-radius:9px;
+}
+.uc-slip {
+  position:relative; width:24%; aspect-ratio:4/5; display:grid; place-items:center;
+  background:#f9f7ec; border:2px solid; box-shadow:2px 3px 0 #161127;
+  border-radius:11%; transform:rotate(-12deg); margin-inline:-1%;
+}
+.uc-slip small { position:absolute; top:6%; left:8%; font:900 clamp(.59rem,1vw,.82rem) var(--mono); }
+.uc-slip .icon { width:57%; height:auto; aspect-ratio:1; }
+.uc-slip:nth-child(2) { background:#dcd1ff; transform:translateY(-6%) rotate(-5deg); }
+.uc-slip:nth-child(3) { background:#ffda70; z-index:1; transform:translateY(-11%) rotate(7deg); }
+.uc-slip:nth-child(3) .icon { width:72%; }
+.uc-slip:nth-child(4) { background:#c2f4d6; transform:rotate(14deg); }
+#uc-looks { display:flex; }
+#uc-looks .player-avatar { --sz:36px; transform:rotate(-7deg); }
+#uc-looks .player-avatar + .player-avatar { margin-left:-6px; transform:rotate(6deg); }
+.uc-options { display:grid; gap:9px; }
+summary + .uc-options { margin-top:10px; }
+.uc-options .race-tabs { background:#e9e2ff; }
+.uc-play { max-width:950px; margin:auto; }
+.uc-head,.uc-meter,.uc-cover,.uc-vote-actions,.uc-who,.uc-meta,.uc-agents,.uc-agents > div,.uc-champion,.uc-display-status {
+  display:flex; align-items:center; gap:.6em;
+}
+.uc-head,.uc-meter,.uc-cover,.uc-meta,.uc-vote-actions { justify-content:space-between; }
+#race-screen #uc-heading { font-size:clamp(1.6rem,3.65vw,2.65rem); line-height:1.12; }
+.uc-timer {
+  display:grid; flex-shrink:0; text-align:center; padding:7px 12px;
+  background:#ffdf79; border:2px solid; border-radius:10px; box-shadow:2px 3px 0;
+}
+.uc-timer small { font:800 .75rem/1.4 var(--mono); text-transform:uppercase; }
+#uc-clock { font:900 clamp(1.4rem,4vw,2rem)/1 var(--mono); letter-spacing:-.03em; min-width:3ch; }
+#uc-clock.uc-hurry { color:#9f2415; }
+.uc-meter {
+  font:700 .88rem/1.3 var(--mono); border-block:1px dashed #8a8690;
+  margin:16px 0 20px; padding:8px 0; text-align:center;
+}
+.uc-meter b { border-radius:6px; padding:5px 9px; background:#dfd5ff; }
+#uc-score { background:#bef0d0; }
+#uc-body { display:grid; gap:16px; min-width:0; }
+.uc-ready,.uc-private { display:grid; gap:16px; max-width:570px; width:100%; margin:0 auto; text-align:center; }
+.uc-ready { background:#e5deff; justify-items:center; padding-block:32px; }
+.uc-ready .icon,.uc-sealed .icon { width:74px; height:74px; }
+.uc-ready p { max-width:38ch; }
+.uc-cover b { color:#544375; text-transform:uppercase; letter-spacing:.09em; font:800 .83rem var(--mono); }
+#uc-clue { margin:0; padding:0; list-style:none; }
+#uc-clue .tile {
+  min-height:152px; padding:20px 35px; border-radius:12px; background:#e1d8ff;
+  background-image:radial-gradient(#8273bd30 1px,transparent 1px); background-size:12px 12px;
+}
+#uc-clue .tile-name { font:clamp(1.25rem,3vw,1.72rem)/1.15 var(--display); letter-spacing:-.04em; }
+#uc-clue .clue-icon { width:50px; height:50px; }
+.uc-sealed {
+  display:flex; flex-direction:column-reverse; justify-content:center; align-items:center;
+  background:repeating-linear-gradient(-45deg,#dcd2ff 0 14px,#e7dfff 14px 26px);
+  min-height:152px; border:2px dashed #574782; border-radius:12px; font:1.25rem var(--display);
+}
+#uc-own:not(:empty) { display:block; margin-top:14px; font-weight:800; font-size:1.22rem; overflow-wrap:anywhere; }
+#uc-form { grid-template-columns:minmax(0,1fr) auto; gap:10px; }
+#uc-form .primary,.uc-vote-actions .primary { margin:0; width:auto; min-height:46px; padding-inline:18px; }
+#uc-guess { border-color:var(--ink); }
+#uc-note { font-size:.94rem; font-weight:600; color:var(--muted); overflow-wrap:anywhere; }
+.uc-hint { font-weight:650; overflow-wrap:anywhere; }
+.uc-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+.uc-grid.uc-many { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.uc-card {
+  min-width:0; display:flex; flex-direction:column; gap:.72em; padding:1em; position:relative;
+  text-align:left; color:var(--ink); background:#fffef9; border:1.75px solid var(--ink);
+  border-radius:.74em; box-shadow:2px 3px 0 var(--ink); font:inherit; overflow-wrap:anywhere;
+}
+.uc-card.uc-mine { background:#ebe6ff; }
+.uc-card.uc-odd { background:#ffdf83; }
+#race-screen .uc-card:disabled { color:var(--ink); background:#ece9f7; border:1.75px dashed #615578; opacity:1; }
+.uc-who { width:100%; font-weight:800; min-width:0; gap:.48em; }
+.uc-who bdi,.uc-agents bdi { min-width:0; overflow-wrap:anywhere; }
+.uc-who .player-avatar,.uc-agents .player-avatar { --sz:2.1em; flex-shrink:0; }
+.uc-who small,.uc-who > .icon { margin-left:auto; }
+.uc-who small { text-transform:uppercase; font:.74em var(--mono); }
+.uc-who > .icon { width:1.5em; height:1.5em; flex-shrink:0; }
+.uc-response { font:1.15em/1.18 var(--display); letter-spacing:-.025em; }
+.uc-empty { color:#686361; font:italic .96em/1.2 system-ui,sans-serif; }
+.uc-meta { margin-top:auto; font:700 .81em/1.2 var(--mono); }
+.uc-meta b { margin-left:auto; }
+.uc-meta:empty { display:none; }
+@media (hover:hover) { button.uc-card:not(:disabled):hover { background:#f9efcc; } }
+button.uc-card[aria-pressed=true]:not(:disabled) {
+  border-color:#29253b; background:#ffdb75; box-shadow:0 0 0 2px var(--ink),2px 4px 0 var(--ink);
+}
+button.uc-card[aria-pressed=true] .uc-who::after {
+  content:"✓"; font-weight:900; margin-left:auto; border-radius:50%;
+  background:#252721; color:#fff; padding:.05em .4em;
+}
+.uc-vote-actions {
+  position:sticky; z-index:2; bottom:10px; background:#faf8f1;
+  padding:10px 14px; border:2px solid; border-radius:12px; box-shadow:3px 4px 0 var(--ink);
+}
+.uc-vote-actions .primary { flex-shrink:0; }
+.uc-champion {
+  background:#ffe17d; color:var(--ink); justify-content:center; text-align:center;
+  font:clamp(1rem,2.3vw,1.48rem) var(--display); overflow-wrap:anywhere;
+  border-radius:10px; padding:.67em; border:2px solid; box-shadow:2px 3px 0;
+}
+.uc-champion .icon { width:1.7em; height:1.7em; }
+.uc-reveal { display:grid; gap:14px; color:var(--ink); }
+.uc-agents { justify-content:center; flex-wrap:wrap; }
+.uc-agents > div {
+  padding:.5em .9em; border:1.7px solid var(--ink); border-radius:1.8em;
+  background:#fed0c1; box-shadow:1px 2px 0; min-width:0; font-weight:800;
+}
+.uc-agents .uc-free { background:#b9f3d4; }
+.uc-agents b { font:900 .85em var(--mono); text-transform:uppercase; }
+.uc-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7em; }
+.uc-pair > div {
+  display:grid; align-items:center; gap:.1em .8em; grid-template-columns:auto 1fr;
+  background:#dbd2fc; border-radius:.72em; border:1.8px solid var(--ink); padding:.88em;
+}
+.uc-pair > div:last-child { background:#ffdf83; }
+.uc-pair .icon { grid-row:span 2; width:2.3em; height:2.3em; }
+.uc-pair small { text-transform:uppercase; font:800 .76em var(--mono); letter-spacing:.07em; }
+.uc-pair b { font:1.24em/1.16 var(--display); overflow-wrap:anywhere; letter-spacing:-.03em; }
+@media (prefers-reduced-motion:no-preference) {
+  .uc-agents > div { animation:uc-unmask .55s cubic-bezier(.21,.96,.29,1.24) both; }
+  .uc-agents > div + div { animation-delay:.2s; }
+  .uc-pair > div:last-child { animation:uc-unmask .42s ease .1s both; }
+  .uc-card.uc-odd { animation:uc-unmask .42s ease .24s both; }
+  @keyframes uc-unmask {
+    0% { opacity:0; transform:perspective(26em) rotateX(-80deg) scale(.88); }
+    100% { opacity:1; transform:perspective(26em) rotateX(0) scale(1); }
+  }
+}
+@media(max-width:760px) {
+  .uc-play .uc-grid,.uc-play .uc-grid.uc-many { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .uc-play .uc-card { padding:.7em; font-size:.91rem; gap:.58em; }
+  .uc-play .uc-who .player-avatar { --sz:1.75em; }
+  .uc-play .uc-meta { font-size:.75em; }
+  .uc-meter { margin:11px 0 13px; font-size:.76rem; gap:.28em; }
+  .uc-meter b { padding:5px; }
+  .uc-vote-actions { padding:8px; }
+  .uc-play .uc-pair { font-size:.86rem; }
+  .uc-play .uc-pair > div { padding:.72em; grid-template-columns:1fr; }
+  .uc-play .uc-pair .icon { display:none; }
+  .uc-play .uc-agents { font-size:.89rem; }
+}
+@media(max-width:500px) {
+  .uc-poster { margin-block:16px; padding:7% 6% 5%; }
+  .uc-slip { width:21%; }
+  #uc-form { grid-template-columns:1fr; }
+  #uc-clue .tile,.uc-sealed { min-height:122px; }
+  .uc-private { padding:14px; gap:10px; }
+  .uc-cover b { font-size:.74rem; }
+  .uc-timer { padding:6px 8px; }
+  #uc-note { font-size:.84rem; }
+  .uc-play .uc-meta { flex-wrap:wrap; }
+  .uc-play .uc-response { font-size:1em; }
+  .uc-play .uc-who { flex-wrap:wrap; }
+  #night-undercover { padding:8px; gap:7px; }
+}
+@media(max-width:370px) {
+  .uc-play .uc-card { padding:8px; }
+  .uc-options .race-tabs button { font-size:.8rem; padding-inline:3px; }
+  .uc-meter { font-size:.68rem; }
+  #race-screen .night-home:has(.uc-poster) h1 { font-size:1.98rem; }
+}
+.bs-votes div:nth-child(5):not(:last-child) { grid-column:auto; }
+.bs-votes div:nth-child(6) { background:#c5b7fd; }
+.uc-display {
+  display:flex; flex-direction:column; gap:var(--bs-gap); min-height:0; flex:1;
+  overflow:auto; padding:4px 5px 7px;
+}
+.uc-display-status {
+  background:var(--bs-lilac); color:var(--ink); font-size:1.15em; padding:.6em 1em;
+  border-radius:.68em; font-weight:800;
+}
+.uc-display-status .icon { width:1.8em; height:1.8em; }
+.uc-display-status span { margin-left:auto; font:900 .9em var(--mono); }
+.uc-display .uc-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.57em; flex:1; }
+.uc-display .uc-grid:has(.uc-card:nth-child(5)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.uc-display .uc-grid:has(.uc-card:nth-child(7)) { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.uc-display .uc-card {
+  padding:.55em .88em; gap:.4em; justify-content:space-evenly;
+  box-shadow:.12em .15em 0 var(--bs-edge); font-size:1.17em;
+}
+.uc-display .uc-meta { margin-top:0; }
+.uc-display .uc-meta b { color:#4b3776; }
+.uc-display .uc-reveal { grid-template-columns:1fr 2fr; gap:.65em; }
+.uc-display .uc-agents { gap:.28em; }
+.uc-display .uc-agents > div { background:var(--bs-mint); padding:.35em .7em; }
+.uc-display .uc-agents .uc-caught { background:#ffb6d4; }
+.uc-display .uc-pair > div { padding:.64em .86em; }
+.uc-display .uc-grid.uc-many .uc-card { font-size:.97em; gap:.23em; }
+.uc-display .uc-grid:has(.uc-card:nth-child(13)) .uc-card { font-size:.86em; padding:.47em .74em; }
+.uc-display .uc-grid.uc-many .player-avatar { --sz:1.7em; }
+.uc-display .uc-response { font-size:1.23em; }
+@media(max-width:800px), (max-aspect-ratio:1/1) {
+  .uc-display .uc-grid,.uc-display .uc-grid:has(.uc-card:nth-child(n)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .uc-display .uc-reveal { grid-template-columns:1fr; }
+  .uc-display .uc-card,.uc-display-status,.uc-display .uc-pair { font-size:.88em; }
+  .uc-display .uc-pair .icon { display:none; }
+  .uc-display .uc-pair > div { grid-template-columns:1fr; }
+  .uc-display .uc-who,.uc-display-status { flex-wrap:wrap; }
+}
+
 </style>
 </head>
 <body>
@@ -5617,8 +5838,9 @@ body.on-projector {
       <button type="submit" class="race-secondary">Join</button>
     </form>
     <p id="together-error" role="status"></p>
-    <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, five games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
+    <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, six games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
     <div class="together-modes">
+      <button id="undercover-mode" type="button"><span class="icon" data-icon="undercover" aria-hidden="true"></span><span><b>Undercover</b><small>4–16 · Spot the odd clue</small></span></button>
       <button id="crew-mode" type="button"><span class="icon" data-icon="crewFlag" aria-hidden="true"></span><span><b>Crew Wars</b><small>Private weekly team championships</small></span></button>
       <button id="boss-mode" type="button"><span class="icon" data-icon="bossRush" aria-hidden="true"></span><span><b>Boss Rush</b><small>2–32 · Co-op against a weekly boss</small></span></button>
       <button id="race-mode" type="button"><span class="icon" data-icon="raceFlag" aria-hidden="true"></span><span><b>Live Race</b><small>2–32 · First to nine</small></span></button>
@@ -164558,6 +164780,8 @@ authorization of the copyright holder.
     cloudSave: "M6 18H5a4 4 0 0 1-.8-7.9A7.25 7.25 0 0 1 18.4 9 4.6 4.6 0 0 1 19 18h-1 M12 21V10 M8 14l4-4 4 4",
     discoBall: "M12 2v3 M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z M12 5c-5 5-5 11 0 16 5-5 5-11 0-16z M5 10h14 M5 16h14 M20 2v4 M18 4h4",
     crewFlag: "M4 22V3 M4 4Q9 1 14 4T21 4V15Q18 18 13 15T4 15Z M12 6.8l.9 2.1 2.1.3-1.6 1.4.4 2.1-1.8-1-1.9 1 .4-2.1-1.6-1.4 2.2-.3Z",
+    undercover: "M2 9Q6 6 12 9Q18 6 22 9L21 14Q17 21 12 15Q7 21 3 14Z M6 12l3 1 M18 12l-3 1 M7 5l1-3 4 1 4-1 1 3",
+    spyGlass: "M16.5 10A6.5 6.5 0 1 1 3.5 10a6.5 6.5 0 0 1 13 0Z M15 15l6 6 M7 10a3 3 0 0 1 3-3 M18 3h4 M20 1v4",
     bossRush: "M4 10Q1 7 3 3l5 4Q12 5 16 7l5-4q2 4-1 7 3 2 2 6-2 5-10 5T2 16q-1-4 2-6Z M6 11l3 2 M18 11l-3 2 M7 16l2 2 3-2 3 2 2-2 M12 6Q7 0 6 4 M12 6q5-6 6-2",
     bigScreen: "M2 4h20v13H2z M12 17v4 M7 21h10 M6 13V9 M10 13V7 M14 13v-2 M18 13V8",
     screenSound: "M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14",
@@ -167941,7 +168165,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["nightShift","Night Shift","nightModes",3,75,"Score in three modes in one completed Game Night","discoBall"],
     ["headliner","Headliner","nightWins",1,100,"Win a Game Night after scoring in at least two games","nightSky"],
     ["breaker","Boss Breaker","bossWins",1,50,"Help defeat a boss in Boss Rush","bossRush"],
-    ["charged","Overcharged","bossHard",1,100,"Help defeat a boss on Fierce difficulty","typeBolt"]
+    ["charged","Overcharged","bossHard",1,100,"Help defeat a boss on Fierce difficulty","typeBolt"],
+    ["sleuth","Sharp Eye","detected",1,50,"Answer and spot an undercover player as a civilian","spyGlass"],
+    ["incognito","Incognito","escaped",1,50,"Earn an escape bonus in Undercover","undercover"]
   ].map(([id,name,metric,goal,xp,description,icon])=>({id,name,metric,goal,xp,description,icon}));
   // A numeric gate means a player level. A string means an achievement.
   const avatars=[
@@ -167949,7 +168175,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["Ghost","hauntingGhost","first"],["Alien","arcadeInvader",2],["Wizard","wizardHat","accurate"],
     ["Fox","profileFox",4],["Rocket","profileRocket","race"],["Dino","fossilPrint","survivor"],
     ["Crown","profileCrown",8],["Phoenix","profilePhoenix","destroy"],["Victory Cup","victoryCup",{cup:true}],
-    ["Disco Ball","discoBall","nightShift"],["Bloomjaw","bossRush","breaker"]
+    ["Disco Ball","discoBall","nightShift"],["Bloomjaw","bossRush","breaker"],
+    ["Detective","spyGlass","sleuth"],["Disguise","undercover","incognito"]
   ];
   const colors=[
     ["Tangerine","#ff9967"],["Blueberry","#99c6ff"],["Mint","#9de4bc"],["Lilac","#c8b4ff"],
@@ -168630,11 +168857,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   // also handles simultaneous tabs, reloaded results and repeat server polls.
   function compute() {
     const s={xp:0,boards:0,perfect:0,guesses:0,daily:0,ranked:0,triples:0,races:0,raceWins:0,
-      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,bossWins:0,bossHard:0,nightWins:0,nightModes:0,earned:[]};
+      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,bossWins:0,bossHard:0,detected:0,escaped:0,nightWins:0,nightModes:0,earned:[]};
     const prior=read(sv+"best")?.tiles;
     if(Number.isSafeInteger(prior)&&prior>0)s.survival=Math.floor(prior/9);
     const sets=new Map(), categories=new Map();
     for(const [id,[category,kind,moves,perfect,win,run]] of finished) {
+      if(kind==="undercover") {
+        if(perfect)s.detected++;
+        if(win)s.escaped++;
+        s.xp+=run*5;
+        continue;
+      }
       if(kind==="boss") {
         if(win){s.bossWins++;if(run===1)s.bossHard++;}
         s.xp+=win?25:5;
@@ -168767,7 +169000,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const row=read(prefix+id);
     if(!Array.isArray(row)||(row.length!==6&&(row.length!==7||!K.isWeekly(row[6])))||
         (row[1]==="night"?row[0]!=="session":!options.themes.some(t=>t.id===row[0]))||
-        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party","boss","night"].includes(row[1])||
+        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party","boss","undercover","night"].includes(row[1])||
         !row.slice(2).every(n=>Number.isSafeInteger(n)&&n>=0))return false;
     finished.set(id,row);
     return true;
@@ -168806,6 +169039,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if(s.tiles!==9)return;
     return record("survival:"+s.seed+":"+s.round,board.theme.id,"survival",s.moves.length,s.perfect,false,s.round+1,false,
       !s.end||B.edition(Math.min(s.end,Date.now()))===B.edition());
+  }
+  function undercover(id,{game,category,played,detected,escaped}) {
+    if(!Number.isInteger(game)||game<1||!Number.isInteger(played)||played<1||played>5)return;
+    return record("undercover:"+id+":"+game,category,"undercover",0,detected>0,escaped>0,played,false,false);
   }
   function boss(id,receipt) {
     const {game,category,win,hard}=receipt;
@@ -168911,7 +169148,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     checkWeek();
     globalThis.BWPlayerUI.open(options,trigger,frames);
   }
-  globalThis.BWPlayer=Object.freeze({init,reload,open,crewAward,cupAward,leagueAwards,clear,night,boss,party,race,survival,save,name,guestName,look,play,checkWeek,
+  globalThis.BWPlayer=Object.freeze({init,reload,open,crewAward,cupAward,leagueAwards,clear,night,boss,undercover,party,race,survival,save,name,guestName,look,play,checkWeek,
     defaultAvatar:()=>profile.avatar,stats:()=>stats,tabOnly:()=>tabOnly,importing:()=>importing,
     listen(fn){listeners.add(fn);return ()=>listeners.delete(fn);}
   });
@@ -172312,6 +172549,299 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
 </script>
 <script>
+// The service sends one seat's clue or an entirely public projector view.
+// Player names and catalog strings are always written as text, never markup.
+(() => {
+  "use strict";
+  const E=globalThis.BoardwipeEngine,UI=globalThis.BWPlayerUI;
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,text)=>{
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(text!=null)n.textContent=text;
+    return n;
+  };
+  function art(key) {
+    const node=el("span","icon");
+    node.setAttribute("aria-hidden","true");
+    globalThis.BoardwipeIcons.paint(node,key);
+    return node;
+  }
+  const player=(s,id)=>s.players.find(p=>p.id===id);
+  const names=(s,ids)=>ids.map(id=>player(s,id).name).join(" & ");
+  const plural=(n,word)=>n+" "+word+(n===1?"":"s");
+  function home(intro,guide) {
+    document.title="Undercover · Boardwipe";
+    intro.innerHTML=`<div class="race-kicker">4–16 players · 5 rounds</div>
+      <h1>Undercover</h1>
+      <p>One of you got a different clue. It could be you.</p>
+      <div class="uc-poster" aria-hidden="true">
+        <div class="uc-slip"><small>01</small></div>
+        <div class="uc-slip"><small>02</small></div>
+        <div class="uc-slip"><small>03</small></div>
+        <div class="uc-slip"><small>04</small></div>
+      </div>
+      <div class="night-prizes"><span id="uc-looks"></span><span>Unlock the <b>Detective</b> and <b>Disguise</b> avatars.</span></div>`;
+    const keys=["controller","controller","undercover","controller"];
+    intro.querySelectorAll(".uc-slip").forEach((card,i)=>card.append(art(keys[i])));
+    $("uc-looks").append(UI.avatar("15.4.0.0"),UI.avatar("16.3.0.0"));
+    guide.replaceChildren();
+    for(const [icon,title,body] of [
+      ["undercover","Answer in secret","You have 25 seconds to give one answer. Keep the clue on your screen private."],
+      ["spyGlass","Find the odd clue","Compare answers out loud. You have 30 seconds to vote for who got a different clue."],
+      ["trophy","See who fooled you","Score for good answers, correct votes and sneaky escapes. Most points after five rounds wins."]
+    ]){
+      const card=el("div");
+      card.append(art(icon),el("b","",title),el("p","",body));guide.append(card);
+    }
+  }
+  function rules(box) {
+    box.innerHTML=`<summary>Scoring and prizes</summary>
+      <p>Earn 1 point for a valid answer. That also qualifies you for bonuses. Civilians get 2 points per correct pick. Undercover players get 3 points for escaping if they vote and at least one other player votes.</p>
+      <p>The top suspect is caught, or the top two with two undercover players. A tie for the last spot protects everyone tied there. New roles are drawn every round.</p>
+      <p>Most points over five rounds wins. Session standings award 5 points for first, 3 for second and 1 for other scorers.</p>
+      <p>Earn 5 XP per answered round. A correct civilian pick unlocks Detective. An escape bonus unlocks Disguise.</p>`;
+  }
+  function settings(box,s,host,configure) {
+    box.hidden=!s.undercoverOnly&&!s.available.includes("undercover");
+    if(box.hidden)return;
+    if(!box.children.length) {
+      const panel=el(s.undercoverOnly?"div":"details","br-settings");
+      if(!s.undercoverOnly)panel.append(el("summary","","Undercover settings"));
+      const wrap=el("div","uc-options");
+      if(host) {
+        const tabs=el("div","race-tabs");
+        tabs.setAttribute("role","group");tabs.setAttribute("aria-label","Undercover players");
+        for(const n of [1,2]){
+          const b=el("button","",n+" undercover");b.id="uc-agents-"+n;b.type="button";
+          b.addEventListener("click",()=>configure(n));tabs.append(b);
+        }
+        wrap.append(tabs);
+      }
+      const info=el("p","race-fine");info.id="uc-info";
+      wrap.append(info);panel.append(wrap);box.append(panel);
+    }
+    const n=s.players.length;
+    if(host) {
+      $("uc-agents-2").disabled=n<5;
+      for(const i of [1,2])$("uc-agents-"+i).setAttribute("aria-pressed",String(i===s.undercover));
+    }
+    $("uc-info").textContent=s.undercover===2?"Two players share the other clue. Everyone votes for two suspects.":
+      n<5?"One player gets a different clue. At 5 players, the host can choose two.":"One player gets a different clue. Everyone votes for one suspect.";
+  }
+  function heading(m) {
+    if(m.phase==="countdown")return "Keep your screen private";
+    if(m.phase==="answer")return m.mine.answer?"Answer locked":"Your secret clue";
+    if(m.phase==="vote")return m.mine.vote?"Vote locked":"Who got the other clue?";
+    if(m.phase==="results")return "Final reveal";
+    return m.reveal.caught.length===m.count?"Caught!":m.reveal.caught.length?"One got away!":m.count===1?"They got away!":"Both got away!";
+  }
+  function progress(m) {
+    const voting=m.phase==="vote";
+    const count=m.scores.filter(p=>voting?p.voted:p.answered).length;
+    return count+" / "+m.scores.length+(voting?" voted":" answered");
+  }
+  function reveal(s,m) {
+    const r=m.reveal,wrap=el("div","uc-reveal");
+    const clues=el("div","uc-pair");
+    for(const [label,icon,text] of [["Most players","friendPair",r.majority],["Undercover","undercover",r.minority]]){
+      const clue=el("div");clue.append(art(icon),el("small","",label),el("b","",text));clues.append(clue);
+    }
+    const agents=el("div","uc-agents");
+    for(const id of r.agents){
+      const p=player(s,id),caught=r.caught.includes(id),tag=el("div",caught?"uc-caught":"uc-free");
+      tag.append(UI.avatar(p.look),el("bdi","",p.name),el("b","",caught?"Caught":"Escaped"));agents.append(tag);
+    }
+    wrap.append(agents,clues);return wrap;
+  }
+  function scoreCard(s,m,row,select=null) {
+    const p=player(s,row.id),secret=m.reveal?.agents.includes(row.id);
+    const box=el(select?"button":"div","uc-card"+(secret?" uc-odd":"")+(row.id===s.me?" uc-mine":""));
+    if(select){
+      box.type="button";box.id="uc-pick-"+p.id;box.disabled=p.id===s.me;
+      box.addEventListener("click",()=>select(p.id));
+    }
+    const top=el("span","uc-who");
+    top.append(UI.avatar(p.look),el("bdi","",p.name));
+    if(p.id===s.me)top.append(el("small","","You"));
+    if(secret)top.append(art("undercover"));
+    if(m.winners?.includes(p.id))top.append(art("trophy"));
+    box.append(top);
+    if(m.phase==="vote"||m.reveal)box.append(el("bdi","uc-response"+(!row.answer?" uc-empty":""),row.answer||"No answer"));
+    const bottom=el("span","uc-meta");
+    const status=m.reveal?plural(row.votes,"vote")+" · +"+row.gain:
+      m.phase==="vote"?(row.voted?"Voted":""):row.answered?"Locked":"Thinking…";
+    if(!select)bottom.append(el("span","",status));
+    if(!select||row.score)bottom.append(el("b","",row.score+" pts"));
+    if(bottom.children.length)box.append(bottom);
+    return box;
+  }
+  function grid(s,m,select) {
+    const box=el("div","uc-grid"+(m.scores.length>8?" uc-many":""));
+    const rows=m.scores.slice();
+    if(m.reveal)rows.sort((a,b)=>b.score-a.score||a.id-b.id);
+    for(const row of rows)box.append(scoreCard(s,m,row,select));
+    return box;
+  }
+  function project(s) {
+    const m=s.live,body=el("section","uc-display");body.id="uc-display";
+    if(m.reveal)body.append(reveal(s,m));
+    else {
+      const banner=el("div","uc-display-status");
+      banner.append(art(m.phase==="vote"?"spyGlass":"undercover"),el("b","",m.phase==="vote"?
+        "Discuss the answers. Vote for "+plural(m.count,"suspect")+".":m.count+" undercover · Keep clues private"),el("span","",progress(m)));
+      body.append(banner);
+    }
+    body.append(grid(s,m));
+    return body;
+  }
+  function open({themes,makeTiles,preferences,now,play,closePanel}) {
+    const root=$("race-scene");
+    let s,m,key="",tickTimer,disposed=false,selection=new Set(),pending=false;
+    const left=()=>Math.max(0,Math.ceil(((m.phase==="countdown"?m.start:m.phase==="results"?s.back:m.end)-now())/1000));
+    const voting=()=>m.phase==="vote"&&!m.mine.vote;
+    function tick() {
+      clearTimeout(tickTimer);
+      if(disposed)return;
+      const t=left(),clock=$("uc-clock");
+      clock.textContent=t+"s";clock.classList.toggle("uc-hurry",t<=5);
+      if($("uc-lock"))$("uc-lock").disabled=!t||pending||(voting()&&selection.size!==m.count);
+      tickTimer=setTimeout(tick,200);
+    }
+    async function submit(move) {
+      if(pending||left()===0||disposed)return;
+      const prior=key;
+      pending=true;tick();
+      const result=await play({round:m.round,...move});
+      if(disposed||prior!==key)return;
+      pending=false;
+      if(!result)$("uc-note").textContent="Couldn’t confirm. Check your connection and try again.";
+      tick();
+    }
+    function answer(body) {
+      const theme=E.roundForCode(globalThis.BWLeague.roundCode(m.category,426),themes).theme;
+      const board={theme,clues:[m.mine.tag]};
+      const wrap=el("section","race-card uc-private"),locked=!!m.mine.answer;
+      wrap.innerHTML=`<div class="uc-cover"><b>For your eyes only</b><button type="button" class="race-text" id="uc-toggle"></button></div>
+        <div id="uc-secret"><ul id="uc-clue"></ul><bdi id="uc-own"></bdi></div>
+        <div class="uc-sealed" id="uc-sealed"><b id="uc-seal-label"></b></div>
+        <form id="uc-form" class="cup-fields" autocomplete="off">
+          <input id="uc-guess" required aria-label="Your secret answer" placeholder="Answer your clue" maxlength="180" autocorrect="off" spellcheck="false" enterkeyhint="send">
+          <button type="submit" class="primary" id="uc-lock">Lock answer</button>
+        </form><p id="uc-note" role="status"></p>`;
+      body.append(wrap);
+      const input=$("uc-guess"),form=$("uc-form"),note=$("uc-note"),toggle=$("uc-toggle");
+      $("uc-clue").append(...makeTiles(board,E.summarize(board,[]),[],null,"uc-info-"));
+      $("uc-own").textContent=m.mine.answer||"";
+      $("uc-sealed").append(art("undercover"));
+      $("uc-seal-label").textContent=locked?"Locked in":"Clue hidden";
+      function conceal(hide){
+        $("uc-secret").hidden=hide;$("uc-sealed").hidden=!hide;
+        form.hidden=hide||locked;
+        toggle.setAttribute("aria-expanded",String(!hide));
+        toggle.textContent=hide?"Show clue":"Hide clue";
+        note.textContent=locked?"Waiting for everyone to answer…":hide?"Tap Show clue when you’re ready.":"Give one answer that fits. You can’t change it after locking.";
+      }
+      toggle.addEventListener("click",()=>conceal(!$("uc-secret").hidden));
+      conceal(locked);
+      if(locked)return;
+      form.addEventListener("submit",e=>{
+        e.preventDefault();
+        if(pending||!left()||!input.value.trim())return;
+        const guess=E.applyGuess(board,[],input.value.trim(),{autocorrect:preferences.autocorrect});
+        if(guess.status!=="accepted"){
+          note.textContent=guess.status==="miss"?(guess.correction||guess.history.at(-1))+" doesn’t fit this clue. Try again.":"I don’t recognize that answer. Try again.";
+          input.select();return;
+        }
+        const a=E.matchAnswer(theme,guess.history.at(-1));
+        note.textContent="Checking your answer…";
+        return submit({type:"answer",index:theme.answers.indexOf(a)});
+      });
+      if(!$("panel").open)input.focus({preventScroll:true});
+    }
+    function vote(body) {
+      const picked=m.mine.vote;
+      const hint=el("p","uc-hint",picked?"You voted for "+names(s,picked)+". Waiting for the others…":
+        "Talk it over without reading your clue aloud. Pick "+plural(m.count,"suspect")+".");
+      body.append(hint);
+      const list=grid(s,m,picked?null:id=>{
+        if(pending||id===s.me||!left())return;
+        if(selection.has(id))selection.delete(id);
+        else{
+          if(m.count===1)selection.clear();
+          if(selection.size===m.count){$("uc-note").textContent="Tap a selected player to change your picks.";return;}
+          selection.add(id);
+        }
+        mark();
+      });
+      body.append(list);
+      if(picked)return;
+      const bar=el("div","uc-vote-actions"),lock=el("button","primary","Lock vote"),note=el("span");
+      lock.id="uc-lock";lock.type="button";note.id="uc-note";note.setAttribute("role","status");
+      lock.addEventListener("click",()=>{
+        if(selection.size===m.count)return submit({type:"vote",suspects:[...selection]});
+      });
+      bar.append(note,lock);body.append(bar);
+      function mark(){
+        for(const {id} of s.players)$("uc-pick-"+id).setAttribute("aria-pressed",String(selection.has(id)));
+        note.textContent=selection.size?names(s,[...selection])+" · "+selection.size+"/"+m.count:"Select "+plural(m.count,"suspect");
+        tick();
+      }
+      mark();
+    }
+    function results(body,reward) {
+      if(m.winners){
+        const banner=el("div","uc-champion");
+        banner.append(art("trophy"),el("b","",m.winners.length?
+          names(s,m.winners)+(m.winners.length===1?" wins!":" tie for first!"):"No points this match"));
+        body.append(banner);
+        if(reward?.xp){
+          const xp=el("div","xp-result");xp.id="uc-reward";
+          body.append(xp);UI.reward(xp,reward);
+        }
+      }
+      body.append(reveal(s,m),grid(s,m));
+    }
+    function update(state,reward) {
+      s=state;m=s.match;
+      const next=[m.round,m.phase,!!m.mine?.answer,!!m.mine?.vote].join("/");
+      if(next!==key){
+        if($("panel").open&&$("panel").getAttribute("aria-describedby")==="panel-content")closePanel();
+        key=next;pending=false;selection=new Set();
+        const name=themes.find(t=>t.id===m.category)?.title;
+        document.title="Round "+m.round+" · Undercover · Boardwipe";
+        root.innerHTML=`<div class="uc-play">
+          <div class="uc-head"><div><div class="race-kicker" id="uc-round"></div>
+          <h1 id="uc-heading" aria-live="polite"></h1></div>
+          <div class="uc-timer"><small id="uc-next"></small><b id="uc-clock"></b></div></div>
+          <div class="uc-meter"><b id="uc-count"></b><span id="uc-progress"></span><b id="uc-score"></b></div>
+          <div id="uc-body"></div></div>`;
+        $("uc-round").textContent="Round "+m.round+" / 5 · "+name;
+        $("uc-heading").textContent=heading(m);
+        $("uc-count").textContent=m.count+" undercover";
+        $("uc-score").textContent="You · "+m.scores.find(p=>p.id===s.me).score+" pts";
+        $("uc-next").textContent=({countdown:"Starts in",answer:"Answer",vote:"Vote",reveal:"Next round",results:s.back===s.until?"Final":"Lobby"})[m.phase];
+        const body=$("uc-body");
+        if(m.phase==="countdown"){
+          const card=el("div","race-card uc-ready");
+          card.append(art("undercover"),el("h2","","Anyone could be undercover."),
+            el("p","","Answer your clue in 25 seconds. Then compare answers and vote together. Keep your clue to yourself."));
+          body.append(card);
+        }else if(m.phase==="answer")answer(body);
+        else if(m.phase==="vote")vote(body);
+        else results(body,reward);
+        if(window.scrollY>80)root.scrollIntoView?.({block:"start"});
+      }
+      $("uc-progress").textContent=m.reveal?m.reveal.caught.length+" caught":progress(m);
+      tick();
+    }
+    return {update,dispose(){disposed=true;clearTimeout(tickTimer);}};
+  }
+  globalThis.BWUndercover=Object.freeze({open,home,rules,settings,project});
+})();
+
+</script>
+<script>
 // Projector view. The only network request from this controller is a room
 // code. It never creates a player identity, joins a round or submits a move.
 (() => {
@@ -172319,7 +172849,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const $=id=>document.getElementById(id);
   const modes={
     race:["Live Race","raceFlag"],teams:["Team Race","coopHandshake"],
-    party:["Party Mode","partyPop"],tournament:["Tournament","bracket"],boss:["Boss Rush","bossRush"]
+    party:["Party Mode","partyPop"],tournament:["Tournament","bracket"],boss:["Boss Rush","bossRush"],undercover:["Undercover","undercover"]
   };
   const art=key=>{
     const n=el("span","icon");
@@ -172350,7 +172880,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         awards[key]={value,ids:value?s.players.filter(p=>metric(p)===value).map(p=>p.id):[]};
       }
     }
-    const defs=s.bossOnly?[
+    if(s.undercoverOnly){
+      const value=Math.max(0,...s.players.map(p=>p.wins));
+      awards.wins={value,ids:value?s.players.filter(p=>p.wins===value).map(p=>p.id):[]};
+    }
+    const defs=s.undercoverOnly?[
+      ["mvp","trophy","MVP","point","No points scored"],
+      ["wins","undercover","Most matches won","win","No wins"],
+      ["comeback","raceFlag","Biggest comeback","place","No one moved up"]
+    ]:s.bossOnly?[
       ["wins","bossRush","Most victories","win","No bosses defeated"],
       ["battles","coopHandshake","Most battles played","battle","No contributions"],
       ["mvp","star","Top contributors","point","No points scored"]
@@ -172532,8 +173070,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             else if(next.stage==="results"&&old.stage!=="results")chime(523,659,784);
             else if(next.mode==="boss"&&next.live?.shield&&!old.live?.shield)chime(494,330);
             else if(next.mode==="boss"&&old.live?.shield&&!next.live?.shield)chime(659,988,1318);
+            else if(next.live?.phase==="vote"&&old.live?.phase!=="vote")chime(440,660);
             else if(next.live?.phase==="reveal"&&old.live?.phase!=="reveal")chime(659,988);
-            else if(old.live?.phase==="countdown"&&next.live?.phase==="play"&&lastCue!==next.live.start+"-0")chime(784,1047);
+            else if(old.live?.phase==="countdown"&&["play","answer"].includes(next.live?.phase)&&lastCue!==next.live.start+"-0")chime(784,1047);
           }
         }
         tick();
@@ -172563,15 +173102,18 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         if(!qr)qr=globalThis.BWInviteQR.dataURL(url);
         const img=el("img");img.src=qr;img.id="bs-qr";img.alt="Scan to join Game Night "+room;box.append(img);
       }
-      box.append(el("strong","",room),el("b","",s.players.length>=32?"Room full":url?"Scan to join":"Join with this code"));
+      box.append(el("strong","",room),el("b","",s.players.length>=(s.undercoverOnly?16:32)?"Room full":url?"Scan to join":"Join with this code"));
       const votes=el("div","bs-votes");
-      if(s.bossOnly){
+      if(s.undercoverOnly){
+        votes.classList.add("br-only");
+        votes.append(el("b","",s.undercover+" undercover · 5 rounds"));
+      }else if(s.bossOnly){
         const k=s.boss.kind==="weekly"?globalThis.BWBossRules.weekly(s.now):s.boss.kind;
         votes.classList.add("br-only");
         votes.append(el("b","",globalThis.BWBoss.title(k)+" · "+globalThis.BWBoss.level(s.boss.difficulty)));
       }
       else for(const [key,[label,icon]] of Object.entries(modes)){
-        if(key==="boss"&&!s.boss)continue;
+        if(key==="boss"&&!s.boss||key==="undercover"&&!s.undercover)continue;
         const item=el("div",s.available.includes(key)?"":"bs-muted");
         item.append(art(icon),el("span","",label),el("b","",s.available.includes(key)?s.votes[key]||"0":"–"));
         votes.append(item);
@@ -172696,17 +173238,24 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(stage==="lobby"){
         icon="nightSky";title=game?"Vote for game "+(game+1):"Game Night";
         sub=s.players.length<2?"Waiting for players":autoAt?"Vote on your device":"Hosted by "+name(s,s.host);
+        if(s.undercoverOnly){title="Undercover";icon="undercover";sub=s.players.length<4?"Waiting for 4 players":"Keep your screen private";}
         if(s.bossOnly){title="Boss Rush";icon="bossRush";}
         if(autoAt)label="Next game";
       }else if(stage==="ended"){
         const wins=s.champions;
         icon="trophy";title=wins.length===1?name(s,wins[0])+" wins!":wins.length?"Shared victory!":"Game over";
         sub=(s.lunch?"Lunch Break":"Game Night")+" · "+plural(game,"game");
+        if(s.undercoverOnly)sub="Undercover · "+game+(game===1?" match":" matches");
         if(s.bossOnly){title="Boss Rush complete";sub="Team recap · "+plural(game,"battle");}
       }else{
         const [kind,artwork]=modes[mode];
         icon=artwork;sub="Game "+game+" · "+kind+" · "+category(live.category);
-        if(mode==="boss"){
+        if(mode==="undercover"){
+          sub="Undercover · Round "+live.round+" / 5 · "+category(live.category);
+          title=result?(live.winners.length===1?name(s,live.winners[0])+" wins!":live.winners.length?"Tie for first!":"No winners"):
+            start?"Keep your clue secret":live.phase==="vote"?"Who got the other clue?":live.reveal?"Undercover revealed":"Answer on your device";
+          label=result?(s.back===s.until?"Final scores":s.undercoverOnly?"Lobby":"Next vote"):start?"Starts in":live.reveal?"Next round":"Time left";
+        }else if(mode==="boss"){
           title=result?(live.hp?"Time’s up!":"Team victory!"):start?"Get ready":live.shield?"Break the shield!":globalThis.BWBoss.title(live.kind);
           label=result?(s.back===s.until?"Final scores":s.bossOnly?"Lobby":"Next vote"):start?"Starts in":"Time left";
         }else if(result){
@@ -172758,7 +173307,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(s.live&&s.mode==="boss")renderBoss(s);
       else {
         raid=null;
-        normal(s);
+        if(s.live&&s.mode==="undercover")scene.replaceChildren(heading(s),globalThis.BWUndercover.project(s));
+        else normal(s);
       }
       for(const [key,row] of rows){
         const old=before.get(key);
@@ -172810,6 +173360,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const P=globalThis.BWPlayer,UI=globalThis.BWPlayerUI,cloud=globalThis.BWCloud;
   const prefix="boardwipe.night.v1.",fallback=new Map();
   const modes={
+    undercover:["Undercover","undercover",4],
     boss:["Boss Rush","bossRush",2],
     race:["Live Race","raceFlag",2],
     teams:["Team Race","coopHandshake",4],
@@ -172858,7 +173409,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const root=$("race-scene"),strip=$("night-strip"),connection=$("race-connection");
     const controllers=new Set();
     const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
-    let short=!!config.lunch,rush=!!config.boss;
+    let short=!!config.lunch,rush=!!config.boss,mystery=!!config.undercover;
+    const managed=mode=>mode==="boss"||mode==="undercover";
     let state,child,view="",epoch=0,busy=false,polling=false,offline=false;
     let offset=0,delay=Infinity,pollTimer,timer,tableKey="",barKey="",voteKey="";
     const now=()=>Date.now()+offset;
@@ -172885,7 +173437,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(window.scrollY>80)root.scrollIntoView?.({block:"start"});
     }
     function home(message="") {
-      reset();setRoute("",short,rush);
+      reset();setRoute("",short,rush,mystery);
       screen("home","Play",`
         <div class="cup-home night-home">
           <section class="cup-intro" id="night-intro">
@@ -172922,28 +173474,29 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         </div>
         <section class="party-guide" id="night-guide">
           <div><span data-art="friendPair"></span><b>Invite your group</b><p>Friends can join before the first game or between games. No account needed.</p></div>
-          <div><span data-art="partyPop"></span><b>Everyone votes</b><p>Race with 2 players, take on a boss together, play Party Mode with 3, or try teams and tournaments with 4 or more.</p></div>
+          <div><span data-art="partyPop"></span><b>Everyone votes</b><p>Race with 2 players, take on a boss together, play Party Mode with 3, or try Undercover, teams and tournaments with 4 or more.</p></div>
           <div><span data-art="trophy"></span><b>Win the night</b><p>Build up points across games. The highest score wins when the session ends.</p></div>
         </section>`);
       $("night-look").append(UI.avatar("13.4.10.0"));
+      if(mystery)globalThis.BWUndercover.home($("night-intro"),$("night-guide"));
       if(rush)globalThis.BWBoss.home($("night-intro"),$("night-guide"));
       $("night-name").value=P.name();
       function preset(value) {
         short=value;
-        setRoute("",short,rush);
+        setRoute("",short,rush,mystery);
         $("night-lunch").setAttribute("aria-pressed",String(short));
         $("night-open").setAttribute("aria-pressed",String(!short));
         $("night-duration").textContent=short?"10 minutes from the first start. Vote between games or let the room pick and start the next one.":"The host starts each game and decides when to finish.";
-        $("night-enter").textContent=rush?"Create Boss Rush":short?"Create Lunch Break":"Create Game Night";
+        $("night-enter").textContent=mystery?"Create Undercover":rush?"Create Boss Rush":short?"Create Lunch Break":"Create Game Night";
       }
       on("night-lunch",()=>preset(true));on("night-open",()=>preset(false));
       const tab=join=>{
-        $("night-preset").hidden=join||rush;
+        $("night-preset").hidden=join||rush||mystery;
         $("night-name-box").hidden=join;$("night-code-box").hidden=!join;
         $("night-name").required=!join;$("night-code").required=join;
         $("night-host").setAttribute("aria-pressed",String(!join));$("night-join").setAttribute("aria-pressed",String(join));
         if(join)$("night-enter").textContent="Open room";else preset(short);
-        $("night-hint").textContent=join?"Paste a Game Night link or a code starting with N.":"Your friends see your nickname, votes and score. Leave out personal details.";
+        $("night-hint").textContent=join?"Paste a Game Night link or a code starting with N.":mystery?"Use a nickname your friends know. Your clue and your vote stay private.":"Your friends see your nickname, game choices and score. Leave out personal details.";
         if(join)$("night-code").focus();
         notice();
       };
@@ -172951,7 +173504,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       on("night-host",()=>tab(false));on("night-join",()=>tab(true));
       $("night-form").addEventListener("submit",e=>{
         e.preventDefault();
-        return $("night-name-box").hidden?enter($("night-code").value):send("create",{preset:rush?"boss":short?"lunch":"open",boss:"weekly",name:$("night-name").value,look:P.look()});
+        return $("night-name-box").hidden?enter($("night-code").value):send("create",{undercover:1,preset:mystery?"undercover":rush?"boss":short?"lunch":"open",boss:"weekly",name:$("night-name").value,look:P.look()});
       });
       const code=read("recent");
       if(valid(code))$("night-resume").append(button("night-return","race-secondary","Return to "+code,()=>enter(code)));
@@ -172967,7 +173520,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       clearTimeout(pollTimer);
       if(!state||document.hidden||state.stage==="ended")return;
       if(child&&state.stage==="playing") {
-        if(state.mode==="boss")pollTimer=setTimeout(()=>send("sync"),retry?1700:Math.max(80,Math.min(850,state.match.end-now()+60)));
+        if(managed(state.mode)){
+          const deadline=state.match.phase==="countdown"?state.match.start:state.match.end;
+          pollTimer=setTimeout(()=>send("sync"),retry?1700:Math.max(80,Math.min(850,deadline-now()+60)));
+        }
         return;
       }
       const at=state.stage==="results"?state.back:state.autoAt||state.until;
@@ -172978,7 +173534,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       clearTimeout(pollTimer);clearTimeout(timer);
       if(!document.hidden&&state&&state.stage!=="ended") {
         countdown();
-        if(!child||state.stage==="results"||state.mode==="boss")return send("sync");
+        if(!child||state.stage==="results"||managed(state.mode))return send("sync");
       }
     }
     async function request(body,controller,timeout=9000) {
@@ -173005,7 +173561,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         if(serial!==epoch)return;
         if(next.left||action==="leave"&&!next.me) {
           if(read("recent")===state.code)save("recent","");
-          return home("You left Game Night.");
+          return home(mystery?"You left Undercover.":"You left Game Night.");
         }
         if(offline||!sync||state?.stage!==next.stage){notice();offline=false;}
         accept(next,start);
@@ -173038,7 +173594,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         }
         if(epoch!==serial)return;
         accept(next,start);
-        if(state?.stage==="results"||state?.mode==="boss"||!child)schedule();
+        if(state?.stage==="results"||managed(state?.mode)||!child)schedule();
         return state?.game===game?state.match:null;
       };
     }
@@ -173049,7 +173605,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         offset=next.now+elapsed/2-Date.now();delay=elapsed;
       }
       if(!state)setRoute(next.code);
-      short=!!next.lunch;rush=!!next.bossOnly;
+      short=!!next.lunch;rush=!!next.bossOnly;mystery=!!next.undercoverOnly;
       if(next.me)save("recent",next.code);
       else if(read("recent")===next.code)save("recent","");
       if(child&&(!next.match||state.game!==next.game))endGame();
@@ -173059,11 +173615,16 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         const earned=P.boss(state.id,result);
         if(result.game===state.game)reward=earned;
       }
-      if(state.match&&state.mode==="boss"){
+      for(const result of state.cases||[]) {
+        const earned=P.undercover(state.id,result);
+        if(result.game===state.game)reward=earned;
+      }
+      if(state.match&&managed(state.mode)){
         if(!child){
           view="game";
           if($("panel").open&&!cloud.switching())closePanel();
-          child=globalThis.BWBoss.open({...config,now,play:data=>send("play",data)});
+          const mod=state.mode==="undercover"?globalThis.BWUndercover:globalThis.BWBoss;
+          child=mod.open({...config,now,play:data=>send("play",data)});
           if(window.scrollY>80)strip.parentNode.scrollIntoView?.({block:"start"});
         }
         child.update(state,reward);
@@ -173086,7 +173647,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       clearTimeout(timer);
       if(!state||state.stage==="ended"||document.hidden)return;
       const seconds=t=>Math.max(0,Math.ceil((t-now())/1000));
-      if($("night-time"))$("night-time").textContent=(state.back===state.until?"Final in ":rush?"Lobby in ":"Vote in ")+seconds(state.back)+"s";
+      if($("night-time"))$("night-time").textContent=(state.back===state.until?"Final in ":rush||mystery?"Lobby in ":"Vote in ")+seconds(state.back)+"s";
       if($("night-lunch-clock")){
         const left=state.until?seconds(state.until):600;
         $("night-lunch-clock").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
@@ -173115,7 +173676,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(key===barKey)return;
       barKey=key;strip.hidden=false;
       const summary=el("div","night-bar-title");
-      summary.append(art("nightSky"),el("b","",(state.lunch?"Lunch Break":rush?"Battle":"Game Night")+" · "+state.game),el("span","",title(state.mode)));
+      summary.append(art("nightSky"),el("b","",(state.lunch?"Lunch Break":mystery?"Match":rush?"Battle":"Game Night")+" · "+state.game),el("span","",title(state.mode)));
       if(state.lunch){const time=el("b");time.id="night-lunch-clock";summary.append(time);}
       const total=button("night-table","night-score",me().points+" pts · Standings",()=>{
         openPanel("Game Night standings",content=>standings(content),$("night-table"));
@@ -173183,11 +173744,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           e.preventDefault();return send("join",{name:$("night-alias").value,look:P.look()});
         });
         on("night-other",()=>home());
-        $("night-message").textContent=waiting?title(state.mode)+" in progress":rush?"Join Boss Rush":"Join the next vote";
-        $("night-about").textContent=waiting?"Stay here. You’ll be able to join when the game ends.":"Your friends will see your nickname, votes and points.";
+        $("night-message").textContent=waiting?title(state.mode)+" in progress":mystery?"Join Undercover":rush?"Join Boss Rush":"Join the next vote";
+        $("night-about").textContent=waiting?"Stay here. You’ll be able to join when the game ends.":mystery?"Keep your clue to yourself. Compare answers out loud, then vote in private.":"Your friends will see your nickname, game choices and points.";
       }
-      $("night-seat").disabled=state.players.length>=32;
-      $("night-seat").textContent=state.players.length>=32?"Room full":rush?"Join Boss Rush":"Join Game Night";
+      $("night-seat").disabled=state.players.length>=(mystery?16:32);
+      $("night-seat").textContent=state.players.length>=(mystery?16:32)?"Room full":mystery?"Join Undercover":rush?"Join Boss Rush":"Join Game Night";
       updateStandings();
     }
     function updateStandings(){
@@ -173233,6 +173794,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
               <div class="cup-line"><h2 id="night-prompt">Pick a game</h2><span id="night-votes"></span></div>
               <div id="boss-settings" hidden></div>
               <div class="night-ballot" id="night-ballot" role="group" aria-label="Game vote"></div>
+              <div id="uc-settings" hidden></div>
               <div class="cup-fields"><label>Category vote<select id="night-pool"></select></label></div>
               <div id="night-tally"></div>
               <p class="race-fine" id="night-default"></p>
@@ -173242,9 +173804,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
               <div class="cup-line"><h2>Standings</h2><b id="night-count"></b></div>
               <div id="night-roster"></div>
               <div id="night-log"></div>
-              <details class="night-history">
+              <details class="night-history" id="night-rules">
                 <summary>Scoring and prizes</summary>
                 <p>Winners get 5 points. Second place earns 3 in individual games. Other scorers get 1.</p>
+                <p>In Undercover, answer for 1 point. Civilians get 2 more per correct suspect. Escape a vote as an undercover player for 3 more.</p>
                 <p>In Boss Rush, help clear a tile or break a shield for 5 points on a win or 1 on timeout.</p>
                 <p>Team Race splits players into two teams by score. Submit a valid guess to earn 5 for a team win or 1 otherwise. A tournament may give some players a first-round bye.</p>
                 <p>Score in three different modes to earn the Disco Ball avatar. Win the night after scoring in at least two games for the Neon frame. Prizes unlock at the end of the session.</p>
@@ -173263,6 +173826,14 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           $("night-votes").hidden=$("night-ballot").hidden=true;
           $("night-end").textContent="End session";
         }
+        if(mystery){
+          document.title="Undercover lobby · Boardwipe";
+          $("night-title").textContent="Undercover";
+          $("night-prompt").textContent=state.game?"Next match":"Match setup";
+          $("night-votes").hidden=$("night-ballot").hidden=true;
+          $("night-end").textContent="End session";
+          globalThis.BWUndercover.rules($("night-rules"));
+        }
         if(state.boss)globalThis.BWBoss.settings($("boss-settings"),state,host(),data=>send("configure",data));
         $("night-ticket").append(displayButton("race-secondary"));
         $("night-lunch-banner").hidden=!state.lunch;
@@ -173278,7 +173849,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           const b=button("night-"+mode,"night-choice","",()=>send("vote",{
             vote:me().vote===mode?null:mode,category:me().category}));
           b.append(art(icon),el("b","",label),el("small","",min+"+ players"));
-          if(mode==="boss"&&!state.boss)b.hidden=true;
+          if(mode==="boss"&&!state.boss||mode==="undercover"&&!state.undercover)b.hidden=true;
           $("night-ballot").append(b);
         }
         const pool=$("night-pool");
@@ -173293,33 +173864,34 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           button("night-claim","race-secondary","Take over as host",()=>send("claim")));
         on("night-leave",()=>send("leave"));
         $("night-end").hidden=!host()||!state.game;
-        on("night-end",()=>confirmAction(rush?"End session":"End night",rush?"Finish Boss Rush and see the team recap?":"Close voting and crown the player with the most points? Tied leaders share the title.","end"));
+        on("night-end",()=>confirmAction(rush||mystery?"End session":"End night",mystery?"Finish Undercover and show the session standings?":rush?"Finish Boss Rush and see the team recap?":"Close voting and crown the player with the most points? Tied leaders share the title.","end"));
         history($("night-log"));
       }
       if($("night-claim"))$("night-claim").hidden=!state.claim;
-      const key=JSON.stringify([state.players,state.available,state.autoAt,state.boss]);
+      const key=JSON.stringify([state.players,state.available,state.autoAt,state.boss,state.undercover]);
       if(voteKey===key)return;
       voteKey=key;
       if(state.boss)globalThis.BWBoss.settingsUpdate(state);
-      $("night-default").textContent=rush?"Vote for a category or leave it on Shuffle all. Everyone plays together for up to 90 seconds.":"Most votes wins. Ties are drawn at random. "+
+      if(state.undercover)globalThis.BWUndercover.settings($("uc-settings"),state,host(),agents=>send("agents",{agents}));
+      $("night-default").textContent=mystery?"Five rounds. Keep your clue private. Talk about the answers, then vote for who got a different clue.":rush?"Vote for a category or leave it on Shuffle all. Everyone plays together for up to 90 seconds.":"Most votes wins. Ties are drawn at random. "+
         (state.suggestion?"Without votes, you’ll play "+title(state.suggestion)+" on Shuffle all.":"")+
         (state.until?" Only games that fit the clock are available.":"");
       if($("night-claim"))$("night-claim").parentNode.querySelector("p").textContent=state.autoAt?"Voting is open. The next game starts automatically.":"Waiting for the host to start…";
       updateStandings();
       const n=state.players.length,votes=state.players.filter(p=>p.vote).length;
-      $("night-count").textContent=n+" / 32";
+      $("night-count").textContent=n+(mystery?" / 16":" / 32");
       $("night-votes").textContent=votes+" of "+n+" voted";
       for(const [mode,[,,min]] of Object.entries(modes)) {
         const b=$("night-"+mode),total=state.players.filter(p=>p.vote===mode).length;
         b.setAttribute("aria-pressed",String(me().vote===mode));
-        b.querySelector("small").textContent=n<min?"Needs "+min+" players":unavailable(mode)?"Too little time":total===1?"1 vote":total+" votes";
+        b.querySelector("small").textContent=mode==="undercover"&&n>16?"Up to 16 players":n<min?"Needs "+min+" players":unavailable(mode)?"Too little time":total===1?"1 vote":total+" votes";
       }
       voteDisabled(false);
       const categories=new Map();
       for(const p of state.players)if(p.category)categories.set(p.category,1+(categories.get(p.category)||0));
       $("night-tally").replaceChildren(...[...categories].sort((a,b)=>b[1]-a[1]).map(([v,n])=>el("b","",category(v)+" · "+n)));
       if(host()){
-        $("night-start").textContent=n<2?"Invite another player":rush?"Start Boss Rush":state.lunch?(state.game?"Start now":"Start Lunch Break"):"Start game "+(state.game+1);
+        $("night-start").textContent=mystery?(n<4?"Invite "+(4-n)+" more "+(n===3?"player":"players"):"Start Undercover"):n<2?"Invite another player":rush?"Start Boss Rush":state.lunch?(state.game?"Start now":"Start Lunch Break"):"Start game "+(state.game+1);
         manage();
       }
     }
@@ -173375,7 +173947,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       $("night-place").textContent=p?"You earned "+p.points+" points and won "+p.wins+(p.wins===1?" game.":" games."):"Game Night has ended.";
       globalThis.BWScreen.awards($("night-awards"),state);
       if(reward?.xp)UI.reward($("night-reward"),reward);
-      if(p&&(P.stats().nightModes>=3||P.stats().nightWins||rush&&P.stats().bossWins))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
+      if(p&&(P.stats().nightModes>=3||P.stats().nightWins||rush&&P.stats().bossWins||mystery&&(P.stats().detected||P.stats().escaped)))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
       if(rush){
         document.title="Team results · Boss Rush · Boardwipe";
         $("night-winner").textContent="Boss Rush complete";
@@ -173384,6 +173956,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         $("night-leaders").textContent=recent+(recent===1?" team win":" team wins")+
           (state.game>state.log.length?" in the last "+state.log.length+" battles":"");
         $("night-new").textContent="New Boss Rush";
+      }
+      if(mystery){
+        document.title="Undercover results · Boardwipe";
+        $("night-winner").textContent=$("night-winner").textContent.replace("Game Night!","Undercover!");
+        $("night-new").textContent="New Undercover room";
       }
       $("night-new").parentNode.append(displayButton("night-score"));
       on("night-new",()=>{if(read("recent")===state.code)save("recent","");home();});
@@ -176229,7 +176806,7 @@ globalThis.BWCloud.boot(() => {
       const friendHelp=element("details","modal-note");
       friendHelp.append(element("summary","","Friends, Rivalries & Leagues"),
         element("p","","Open Big Screen from a Game Night lobby to show the QR code, live scores and reveals on another device. Choose Lunch Break when hosting for a ten-minute session with automatic starts."),
-        element("p","","Open Together to host Game Night or join a room. Vote on each game, bring friends in between games and earn points across Live Race, Team Race, Party Mode and Tournament. The host ends the night to crown the champion."),
+        element("p","","Open Together to host Game Night or join a room. Vote on each game, bring friends in between games and earn points across Live Race, Team Race, Party Mode, Tournament, Boss Rush and Undercover. The host ends the night to crown the champion."),
         element("p","","In Party Mode, 3–32 people vote on a category and play five boards. Lock in one answer in 20 seconds. If anyone else picks it you both score zero. A unique answer earns one point per matching clue."),
         element("p","","Tournament starts a live knockout bracket for 4, 8, 16 or 32 players. Share your code, ready up and clear nine clues before your opponent. Players who are knocked out can watch the bracket."),
         element("p","","Open Together and choose Leagues to create a private league or join with a code. Your best five Daily results count each week. The leaders earn champion frames at Monday’s reset."),
@@ -176489,7 +177066,7 @@ globalThis.BWCloud.boot(() => {
     $("together-error").textContent="";
     together.showModal();
   });
-  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode","boss-mode","crew-mode"])
+  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode","boss-mode","undercover-mode","crew-mode"])
     $(id).addEventListener("click",hideTogether);
   $("together-form").addEventListener("submit",e=>{
     e.preventDefault();
@@ -176504,6 +177081,7 @@ globalThis.BWCloud.boot(() => {
     hideTogether();navigate(mode+"="+code);
   });
   $("crew-mode").addEventListener("click",()=>navigate("crews"));
+  $("undercover-mode").addEventListener("click",()=>navigate("undercover"));
   $("boss-mode").addEventListener("click",()=>navigate("boss"));
   $("night-mode").addEventListener("click",()=>navigate("night"));
   $("night-quick").addEventListener("click",()=>navigate("night"));
@@ -176643,7 +177221,8 @@ globalThis.BWCloud.boot(() => {
     const lunch = location.hash === "#lunch";
     const big = location.hash === "#screen" || location.hash.startsWith("#screen=");
     const boss = location.hash === "#boss";
-    const night = lunch || boss || location.hash === "#night" || location.hash.startsWith("#night=");
+    const undercover = location.hash === "#undercover";
+    const night = lunch || boss || undercover || location.hash === "#night" || location.hash.startsWith("#night=");
     const crews = location.hash === "#crews" || location.hash === "#crewwars" || location.hash.startsWith("#crew=");
     const timed = survival || enteringRace || tournament || party || night || big || crews;
     if (timed && !timedMode) beforeTimed = routeHash || "";
@@ -176684,11 +177263,11 @@ globalThis.BWCloud.boot(() => {
     if (night || tournament || party) {
       const mode = night ? "night" : party ? "party" : "tournament";
       timedMode = (night ? globalThis.BWNight : party ? globalThis.BWParty : globalThis.BWTournament).open({
-        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode), lunch, boss,
+        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode), lunch, boss, undercover,
         themes, preferences, makeTiles, openPanel, closePanel, gameLink, copyGameLink,
-        setRoute(code,short=lunch,rush=boss) {
+        setRoute(code,short=lunch,rush=boss,mystery=undercover) {
           const url = new URL(location.href);
-          url.hash = code ? mode + "=" + code : rush ? "boss" : short ? "lunch" : mode;
+          url.hash = code ? mode + "=" + code : mystery ? "undercover" : rush ? "boss" : short ? "lunch" : mode;
           window.history.replaceState(null, "", url.href);
           routeHash = location.hash;
         }
