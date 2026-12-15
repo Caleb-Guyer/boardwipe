@@ -5685,6 +5685,233 @@ button.uc-card[aria-pressed=true] .uc-who::after {
   .uc-display .uc-who,.uc-display-status { flex-wrap:wrap; }
 }
 
+/* Turf War */
+.tw-side-0 { --tw-color:#fffdf4; }
+.tw-side-1 { --tw-color:#ffa18b; }
+.tw-side-2 { --tw-color:#99c8ff; }
+.tw-side-3 { --tw-color:#97e3bd; }
+.tw-side-4 { --tw-color:#ffdb68; }
+#together-menu #turf-mode {
+  grid-column:1/-1; min-height:60px; background:#c5f3dc; flex-direction:row;
+  text-align:left; gap:12px; padding:9px 12px;
+}
+#together-menu #turf-mode .icon,#night-turf .icon { background:#ffcf65; }
+#together-menu #turf-mode:hover { background:#fff5ca; }
+#night-turf {
+  grid-column:1/-1; min-height:65px; grid-template-columns:auto 1fr auto;
+  gap:12px; align-items:center; padding:10px 14px;
+}
+#night-turf[aria-pressed=true] { background:#bcf3d7; }
+#night-turf[aria-pressed=true]::after { content:none; }
+#night-turf[aria-pressed=true] b::after { content:" ✓"; }
+#race-screen .cup-intro:has(.tw-poster) .race-kicker { background:#b1efcf; }
+.tw-poster {
+  position:relative; isolation:isolate; display:grid; place-items:center; overflow:hidden;
+  margin:24px 4px 17px; padding:6% 0; border-radius:16px; border:2px solid;
+  box-shadow:3px 4px 0 var(--ink); transform:rotate(-1.4deg);
+  background:repeating-linear-gradient(90deg,#0001 0 12.5%,transparent 12.5% 25%),#35785d;
+}
+.tw-poster::before,.tw-poster::after {
+  content:""; position:absolute; z-index:-1; border:2px solid #effff6ab;
+}
+.tw-poster::before { inset:6% 3%; border-radius:8px; background:linear-gradient(90deg,transparent calc(50% - 1px),#effff6ab calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)); }
+.tw-poster::after { width:52%; aspect-ratio:1; border-radius:50%; }
+#tw-poster-grid {
+  display:grid; width:40%; aspect-ratio:1; gap:4%; grid-template-columns:repeat(3,1fr);
+  transform:perspective(29em) rotateX(16deg) rotateZ(-9deg);
+}
+#tw-poster-grid > span {
+  border:2px solid; border-radius:18%; background:var(--tw-color); box-shadow:0 4px 0 var(--ink);
+  display:grid; place-items:center; min-width:0;
+}
+#tw-poster-grid > span:nth-child(5) { transform:translateY(-12%) rotate(7deg) scale(1.23); }
+#tw-poster-grid .icon { width:60%; height:auto; aspect-ratio:1; }
+.tw-stamp {
+  display:grid; place-content:center; text-align:center; line-height:1; position:absolute;
+  right:8%; bottom:13%; width:21%; aspect-ratio:1; font:700 clamp(.75rem,1.3vw,1rem) var(--mono);
+  background:#ffdf73; border:2px solid; border-radius:50%; box-shadow:2px 3px 0; transform:rotate(11deg);
+}
+.tw-stamp b { font:clamp(1.2rem,2.8vw,2.2rem)/1 var(--display); }
+#tw-looks { display:flex; }
+#tw-looks .player-avatar { --sz:36px; transform:rotate(-7deg); }
+#tw-looks .player-avatar + .player-avatar { margin-left:-6px; transform:rotate(7deg); }
+.tw-config,.tw-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.tw-config { align-items:end; }
+.tw-config .race-secondary { font-weight:750; min-height:45px; }
+.tw-options { display:grid; gap:14px; }
+summary + .tw-options { margin-top:13px; }
+.tw-choice {
+  display:grid; align-content:start; text-align:left; gap:6px; color:var(--ink);
+  border:1.6px solid; border-radius:10px; padding:13px; background:var(--tw-color);
+  box-shadow:1px 2px 0 var(--ink); min-width:0;
+}
+.tw-choice b { font:1.02rem var(--display); letter-spacing:-.03em; }
+.tw-choice span { font-size:.92rem; font-weight:580; overflow-wrap:anywhere; }
+.tw-choice:hover { transform:translateY(-2px); }
+.tw-choice[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--ink),2px 3px 0 var(--ink); }
+.tw-choice[aria-pressed=true] b::after { content:"✓"; float:right; }
+.tw-heading,.tw-team-name,.tw-event,#tw-team,.tw-scores,.tw-chip,.tw-owner {
+  display:flex; align-items:center; gap:10px;
+}
+.tw-heading { justify-content:space-between; }
+#race-screen #tw-status { font-size:clamp(1.65rem,3.6vw,2.5rem); }
+.tw-timer {
+  background:#ffe38a; display:grid; gap:2px; padding:7px 15px; text-align:center;
+  border-radius:10px; border:2px solid; box-shadow:2px 3px 0; flex-shrink:0;
+}
+.tw-timer small { font:800 .78rem var(--mono); text-transform:uppercase; }
+#tw-clock { font:900 clamp(1.45rem,3.2vw,2.05rem)/1 var(--mono); letter-spacing:-.04em; }
+#tw-clock.tw-hurry { color:#982e0d; }
+.tw-scores { gap:12px; align-items:stretch; }
+#tw-scoreboard { margin:16px auto 18px; }
+.tw-team {
+  position:relative; min-width:0; flex:1; background:var(--tw-color); color:var(--ink);
+  border:1.8px solid; box-shadow:2px 2px 0; border-radius:11px;
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 6px; padding:10px 14px;
+}
+.tw-team.tw-yours { box-shadow:inset 0 0 0 2px,2px 2px 0; }
+.tw-team-name { font:1.1em/1.15 var(--display); letter-spacing:-.03em; gap:.5em; }
+.tw-team-name .icon { width:1.15em; height:1.15em; }
+.tw-team-name small { font:800 .7em/1 var(--mono); text-transform:uppercase; background:var(--ink); color:#fff; border-radius:4px; padding:4px 6px; }
+.tw-team strong { font:900 1.98em/1 var(--mono); grid-column:2; grid-row:1/3; letter-spacing:-.06em; }
+.tw-held { font:700 .86em/1.25 var(--mono); }
+.tw-arena { display:grid; grid-template-columns:minmax(0,1.84fr) minmax(270px,1fr); gap:clamp(20px,3vw,42px); }
+.tw-play { min-width:0; }
+.tw-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; gap:10px; padding:0; list-style:none; }
+.tw-grid .tile { min-height:111px; padding:10px 8px 9px; gap:6px; color:var(--ink); background:var(--tw-color); transition:background-color .18s; }
+.tw-grid .tile.tw-side-0 { border-style:dashed; box-shadow:none; }
+.tw-grid .clue-icon { width:29px; height:29px; }
+.tw-chip,.tw-owner {
+  font:800 .77rem/1.3 var(--mono); text-transform:uppercase; letter-spacing:.06em;
+  background:#fff9; gap:4px; padding:2px 9px; border-radius:20px;
+}
+.tw-owner::before,.tw-chip::before { content:""; width:.69em; height:.69em; border-radius:50%; background:var(--ink); }
+.tw-side-0 .tw-owner { color:var(--muted); }
+.tw-side-0 .tw-owner::before { background:transparent; border:1px solid; }
+.tw-chip { background:var(--tw-color); border:1.5px solid; padding:4px 11px; }
+.tw-grid .tw-ready { opacity:.78; }
+.tw-ready .icon { width:34px; height:34px; }
+#tw-input { padding:14px 0 5px; }
+#tw-form { grid-template-columns:minmax(0,1fr) auto; gap:9px; }
+#tw-form .primary { width:auto; min-width:120px; }
+#tw-guess { font-size:1.06rem; border:1.7px solid; }
+#race-screen #tw-note { font-size:.95rem; font-weight:650; margin-top:9px; color:#236148; overflow-wrap:anywhere; }
+#race-screen #tw-note.tw-error { color:#993819; }
+.tw-side,.tw-stats { display:grid; align-content:start; gap:18px; }
+.tw-side .race-card { padding:clamp(14px,1.8vw,22px); }
+.tw-stats { gap:10px; }
+#tw-team { justify-content:space-between; }
+#tw-team > b:last-child { font-size:.92rem; color:var(--muted); }
+#tw-mine { font-size:1.11rem; }
+#race-screen .tw-latest h2 { font-size:1.27rem; margin-bottom:15px; }
+.tw-event { gap:.6em; min-width:0; overflow-wrap:anywhere; }
+.tw-event + .tw-event { padding-top:.72em; margin-top:.72em; border-top:1px solid #24251e40; }
+.tw-event small,.tw-leaders .tw-change { margin-left:auto; flex:none; font-weight:750; }
+.tw-event .player-avatar { --sz:2em; }
+.tw-by { display:grid; gap:.15em; min-width:0; }
+.tw-event bdi { font-weight:790; min-width:0; }
+.tw-by > span { color:var(--muted); font-size:.86em; }
+.tw-change { flex:none; background:var(--tw-color); border:1.5px solid; padding:.35em; min-width:2.38em; text-align:center; border-radius:7px; font:800 1em var(--mono); }
+#tw-reward { margin-bottom:16px; }
+
+@media(max-width:900px) {
+  .tw-arena { grid-template-columns:minmax(0,1fr); gap:15px; }
+  .tw-side { grid-template-columns:1fr 1.25fr; align-items:start; }
+  .tw-team { padding:9px; }
+  .tw-scores.tw-4 .tw-team,.tw-scores.tw-3 .tw-team { display:flex; flex-direction:column; justify-content:center; gap:5px; }
+  .tw-scores.tw-4 .tw-team-name { font-size:1em; }
+}
+@media(max-width:620px) {
+  .tw-heading { gap:5px; }
+  .tw-timer { padding:5px 10px; box-shadow:1px 2px 0; }
+  .tw-timer small { font-size:.7rem; }
+  #race-screen #tw-category { margin-bottom:4px; font-size:.75rem; }
+  #race-screen #tw-status { font-size:1.44rem; }
+  #tw-scoreboard { margin-block:10px 12px; }
+  .tw-scores { gap:7px; font-size:.88rem; }
+  .tw-team { border-radius:8px; padding:8px 7px; grid-template-columns:minmax(0,1fr) auto; }
+  .tw-team-name { font-size:1em; gap:4px; }
+  .tw-team-name small { padding:3px; }
+  .tw-scores.tw-4 .tw-team-name small,.tw-scores.tw-3 .tw-team-name small { position:absolute; top:-8px; right:-2px; padding:2px 4px; font-size:.75em; }
+  .tw-scores.tw-4,.tw-scores.tw-3 { margin-top:14px; }
+  .tw-team strong { font-size:1.48em; }
+  .tw-game .tw-grid { gap:7px; }
+  .tw-game .tw-grid .tile { padding:8px 4px 6px; gap:4px; min-height:96px; }
+  .tw-game .tw-grid .clue-icon { width:24px; height:24px; }
+  .tw-game .tw-grid .tile-name { font-size:clamp(.84rem,3.4vw,.99rem); }
+  .large-clues .tw-game .tw-grid .tile-name { font-size:1.08rem; }
+  .tw-game .tw-owner { font-size:.7rem; padding:1px 6px; }
+  .tw-game .tw-grid .clue-info { width:26px; height:26px; }
+  #tw-input { padding:10px 0 3px; }
+  #tw-form .primary { min-width:0; padding-inline:14px; }
+  #tw-form .primary,#tw-guess { min-height:44px; }
+  #race-screen #tw-note { font-size:.88rem; }
+  .tw-side { grid-template-columns:1fr; gap:12px; }
+  .tw-options .tw-config { gap:8px; }
+  .tw-choice { padding:10px; }
+  .tw-choice b { font-size:.95rem; }
+  .tw-choice span { font-size:.86rem; }
+  .tw-poster { margin-block:14px; }
+  #night-turf { gap:7px; padding:8px; }
+}
+@media(max-width:390px) {
+  .tw-scores.tw-2 .tw-team { display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:3px; }
+  .tw-scores.tw-2 .tw-held { width:100%; text-align:center; }
+  .tw-game .tw-grid .tile { padding-inline:3px; }
+  .tw-choice { padding:9px 7px; }
+  .tw-choice b { font-size:.88rem; }
+  .tw-game .tw-scores { font-size:.81rem; }
+}
+@media(max-height:800px) and (min-width:761px) {
+  #race-screen:has(.tw-game) { padding-block:14px; }
+  #race-screen:has(.tw-game) #night-strip { margin-bottom:10px; padding-block:6px; }
+  #tw-scoreboard { margin-block:11px; }
+  #race-screen #tw-status { font-size:1.6rem; }
+  .tw-game .tw-grid .tile { min-height:87px; gap:4px; padding-block:6px; }
+  .tw-game .tw-grid .clue-icon { width:24px; height:24px; }
+  .tw-game .tw-owner { font-size:.7rem; }
+  .tw-game .tw-team { padding-block:7px; }
+  .tw-game .tw-timer { padding-block:4px; }
+  .tw-game #tw-clock { font-size:1.55rem; }
+  .tw-game .tw-team strong { font-size:1.58em; }
+}
+/* Read-only classroom display */
+.bs-votes.tw-votes div { background:var(--tw-color); }
+.tw-display {
+  flex:1; min-height:0; display:grid; align-items:stretch; gap:1em;
+  grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); padding:.12em .2em .3em;
+}
+.tw-display .tw-grid { grid-template-rows:repeat(3,minmax(0,1fr)); gap:.6em; min-height:0; }
+.tw-display .tile { min-height:0; padding:.4em; gap:.45em; border-radius:.65em; box-shadow:.1em .18em 0 var(--bs-edge); overflow:auto; }
+.tw-display .tile .icon { width:2.14em; height:2.14em; }
+.tw-display .tile-name { font:1.18em/1.12 var(--display); letter-spacing:-.035em; }
+.tw-display .tw-owner { font-size:.83em; }
+.tw-tv-panel { min-height:0; display:flex; flex-direction:column; gap:1em; overflow:auto; }
+.tw-tv-panel .tw-scores { display:grid; gap:.58em; }
+.tw-tv-panel .tw-team { padding:.55em .8em; gap:.18em; box-shadow:.08em .15em var(--bs-edge); }
+.tw-tv-panel .tw-team strong { font-size:2.15em; }
+.tw-tv-panel .tw-team-name { font-size:1.27em; }
+#big-screen .tw-tv-panel h2 { color:var(--bs-mint); font-size:1.16em; }
+.tw-tv-panel .tw-event { color:#fffdf2; }
+.tw-tv-panel .tw-by > span { color:#dfd7ff; }
+.tw-tv-panel .tw-event + .tw-event { border-color:#ffffff44; }
+.tw-tv-panel .tw-change { color:var(--ink); }
+.tw-tv-panel .race-fine { color:var(--bs-lilac); }
+@media(min-width:801px) and (min-aspect-ratio:1/1) {
+  .tw-tv-panel .tw-scores.tw-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tw-tv-panel .tw-4 .tw-team { display:flex; flex-direction:column; gap:.23em; }
+  .tw-tv-panel .tw-4 .tw-team strong { font-size:1.98em; }
+}
+@media(max-width:800px), (max-aspect-ratio:1/1) {
+  .tw-display { grid-template-columns:minmax(0,1fr); }
+  .tw-display .tw-grid .tile { min-height:7.2em; }
+  .tw-display .tile-name { font-size:.93em; }
+  .tw-display .tile .icon { width:1.7em; height:1.7em; }
+  .tw-display .tw-grid { gap:.4em; }
+  .tw-tv-panel .tw-scores { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tw-tv-panel .tw-team { font-size:.8em; }
+}
+
 </style>
 </head>
 <body>
@@ -5838,8 +6065,9 @@ button.uc-card[aria-pressed=true] .uc-who::after {
       <button type="submit" class="race-secondary">Join</button>
     </form>
     <p id="together-error" role="status"></p>
-    <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, six games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
+    <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, seven games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
     <div class="together-modes">
+      <button id="turf-mode" type="button"><span class="icon" data-icon="turf" aria-hidden="true"></span><span><b>Turf War</b><small>4–32 · Steal tiles for your team</small></span></button>
       <button id="undercover-mode" type="button"><span class="icon" data-icon="undercover" aria-hidden="true"></span><span><b>Undercover</b><small>4–16 · Spot the odd clue</small></span></button>
       <button id="crew-mode" type="button"><span class="icon" data-icon="crewFlag" aria-hidden="true"></span><span><b>Crew Wars</b><small>Private weekly team championships</small></span></button>
       <button id="boss-mode" type="button"><span class="icon" data-icon="bossRush" aria-hidden="true"></span><span><b>Boss Rush</b><small>2–32 · Co-op against a weekly boss</small></span></button>
@@ -164780,6 +165008,9 @@ authorization of the copyright holder.
     cloudSave: "M6 18H5a4 4 0 0 1-.8-7.9A7.25 7.25 0 0 1 18.4 9 4.6 4.6 0 0 1 19 18h-1 M12 21V10 M8 14l4-4 4 4",
     discoBall: "M12 2v3 M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z M12 5c-5 5-5 11 0 16 5-5 5-11 0-16z M5 10h14 M5 16h14 M20 2v4 M18 4h4",
     crewFlag: "M4 22V3 M4 4Q9 1 14 4T21 4V15Q18 18 13 15T4 15Z M12 6.8l.9 2.1 2.1.3-1.6 1.4.4 2.1-1.8-1-1.9 1 .4-2.1-1.6-1.4 2.2-.3Z",
+    turf: "M3 6l9-4 9 4-9 4Z M3 6v7l9 4 9-4V6 M12 10v7 M3 17l9 5 9-5 M7.5 4l9 4v7 M16.5 4l-9 4v7",
+    turfFlag: "M5 22V3 M5 4q4-3 8 0t8 0l-3 5 3 4q-4 3-8 0t-8 0 M2 22h8",
+    turfRoller: "M4 3h12v7H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z M16 6h5v6l-10 2v2 M9 16h4v5H9Z M6 3v4 M10 3v2",
     undercover: "M2 9Q6 6 12 9Q18 6 22 9L21 14Q17 21 12 15Q7 21 3 14Z M6 12l3 1 M18 12l-3 1 M7 5l1-3 4 1 4-1 1 3",
     spyGlass: "M16.5 10A6.5 6.5 0 1 1 3.5 10a6.5 6.5 0 0 1 13 0Z M15 15l6 6 M7 10a3 3 0 0 1 3-3 M18 3h4 M20 1v4",
     bossRush: "M4 10Q1 7 3 3l5 4Q12 5 16 7l5-4q2 4-1 7 3 2 2 6-2 5-10 5T2 16q-1-4 2-6Z M6 11l3 2 M18 11l-3 2 M7 16l2 2 3-2 3 2 2-2 M12 6Q7 0 6 4 M12 6q5-6 6-2",
@@ -168167,7 +168398,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["breaker","Boss Breaker","bossWins",1,50,"Help defeat a boss in Boss Rush","bossRush"],
     ["charged","Overcharged","bossHard",1,100,"Help defeat a boss on Fierce difficulty","typeBolt"],
     ["sleuth","Sharp Eye","detected",1,50,"Answer and spot an undercover player as a civilian","spyGlass"],
-    ["incognito","Incognito","escaped",1,50,"Earn an escape bonus in Undercover","undercover"]
+    ["incognito","Incognito","escaped",1,50,"Earn an escape bonus in Undercover","undercover"],
+    ["flagbearer","Flag Bearer","turfWins",1,50,"Capture a tile and win a Turf War match","turfFlag"],
+    ["colorThief","Color Thief","turfBest",3,75,"Steal three tiles in a single Turf War match","turfRoller"]
   ].map(([id,name,metric,goal,xp,description,icon])=>({id,name,metric,goal,xp,description,icon}));
   // A numeric gate means a player level. A string means an achievement.
   const avatars=[
@@ -168176,7 +168409,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["Fox","profileFox",4],["Rocket","profileRocket","race"],["Dino","fossilPrint","survivor"],
     ["Crown","profileCrown",8],["Phoenix","profilePhoenix","destroy"],["Victory Cup","victoryCup",{cup:true}],
     ["Disco Ball","discoBall","nightShift"],["Bloomjaw","bossRush","breaker"],
-    ["Detective","spyGlass","sleuth"],["Disguise","undercover","incognito"]
+    ["Detective","spyGlass","sleuth"],["Disguise","undercover","incognito"],
+    ["Pennant","turfFlag","flagbearer"],["Paint Roller","turfRoller","colorThief"]
   ];
   const colors=[
     ["Tangerine","#ff9967"],["Blueberry","#99c6ff"],["Mint","#9de4bc"],["Lilac","#c8b4ff"],
@@ -168857,11 +169091,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   // also handles simultaneous tabs, reloaded results and repeat server polls.
   function compute() {
     const s={xp:0,boards:0,perfect:0,guesses:0,daily:0,ranked:0,triples:0,races:0,raceWins:0,
-      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,bossWins:0,bossHard:0,detected:0,escaped:0,nightWins:0,nightModes:0,earned:[]};
+      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,bossWins:0,bossHard:0,detected:0,escaped:0,turfWins:0,turfBest:0,nightWins:0,nightModes:0,earned:[]};
     const prior=read(sv+"best")?.tiles;
     if(Number.isSafeInteger(prior)&&prior>0)s.survival=Math.floor(prior/9);
     const sets=new Map(), categories=new Map();
     for(const [id,[category,kind,moves,perfect,win,run]] of finished) {
+      if(kind==="turf") {
+        if(win)s.turfWins++;
+        s.turfBest=Math.max(s.turfBest,run);
+        s.xp+=win?25:5;
+        continue;
+      }
       if(kind==="undercover") {
         if(perfect)s.detected++;
         if(win)s.escaped++;
@@ -169000,7 +169240,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const row=read(prefix+id);
     if(!Array.isArray(row)||(row.length!==6&&(row.length!==7||!K.isWeekly(row[6])))||
         (row[1]==="night"?row[0]!=="session":!options.themes.some(t=>t.id===row[0]))||
-        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party","boss","undercover","night"].includes(row[1])||
+        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party","boss","undercover","turf","night"].includes(row[1])||
         !row.slice(2).every(n=>Number.isSafeInteger(n)&&n>=0))return false;
     finished.set(id,row);
     return true;
@@ -169039,6 +169279,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if(s.tiles!==9)return;
     return record("survival:"+s.seed+":"+s.round,board.theme.id,"survival",s.moves.length,s.perfect,false,s.round+1,false,
       !s.end||B.edition(Math.min(s.end,Date.now()))===B.edition());
+  }
+  function turf(id,{game,category,win,steals}) {
+    if(!Number.isInteger(game)||game<1||!Number.isInteger(steals)||steals<0)return;
+    return record("turf:"+id+":"+game,category,"turf",0,false,win,steals,false,false);
   }
   function undercover(id,{game,category,played,detected,escaped}) {
     if(!Number.isInteger(game)||game<1||!Number.isInteger(played)||played<1||played>5)return;
@@ -169148,7 +169392,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     checkWeek();
     globalThis.BWPlayerUI.open(options,trigger,frames);
   }
-  globalThis.BWPlayer=Object.freeze({init,reload,open,crewAward,cupAward,leagueAwards,clear,night,boss,undercover,party,race,survival,save,name,guestName,look,play,checkWeek,
+  globalThis.BWPlayer=Object.freeze({init,reload,open,crewAward,cupAward,leagueAwards,clear,night,boss,undercover,turf,party,race,survival,save,name,guestName,look,play,checkWeek,
     defaultAvatar:()=>profile.avatar,stats:()=>stats,tabOnly:()=>tabOnly,importing:()=>importing,
     listen(fn){listeners.add(fn);return ()=>listeners.delete(fn);}
   });
@@ -172549,6 +172793,296 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
 </script>
 <script>
+// Shared play and projector views. The room owns the capture history and
+// serves the authoritative score at the last completed one-second tick.
+(() => {
+  "use strict";
+  const E=globalThis.BoardwipeEngine,UI=globalThis.BWPlayerUI;
+  const $=id=>document.getElementById(id);
+  const names=["Open","Coral","Blue","Mint","Gold"];
+  const side=id=>"tw-side-"+id;
+  const plural=(n,word)=>n+" "+word+(n===1?"":"s");
+  const el=(tag,cls,text)=>{
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(text!=null)n.textContent=text;
+    return n;
+  };
+  const icon=(key,category)=>{
+    const node=el("span","icon");
+    node.setAttribute("aria-hidden","true");
+    globalThis.BoardwipeIcons.paint(node,key,category);
+    return node;
+  };
+  const player=(s,id)=>s.players.find(p=>p.id===id);
+  const badge=id=>el("b","tw-chip "+side(id),names[id]);
+  function home(intro,guide) {
+    document.title="Turf War · Boardwipe";
+    intro.innerHTML=`<div class="race-kicker">4–32 players · 90 seconds</div>
+      <h1>Turf War</h1>
+      <p>Take the tiles. Steal them back. Score a point every second for each tile your team holds.</p>
+      <div class="tw-poster" aria-hidden="true">
+        <div id="tw-poster-grid"></div><div class="tw-stamp" id="tw-stamp"><b>+3</b> tiles</div>
+      </div>
+      <div class="night-prizes"><span id="tw-looks"></span><span>Unlock the <b>Pennant</b> and <b>Paint Roller</b> avatars.</span></div>`;
+    const swatches=[1,1,2,1,4,2,3,3,2];
+    for(const [i,key] of ["cat","planet","controller","raceFlag","turfFlag","star","dog","trophy","turfRoller"].entries()){
+      const square=el("span",side(swatches[i]));square.append(icon(key));$("tw-poster-grid").append(square);
+    }
+    $("tw-looks").append(UI.avatar("17.2.0.0"),UI.avatar("18.4.0.0"));
+    guide.replaceChildren();
+    for(const [art,heading,body] of [
+      ["friendPair","Pick a side","Split into 2–4 teams. Everyone plays the same nine clues at once."],
+      ["turfRoller","Change the board","One answer takes every tile it fits. Once someone plays an answer, nobody can reuse it."],
+      ["trophy","Hold the lead","Most points after 90 seconds wins. A tie for first adds 15 seconds of overtime."]
+    ]){
+      const card=el("div");card.append(icon(art),el("b","",heading),el("p","",body));guide.append(card);
+    }
+  }
+  function rules(box){
+    box.innerHTML=`<summary>Scoring and prizes</summary>
+      <p>Every second, your team earns a point for each tile it holds. Steal tiles with fresh answers. An answer that only matches your own tiles stays available.</p>
+      <p>A scoring tie for first adds 15 seconds. If the lead is still tied, those teams share the win.</p>
+      <p>Take at least one tile for 5 XP and 1 session point, or 25 XP and 5 session points if your team wins.</p>
+      <p>Win to earn the Pennant avatar. Steal three tiles in a single match to unlock Paint Roller.</p>`;
+  }
+  function settings(box,s,host,send) {
+    box.hidden=!s.turfOnly&&!s.available.includes("turf");
+    if(box.hidden)return;
+    if(!box.children.length) {
+      const panel=el(s.turfOnly?"div":"details","br-settings");
+      if(!s.turfOnly)panel.append(el("summary","","Turf War teams"));
+      const wrap=el("div","tw-options");
+      if(host){
+        const options=el("div","tw-config cup-fields");
+        options.innerHTML=`<label>Number of teams<select id="tw-count">
+          <option value="2">2 teams</option><option value="3">3 teams</option><option value="4">4 teams</option>
+          </select></label><button type="button" id="tw-shuffle" class="race-secondary">Shuffle teams</button>`;
+        wrap.append(options);
+      }
+      const choices=el("div","tw-choices");choices.id="tw-choices";
+      choices.setAttribute("role","group");choices.setAttribute("aria-label","Choose a team");
+      const note=el("p","race-fine");note.id="tw-seat-note";note.setAttribute("role","status");
+      wrap.append(choices,note);panel.append(wrap);box.append(panel);
+      if(host){
+        const change=()=>send("sides",{count:Number($("tw-count").value)});
+        $("tw-count").addEventListener("change",change);
+        $("tw-shuffle").addEventListener("click",change);
+      }
+    }
+    if(host)$("tw-count").value=String(s.turf);
+    const team=player(s,s.me).turfTeam;
+    let empty=false;
+    const choices=[];
+    for(let i=1;i<=s.turf;i++) {
+      const group=s.players.filter(p=>p.turfTeam===i),b=el("button","tw-choice "+side(i));
+      b.id="tw-join-"+i;b.type="button";b.setAttribute("aria-pressed",String(team===i));
+      b.append(el("b","",names[i]+" · "+group.length),el("span","",group.map(p=>p.name).join(", ")||"Join this team"));
+      b.addEventListener("click",()=>send("side",{team:i}));
+      if(!group.length)empty=true;choices.push(b);
+    }
+    $("tw-choices").replaceChildren(...choices);
+    $("tw-seat-note").textContent="You’re on "+names[team]+". "+(empty&&s.players.length>=s.turf?
+      "An empty team will trigger a shuffle at kickoff.":"Tap a team to switch before kickoff.");
+  }
+  function lobbyDisplay(box,s) {
+    for(let i=1;i<=s.turf;i++) {
+      const team=el("div",side(i));
+      team.append(el("span","",names[i]),el("b","",s.players.filter(p=>p.turfTeam===i).length));box.append(team);
+    }
+  }
+  function outcome(m) {
+    return !m.winners.length?"No tiles taken":m.winners.length===1?names[m.winners[0]]+" wins!":
+      m.winners.map(id=>names[id]).join(" & ")+" tie!";
+  }
+  function scoreboard(m,own=0) {
+    const scores=el("div","tw-scores tw-"+m.teams.length);
+    for(const t of m.teams) {
+      const item=el("div","tw-team "+side(t.id)+(own===t.id?" tw-yours":""));
+      const leader=el("span","tw-team-name",t.name);
+      if(own===t.id)leader.append(el("small","","You"));
+      if(m.winners.includes(t.id))leader.append(icon("trophy"));
+      const points=el("strong","",t.score);
+      points.id=(own?"tw-score-":"tw-tv-score-")+t.id;
+      item.append(leader,points,el("span","tw-held",plural(t.held,"tile")));
+      scores.append(item);
+    }
+    return scores;
+  }
+  function points(m,now,prefix) {
+    const tick=Math.floor((Math.min(now,m.end)-m.start)/1000);
+    for(const t of m.teams) {
+      const node=$(prefix+t.id);
+      if(!node)continue;
+      const text=String(t.score+Math.max(0,tick-m.tick)*t.held);
+      if(node.textContent!==text)node.textContent=text;
+    }
+  }
+  const tickDisplay=(m,now)=>points(m,now,"tw-tv-score-");
+  function paintTile(tile,id,animated) {
+    const last=tile.dataset.team;
+    if(last===String(id))return;
+    tile.dataset.team=String(id);
+    tile.className="tile tw-tile "+side(id);
+    tile.querySelector(".tw-owner").textContent=names[id];
+    if(animated&&last!==undefined&&!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+      tile.animate?.([{transform:"scale(.94)"},{transform:"scale(1.035)"},{transform:"scale(1)"}],{duration:270,easing:"ease-out"});
+  }
+  function feed(s,m,limit=4) {
+    const list=el("div","tw-feed");
+    if(!m.events.length)list.append(el("p","race-fine",m.phase==="results"?"No captures":"Waiting for the first capture…"));
+    for(const event of m.events.slice(0,limit)) {
+      const row=el("div","tw-event"),who=player(s,event.player);
+      const label=el("div","tw-by");
+      label.append(el("bdi","",event.answer),el("span","",who.name+" · "+names[event.team]));
+      const number=el("b","tw-change "+side(event.team),"+"+event.captures);
+      number.setAttribute("aria-label",plural(event.captures,"tile")+" taken");
+      row.append(number,label);
+      if(event.steals)row.append(el("small","",plural(event.steals,"steal")));
+      list.append(row);
+    }
+    return list;
+  }
+  function leaders(s,m) {
+    const list=el("div","tw-leaders");
+    for(const row of m.scores.filter(p=>p.captures).sort((a,b)=>b.captures-a.captures||b.steals-a.steals||a.id-b.id).slice(0,3)) {
+      const p=player(s,row.id),entry=el("div","tw-event");
+      entry.append(UI.avatar(p.look),el("bdi","",p.name),el("b","tw-change "+side(row.team),row.captures));list.append(entry);
+    }
+    return list;
+  }
+  function project(s) {
+    const m=s.live,body=el("section","tw-display");
+    body.id="tw-display";
+    const board=el("div","tw-grid");board.id="tw-tv-grid";
+    for(let i=0;i<9;i++){
+      const c=m.clues?.[i],tile=el("div");
+      tile.append(icon(c?.tag||"turf",m.category),el("b","tile-name",c?.label||"Ready?"),el("span","tw-owner"));
+      paintTile(tile,m.tiles[i],false);board.append(tile);
+    }
+    const sidePanel=el("div","tw-tv-panel");
+    sidePanel.append(scoreboard(m),el("h2","",m.phase==="results"?"Most captures":"Latest captures"),
+      m.phase==="results"?leaders(s,m):feed(s,m,3));
+    body.append(board,sidePanel);
+    return body;
+  }
+
+  function open({themes,makeTiles,preferences,now,play}) {
+    const root=$("race-scene");
+    let state,m,board,pending=false,disposed=false,timer,rendered="";
+    const local=()=>m.scores.find(p=>p.id===state.me);
+    const remaining=()=>Math.max(0,Math.ceil(((m.phase==="countdown"?m.start:m.phase==="results"?state.back:m.end)-now())/1000));
+    const active=()=>m.phase==="play"||m.phase==="overtime";
+    document.title="Turf War · Boardwipe";
+    root.innerHTML=`<div class="tw-game">
+      <div class="tw-heading"><div><div class="race-kicker" id="tw-category"></div>
+        <h1 id="tw-status" aria-live="polite"></h1></div>
+        <div class="tw-timer"><small id="tw-period"></small><b id="tw-clock"></b></div></div>
+      <div id="tw-scoreboard"></div>
+      <div id="tw-reward" class="xp-result" hidden></div>
+      <div class="tw-arena">
+        <section class="tw-play">
+          <ul id="tw-grid" class="tw-grid" aria-label="Turf War board"></ul>
+          <div id="tw-input" hidden>
+            <form id="tw-form" class="cup-fields" autocomplete="off">
+              <input type="text" id="tw-guess" aria-label="Guess an answer" required placeholder="Guess to capture tiles" autocorrect="off" spellcheck="false" maxlength="180" enterkeyhint="send">
+              <button id="tw-submit" type="submit" class="primary">Capture</button>
+            </form>
+            <p role="status" id="tw-note"></p>
+          </div>
+        </section>
+        <aside class="tw-side">
+          <div class="race-card tw-stats"><div id="tw-team"></div><b id="tw-mine"></b><p class="race-fine" id="tw-rule"></p></div>
+          <section class="race-card tw-latest"><h2 id="tw-feed-title">Latest captures</h2><div id="tw-history"></div></section>
+        </aside>
+      </div>
+    </div>`;
+    const input=$("tw-guess"),tiles=$("tw-grid"),note=$("tw-note");
+    function message(text,error=false){
+      note.textContent=text;note.classList.toggle("tw-error",error);
+    }
+    function tick(){
+      clearTimeout(timer);
+      if(disposed)return;
+      const secs=remaining();
+      $("tw-clock").textContent=Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0");
+      $("tw-clock").classList.toggle("tw-hurry",secs<=10);
+      $("tw-submit").disabled=pending||!active()||!secs;
+      input.disabled=!active()||!secs;
+      points(m,now(),"tw-score-");
+      timer=setTimeout(tick,150);
+    }
+    function update(s,reward) {
+      const old=m;
+      state=s;m=s.match;
+      const key=m.phase+"-"+m.serial;
+      if(key===rendered){tick();return;}
+      rendered=key;
+      const p=local(),done=m.phase==="results";
+      $("tw-category").textContent="Turf War · "+themes.find(t=>t.id===m.category).title;
+      $("tw-status").textContent=done?outcome(m):m.phase==="countdown"?"Get ready, "+names[p.team]+"!":
+        m.overtime?"Overtime!":"Team "+names[p.team];
+      $("tw-period").textContent=done?(s.back===s.until?"Final in":"Lobby in"):m.phase==="countdown"?"Starts in":m.overtime?"Overtime":"Time left";
+      $("tw-scoreboard").replaceChildren(scoreboard(m,p.team));
+      $("tw-team").replaceChildren(badge(p.team),el("b","","Your stats"));
+      $("tw-mine").textContent=plural(p.captures,"capture")+" · "+plural(p.steals,"steal");
+      $("tw-rule").textContent=done?"Final score · "+m.teams[p.team-1].score+" points":
+        "Each tile earns 1 point per second. Steal tiles with new answers. Played answers can’t be reused.";
+      $("tw-input").hidden=!active();
+      $("tw-feed-title").textContent=done?"Most captures":"Latest captures";
+      $("tw-history").replaceChildren(done&&m.serial?leaders(s,m):feed(s,m));
+      if(!m.board){
+        tiles.replaceChildren(...Array.from({length:9},(_,i)=>{
+          const tile=el("li","tile tw-ready "+side(1+i%m.teams.length));tile.append(icon("turfFlag"));return tile;
+        }));
+      }else{
+        if(!board){
+          board=E.roundForCode(m.board,themes);
+          const cells=makeTiles(board,E.summarize(board,[]),[],null,"tw-info-");
+          for(const cell of cells)cell.append(el("span","tw-owner"));
+          tiles.replaceChildren(...cells);
+        }
+        m.tiles.forEach((id,i)=>paintTile(tiles.children[i],id,true));
+      }
+      if(done&&reward?.xp)UI.reward($("tw-reward"),reward);
+      tick();
+      if(active()&&old?.phase!==m.phase){
+        message(m.overtime?"Tied at 90 seconds. The board stays live for 15 more!":"Take any open or opponent tile. Each answer works once.");
+        if(!$("panel").open)input.focus({preventScroll:true});
+      }
+    }
+    $("tw-form").addEventListener("submit",async e=>{
+      e.preventDefault();
+      const raw=input.value.trim();
+      if(!raw||!active()||!remaining()||pending||disposed||!board)return;
+      const guess=E.applyGuess(board,[],raw,{autocorrect:preferences.autocorrect});
+      if(guess.status!=="accepted"){
+        message(guess.status==="miss"?(guess.correction||guess.history.at(-1))+" doesn’t match a tile.":"I don’t recognize that answer. Try another.",true);
+        input.select();return;
+      }
+      const answer=E.matchAnswer(board.theme,guess.history.at(-1)),p=local();
+      pending=true;input.value="";tick();message("Checking "+answer.name+"…");
+      input.focus({preventScroll:true});
+      const result=await play({turn:p.plays,index:board.theme.answers.indexOf(answer)});
+      pending=false;
+      if(disposed||!active())return;
+      tick();
+      if(result?.rejected){message(result.rejected,true);return;}
+      if(!result){
+        if(!input.value)input.value=raw;
+        message("Couldn’t confirm the capture. Reconnecting…",true);return;
+      }
+      const captures=local().captures-p.captures,steals=local().steals-p.steals;
+      if(!captures){message("The board changed. Try another answer.",true);return;}
+      message(answer.name+" · "+plural(captures,"tile")+" taken"+(steals?" · "+plural(steals,"steal"):""));
+    });
+    return {update,dispose(){disposed=true;clearTimeout(timer);}};
+  }
+  globalThis.BWTurf=Object.freeze({home,rules,settings,lobbyDisplay,open,project,tickDisplay,outcome});
+})();
+
+</script>
+<script>
 // The service sends one seat's clue or an entirely public projector view.
 // Player names and catalog strings are always written as text, never markup.
 (() => {
@@ -172849,7 +173383,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const $=id=>document.getElementById(id);
   const modes={
     race:["Live Race","raceFlag"],teams:["Team Race","coopHandshake"],
-    party:["Party Mode","partyPop"],tournament:["Tournament","bracket"],boss:["Boss Rush","bossRush"],undercover:["Undercover","undercover"]
+    party:["Party Mode","partyPop"],tournament:["Tournament","bracket"],boss:["Boss Rush","bossRush"],undercover:["Undercover","undercover"],turf:["Turf War","turf"]
   };
   const art=key=>{
     const n=el("span","icon");
@@ -172884,7 +173418,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       const value=Math.max(0,...s.players.map(p=>p.wins));
       awards.wins={value,ids:value?s.players.filter(p=>p.wins===value).map(p=>p.id):[]};
     }
-    const defs=s.undercoverOnly?[
+    const defs=s.turfOnly?[
+      ["turfWins","turfFlag","Most wins","win","No wins"],
+      ["captures","turf","Most tiles taken","capture","No captures"],
+      ["steals","turfRoller","Most steals","steal","No steals"]
+    ]:s.undercoverOnly?[
       ["mvp","trophy","MVP","point","No points scored"],
       ["wins","undercover","Most matches won","win","No wins"],
       ["comeback","raceFlag","Biggest comeback","place","No one moved up"]
@@ -173023,6 +173561,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(!state||document.hidden||closed||room.startsWith("S"))return;
       const {stage,lunch,until,live,autoAt}=state;
       const at=deadline(state),left=seconds(at-now());
+      if(live&&state.mode==="turf")globalThis.BWTurf.tickDisplay(live,now());
       if(lunch)$("bs-lunch").textContent="Lunch Break · "+(until?clock(seconds(until-now())):"10:00");
       if($("bs-clock")){
         const countdown=live?.phase==="countdown";
@@ -173070,6 +173609,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             else if(next.stage==="results"&&old.stage!=="results")chime(523,659,784);
             else if(next.mode==="boss"&&next.live?.shield&&!old.live?.shield)chime(494,330);
             else if(next.mode==="boss"&&old.live?.shield&&!next.live?.shield)chime(659,988,1318);
+            else if(next.live?.phase==="overtime"&&old.live?.phase!=="overtime")chime(392,523,784);
             else if(next.live?.phase==="vote"&&old.live?.phase!=="vote")chime(440,660);
             else if(next.live?.phase==="reveal"&&old.live?.phase!=="reveal")chime(659,988);
             else if(old.live?.phase==="countdown"&&["play","answer"].includes(next.live?.phase)&&lastCue!==next.live.start+"-0")chime(784,1047);
@@ -173104,7 +173644,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       }
       box.append(el("strong","",room),el("b","",s.players.length>=(s.undercoverOnly?16:32)?"Room full":url?"Scan to join":"Join with this code"));
       const votes=el("div","bs-votes");
-      if(s.undercoverOnly){
+      if(s.turfOnly){
+        votes.classList.add("tw-votes");
+        globalThis.BWTurf.lobbyDisplay(votes,s);
+      }else if(s.undercoverOnly){
         votes.classList.add("br-only");
         votes.append(el("b","",s.undercover+" undercover · 5 rounds"));
       }else if(s.bossOnly){
@@ -173113,7 +173656,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         votes.append(el("b","",globalThis.BWBoss.title(k)+" · "+globalThis.BWBoss.level(s.boss.difficulty)));
       }
       else for(const [key,[label,icon]] of Object.entries(modes)){
-        if(key==="boss"&&!s.boss||key==="undercover"&&!s.undercover)continue;
+        if(key==="boss"&&!s.boss||key==="undercover"&&!s.undercover||key==="turf"&&!s.turf)continue;
         const item=el("div",s.available.includes(key)?"":"bs-muted");
         item.append(art(icon),el("span","",label),el("b","",s.available.includes(key)?s.votes[key]||"0":"–"));
         votes.append(item);
@@ -173238,6 +173781,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(stage==="lobby"){
         icon="nightSky";title=game?"Vote for game "+(game+1):"Game Night";
         sub=s.players.length<2?"Waiting for players":autoAt?"Vote on your device":"Hosted by "+name(s,s.host);
+        if(s.turfOnly){title="Turf War";icon="turf";sub=s.players.length<4?"Waiting for 4 players":s.turf+" teams · Choose a side on your device";}
         if(s.undercoverOnly){title="Undercover";icon="undercover";sub=s.players.length<4?"Waiting for 4 players":"Keep your screen private";}
         if(s.bossOnly){title="Boss Rush";icon="bossRush";}
         if(autoAt)label="Next game";
@@ -173245,12 +173789,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         const wins=s.champions;
         icon="trophy";title=wins.length===1?name(s,wins[0])+" wins!":wins.length?"Shared victory!":"Game over";
         sub=(s.lunch?"Lunch Break":"Game Night")+" · "+plural(game,"game");
+        if(s.turfOnly)sub="Turf War · "+game+(game===1?" match":" matches");
         if(s.undercoverOnly)sub="Undercover · "+game+(game===1?" match":" matches");
         if(s.bossOnly){title="Boss Rush complete";sub="Team recap · "+plural(game,"battle");}
       }else{
         const [kind,artwork]=modes[mode];
         icon=artwork;sub="Game "+game+" · "+kind+" · "+category(live.category);
-        if(mode==="undercover"){
+        if(mode==="turf"){
+          title=result?globalThis.BWTurf.outcome(live):start?"Get ready":live.overtime?"Overtime!":"Capture the board";
+          sub=kind+" · "+category(live.category)+" · "+live.teams.length+" teams";
+          label=result?(s.back===s.until?"Final scores":s.turfOnly?"Lobby":"Next vote"):start?"Starts in":"Time left";
+        }else if(mode==="undercover"){
           sub="Undercover · Round "+live.round+" / 5 · "+category(live.category);
           title=result?(live.winners.length===1?name(s,live.winners[0])+" wins!":live.winners.length?"Tie for first!":"No winners"):
             start?"Keep your clue secret":live.phase==="vote"?"Who got the other clue?":live.reveal?"Undercover revealed":"Answer on your device";
@@ -173307,7 +173856,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(s.live&&s.mode==="boss")renderBoss(s);
       else {
         raid=null;
-        if(s.live&&s.mode==="undercover")scene.replaceChildren(heading(s),globalThis.BWUndercover.project(s));
+        if(s.live&&s.mode==="turf")scene.replaceChildren(heading(s),globalThis.BWTurf.project(s));
+        else if(s.live&&s.mode==="undercover")scene.replaceChildren(heading(s),globalThis.BWUndercover.project(s));
         else normal(s);
       }
       for(const [key,row] of rows){
@@ -173360,6 +173910,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const P=globalThis.BWPlayer,UI=globalThis.BWPlayerUI,cloud=globalThis.BWCloud;
   const prefix="boardwipe.night.v1.",fallback=new Map();
   const modes={
+    turf:["Turf War","turf",4],
     undercover:["Undercover","undercover",4],
     boss:["Boss Rush","bossRush",2],
     race:["Live Race","raceFlag",2],
@@ -173409,8 +173960,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const root=$("race-scene"),strip=$("night-strip"),connection=$("race-connection");
     const controllers=new Set();
     const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
-    let short=!!config.lunch,rush=!!config.boss,mystery=!!config.undercover;
-    const managed=mode=>mode==="boss"||mode==="undercover";
+    let short=!!config.lunch,rush=!!config.boss,mystery=!!config.undercover,turf=!!config.turf;
+    const managed=mode=>mode==="boss"||mode==="undercover"||mode==="turf";
     let state,child,view="",epoch=0,busy=false,polling=false,offline=false;
     let offset=0,delay=Infinity,pollTimer,timer,tableKey="",barKey="",voteKey="";
     const now=()=>Date.now()+offset;
@@ -173437,7 +173988,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(window.scrollY>80)root.scrollIntoView?.({block:"start"});
     }
     function home(message="") {
-      reset();setRoute("",short,rush,mystery);
+      reset();setRoute("",short,rush,mystery,turf);
       screen("home","Play",`
         <div class="cup-home night-home">
           <section class="cup-intro" id="night-intro">
@@ -173474,24 +174025,25 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         </div>
         <section class="party-guide" id="night-guide">
           <div><span data-art="friendPair"></span><b>Invite your group</b><p>Friends can join before the first game or between games. No account needed.</p></div>
-          <div><span data-art="partyPop"></span><b>Everyone votes</b><p>Race with 2 players, take on a boss together, play Party Mode with 3, or try Undercover, teams and tournaments with 4 or more.</p></div>
+          <div><span data-art="partyPop"></span><b>Everyone votes</b><p>Race with 2 players, take on a boss together, play Party Mode with 3, or try Undercover, Turf War, teams and tournaments with 4 or more.</p></div>
           <div><span data-art="trophy"></span><b>Win the night</b><p>Build up points across games. The highest score wins when the session ends.</p></div>
         </section>`);
       $("night-look").append(UI.avatar("13.4.10.0"));
+      if(turf)globalThis.BWTurf.home($("night-intro"),$("night-guide"));
       if(mystery)globalThis.BWUndercover.home($("night-intro"),$("night-guide"));
       if(rush)globalThis.BWBoss.home($("night-intro"),$("night-guide"));
       $("night-name").value=P.name();
       function preset(value) {
         short=value;
-        setRoute("",short,rush,mystery);
+        setRoute("",short,rush,mystery,turf);
         $("night-lunch").setAttribute("aria-pressed",String(short));
         $("night-open").setAttribute("aria-pressed",String(!short));
         $("night-duration").textContent=short?"10 minutes from the first start. Vote between games or let the room pick and start the next one.":"The host starts each game and decides when to finish.";
-        $("night-enter").textContent=mystery?"Create Undercover":rush?"Create Boss Rush":short?"Create Lunch Break":"Create Game Night";
+        $("night-enter").textContent=turf?"Create Turf War":mystery?"Create Undercover":rush?"Create Boss Rush":short?"Create Lunch Break":"Create Game Night";
       }
       on("night-lunch",()=>preset(true));on("night-open",()=>preset(false));
       const tab=join=>{
-        $("night-preset").hidden=join||rush||mystery;
+        $("night-preset").hidden=join||rush||mystery||turf;
         $("night-name-box").hidden=join;$("night-code-box").hidden=!join;
         $("night-name").required=!join;$("night-code").required=join;
         $("night-host").setAttribute("aria-pressed",String(!join));$("night-join").setAttribute("aria-pressed",String(join));
@@ -173504,7 +174056,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       on("night-host",()=>tab(false));on("night-join",()=>tab(true));
       $("night-form").addEventListener("submit",e=>{
         e.preventDefault();
-        return $("night-name-box").hidden?enter($("night-code").value):send("create",{undercover:1,preset:mystery?"undercover":rush?"boss":short?"lunch":"open",boss:"weekly",name:$("night-name").value,look:P.look()});
+        return $("night-name-box").hidden?enter($("night-code").value):send("create",{turf:2,undercover:1,preset:turf?"turf":mystery?"undercover":rush?"boss":short?"lunch":"open",boss:"weekly",name:$("night-name").value,look:P.look()});
       });
       const code=read("recent");
       if(valid(code))$("night-resume").append(button("night-return","race-secondary","Return to "+code,()=>enter(code)));
@@ -173561,7 +174113,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         if(serial!==epoch)return;
         if(next.left||action==="leave"&&!next.me) {
           if(read("recent")===state.code)save("recent","");
-          return home(mystery?"You left Undercover.":"You left Game Night.");
+          return home(turf?"You left Turf War.":mystery?"You left Undercover.":"You left Game Night.");
         }
         if(offline||!sync||state?.stage!==next.stage){notice();offline=false;}
         accept(next,start);
@@ -173569,6 +174121,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       } catch(e) {
         if(serial!==epoch||closed(e))return;
         if(view==="loading")return home(e.message);
+        if(action==="play"&&state?.mode==="turf"&&["used","held","answer"].includes(e.code))return {rejected:e.message};
         offline=retry=!!state&&(!e.code||e.code==="busy"||e.code==="unavailable");
         notice(e.message+(retry?" Reconnecting…":""));
       } finally {
@@ -173605,7 +174158,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         offset=next.now+elapsed/2-Date.now();delay=elapsed;
       }
       if(!state)setRoute(next.code);
-      short=!!next.lunch;rush=!!next.bossOnly;mystery=!!next.undercoverOnly;
+      short=!!next.lunch;rush=!!next.bossOnly;mystery=!!next.undercoverOnly;turf=!!next.turfOnly;
       if(next.me)save("recent",next.code);
       else if(read("recent")===next.code)save("recent","");
       if(child&&(!next.match||state.game!==next.game))endGame();
@@ -173613,6 +174166,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       let reward;
       for(const result of state.receipts||[]) {
         const earned=P.boss(state.id,result);
+        if(result.game===state.game)reward=earned;
+      }
+      for(const result of state.turfResults||[]) {
+        const earned=P.turf(state.id,result);
         if(result.game===state.game)reward=earned;
       }
       for(const result of state.cases||[]) {
@@ -173623,7 +174180,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         if(!child){
           view="game";
           if($("panel").open&&!cloud.switching())closePanel();
-          const mod=state.mode==="undercover"?globalThis.BWUndercover:globalThis.BWBoss;
+          const mod=state.mode==="turf"?globalThis.BWTurf:state.mode==="undercover"?globalThis.BWUndercover:globalThis.BWBoss;
           child=mod.open({...config,now,play:data=>send("play",data)});
           if(window.scrollY>80)strip.parentNode.scrollIntoView?.({block:"start"});
         }
@@ -173647,7 +174204,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       clearTimeout(timer);
       if(!state||state.stage==="ended"||document.hidden)return;
       const seconds=t=>Math.max(0,Math.ceil((t-now())/1000));
-      if($("night-time"))$("night-time").textContent=(state.back===state.until?"Final in ":rush||mystery?"Lobby in ":"Vote in ")+seconds(state.back)+"s";
+      if($("night-time"))$("night-time").textContent=(state.back===state.until?"Final in ":rush||mystery||turf?"Lobby in ":"Vote in ")+seconds(state.back)+"s";
       if($("night-lunch-clock")){
         const left=state.until?seconds(state.until):600;
         $("night-lunch-clock").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
@@ -173676,7 +174233,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(key===barKey)return;
       barKey=key;strip.hidden=false;
       const summary=el("div","night-bar-title");
-      summary.append(art("nightSky"),el("b","",(state.lunch?"Lunch Break":mystery?"Match":rush?"Battle":"Game Night")+" · "+state.game),el("span","",title(state.mode)));
+      summary.append(art("nightSky"),el("b","",(state.lunch?"Lunch Break":turf||mystery?"Match":rush?"Battle":"Game Night")+" · "+state.game),el("span","",title(state.mode)));
       if(state.lunch){const time=el("b");time.id="night-lunch-clock";summary.append(time);}
       const total=button("night-table","night-score",me().points+" pts · Standings",()=>{
         openPanel("Game Night standings",content=>standings(content),$("night-table"));
@@ -173744,11 +174301,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           e.preventDefault();return send("join",{name:$("night-alias").value,look:P.look()});
         });
         on("night-other",()=>home());
-        $("night-message").textContent=waiting?title(state.mode)+" in progress":mystery?"Join Undercover":rush?"Join Boss Rush":"Join the next vote";
-        $("night-about").textContent=waiting?"Stay here. You’ll be able to join when the game ends.":mystery?"Keep your clue to yourself. Compare answers out loud, then vote in private.":"Your friends will see your nickname, game choices and points.";
+        $("night-message").textContent=waiting?title(state.mode)+" in progress":turf?"Join Turf War":mystery?"Join Undercover":rush?"Join Boss Rush":"Join the next vote";
+        $("night-about").textContent=waiting?"Stay here. You’ll be able to join when the game ends.":turf?"Choose a team in the lobby. Keep your tiles to earn a point per second.":mystery?"Keep your clue to yourself. Compare answers out loud, then vote in private.":"Your friends will see your nickname, game choices and points.";
       }
       $("night-seat").disabled=state.players.length>=(mystery?16:32);
-      $("night-seat").textContent=state.players.length>=(mystery?16:32)?"Room full":mystery?"Join Undercover":rush?"Join Boss Rush":"Join Game Night";
+      $("night-seat").textContent=state.players.length>=(mystery?16:32)?"Room full":turf?"Join Turf War":mystery?"Join Undercover":rush?"Join Boss Rush":"Join Game Night";
       updateStandings();
     }
     function updateStandings(){
@@ -173795,6 +174352,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
               <div id="boss-settings" hidden></div>
               <div class="night-ballot" id="night-ballot" role="group" aria-label="Game vote"></div>
               <div id="uc-settings" hidden></div>
+              <div id="tw-settings" hidden></div>
               <div class="cup-fields"><label>Category vote<select id="night-pool"></select></label></div>
               <div id="night-tally"></div>
               <p class="race-fine" id="night-default"></p>
@@ -173807,6 +174365,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
               <details class="night-history" id="night-rules">
                 <summary>Scoring and prizes</summary>
                 <p>Winners get 5 points. Second place earns 3 in individual games. Other scorers get 1.</p>
+                <p>In Turf War, take tiles and score a point per tile each second. Capture at least one to earn session points for your team’s result.</p>
                 <p>In Undercover, answer for 1 point. Civilians get 2 more per correct suspect. Escape a vote as an undercover player for 3 more.</p>
                 <p>In Boss Rush, help clear a tile or break a shield for 5 points on a win or 1 on timeout.</p>
                 <p>Team Race splits players into two teams by score. Submit a valid guess to earn 5 for a team win or 1 otherwise. A tournament may give some players a first-round bye.</p>
@@ -173825,6 +174384,14 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           $("night-prompt").textContent=state.game?"Next battle":"Team setup";
           $("night-votes").hidden=$("night-ballot").hidden=true;
           $("night-end").textContent="End session";
+        }
+        if(turf){
+          document.title="Turf War lobby · Boardwipe";
+          $("night-title").textContent="Turf War";
+          $("night-prompt").textContent="Pick your team";
+          $("night-votes").hidden=$("night-ballot").hidden=true;
+          $("night-end").textContent="End session";
+          globalThis.BWTurf.rules($("night-rules"));
         }
         if(mystery){
           document.title="Undercover lobby · Boardwipe";
@@ -173849,7 +174416,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           const b=button("night-"+mode,"night-choice","",()=>send("vote",{
             vote:me().vote===mode?null:mode,category:me().category}));
           b.append(art(icon),el("b","",label),el("small","",min+"+ players"));
-          if(mode==="boss"&&!state.boss||mode==="undercover"&&!state.undercover)b.hidden=true;
+          if(mode==="boss"&&!state.boss||mode==="undercover"&&!state.undercover||mode==="turf"&&!state.turf)b.hidden=true;
           $("night-ballot").append(b);
         }
         const pool=$("night-pool");
@@ -173864,16 +174431,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           button("night-claim","race-secondary","Take over as host",()=>send("claim")));
         on("night-leave",()=>send("leave"));
         $("night-end").hidden=!host()||!state.game;
-        on("night-end",()=>confirmAction(rush||mystery?"End session":"End night",mystery?"Finish Undercover and show the session standings?":rush?"Finish Boss Rush and see the team recap?":"Close voting and crown the player with the most points? Tied leaders share the title.","end"));
+        on("night-end",()=>confirmAction(rush||mystery||turf?"End session":"End night",turf?"Finish Turf War and show the session standings?":mystery?"Finish Undercover and show the session standings?":rush?"Finish Boss Rush and see the team recap?":"Close voting and crown the player with the most points? Tied leaders share the title.","end"));
         history($("night-log"));
       }
       if($("night-claim"))$("night-claim").hidden=!state.claim;
-      const key=JSON.stringify([state.players,state.available,state.autoAt,state.boss,state.undercover]);
+      const key=JSON.stringify([state.players,state.available,state.autoAt,state.boss,state.undercover,state.turf]);
       if(voteKey===key)return;
       voteKey=key;
       if(state.boss)globalThis.BWBoss.settingsUpdate(state);
       if(state.undercover)globalThis.BWUndercover.settings($("uc-settings"),state,host(),agents=>send("agents",{agents}));
-      $("night-default").textContent=mystery?"Five rounds. Keep your clue private. Talk about the answers, then vote for who got a different clue.":rush?"Vote for a category or leave it on Shuffle all. Everyone plays together for up to 90 seconds.":"Most votes wins. Ties are drawn at random. "+
+      if(state.turf)globalThis.BWTurf.settings($("tw-settings"),state,host(),send);
+      $("night-default").textContent=turf?"90 seconds. Each tile your team holds scores one point per second. Each successful answer can only be used once.":mystery?"Five rounds. Keep your clue private. Talk about the answers, then vote for who got a different clue.":rush?"Vote for a category or leave it on Shuffle all. Everyone plays together for up to 90 seconds.":"Most votes wins. Ties are drawn at random. "+
         (state.suggestion?"Without votes, you’ll play "+title(state.suggestion)+" on Shuffle all.":"")+
         (state.until?" Only games that fit the clock are available.":"");
       if($("night-claim"))$("night-claim").parentNode.querySelector("p").textContent=state.autoAt?"Voting is open. The next game starts automatically.":"Waiting for the host to start…";
@@ -173891,7 +174459,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       for(const p of state.players)if(p.category)categories.set(p.category,1+(categories.get(p.category)||0));
       $("night-tally").replaceChildren(...[...categories].sort((a,b)=>b[1]-a[1]).map(([v,n])=>el("b","",category(v)+" · "+n)));
       if(host()){
-        $("night-start").textContent=mystery?(n<4?"Invite "+(4-n)+" more "+(n===3?"player":"players"):"Start Undercover"):n<2?"Invite another player":rush?"Start Boss Rush":state.lunch?(state.game?"Start now":"Start Lunch Break"):"Start game "+(state.game+1);
+        $("night-start").textContent=turf||mystery?(n<4?"Invite "+(4-n)+" more "+(n===3?"player":"players"):turf?"Start Turf War":"Start Undercover"):n<2?"Invite another player":rush?"Start Boss Rush":state.lunch?(state.game?"Start now":"Start Lunch Break"):"Start game "+(state.game+1);
         manage();
       }
     }
@@ -173947,7 +174515,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       $("night-place").textContent=p?"You earned "+p.points+" points and won "+p.wins+(p.wins===1?" game.":" games."):"Game Night has ended.";
       globalThis.BWScreen.awards($("night-awards"),state);
       if(reward?.xp)UI.reward($("night-reward"),reward);
-      if(p&&(P.stats().nightModes>=3||P.stats().nightWins||rush&&P.stats().bossWins||mystery&&(P.stats().detected||P.stats().escaped)))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
+      if(p&&(P.stats().nightModes>=3||P.stats().nightWins||rush&&P.stats().bossWins||turf&&(P.stats().turfWins||P.stats().turfBest>=3)||mystery&&(P.stats().detected||P.stats().escaped)))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
       if(rush){
         document.title="Team results · Boss Rush · Boardwipe";
         $("night-winner").textContent="Boss Rush complete";
@@ -173956,6 +174524,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         $("night-leaders").textContent=recent+(recent===1?" team win":" team wins")+
           (state.game>state.log.length?" in the last "+state.log.length+" battles":"");
         $("night-new").textContent="New Boss Rush";
+      }
+      if(turf){
+        document.title="Turf War results · Boardwipe";
+        $("night-winner").textContent=$("night-winner").textContent.replace("Game Night!","Turf War!");
+        $("night-new").textContent="New Turf War room";
       }
       if(mystery){
         document.title="Undercover results · Boardwipe";
@@ -176806,7 +177379,7 @@ globalThis.BWCloud.boot(() => {
       const friendHelp=element("details","modal-note");
       friendHelp.append(element("summary","","Friends, Rivalries & Leagues"),
         element("p","","Open Big Screen from a Game Night lobby to show the QR code, live scores and reveals on another device. Choose Lunch Break when hosting for a ten-minute session with automatic starts."),
-        element("p","","Open Together to host Game Night or join a room. Vote on each game, bring friends in between games and earn points across Live Race, Team Race, Party Mode, Tournament, Boss Rush and Undercover. The host ends the night to crown the champion."),
+        element("p","","Open Together to host Game Night or join a room. Vote on each game, bring friends in between games and earn points across Live Race, Team Race, Party Mode, Tournament, Boss Rush, Undercover and Turf War. The host ends the night to crown the champion."),
         element("p","","In Party Mode, 3–32 people vote on a category and play five boards. Lock in one answer in 20 seconds. If anyone else picks it you both score zero. A unique answer earns one point per matching clue."),
         element("p","","Tournament starts a live knockout bracket for 4, 8, 16 or 32 players. Share your code, ready up and clear nine clues before your opponent. Players who are knocked out can watch the bracket."),
         element("p","","Open Together and choose Leagues to create a private league or join with a code. Your best five Daily results count each week. The leaders earn champion frames at Monday’s reset."),
@@ -177066,7 +177639,7 @@ globalThis.BWCloud.boot(() => {
     $("together-error").textContent="";
     together.showModal();
   });
-  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode","boss-mode","undercover-mode","crew-mode"])
+  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode","boss-mode","turf-mode","undercover-mode","crew-mode"])
     $(id).addEventListener("click",hideTogether);
   $("together-form").addEventListener("submit",e=>{
     e.preventDefault();
@@ -177081,6 +177654,7 @@ globalThis.BWCloud.boot(() => {
     hideTogether();navigate(mode+"="+code);
   });
   $("crew-mode").addEventListener("click",()=>navigate("crews"));
+  $("turf-mode").addEventListener("click",()=>navigate("turf"));
   $("undercover-mode").addEventListener("click",()=>navigate("undercover"));
   $("boss-mode").addEventListener("click",()=>navigate("boss"));
   $("night-mode").addEventListener("click",()=>navigate("night"));
@@ -177222,7 +177796,8 @@ globalThis.BWCloud.boot(() => {
     const big = location.hash === "#screen" || location.hash.startsWith("#screen=");
     const boss = location.hash === "#boss";
     const undercover = location.hash === "#undercover";
-    const night = lunch || boss || undercover || location.hash === "#night" || location.hash.startsWith("#night=");
+    const turf = location.hash === "#turf";
+    const night = lunch || boss || undercover || turf || location.hash === "#night" || location.hash.startsWith("#night=");
     const crews = location.hash === "#crews" || location.hash === "#crewwars" || location.hash.startsWith("#crew=");
     const timed = survival || enteringRace || tournament || party || night || big || crews;
     if (timed && !timedMode) beforeTimed = routeHash || "";
@@ -177263,11 +177838,11 @@ globalThis.BWCloud.boot(() => {
     if (night || tournament || party) {
       const mode = night ? "night" : party ? "party" : "tournament";
       timedMode = (night ? globalThis.BWNight : party ? globalThis.BWParty : globalThis.BWTournament).open({
-        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode), lunch, boss, undercover,
+        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode), lunch, boss, undercover, turf,
         themes, preferences, makeTiles, openPanel, closePanel, gameLink, copyGameLink,
-        setRoute(code,short=lunch,rush=boss,mystery=undercover) {
+        setRoute(code,short=lunch,rush=boss,mystery=undercover,territory=turf) {
           const url = new URL(location.href);
-          url.hash = code ? mode + "=" + code : mystery ? "undercover" : rush ? "boss" : short ? "lunch" : mode;
+          url.hash = code ? mode + "=" + code : territory ? "turf" : mystery ? "undercover" : rush ? "boss" : short ? "lunch" : mode;
           window.history.replaceState(null, "", url.href);
           routeHash = location.hash;
         }
