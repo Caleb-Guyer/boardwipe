@@ -4804,6 +4804,249 @@ dialog:has(.acct-panel) { width:min(460px,calc(100% - 24px)); }
   .night-feature .icon { width:38px; height:38px; padding:5px; }
 }
 
+
+/* Game Night presets, display invitations and final awards */
+#night-preset { display:grid; gap:7px; }
+#night-preset .race-tabs { background:#e9e2ff; }
+#night-preset button { padding-inline:5px; }
+#night-preset [aria-pressed=true] { background:#443078; }
+.night-display-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; font-weight:750; text-underline-offset:4px; }
+#panel-content .night-display-link { width:100%; text-decoration:none; margin-top:10px; }
+#night-copy-screen { margin-top:16px; }
+#night-resume:empty { display:none; }
+.night-lunch-banner {
+  background:#252721; color:var(--paper); border-radius:9px; display:flex; flex-wrap:wrap;
+  align-items:center; gap:6px 12px; padding:11px 14px; margin-bottom:18px; font-weight:750;
+}
+#night-lunch-clock { font:900 1em var(--mono); color:var(--ink); background:#ffe497; padding:3px 6px; border-radius:5px; }
+#night-launch { margin-left:auto; font-size:.94rem; color:#cbf2d7; }
+.night-awards { display:grid; gap:10px; min-width:0; }
+.night-award {
+  background:#fffdf6; color:var(--ink); border:1.5px solid var(--ink); border-radius:10px;
+  display:flex; align-items:center; gap:.9em; padding:.7em; text-align:left; min-width:0;
+}
+.night-award > div { display:grid; min-width:0; gap:.14em; }
+.night-award small { font-size:.83em; font-weight:800; }
+.night-award bdi { font:900 1.07em/1.11 var(--display); overflow-wrap:anywhere; }
+.night-award div span { font-size:.84em; font-weight:600; }
+.night-award .icon { width:2.5em; height:2.5em; padding:.37em; border-radius:9px; background:#ffdc67; border:1.5px solid var(--ink); }
+.night-award:nth-child(2) .icon { background:#91e8c2; }
+.night-award:nth-child(3) .icon { background:#d0baff; }
+#night-screen .icon { width:20px; height:20px; }
+@media(max-width:740px) {
+  #night-ticket { gap:7px; }
+  #night-ticket button { padding:7px; font-size:.82rem; }
+  #night-screen span:not(.icon) { display:none; }
+  #night-screen { min-width:37px; min-height:37px; }
+  #night-strip #night-table { margin-left:auto; }
+  #night-launch { font-size:.8rem; }
+  #night-preset button { font-size:.8rem; }
+}
+
+/* The screen is its own surface. All information fits inside one landscape
+   viewport, with a scrollable single column on narrower phones. */
+body.on-projector {
+  color:#fff9e8;
+  background:radial-gradient(#cec1ff19 1px,transparent 1.4px) 0 0/16px 16px,
+             radial-gradient(ellipse at 10% 0%,#393065,transparent 58%),#17142e;
+}
+.on-projector .masthead,.on-projector #bingo-toast,.on-projector #race-connection { display:none; }
+.on-projector #race-screen { width:100%; max-width:none; padding:0; }
+#big-screen {
+  --bs-edge:#0d0b1d; --bs-mint:#98f0c9; --bs-gold:#ffdc65; --bs-lilac:#d4c3ff;
+  --bs-gap:clamp(9px,1.6vmin,28px);
+  height:100vh; height:100dvh; min-height:530px;
+  display:flex; flex-direction:column; gap:var(--bs-gap);
+  padding:2.1vh 3vw 3vh; font-size:clamp(15px,min(1.48vw,2.55vh),48px);
+}
+#big-screen :focus-visible { outline-color:var(--bs-gold); }
+#big-screen :is(.bs-header,.bs-brand,.bs-tools,.bs-tools button,.bs-heading,.bs-timer,.bs-panel-head,.bs-row,.bs-team-name) {
+  display:flex; align-items:center;
+}
+.bs-header { gap:1.1em; padding-bottom:1.5vh; border-bottom:2px solid #d4c3ff33; }
+.bs-brand { flex-direction:row-reverse; gap:.4em; font:900 1.28em var(--display); letter-spacing:-.06em; }
+.bs-brand .icon,.bs-heading > .icon,#bs-entry-icon .icon {
+  width:1.6em; height:1.6em; background:var(--bs-gold); border-radius:26%; padding:.19em; transform:rotate(-7deg);
+}
+#bs-code { color:var(--bs-gold); font:900 1.25em var(--mono); letter-spacing:.065em; user-select:all; }
+#bs-lunch { color:var(--bs-mint); font-weight:800; font-variant-numeric:tabular-nums; }
+.bs-tools { gap:.5em; margin-left:auto; font-size:.79em; }
+.bs-tools button {
+  background:#322b4e; border:1px solid #756a98; padding:.58em .85em; font-weight:700;
+  border-radius:.64em; gap:.43em; min-height:2.7em;
+}
+.bs-tools button:hover,.bs-tools button[aria-pressed=true] { color:#fff; background:#534583; }
+.bs-tools .icon { width:1.23em; height:1.23em; filter:brightness(0) invert(1); }
+#bs-status,.bs-loading { text-align:center; font-weight:800; color:var(--bs-gold); }
+#bs-scene { flex:1; min-height:0; display:flex; flex-direction:column; gap:var(--bs-gap); }
+.bs-entry {
+  width:min(100%,32em); display:grid; gap:.65em; margin:auto; padding:clamp(24px,4vmin,72px);
+  text-align:center; color:var(--ink); background:#fff9ea; border:3px solid var(--bs-edge);
+  border-radius:1em; box-shadow:.25em .3em 0 var(--bs-lilac);
+}
+#bs-entry-icon .icon { width:3.2em; height:3.2em; padding:.48em; background:var(--bs-mint); border:2px solid; }
+.bs-entry label { font-weight:750; margin-top:.6em; }
+.bs-entry input { padding:.65em .3em; border:2px solid; border-radius:.4em; width:100%; font:800 1.35em var(--mono); text-align:center; }
+.bs-entry .primary { margin-top:0; padding:.8em; }
+#big-screen .bs-entry :focus-visible { outline-color:#49328a; }
+.bs-heading { gap:1em; padding:0 .3vw; min-width:0; }
+.bs-heading > .icon { width:3.5em; height:3.5em; padding:.5em; border:.1em solid var(--bs-edge); box-shadow:.12em .17em var(--bs-edge); background:var(--bs-lilac); }
+.bs-title { flex:1; min-width:0; }
+.bs-title span,.bs-timer span {
+  color:var(--bs-mint); font-weight:800; font-size:.9em; letter-spacing:.055em;
+  text-transform:uppercase; display:block;
+}
+#big-screen .bs-title h1,.bs-title span,.bs-nick,.bs-pick bdi,.bs-pair bdi,.bs-members bdi,.bs-pool {
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#big-screen .bs-title h1 { font-size:2.65em; }
+.bs-timer { gap:1em; }
+.bs-timer b { font:900 3.1em/.96 var(--mono); color:var(--bs-gold); letter-spacing:-.06em; }
+.bs-timer .bs-hurry { color:#ffab98; }
+.bs-body { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1.52fr) minmax(0,1fr); gap:var(--bs-gap); }
+.bs-body.bs-lobby { grid-template-columns:minmax(0,.65fr) minmax(0,1fr); }
+.bs-body.bs-ended { grid-template-columns:minmax(0,.9fr) minmax(0,1fr); }
+.bs-panel,.bs-invite,.bs-entry,.bs-awards { min-width:0; }
+.bs-panel,.bs-invite {
+  padding:1.9vmin; display:flex; flex-direction:column; min-height:0; gap:var(--bs-gap);
+  background:#292341; border:2px solid #51496b; border-radius:1.1em; box-shadow:0 .2em var(--bs-edge);
+}
+.bs-panel-head { gap:.5em; justify-content:space-between; }
+#big-screen .bs-panel-head h2 { font-size:1.28em; }
+.bs-panel-head span { text-align:right; color:var(--bs-lilac); font-weight:800; font-size:.88em; }
+.bs-invite {
+  color:#242035; background:#fff9e8; border-color:var(--bs-edge); align-items:center; justify-content:center;
+  gap:1vh; font-size:1.06em; text-align:center;
+}
+#bs-qr { min-height:0; flex:0 1 auto; height:36vh; max-width:95%; object-fit:contain; image-rendering:pixelated; border-radius:.38em; }
+.bs-invite > strong { font:900 2.3em/1 var(--display); letter-spacing:.07em; user-select:all; }
+.bs-invite > b { font-size:1.08em; }
+.bs-votes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.48em; width:100%; margin-top:.12em; font-size:.89em; }
+.bs-votes div { display:flex; align-items:center; text-align:left; background:#ffe697; padding:.5em .65em; border:1.5px solid #242035; border-radius:.54em; gap:.5em; font-weight:750; }
+.bs-votes div:nth-child(2){ background:var(--bs-mint); }
+.bs-votes div:nth-child(3){ background:#ffbfd9; }
+.bs-votes div:nth-child(4){ background:var(--bs-lilac); }
+.bs-votes .icon { width:1.36em; height:1.36em; }
+.bs-votes b { font:900 1.13em var(--mono); margin-left:auto; }
+.bs-muted { opacity:.58; }
+.bs-pool { font-size:.89em; font-weight:750; max-width:100%; }
+
+.bs-grid {
+  flex:1; min-height:0; display:grid; gap:.44em; align-content:start;
+  grid-template-rows:repeat(var(--bs-rows),minmax(0,1fr));
+  grid-template-columns:minmax(0,1fr); grid-auto-flow:column;
+}
+.bs-grid.bs-double { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.bs-grid.bs-large { font-size:1.18em; }
+.bs-grid.bs-compact { font-size:.88em; gap:.3em; }
+.bs-row {
+  background:#433b61; border-radius:.56em; padding:0 .68em; gap:.64em; min-width:0; min-height:0;
+  font-variant-numeric:tabular-nums; position:relative; max-height:5em;
+}
+.bs-row .player-avatar { --sz:1.93em; }
+.bs-place { color:var(--bs-lilac); font:800 .92em var(--mono); min-width:1.4em; text-align:center; }
+.bs-nick { flex:1; font-weight:800; }
+.bs-row strong { font:900 1.1em var(--display); }
+.bs-gain { font-weight:900; font-size:.8em; color:var(--bs-mint); }
+.bs-leader { background:var(--bs-gold); color:var(--ink); }
+.bs-leader .bs-place,.bs-leader .bs-gain { color:#5a391d; }
+.bs-tag { font-size:.79em; font-weight:800; padding:.25em .5em; background:#30284c; color:#f3eaff; border-radius:.36em; }
+.bs-locked { background:var(--bs-mint); color:var(--ink); }
+.bs-medium .player-avatar { --sz:1.64em; }
+.bs-compact .player-avatar { --sz:1.46em; border-width:1px; }
+.bs-double .bs-row,.bs-compact .bs-row { gap:.39em; padding-inline:.48em; }
+.bs-tiles { display:grid; grid-template-columns:repeat(9,1fr); gap:.17em; flex:0 0 31%; }
+.bs-tiles i { display:block; aspect-ratio:1; background:#16132e; border-radius:20%; }
+.bs-tiles i.on { background:var(--bs-mint); }
+.bs-leader .bs-tiles i.on { background:#17614e; }
+.bs-pick { flex:0 0 48%; display:flex; align-items:center; justify-content:space-between; gap:.4em; background:#ffd0da; color:var(--ink); border-radius:.38em; padding:.27em .5em; font-size:.84em; font-weight:750; min-width:0; }
+.bs-pick b { font:900 .98em var(--mono); }
+.bs-earned { background:var(--bs-mint); }
+.bs-teams { display:grid; grid-template-rows:1fr 1fr; flex:1; gap:var(--bs-gap); min-height:0; }
+.bs-team { background:#ffb492; color:var(--ink); padding:1.55vmin 2vmin; display:flex; flex-direction:column; justify-content:center; border-radius:.7em; gap:1vh; }
+.bs-team:nth-child(2) { background:#a2daff; }
+.bs-team.bs-leader { outline:.27em solid var(--bs-gold); }
+.bs-team-name { font:900 1.35em var(--display); justify-content:space-between; }
+.bs-team .bs-tiles { flex:0 0 3.2vh; gap:.36em; }
+.bs-team .bs-tiles i { aspect-ratio:auto; border-radius:.28em; background:#19143238; }
+.bs-team .bs-tiles .on { background:#26203d; }
+.bs-members { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.26em .6em; font-size:.94em; font-weight:700; }
+.bs-tree { display:flex; gap:2em; min-height:0; flex:1; }
+.bs-round { min-width:0; display:grid; flex:1; grid-auto-rows:1fr; }
+.bs-pair { min-width:0; min-height:0; position:relative; display:flex; flex-direction:column; justify-content:center; gap:.15em; }
+.bs-pair > div { padding:.33em .54em; display:flex; justify-content:space-between; background:#453d61; font-weight:750; gap:.45em; border-radius:.35em; }
+.bs-pair > .bs-through { background:var(--bs-mint); color:var(--ink); }
+.bs-round:first-child:not(:last-child) .bs-pair::after {
+  content:""; position:absolute; left:100%; top:50%; width:1em; height:50%;
+  border:solid var(--bs-lilac); border-width:2px 2px 0 0;
+}
+.bs-round:first-child:not(:last-child) .bs-pair:nth-child(even)::after { top:0; border-width:0 2px 2px 0; }
+.bs-round + .bs-round .bs-pair::before { content:""; position:absolute; right:100%; width:1em; top:50%; height:2px; background:var(--bs-lilac); }
+.bs-wide-bracket .bs-round { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1em; }
+.bs-full-bracket .bs-round { font-size:.90em; }
+.bs-full-bracket .bs-pair > div { padding:.09em .42em; }
+.bs-champ { text-align:center; color:var(--bs-mint); }
+#bs-awards { gap:var(--bs-gap); grid-template-rows:repeat(3,minmax(0,1fr)); min-height:0; }
+#bs-awards .night-award { border:2px solid var(--bs-edge); font-size:1.26em; padding:1em; box-shadow:0 .18em var(--bs-edge); overflow:auto; }
+#bs-awards .night-award > div { max-height:100%; }
+#bs-awards .night-award bdi { font-size:1.29em; }
+#bs-awards .night-award:first-child { background:var(--bs-gold); }
+#bs-awards .night-award:first-child .icon { background:#fff8d8; }
+@media(min-width:801px) {
+  .bs-body.bs-focus { grid-template-columns:minmax(0,1fr); }
+  .bs-focus .bs-standings { display:none; }
+  .bs-grid.bs-large { flex:0 1 calc(var(--bs-rows) * 5.4em); }
+  .bs-focus .bs-wide-bracket .bs-round { grid-template-columns:repeat(4,minmax(0,1fr)); font-size:1.08em; }
+}
+@media(max-width:1050px) {
+  .bs-tools button .icon + span { display:none; }
+  .bs-row { gap:.38em; }
+  .bs-votes { font-size:.8em; }
+}
+@media(max-width:800px), (max-aspect-ratio:1/1) {
+  #big-screen { height:auto; min-height:100vh; min-height:100dvh; padding:14px; font-size:clamp(15px,3vw,21px); }
+  .bs-body.bs-lobby,.bs-body.bs-ended,.bs-body { grid-template-columns:minmax(0,1fr); }
+  .bs-heading > .icon { width:2.4em; height:2.4em; }
+  #big-screen .bs-title h1 { font-size:1.65em; }
+  .bs-title span,.bs-timer span { font-size:.7em; letter-spacing:0; }
+  .bs-header { flex-wrap:wrap; gap:.5em 1em; }
+  .bs-header .bs-brand { font-size:1.1em; }
+  .bs-tools { flex-wrap:wrap; }
+  .bs-tools button { min-height:36px; }
+  .bs-timer { flex-direction:column; gap:.15em; }
+  .bs-timer b { font-size:1.9em; }
+  .bs-grid,.bs-grid.bs-large { flex:1 0 auto; grid-auto-flow:row; grid-template-rows:none; font-size:1em; }
+  .bs-grid.bs-double { grid-template-columns:minmax(0,1fr); }
+  .bs-grid .bs-row { min-height:3.1em; }
+  .bs-panel,.bs-invite { padding:14px; gap:12px; }
+  .bs-votes { max-width:500px; }
+  #bs-qr { max-height:280px; height:58vw; }
+  .bs-tree { min-height:240px; }
+  .bs-pair { margin-block:6px; }
+  .bs-team { padding:14px; }
+  .bs-members { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #bs-awards { grid-template-rows:auto; }
+  #bs-awards .night-award { font-size:1em; }
+  .bs-focus .bs-standings { display:flex; }
+}
+@media(max-width:490px) {
+  #bs-code,#bs-lunch { font-size:.94em; }
+  .bs-header .bs-tools { width:100%; }
+  .bs-tools button .icon + span { display:inline; }
+  .bs-tools button { padding:.5em; flex:1; }
+  .bs-reveal .bs-row { flex-wrap:wrap; padding:.6em; }
+  .bs-reveal .bs-pick { order:4; flex-basis:100%; font-size:1em; }
+  .bs-votes .icon,.bs-heading > .icon { display:none; }
+  .bs-round { font-size:.8em; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .bs-pick { animation:bs-flip .35s ease-out; }
+  #bs-awards .night-award { animation:bs-flip .42s ease-out backwards; }
+  #bs-awards .night-award:nth-child(2) { animation-delay:.12s; }
+  #bs-awards .night-award:nth-child(3) { animation-delay:.24s; }
+  @keyframes bs-flip { from { transform:perspective(400px) rotateX(-75deg); opacity:.3; } }
+}
+
 </style>
 </head>
 <body>
@@ -4944,6 +5187,7 @@ dialog:has(.acct-panel) { width:min(460px,calc(100% - 24px)); }
   </main>
   <main class="shell" id="race-screen" hidden>
     <div id="race-connection" role="status" hidden></div>
+    <section id="big-screen" hidden></section>
     <div id="night-strip" hidden></div>
     <div id="race-scene"></div>
     <div id="survival-screen" hidden></div>
@@ -163894,6 +164138,9 @@ authorization of the copyright holder.
   const drawings = {
     cloudSave: "M6 18H5a4 4 0 0 1-.8-7.9A7.25 7.25 0 0 1 18.4 9 4.6 4.6 0 0 1 19 18h-1 M12 21V10 M8 14l4-4 4 4",
     discoBall: "M12 2v3 M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z M12 5c-5 5-5 11 0 16 5-5 5-11 0-16z M5 10h14 M5 16h14 M20 2v4 M18 4h4",
+    bigScreen: "M2 4h20v13H2z M12 17v4 M7 21h10 M6 13V9 M10 13V7 M14 13v-2 M18 13V8",
+    screenSound: "M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14",
+    expandScreen: "M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6",
     nightSky: "M20 15A9 9 0 0 1 9 3a9.2 9.2 0 1 0 11 12Z M17 2l1.2 3.8L22 7l-3.8 1.2L17 12l-1.2-3.8L12 7l3.8-1.2Z",
     partyPop: "M3 21l4-13 9 9-13 4z M6 12l6 6 M5 16l3 3 M11 7l1-2-1-2 M15 9l5-5 M17 13l3-1 2 1 M6 4h.4 M19 8h.4 M16 3h.4 M20 18h.4",
     uniquePick: "M3 13l5-8 8 1 5 7-9 8-9-8z M3 13h18 M8 5l4 8 4-7 M12 13v8 M20 2v4 M18 4h4",
@@ -169119,11 +169366,12 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         }
         timer=setTimeout(tick,Math.max(12,Math.min(120,state.start-localNow())));
       } else if(current==="running") {
-        const remaining=Math.min(90000,Math.max(0,state.end-localNow()));
+        const length=state.end-state.start;
+        const remaining=Math.min(length,Math.max(0,state.end-localNow()));
         const clock=$("race-clock");
         clock.textContent=timeString(remaining);
         clock.classList.toggle("urgent",remaining<=10000);
-        $("race-runner").style.setProperty("--remaining",remaining/900+"%");
+        $("race-runner").style.setProperty("--remaining",remaining*100/length+"%");
         if(!remaining && running) {
           running=false;
           lockInput(true);
@@ -169255,7 +169503,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         <div class="race-checkers" aria-hidden="true"></div>
         <p class="race-kicker" id="race-next-round"></p><h1>Get ready!</h1>
         <strong id="race-count" role="timer" aria-live="polite"></strong>
-        <p>90 seconds. First to clear all nine wins.</p>
+        <p>${Math.ceil((state.end-state.start)/1000)} seconds. First to clear all nine wins.</p>
       </section>`,"Get ready");
       $("race-next-round").textContent=board.theme.title+" · "+roundName();
       if(state.teams) {
@@ -170696,6 +170944,432 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
 </script>
 <script>
+// Projector view. The only network request from this controller is a room
+// code. It never creates a player identity, joins a round or submits a move.
+(() => {
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const modes={
+    race:["Live Race","raceFlag"],teams:["Team Race","coopHandshake"],
+    party:["Party Mode","partyPop"],tournament:["Tournament","bracket"]
+  };
+  const art=key=>{
+    const n=el("span","icon");
+    n.setAttribute("aria-hidden","true");
+    globalThis.BoardwipeIcons.paint(n,key);
+    return n;
+  };
+  function el(tag,cls,text){
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(text!=null)n.textContent=text;
+    return n;
+  }
+  const name=(s,id)=>s.players.find(p=>p.id===id)?.name||"Bye";
+  const names=(s,ids)=>ids.map(id=>name(s,id)).join(" & ");
+  const plural=(n,noun)=>n+" "+noun+(n===1?"":"s");
+  const seconds=ms=>Math.max(0,Math.ceil(ms/1000));
+  const clock=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
+  function awards(container,s) {
+    container.replaceChildren();
+    if(!s.awards)return;
+    const defs=[
+      ["mvp","trophy","MVP","point","No points scored"],
+      ["comeback","raceFlag","Biggest comeback","place","No one moved up"],
+      ["unique","uniquePick","Most unique answers","unique pick","No unique Party scores"]
+    ];
+    for(const [key,icon,label,unit,none] of defs){
+      const {ids,value}=s.awards[key];
+      const card=el("div","night-award"),body=el("div");
+      const metric=key==="comeback"?"Up "+plural(value,unit)+" in one game":plural(value,unit);
+      body.append(el("small","",label));
+      if(ids.length)body.append(el("bdi","",names(s,ids)));
+      body.append(el("span","",ids.length?metric:none));
+      card.append(art(icon),body);container.append(card);
+    }
+  }
+  function open({code,themes,gameLink,setRoute,exit}) {
+    const root=$("big-screen"),ui=globalThis.BWPlayerUI;
+    const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
+    let room="",state,version="",offset=0,lag=Infinity,ticker,poll,request;
+    let audio,sound=false,lastCue="",closed=false,qr="",backoff=0;
+    let rows=new Map();
+    const now=()=>Date.now()+offset;
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    root.innerHTML=`
+      <header class="bs-header">
+        <b class="bs-brand" id="bs-brand">Boardwipe</b>
+        <b id="bs-code" hidden></b>
+        <span id="bs-lunch" hidden></span>
+        <div class="bs-tools">
+          <button type="button" id="bs-sound" aria-pressed="false"></button>
+          <button type="button" id="bs-full"></button>
+          <button type="button" id="bs-back">Game Night</button>
+        </div>
+      </header>
+      <div id="bs-status" role="status" hidden></div>
+      <section id="bs-scene"></section>`;
+    document.title="Big Screen · Boardwipe";
+    $("bs-brand").append(art("nightSky"));
+    const scene=$("bs-scene");
+    function status(message=""){
+      $("bs-status").hidden=!message;
+      $("bs-status").textContent=message;
+    }
+    function control(id,icon,text){
+      const b=$(id);
+      b.replaceChildren(art(icon),el("span","",text));
+      b.setAttribute("aria-label",text);b.title=text;
+    }
+    function fullLabel(){
+      control("bs-full","expandScreen",document.fullscreenElement?"Exit full screen":"Full screen");
+    }
+    $("bs-full").hidden=!document.documentElement?.requestFullscreen;
+    fullLabel();
+    $("bs-full").addEventListener("click",async()=>{
+      try {
+        if(document.fullscreenElement)await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      }catch{if(!closed)status("Full screen is unavailable in this browser.");}
+    });
+    // Web Audio is opt-in on the display. Keep the device volume unchanged.
+    function chime(...pitches) {
+      if(!sound||!audio||document.hidden)return;
+      for(const [i,hz] of pitches.entries()){
+        const start=audio.currentTime+i*.105;
+        const osc=audio.createOscillator(),vol=audio.createGain();
+        osc.frequency.value=hz;
+        vol.gain.setValueAtTime(0,start);
+        vol.gain.linearRampToValueAtTime(.085,start+.012);
+        vol.gain.exponentialRampToValueAtTime(.0001,start+.28);
+        osc.connect(vol);vol.connect(audio.destination);
+        osc.start(start);osc.stop(start+.3);
+      }
+    }
+    $("bs-sound").hidden=!Audio;
+    control("bs-sound","screenSound","Sound off");
+    $("bs-sound").addEventListener("click",async()=>{
+      try {
+        if(!audio)audio=new Audio();
+        if(!sound)await audio.resume();
+        if(closed)return;
+        sound=!sound;
+        $("bs-sound").setAttribute("aria-pressed",String(sound));
+        control("bs-sound","screenSound",sound?"Sound on":"Sound off");
+        chime(523,784);
+      }catch{if(!closed)status("Sound is unavailable in this browser.");}
+    });
+    $("bs-back").addEventListener("click",()=>room?entry():exit());
+    function stop(){
+      clearTimeout(ticker);clearTimeout(poll);
+      request?.abort();request=null;
+    }
+    function entry(message=""){
+      stop();
+      room=version=lastCue=qr="";state=null;rows.clear();setRoute("");
+      $("bs-code").hidden=$("bs-lunch").hidden=true;
+      $("bs-back").textContent="Game Night";
+      status(message);
+      scene.innerHTML=`<form id="bs-form" class="bs-entry">
+        <div id="bs-entry-icon"></div>
+        <h1>Big Screen Mode</h1>
+        <p>Show the lobby, live scores and awards. Everyone plays on their own device.</p>
+        <label for="bs-input">Game Night code or invite link</label>
+        <input type="text" id="bs-input" required placeholder="NXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="primary" type="submit">Show room</button>
+      </form>`;
+      $("bs-entry-icon").append(art("bigScreen"));
+      $("bs-form").addEventListener("submit",e=>{
+        e.preventDefault();return connect($("bs-input").value);
+      });
+    }
+    function connect(raw) {
+      const next=raw.split(/#(?:screen|night)=/i).pop().trim().toUpperCase().replace(/[\s-]/g,"");
+      if(!/^N[A-HJ-NP-Z2-9]{5}$/.test(next))return entry("Enter the six-character Game Night code starting with N.");
+      room=next;offset=backoff=0;lag=Infinity;
+      setRoute(room);status();
+      $("bs-code").hidden=false;$("bs-code").textContent=room;
+      $("bs-back").textContent="Change room";
+      scene.replaceChildren(el("p","bs-loading","Opening the display…"));
+      return refresh();
+    }
+    function deadline(s) {
+      if(s.stage==="ended")return 0;
+      if(s.stage==="results")return s.back;
+      if(s.stage==="lobby")return s.autoAt||s.until;
+      return s.live.phase==="countdown"?s.live.start:s.live.end;
+    }
+    function tick() {
+      clearTimeout(ticker);
+      if(!state||document.hidden||closed)return;
+      const {stage,lunch,until,live,autoAt}=state;
+      const at=deadline(state),left=seconds(at-now());
+      if(lunch)$("bs-lunch").textContent="Lunch Break · "+(until?clock(seconds(until-now())):"10:00");
+      if($("bs-clock")){
+        const countdown=live?.phase==="countdown";
+        $("bs-clock").textContent=countdown?String(left||"Go!"):clock(left);
+        $("bs-clock").classList.toggle("bs-hurry",left<=5);
+        if((stage==="playing"||autoAt)&&left<=3){
+          const key=at+"-"+left;
+          if(key!==lastCue){lastCue=key;if(left)chime(countdown?523:392);else if(countdown)chime(784,1047);}
+        }
+      }
+      if(at)ticker=setTimeout(tick,Math.max(40,Math.min(220,at-now()-(left-1)*1000+8)));
+    }
+    async function refresh(){
+      if(closed||!room||document.hidden||request||state?.stage==="ended")return;
+      clearTimeout(poll);
+      const ctrl=request=new AbortController(),start=Date.now();
+      let ms=1000;
+      try{
+        const next=await globalThis.BWCommunity.request("screen",{code:room},6000,ctrl);
+        if(request!==ctrl)return;
+        const elapsed=Date.now()-start;
+        if(elapsed<=lag||Math.abs(now()-next.now)>elapsed+1000){
+          lag=elapsed;offset=next.now+elapsed/2-Date.now();
+        }
+        const old=state;state=next;
+        backoff=0;status();
+        const key=[next.revision,next.stage,next.live?.phase,next.live?.round,next.live?.start].join("-");
+        if(key!==version){
+          render(next);
+          version=key;
+          if(old){
+            if(next.stage==="ended")chime(523,659,784,1047);
+            else if(next.stage==="results"&&old.stage!=="results")chime(523,659,784);
+            else if(next.live?.phase==="reveal"&&old.live?.phase!=="reveal")chime(659,988);
+            else if(old.live?.phase==="countdown"&&next.live?.phase==="play"&&lastCue!==next.live.start+"-0")chime(784,1047);
+          }
+        }
+        tick();
+        const at=deadline(next);
+        ms=Math.min(next.stage==="lobby"?1400:next.stage==="results"?4000:900,at?Math.max(80,at-now()+40):Infinity);
+      }catch(e){
+        if(request!==ctrl)return;
+        if(["expired","invalid","room"].includes(e.code))return entry(e.message);
+        status("Connection lost. Reconnecting to "+room+"…");
+        ms=Math.min(8000,1000*2**backoff++);
+      }finally{
+        if(request===ctrl){
+          request=null;
+          if(!closed&&!document.hidden&&state?.stage!=="ended")poll=setTimeout(refresh,ms);
+        }
+      }
+    }
+    function panel(title,detail,cls="") {
+      const box=el("section","bs-panel "+cls),head=el("div","bs-panel-head");
+      head.append(el("h2","",title),el("span","",detail));
+      box.append(head);return box;
+    }
+    function lobby(s){
+      const box=el("div","bs-invite");
+      const url=gameLink("night="+room);
+      if(url){
+        if(!qr)qr=globalThis.BWInviteQR.dataURL(url);
+        const img=el("img");img.src=qr;img.id="bs-qr";img.alt="Scan to join Game Night "+room;box.append(img);
+      }
+      box.append(el("strong","",room),el("b","",s.players.length>=32?"Room full":url?"Scan to join":"Join with this code"));
+      const votes=el("div","bs-votes");
+      for(const [key,[label,icon]] of Object.entries(modes)){
+        const item=el("div",s.available.includes(key)?"":"bs-muted");
+        item.append(art(icon),el("span","",label),el("b","",s.available.includes(key)?s.votes[key]||"0":"–"));
+        votes.append(item);
+      }
+      const choices=Object.entries(s.categories).sort((a,b)=>b[1]-a[1]);
+      const leads=choices.filter(c=>c[1]===choices[0][1]);
+      box.append(votes,el("span","bs-pool",leads.length>1?"Category tie":leads.length?category(leads[0][0])+" · "+plural(leads[0][1],"vote"):"Shuffle all"));
+      return box;
+    }
+    function grid(count){
+      const n=el("div","bs-grid");
+      const cols=count>12?2:1,len=Math.ceil(count/cols);
+      n.style.setProperty("--bs-rows",len);
+      n.classList.add(len>9?"bs-compact":len>6?"bs-medium":"bs-large");
+      if(cols===2)n.classList.add("bs-double");
+      return n;
+    }
+    function line(p,rank,style,scope) {
+      const row=el("div","bs-row "+style),nick=el("bdi","bs-nick",p.name);
+      nick.title=p.name;
+      row.append(el("span","bs-place",rank),ui.avatar(p.look),nick);
+      rows.set(scope+p.id,row);return row;
+    }
+    function standings(s){
+      const people=s.players.slice().sort((a,b)=>b.points-a.points||a.id-b.id);
+      const box=panel(s.stage==="ended"?"Final standings":s.game?"Session standings":"Players",people.length+" / 32","bs-standings");
+      const list=grid(people.length);list.id="bs-players";
+      for(const p of people){
+        const rank=people.findIndex(q=>p.points===q.points)+1;
+        const row=line(p,s.game?rank:"",rank===1&&p.points?"bs-leader":"","total");
+        const gain=s.live?.awards?.[p.id];
+        if(gain)row.append(el("span","bs-gain","+"+gain));
+        if(s.game)row.append(el("strong","",p.points));
+        else if(p.id===s.host)row.append(el("small","bs-tag","Host"));
+        list.append(row);
+      }
+      box.append(list);
+      return box;
+    }
+    function tileBar(n){
+      const bar=el("span","bs-tiles");
+      for(let i=0;i<9;i++)bar.append(el("i",i<n?"on":""));
+      return bar;
+    }
+    function rankings(s){
+      const {live,mode}=s,party=mode==="party";
+      const scores=live.scores.slice().sort((a,b)=>party?b.score-a.score||a.id-b.id:
+        b.cleared-a.cleared||a.guesses-b.guesses||a.id-b.id);
+      const locked=scores.filter(p=>p.locked).length;
+      const box=panel(party?(live.reveal?"Answer reveal":"Round "+live.round+" of 5"):"Live Race",
+        party?(live.reveal?"Round "+live.round+" / 5":locked+" / "+scores.length+" locked"):"Tiles cleared","bs-play");
+      const list=grid(scores.length);list.id="bs-scores";
+      if(live.reveal)list.classList.add("bs-reveal");
+      for(const p of scores) {
+        const rank=scores.findIndex(q=>party?q.score===p.score:q.cleared===p.cleared&&q.guesses===p.guesses)+1;
+        const person=s.players.find(o=>o.id===p.id);
+        const row=line(person,rank,live.winners?.includes(p.id)?"bs-leader":"","game"+s.game+"-");
+        if(party){
+          const pick=live.reveal?.find(a=>a.id===p.id);
+          if(pick){
+            const card=el("span","bs-pick"+(pick.points?" bs-earned":""));
+            card.append(el("bdi","",pick.answer||"No answer"),el("b","",pick.duplicate?"Match":("+"+pick.points)));
+            row.append(card);
+          }else row.append(el("span","bs-tag"+(p.locked?" bs-locked":""),p.locked?"Locked":"Picking"));
+          row.append(el("strong","",p.score));
+        }else row.append(tileBar(p.cleared),el("strong","",p.cleared+"/9"));
+        list.append(row);
+      }
+      box.append(list);return box;
+    }
+    function teams(s) {
+      const box=panel("Team Race","Shared tiles","bs-play");
+      const cards=el("div","bs-teams");
+      for(const t of s.live.scores){
+        const card=el("div","bs-team"+(s.live.winners?.includes(t.id)?" bs-leader":""));
+        const score=el("div","bs-team-name");
+        score.append(el("strong","",t.name),el("b","",t.cleared+"/9"));
+        const team=el("div","bs-members");
+        for(const p of s.live.teams.filter(p=>p.team===t.id)){
+          const nick=el("bdi","",name(s,p.id));team.append(nick);
+        }
+        card.append(score,tileBar(t.cleared),team);cards.append(card);
+      }
+      box.append(cards);return box;
+    }
+    function bracket(s){
+      const {rounds,champion}=s.live,active=rounds.at(-1);
+      const label=n=>n===1?"Final":n===2?"Semifinals":n===4?"Quarterfinals":"Round of "+2*n;
+      const box=panel("Tournament",label(active.length),"bs-play bs-cup");
+      const tree=el("div","bs-tree");
+      function column(pairs,future=false){
+        const col=el("div","bs-round");
+        for(const pair of pairs){
+          const match=el("div","bs-pair");
+          for(const [i,id] of pair.ids.entries()){
+            const row=el("div",id&&pair.winner===id?"bs-through":"");
+            row.append(el("bdi","",id===null?"TBD":name(s,id)),el("b","",future||!id?"":pair.score[i]));
+            match.append(row);
+          }
+          col.append(match);
+        }
+        tree.append(col);
+      }
+      if(active.length===1&&rounds.length>1)column(rounds.at(-2));
+      column(active);
+      if(active.length>1&&active.length<=4){
+        const future=[];
+        for(let i=0;i<active.length;i+=2)future.push({ids:active.slice(i,i+2).map(m=>m.reason?m.winner:null)});
+        column(future,true);
+      }
+      if(active.length>4)tree.classList.add("bs-wide-bracket");
+      if(active.length>8)tree.classList.add("bs-full-bracket");
+      box.append(tree);
+      if(champion)box.append(el("strong","bs-champ",name(s,champion)+" wins"));
+      return box;
+    }
+    function heading(s) {
+      const {stage,game,live,mode,autoAt}=s;
+      const result=stage==="results",start=live?.phase==="countdown";
+      const head=el("div","bs-heading");
+      let title,sub,label,icon;
+      if(stage==="lobby"){
+        icon="nightSky";title=game?"Vote for game "+(game+1):"Game Night";
+        sub=s.players.length<2?"Waiting for players":autoAt?"Vote on your device":"Hosted by "+name(s,s.host);
+        if(autoAt)label="Next game";
+      }else if(stage==="ended"){
+        const wins=s.champions;
+        icon="trophy";title=wins.length===1?name(s,wins[0])+" wins!":wins.length?"Shared victory!":"Game over";
+        sub=(s.lunch?"Lunch Break":"Game Night")+" · "+plural(game,"game");
+      }else{
+        const [kind,artwork]=modes[mode];
+        icon=artwork;sub="Game "+game+" · "+kind+" · "+category(live.category);
+        if(result){
+          const ids=live.winners||[live.champion].filter(Boolean);
+          const who=mode==="teams"?live.scores.find(t=>t.id===ids[0])?.name:name(s,ids[0]);
+          title=ids.length===1?who+" wins!":ids.length?"Tie for first!":"Time’s up!";
+          label=s.back===s.until?"Final scores":"Voting opens";
+        }else if(start){title="Get ready";label="Starts in";}
+        else if(live.phase==="reveal"){title="Picks revealed";label="Next round";}
+        else {title=category(live.category);sub="Game "+game+" · "+kind;label="Time left";}
+      }
+      const body=el("div","bs-title");
+      body.append(el("span","",sub),el("h1","",title));
+      head.append(art(icon),body);
+      if(label){
+        const timer=el("div","bs-timer");
+        const display=el("b");display.id="bs-clock";
+        timer.append(el("span","",label),display);head.append(timer);
+      }
+      return head;
+    }
+    function render(s) {
+      $("bs-lunch").hidden=!s.lunch||s.stage==="ended";
+      const before=new Map();
+      if(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches){
+        for(const [key,row] of rows)before.set(key,row.getBoundingClientRect?.());
+      }
+      rows.clear();
+      const body=el("div","bs-body bs-"+s.stage);
+      if(s.stage==="lobby")body.append(lobby(s));
+      else if(s.stage==="ended"){
+        const cards=el("div","night-awards");cards.id="bs-awards";awards(cards,s);body.append(cards);
+      }else body.append(s.mode==="tournament"?bracket(s):s.mode==="teams"?teams(s):rankings(s));
+      if(s.live&&s.players.length>12&&s.stage==="playing"&&s.mode!=="teams")body.classList.add("bs-focus");
+      if(s.mode==="party"&&s.live?.reveal&&s.players.length>12)body.classList.add("bs-focus");
+      body.append(standings(s));
+      scene.replaceChildren(heading(s),body);
+      for(const [key,row] of rows){
+        const old=before.get(key);
+        if(!old)continue;
+        const to=row.getBoundingClientRect(),dy=old.top-to.top,dx=old.left-to.left;
+        if((dy||dx)&&Math.abs(old.width-to.width)<10)row.animate?.([
+          {transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}
+        ],{duration:440,easing:"cubic-bezier(.2,.7,.3,1)"});
+      }
+    }
+    function wake(){
+      if(document.hidden){stop();return;}
+      tick();return refresh();
+    }
+    window.addEventListener("online",wake);
+    document.addEventListener("visibilitychange",wake);
+    document.addEventListener("fullscreenchange",fullLabel);
+    if(code)connect(code);else entry();
+    return {dispose(){
+      closed=true;stop();
+      window.removeEventListener("online",wake);
+      document.removeEventListener("visibilitychange",wake);
+      document.removeEventListener("fullscreenchange",fullLabel);
+      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+      audio?.close().catch(()=>{});
+      root.replaceChildren();
+    }};
+  }
+  globalThis.BWScreen=Object.freeze({open,awards});
+})();
+
+</script>
+<script>
 // Game Night owns the room, standings and vote. Active games use the same
 // screens and guess flows as standalone play with a session-scoped transport.
 (() => {
@@ -170750,8 +171424,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const root=$("race-scene"),strip=$("night-strip"),connection=$("race-connection");
     const controllers=new Set();
     const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
+    let short=!!config.lunch;
     let state,child,view="",epoch=0,busy=false,polling=false,offline=false;
-    let offset=0,delay=Infinity,pollTimer,timer,tableKey="",barKey="";
+    let offset=0,delay=Infinity,pollTimer,timer,tableKey="",barKey="",voteKey="";
     const now=()=>Date.now()+offset;
     const me=()=>state.players.find(p=>p.id===state.me);
     const host=()=>state.me===state.host;
@@ -170776,7 +171451,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(window.scrollY>80)root.scrollIntoView?.({block:"start"});
     }
     function home(message="") {
-      reset();setRoute("");
+      reset();setRoute("",short);
       screen("home","Play",`
         <div class="cup-home night-home">
           <section class="cup-intro">
@@ -170797,24 +171472,42 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             <form id="night-form" class="cup-fields" autocomplete="off">
               <label id="night-name-box">Nickname<input id="night-name" required maxlength="20" spellcheck="false"></label>
               <label id="night-code-box" hidden>Code or invite link<input id="night-code" placeholder="NXXXXX" autocapitalize="characters" spellcheck="false"></label>
+              <div id="night-preset">
+                <div class="race-tabs" role="group" aria-label="Session length">
+                  <button type="button" id="night-open">Open-ended</button>
+                  <button type="button" id="night-lunch">Lunch Break</button>
+                </div>
+                <p class="race-fine" id="night-duration"></p>
+              </div>
               <p class="race-fine" id="night-hint"></p>
               <button type="submit" id="night-enter" class="primary">Create Game Night</button>
             </form>
             <div id="night-resume"></div>
+            <a class="night-display-link" href="#screen"><span data-art="bigScreen"></span>Open Big Screen Mode</a>
           </section>
         </div>
         <section class="party-guide">
           <div><span data-art="friendPair"></span><b>Invite your group</b><p>Friends can join before the first game or between games. No account needed.</p></div>
           <div><span data-art="partyPop"></span><b>Everyone votes</b><p>Race with 2 players, play Party Mode with 3, or try teams and tournaments with 4 or more.</p></div>
-          <div><span data-art="trophy"></span><b>Win the night</b><p>Build up points across games. The host ends the night to crown the champion.</p></div>
+          <div><span data-art="trophy"></span><b>Win the night</b><p>Build up points across games. The highest score wins when the session ends.</p></div>
         </section>`);
       $("night-look").append(UI.avatar("13.4.10.0"));
       $("night-name").value=P.name();
+      function preset(value) {
+        short=value;
+        setRoute("",short);
+        $("night-lunch").setAttribute("aria-pressed",String(short));
+        $("night-open").setAttribute("aria-pressed",String(!short));
+        $("night-duration").textContent=short?"10 minutes from the first start. Vote between games or let the room pick and start the next one.":"The host starts each game and decides when to finish.";
+        $("night-enter").textContent=short?"Create Lunch Break":"Create Game Night";
+      }
+      on("night-lunch",()=>preset(true));on("night-open",()=>preset(false));
       const tab=join=>{
+        $("night-preset").hidden=join;
         $("night-name-box").hidden=join;$("night-code-box").hidden=!join;
         $("night-name").required=!join;$("night-code").required=join;
         $("night-host").setAttribute("aria-pressed",String(!join));$("night-join").setAttribute("aria-pressed",String(join));
-        $("night-enter").textContent=join?"Open room":"Create Game Night";
+        if(join)$("night-enter").textContent="Open room";else preset(short);
         $("night-hint").textContent=join?"Paste a Game Night link or a code starting with N.":"Your friends see your nickname, votes and score. Leave out personal details.";
         if(join)$("night-code").focus();
         notice();
@@ -170823,7 +171516,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       on("night-host",()=>tab(false));on("night-join",()=>tab(true));
       $("night-form").addEventListener("submit",e=>{
         e.preventDefault();
-        return $("night-name-box").hidden?enter($("night-code").value):send("create",{name:$("night-name").value,look:P.look()});
+        return $("night-name-box").hidden?enter($("night-code").value):send("create",{preset:short?"lunch":"open",name:$("night-name").value,look:P.look()});
       });
       const code=read("recent");
       if(valid(code))$("night-resume").append(button("night-return","race-secondary","Return to "+code,()=>enter(code)));
@@ -170838,14 +171531,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     function schedule(retry=false) {
       clearTimeout(pollTimer);
       if(!state||document.hidden||state.stage==="ended"||child&&state.stage==="playing")return;
-      const ms=state.stage==="results"?Math.max(100,state.back-now()+60):1400;
+      const at=state.stage==="results"?state.back:state.autoAt||state.until;
+      const ms=at?Math.max(100,Math.min(state.stage==="results"?12000:1400,at-now()+60)):1400;
       pollTimer=setTimeout(()=>send("sync"),retry?2000:ms);
     }
     function wake() {
       clearTimeout(pollTimer);clearTimeout(timer);
-      if(!document.hidden&&state&&state.stage!=="ended"&&(!child||state.stage==="results")) {
-        if(child)countdown();
-        return send("sync");
+      if(!document.hidden&&state&&state.stage!=="ended") {
+        countdown();
+        if(!child||state.stage==="results")return send("sync");
       }
     }
     async function request(body,controller,timeout=9000) {
@@ -170915,6 +171609,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         offset=next.now+elapsed/2-Date.now();delay=elapsed;
       }
       if(!state)setRoute(next.code);
+      short=!!next.lunch;
       if(next.me)save("recent",next.code);
       else if(read("recent")===next.code)save("recent","");
       if(child&&(!next.match||state.game!==next.game))endGame();
@@ -170931,19 +171626,43 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       }else if(state.stage==="ended")finale();
       else if(state.stage==="lobby"&&state.me)lobby();
       else preview();
+      countdown();
     }
     function countdown() {
       clearTimeout(timer);
-      if(state?.stage!=="results"||document.hidden||!$("night-time"))return;
-      $("night-time").textContent="Vote in "+Math.max(0,Math.ceil((state.back-now())/1000))+"s";
-      timer=setTimeout(countdown,250);
+      if(!state||state.stage==="ended"||document.hidden)return;
+      const seconds=t=>Math.max(0,Math.ceil((t-now())/1000));
+      if($("night-time"))$("night-time").textContent=(state.back===state.until?"Final in ":"Vote in ")+seconds(state.back)+"s";
+      if($("night-lunch-clock")){
+        const left=state.until?seconds(state.until):600;
+        $("night-lunch-clock").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+        if($("night-launch"))$("night-launch").textContent=state.autoAt?"Next game in "+seconds(state.autoAt)+"s":
+          state.until?"Waiting for another player":"Starts with game 1";
+      }
+      if(state.stage==="results"||state.until)timer=setTimeout(countdown,250);
+    }
+    function displayButton(cls) {
+      const b=button("night-screen",cls+" night-display-link","",()=>{
+        const hash="screen="+state.code;
+        openPanel("Big Screen Mode",content=>{
+          const link=el("a","race-secondary night-display-link","Open display ↗");
+          link.href=gameLink(hash)||"#"+hash;link.target="_blank";link.rel="noopener noreferrer";
+          const note=el("p","player-note");note.id="screen-copy-note";note.setAttribute("role","status");
+          content.append(el("p","","Open this link on a projector or TV. You can also enter "+state.code+" in Big Screen Mode on another device."),
+            el("p","player-note","The display takes no player seat. Scan its QR code to join on a phone."),
+            button("night-copy-screen","primary","Copy display link",()=>copyGameLink(hash,"screen-copy-note","Display link copied!","Share Big Screen","Display link")),link,note);
+        },b);
+      });
+      b.append(art("bigScreen"),el("span","","Big Screen"));
+      b.setAttribute("aria-label","Big Screen Mode");return b;
     }
     function gameBar() {
       const key=state.stage+state.game;
       if(key===barKey)return;
       barKey=key;strip.hidden=false;
       const summary=el("div","night-bar-title");
-      summary.append(art("nightSky"),el("b","","Game Night · "+state.game),el("span","",title(state.mode)));
+      summary.append(art("nightSky"),el("b","",(state.lunch?"Lunch Break":"Game Night")+" · "+state.game),el("span","",title(state.mode)));
+      if(state.lunch){const time=el("b");time.id="night-lunch-clock";summary.append(time);}
       const total=button("night-table","night-score",me().points+" pts · Standings",()=>{
         openPanel("Game Night standings",content=>standings(content),$("night-table"));
       });
@@ -170953,9 +171672,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         const status=el("div","night-points");
         status.append(el("b","","+"+gain+" pts"));
         const time=el("span");time.id="night-time";status.append(time);strip.append(status);
-        countdown();
       }
-      strip.append(total);
+      strip.append(displayButton("night-score"),total);
     }
     function standings(list) {
       const sorted=rankings();
@@ -171023,12 +171741,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(tableKey===key)return;
       tableKey=key;standings($("night-roster"));
     }
+    function unavailable(mode) {
+      return state.available&&!state.available.includes(mode);
+    }
     function voteDisabled(wait) {
       if(!$("night-pool")||state?.stage!=="lobby"||!state.me)return;
       $("night-pool").disabled=wait;
       if(!wait)$("night-pool").value=me().category||"";
-      if(host())$("night-start").disabled=wait||state.players.length<2;
-      for(const [mode,[,,min]] of Object.entries(modes))$("night-"+mode).disabled=wait||state.players.length<min;
+      if(host())$("night-start").disabled=wait||state.players.length<2||state.available?.length===0;
+      for(const [mode,[,,min]] of Object.entries(modes))$("night-"+mode).disabled=wait||state.players.length<min||unavailable(mode);
     }
     function confirmAction(label,detail,action,data={}) {
       const scope=state.game;
@@ -171045,20 +171766,21 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         screen(id,"Lobby",`
           <div class="race-heading">
             <div><div class="race-kicker"><span data-art="nightSky"></span>Game Night</div><h1 id="night-title"></h1></div>
-            <div class="night-ticket">
+            <div class="night-ticket" id="night-ticket">
               <b id="night-room"></b>
               <button class="race-secondary" id="night-copy" type="button">Copy invite</button>
               <button class="race-secondary" id="night-qr" type="button">QR</button>
             </div>
           </div>
           <p class="race-fine" id="night-note" role="status"></p>
+          <div class="night-lunch-banner" id="night-lunch-banner" hidden><strong>Lunch Break</strong><b id="night-lunch-clock"></b><span id="night-launch"></span></div>
           <div class="night-columns">
             <section class="race-card night-vote">
               <div class="cup-line"><h2>Pick a game</h2><span id="night-votes"></span></div>
               <div class="night-ballot" id="night-ballot" role="group" aria-label="Game vote"></div>
               <div class="cup-fields"><label>Category vote<select id="night-pool"></select></label></div>
               <div id="night-tally"></div>
-              <p class="race-fine">Most votes wins. Ties are drawn at random. Without votes, you’ll race on Shuffle all.</p>
+              <p class="race-fine" id="night-default"></p>
               <div id="night-controls" class="cup-fields"></div>
             </section>
             <section class="race-card cup-roster">
@@ -171069,7 +171791,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
                 <summary>Scoring and prizes</summary>
                 <p>Winners get 5 points. Second place earns 3 in individual games. Other scorers get 1.</p>
                 <p>Team Race splits players into two teams by score. Submit a valid guess to earn 5 for a team win or 1 otherwise. A tournament may give some players a first-round bye.</p>
-                <p>Score in three different modes to earn the Disco Ball avatar. Win the night after scoring in at least two games for the Neon frame. The host ends the night to award prizes.</p>
+                <p>Score in three different modes to earn the Disco Ball avatar. Win the night after scoring in at least two games for the Neon frame. Prizes unlock at the end of the session.</p>
               </details>
               <div id="night-host-tools"></div>
               <div class="cup-line"><button type="button" class="race-text" id="night-leave">Leave room</button>
@@ -171077,7 +171799,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             </section>
           </div>`);
         $("night-title").textContent=state.game?"Vote for game "+(state.game+1):"Game Night lobby";
+        voteKey="";
         $("night-room").textContent=state.code;
+        $("night-ticket").append(displayButton("race-secondary"));
+        $("night-lunch-banner").hidden=!state.lunch;
         on("night-copy",()=>copyGameLink("night="+state.code,"night-note","Invite copied!","Share Game Night","Game Night link"));
         const url=gameLink("night="+state.code);
         $("night-qr").hidden=!url;
@@ -171108,7 +171833,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         history($("night-log"));
       }
       if($("night-claim"))$("night-claim").hidden=!state.claim;
-      if(tableKey===JSON.stringify(state.players))return;
+      const key=JSON.stringify([state.players,state.available,state.autoAt]);
+      if(voteKey===key)return;
+      voteKey=key;
+      $("night-default").textContent="Most votes wins. Ties are drawn at random. "+
+        (state.suggestion?"Without votes, you’ll play "+title(state.suggestion)+" on Shuffle all.":"")+
+        (state.until?" Only games that fit the clock are available.":"");
+      if($("night-claim"))$("night-claim").parentNode.querySelector("p").textContent=state.autoAt?"Voting is open. The next game starts automatically.":"Waiting for the host to start…";
       updateStandings();
       const n=state.players.length,votes=state.players.filter(p=>p.vote).length;
       $("night-count").textContent=n+" / 32";
@@ -171116,14 +171847,14 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       for(const [mode,[,,min]] of Object.entries(modes)) {
         const b=$("night-"+mode),total=state.players.filter(p=>p.vote===mode).length;
         b.setAttribute("aria-pressed",String(me().vote===mode));
-        b.querySelector("small").textContent=n<min?"Needs "+min+" players":total===1?"1 vote":total+" votes";
+        b.querySelector("small").textContent=n<min?"Needs "+min+" players":unavailable(mode)?"Too little time":total===1?"1 vote":total+" votes";
       }
       voteDisabled(false);
       const categories=new Map();
       for(const p of state.players)if(p.category)categories.set(p.category,1+(categories.get(p.category)||0));
       $("night-tally").replaceChildren(...[...categories].sort((a,b)=>b[1]-a[1]).map(([v,n])=>el("b","",category(v)+" · "+n)));
       if(host()){
-        $("night-start").textContent=n<2?"Invite another player":"Start game "+(state.game+1);
+        $("night-start").textContent=n<2?"Invite another player":state.lunch?(state.game?"Start now":"Start Lunch Break"):"Start game "+(state.game+1);
         manage();
       }
     }
@@ -171162,6 +171893,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         <div class="race-columns">
           <section class="race-card night-celebrate">
             <div data-art="trophy"></div><h2 id="night-leaders"></h2><p id="night-place"></p>
+            <div id="night-awards" class="night-awards"></div>
             <div id="night-reward" class="xp-result" hidden></div>
             <div id="night-style"></div>
             <button id="night-new" class="primary" type="button">New Game Night</button>
@@ -171176,8 +171908,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       $("night-leaders").textContent=winners.length?winners.map(p=>p.name).join(" & ")+" · "+winners[0].points+" pts":"No points scored";
       const p=me();
       $("night-place").textContent=p?"You earned "+p.points+" points and won "+p.wins+(p.wins===1?" game.":" games."):"Game Night has ended.";
+      globalThis.BWScreen.awards($("night-awards"),state);
       if(reward?.xp)UI.reward($("night-reward"),reward);
       if(p&&(P.stats().nightModes>=3||P.stats().nightWins))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
+      $("night-new").parentNode.append(displayButton("night-score"));
       on("night-new",()=>{if(read("recent")===state.code)save("recent","");home();});
       updateStandings();history($("night-log"));
     }
@@ -174020,6 +174754,7 @@ globalThis.BWCloud.boot(() => {
         element("p", "", "Earn 100 XP for each row, column or diagonal. Complete all nine squares to keep the weekly frame. Share a snapshot to compare squares without revealing your answers."));
       const friendHelp=element("details","modal-note");
       friendHelp.append(element("summary","","Friends, Rivalries & Leagues"),
+        element("p","","Open Big Screen from a Game Night lobby to show the QR code, live scores and reveals on another device. Choose Lunch Break when hosting for a ten-minute session with automatic starts."),
         element("p","","Open Together to host Game Night or join a room. Vote on each game, bring friends in between games and earn points across Live Race, Team Race, Party Mode and Tournament. The host ends the night to crown the champion."),
         element("p","","In Party Mode, 3–32 people vote on a category and play five boards. Lock in one answer in 20 seconds. If anyone else picks it you both score zero. A unique answer earns one point per matching clue."),
         element("p","","Tournament starts a live knockout bracket for 4, 8, 16 or 32 players. Share your code, ready up and clear nine clues before your opponent. Players who are knocked out can watch the bracket."),
@@ -174427,8 +175162,10 @@ globalThis.BWCloud.boot(() => {
     const tournament = location.hash === "#tournament" || location.hash.startsWith("#tournament=");
     const party = location.hash === "#party" || location.hash.startsWith("#party=");
     hideTogether();
-    const night = location.hash === "#night" || location.hash.startsWith("#night=");
-    const timed = survival || enteringRace || tournament || party || night;
+    const lunch = location.hash === "#lunch";
+    const big = location.hash === "#screen" || location.hash.startsWith("#screen=");
+    const night = lunch || location.hash === "#night" || location.hash.startsWith("#night=");
+    const timed = survival || enteringRace || tournament || party || night || big;
     if (timed && !timedMode) beforeTimed = routeHash || "";
     timedMode?.dispose();
     timedMode = null;
@@ -174439,14 +175176,28 @@ globalThis.BWCloud.boot(() => {
     $("race-screen").hidden = $("race-exit").hidden = !timed;
     $("survival-screen").hidden = !survival;
     $("race-scene").hidden = !enteringRace && !tournament && !party && !night;
+    document.body.classList.toggle("on-projector",big);
+    $("big-screen").hidden=!big;
+    if(big) {
+      timedMode=globalThis.BWScreen.open({
+        code:new URLSearchParams(routeHash.slice(1)).get("screen"),themes,gameLink,
+        setRoute(code) {
+          const url=new URL(location.href);
+          url.hash=code?"screen="+code:"screen";
+          window.history.replaceState(null,"",url.href);routeHash=location.hash;
+        },
+        exit:()=>navigate("night",true)
+      });
+      return;
+    }
     if (night || tournament || party) {
       const mode = night ? "night" : party ? "party" : "tournament";
       timedMode = (night ? globalThis.BWNight : party ? globalThis.BWParty : globalThis.BWTournament).open({
-        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode),
+        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode), lunch,
         themes, preferences, makeTiles, openPanel, closePanel, gameLink, copyGameLink,
-        setRoute(code) {
+        setRoute(code,short=lunch) {
           const url = new URL(location.href);
-          url.hash = code ? mode + "=" + code : mode;
+          url.hash = code ? mode + "=" + code : short ? "lunch" : mode;
           window.history.replaceState(null, "", url.href);
           routeHash = location.hash;
         }
