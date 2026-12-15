@@ -5047,6 +5047,210 @@ body.on-projector {
   @keyframes bs-flip { from { transform:perspective(400px) rotateX(-75deg); opacity:.3; } }
 }
 
+
+/* Boss Rush */
+#together-menu #boss-mode {
+  grid-column:1/-1; min-height:60px; background:#dbf4dc; flex-direction:row;
+  text-align:left; gap:12px; padding:9px 12px;
+}
+#together-menu #boss-mode .icon,#night-boss .icon { background:#b3f59a; }
+#night-boss {
+  grid-column:1/-1; min-height:65px; grid-template-columns:auto 1fr auto;
+  gap:12px; align-items:center; padding:10px 14px;
+}
+#night-boss[aria-pressed=true] { background:#cbf4cd; }
+#night-boss[aria-pressed=true]::after { content:none; }
+#night-boss[aria-pressed=true] b::after { content:" ✓"; }
+.player-avatar.frame-thunder { box-shadow:0 0 0 2px #ffdf53,0 0 0 3px #322441,3px 3px 0 2px #9662fd; }
+.frame-thunder::before {
+  content:""; inset:auto -21% -22% auto; width:55%; height:69%; background:#ffe959;
+  clip-path:polygon(46% 0,100% 0,67% 39%,94% 39%,8% 100%,32% 55%,4% 55%);
+  z-index:2; filter:drop-shadow(0 1px #252721);
+}
+.br-mascot { width:100%; max-width:100%; min-width:0; position:relative; }
+.br-mascot svg { display:block; width:100%; height:100%; overflow:visible; }
+.br-feature,.br-arena {
+  --br-dark:#221c38; --br-gold:#ffde6d; --br-green:#a7ef9e;
+  color:#fffbed; border:2px solid #17132b; border-radius:16px; box-shadow:3px 4px #17132b;
+  background:radial-gradient(#f2c8ff1f 1px,transparent 1.3px) 0 0/12px 12px,
+    radial-gradient(ellipse at 50% 31%,#6851a6 0,#3d3169 45%,#211c39 85%);
+  position:relative; isolation:isolate;
+}
+.br-feature { display:grid; grid-template-columns:37% minmax(0,1fr); padding:14px; margin-top:24px; gap:4px 12px; }
+.br-feature .br-mascot { grid-row:1/3; align-self:center; }
+.br-feature b { align-self:end; color:var(--br-gold); font:1.14rem/1.15 var(--display); letter-spacing:-.04em; }
+.br-feature span { font-weight:600; }
+.br-settings summary { font-size:.96rem; font-weight:750; cursor:pointer; }
+.br-settings summary + .cup-fields { margin-top:12px; }
+.br-config { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:10px; }
+.br-config label { min-width:0; }
+.br-info {
+  display:flex; align-items:center; gap:12px; border:1.5px solid; padding:10px 14px;
+  border-radius:10px; background:#eee8ff;
+}
+.br-info .br-mascot { width:78px; flex:none; }
+.br-info b { font:1rem var(--display); letter-spacing:-.035em; }
+#race-screen .br-info p { font-size:.91rem; margin-top:3px; }
+.br-layout { display:grid; gap:clamp(18px,2.8vw,34px); grid-template-columns:minmax(0,1fr) minmax(0,1.45fr); align-items:start; }
+.br-main,.br-sidebar { min-width:0; }
+.br-sidebar { display:grid; gap:18px; }
+.br-arena { padding:16px; display:flex; flex-direction:column; gap:9px; min-width:0; overflow:hidden; }
+.br-stage {
+  position:relative; height:clamp(110px,21vh,215px); min-height:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.br-stage::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:repeating-conic-gradient(from 14deg,#c391ff17 0 11deg,transparent 11deg 27deg);
+  mask-image:radial-gradient(ellipse,#000,transparent 70%);
+}
+.br-stage .br-mascot { height:94%; filter:drop-shadow(0 4px 0 #17132b50); }
+.br-stage::after {
+  content:""; height:96%; aspect-ratio:1.3; max-width:95%; border:3px solid #88ecff; border-radius:50%;
+  position:absolute; background:radial-gradient(ellipse,transparent 42%,#a6f2ff66 98%);
+  box-shadow:0 0 15px #7fe4ffb8,inset 0 0 16px #56e6ff96; opacity:0;
+}
+.br-protected .br-stage::after { opacity:1; }
+.br-hit {
+  position:absolute; right:2%; top:6%; z-index:2; color:#201934; background:var(--br-gold);
+  border-radius:8px; border:2px solid; padding:.25em .5em; box-shadow:2px 3px #201934;
+  transform:rotate(5deg); font:1.05em var(--display); letter-spacing:-.045em;
+}
+.br-caption { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px; }
+.br-name { font-weight:800; }
+.br-hp { color:var(--br-green); font:900 1em var(--mono); font-variant-numeric:tabular-nums; }
+.br-health { position:relative; height:1.15em; border:2px solid #100b24; background:#100b24; overflow:hidden; border-radius:.45em; }
+.br-fill {
+  height:100%; background:repeating-linear-gradient(115deg,#ffffff26 0 .52em,transparent .52em 1.04em),#78de8d;
+  box-shadow:inset 0 -.24em #0002; border-radius:.29em;
+}
+.br-protected .br-fill { background-color:#78dffc; }
+.br-health i { position:absolute; top:0; height:100%; width:3px; background:#100b24; }
+.br-banner { display:grid; gap:.25em; text-align:center; }
+.br-banner strong { color:var(--br-gold); font-size:1em; }
+.br-banner span { font-size:.89em; font-weight:600; }
+.br-protected .br-banner strong { color:#aeefff; }
+.br-beaten .br-mascot { filter:grayscale(.88); transform:rotate(-9deg) translateY(4%); }
+.br-team { padding:15px; }
+#race-screen .br-team h2 { font-size:1.13rem; margin-bottom:12px; }
+.br-labels,.br-ally {
+  display:grid; grid-template-columns:minmax(0,1fr) 4.5rem 3.8rem; gap:.25em;
+  text-align:right; align-items:center; padding:6px 10px; border-radius:7px;
+}
+.br-labels { font-size:.875rem; font-weight:750; color:var(--muted); }
+.br-labels :first-child { text-align:left; }
+#boss-team { max-height:24vh; overflow:auto; scrollbar-gutter:stable; }
+.br-ally > span:first-child { display:flex; align-items:center; min-width:0; gap:10px; }
+.br-ally .player-avatar { --sz:26px; }
+.br-ally bdi { font-weight:750; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+.br-ally b { font-family:var(--mono); }
+.br-self { background:#e9e2ff; }
+.br-heading { display:flex; justify-content:space-between; gap:10px; align-items:center; margin:0 0 14px; }
+#boss-clock {
+  background:#ffea95; color:#242038; border:2px solid; border-radius:10px; font:900 clamp(1.25rem,2.3vw,1.9rem)/1 var(--mono);
+  letter-spacing:-.04em; padding:.38em .45em; flex-shrink:0;
+}
+#boss-clock:empty { display:none; }
+#boss-clock.urgent { background:#ffad95; }
+#race-screen #boss-title { font-size:clamp(1.48rem,3.1vw,2.32rem); }
+#boss-play .tile { min-height:clamp(88px,13vh,134px); }
+#boss-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; margin:16px 0 8px; }
+#boss-guess { min-height:48px; border:1.6px solid var(--ink); font-size:1.06rem; }
+#boss-submit {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:8px 18px;
+  font-weight:800; border:1.7px solid; box-shadow:0 2px var(--ink); background:var(--orange); border-radius:8px;
+}
+#boss-submit:hover { background:#ffa072; }
+#boss-challenge,#boss-ready,#boss-result { display:grid; justify-items:center; gap:12px; background:#e4f6ff; text-align:center; }
+#boss-challenge > b,#boss-result > b,#boss-ready > b { font:1.3rem/1.15 var(--display); letter-spacing:-.03em; }
+#boss-ready,#boss-result { background:#ffefb3; padding:clamp(18px,4vw,44px); }
+#boss-result .xp-result { text-align:left; width:100%; }
+#boss-unlock { font-weight:800; }
+#boss-clue { width:min(100%,16rem); grid-template-columns:minmax(0,1fr); }
+#boss-clue .tile { background:#fffef4; }
+#boss-clue .tile-name { font-size:1.17rem; }
+#boss-needed { font-weight:700; }
+#boss-feedback { overflow-wrap:anywhere; }
+
+/* Compact scoreboard on phones. The battle and shield controls stay in one column. */
+@media(max-width:880px) {
+  .br-layout { display:flex; flex-direction:column; gap:14px; }
+  .br-sidebar { display:contents; }
+  .br-layout .br-arena,.br-main,.br-team { width:100%; }
+  .br-layout .br-arena {
+    display:grid; grid-template-columns:minmax(58px,22%) minmax(0,1fr); gap:5px 10px; align-items:center;
+    padding:10px 12px; border-radius:12px; font-size:.91rem;
+  }
+  .br-layout .br-stage { grid-row:1/4; height:clamp(60px,16vw,102px); }
+  .br-layout .br-stage .br-hit { top:-8%; right:-30%; font-size:.82rem; white-space:nowrap; }
+  .br-layout .br-caption { font-size:.91em; }
+  .br-layout .br-banner { text-align:left; font-size:.94em; }
+  .br-layout .br-banner span { font-size:1em; }
+  .br-layout .br-health { height:.88em; }
+  .br-team { order:3; }
+  #boss-team { max-height:320px; }
+  .br-heading { margin-bottom:8px; }
+  #boss-form { margin-top:11px; }
+  #boss-submit { padding:8px 12px; }
+  #boss-play .tile { min-height:clamp(68px,10vh,100px); padding:6px 4px; gap:4px; }
+  #boss-play .tile-name { font-size:clamp(.84rem,3.6vw,.99rem); }
+  #boss-play .clue-icon { width:24px; height:24px; }
+  #boss-challenge { gap:10px; padding:16px; }
+  #boss-form:focus-within { scroll-margin-bottom:15vh; }
+  .br-feature { padding:9px 12px; margin-top:14px; grid-template-columns:29% minmax(0,1fr); }
+  .br-feature b { font-size:1rem; }
+  .br-feature span { font-size:.9rem; }
+}
+@media(max-width:470px) {
+  .br-config { grid-template-columns:minmax(0,1fr); }
+  #boss-enter { display:none; }
+  #night-boss { gap:7px; padding:8px; }
+  .br-info { padding:8px; gap:7px; }
+  .br-info .br-mascot { width:60px; }
+}
+.bs-votes div:nth-child(5) { grid-column:1/-1; background:#b9f996; }
+.bs-votes.br-only { grid-template-columns:1fr; font-size:1.03em; }
+.bs-votes.br-only b { margin:auto; }
+.bs-boss { grid-template-columns:minmax(0,.87fr) minmax(0,1fr); }
+.bs-boss-team { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); min-height:0; }
+.bs-boss-team .bs-place { display:none; }
+.bs-boss-team .br-keys { color:var(--bs-mint); text-align:right; font:900 1.07em var(--mono); min-width:1.35em; }
+.bs-boss .br-arena { min-height:0; gap:1.6vh; padding:2.3vmin; }
+.bs-boss .br-stage { height:auto; min-height:0; flex:1; }
+.bs-boss .br-hit { font-size:1.35em; }
+.bs-boss .br-mascot { position:absolute; }
+.bs-boss .br-banner strong { font:1.42em/1.1 var(--display); letter-spacing:-.04em; }
+.bs-boss .br-banner span { font-size:1em; }
+@media(max-width:800px), (max-aspect-ratio:1/1) {
+  .bs-boss .br-stage { min-height:190px; }
+  .bs-boss .br-arena { padding:16px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .br-float,.br-shadow,.br-wing,.br-eyes,.br-leaves,.br-coils { transform-box:fill-box; transform-origin:center; }
+  .br-float { animation:br-hover 2.6s ease-in-out infinite; }
+  .br-shadow { animation:br-shadow 2.6s ease-in-out infinite; }
+  .br-eyes { animation:br-blink 4.3s ease-in-out infinite; }
+  .br-leaves { transform-origin:bottom right; animation:br-rustle 2.6s ease-in-out infinite; }
+  .br-wing { transform-origin:right center; animation:br-flap .86s ease-in-out infinite; }
+  .br-coils { transform-origin:right bottom; animation:br-charge 1.3s ease-in-out infinite; }
+  .br-beaten .br-mascot * { animation-play-state:paused; }
+  .br-fill { transition:width .32s ease-out; }
+  .br-hit { animation:br-score 1s ease-out forwards; }
+  .br-protected .br-stage::after { animation:br-shield 1.35s ease-in-out infinite alternate; }
+  @keyframes br-hover { 0%,100% { transform:translateY(1%); } 50% { transform:translateY(-4.2%); } }
+  @keyframes br-shadow { 50% { transform:scaleX(.75); opacity:.15; } }
+  @keyframes br-blink { 0%,46%,50%,100% { transform:scaleY(1); } 48% { transform:scaleY(.08); } }
+  @keyframes br-rustle { 50% { transform:rotate(5deg); } }
+  @keyframes br-flap { 50% { transform:scaleX(.73) rotate(5deg); } }
+  @keyframes br-charge { 48% { transform:translateY(-4%) rotate(3deg); } 52% { filter:brightness(1.45); } }
+  @keyframes br-shield { to { transform:scale(1.04); box-shadow:0 0 29px #8ee4ffce,inset 0 0 22px #8ef5ff8c; } }
+  @keyframes br-score {
+    from { transform:translateY(90%) scale(.84); }
+    20%,68% { transform:translateY(0) rotate(6deg); opacity:1; }
+    to { transform:translateY(-30%) rotate(2deg); opacity:0; }
+  }
+}
+
 </style>
 </head>
 <body>
@@ -5200,8 +5404,9 @@ body.on-projector {
       <button type="submit" class="race-secondary">Join</button>
     </form>
     <p id="together-error" role="status"></p>
-    <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, four games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
+    <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, five games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
     <div class="together-modes">
+      <button id="boss-mode" type="button"><span class="icon" data-icon="bossRush" aria-hidden="true"></span><span><b>Boss Rush</b><small>2–32 · Co-op against a weekly boss</small></span></button>
       <button id="race-mode" type="button"><span class="icon" data-icon="raceFlag" aria-hidden="true"></span><span><b>Live Race</b><small>2–32 · First to nine</small></span></button>
       <button id="teams-mode" type="button"><span class="icon" data-icon="coopHandshake" aria-hidden="true"></span><span><b>Team Race</b><small>2–4 teams · Shared tiles</small></span></button>
       <button id="party-mode" type="button"><span class="icon" data-icon="partyPop" aria-hidden="true"></span><span><b>Party Mode</b><small>3–32 · Unique picks</small></span></button>
@@ -164138,6 +164343,7 @@ authorization of the copyright holder.
   const drawings = {
     cloudSave: "M6 18H5a4 4 0 0 1-.8-7.9A7.25 7.25 0 0 1 18.4 9 4.6 4.6 0 0 1 19 18h-1 M12 21V10 M8 14l4-4 4 4",
     discoBall: "M12 2v3 M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z M12 5c-5 5-5 11 0 16 5-5 5-11 0-16z M5 10h14 M5 16h14 M20 2v4 M18 4h4",
+    bossRush: "M4 10Q1 7 3 3l5 4Q12 5 16 7l5-4q2 4-1 7 3 2 2 6-2 5-10 5T2 16q-1-4 2-6Z M6 11l3 2 M18 11l-3 2 M7 16l2 2 3-2 3 2 2-2 M12 6Q7 0 6 4 M12 6q5-6 6-2",
     bigScreen: "M2 4h20v13H2z M12 17v4 M7 21h10 M6 13V9 M10 13V7 M14 13v-2 M18 13V8",
     screenSound: "M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14",
     expandScreen: "M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6",
@@ -167455,6 +167661,27 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
 </script>
 <script>
+// Constants shared by the Pages client and the room service.
+(() => {
+  "use strict";
+  const creatures={
+    bloom:{name:"Bloomjaw",skill:"Regrows 5% health when a shield breaks.",gates:[60,25]},
+    prism:{name:"Prismoth",skill:"Each shield needs one extra distinct answer.",gates:[60,25]},
+    bolt:{name:"Voltik",skill:"Raises three shields instead of two.",gates:[75,50,25]}
+  };
+  const levels={easy:["Chill",90],normal:["Classic",140],hard:["Fierce",210]};
+  const order=Object.keys(creatures);
+  function weekly(now=Date.now()) {
+    const l=globalThis.BWLeague;
+    const week=l.weekStart(l.dayAt(now));
+    const index=Math.round((l.dayNumber(week)-l.dayNumber("2026-12-14"))/7);
+    return order[(index%order.length+order.length)%order.length];
+  }
+  globalThis.BWBossRules=Object.freeze({creatures,levels,weekly,bonus:30,tile:10,duration:90000});
+})();
+
+</script>
+<script>
 // Stable cosmetic IDs shared by the game and public score service. Append
 // options to these lists to keep existing presets and leaderboard entries valid.
 (() => {
@@ -167480,7 +167707,9 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["party","Party Star","partyWins",1,50,"Win a game of Party Mode","partyPop"],
     ["unmatched","Unmatched","partyBest",5,100,"Score in all five rounds of a single party","star"],
     ["nightShift","Night Shift","nightModes",3,75,"Score in three modes in one completed Game Night","discoBall"],
-    ["headliner","Headliner","nightWins",1,100,"Win a Game Night after scoring in at least two games","nightSky"]
+    ["headliner","Headliner","nightWins",1,100,"Win a Game Night after scoring in at least two games","nightSky"],
+    ["breaker","Boss Breaker","bossWins",1,50,"Help defeat a boss in Boss Rush","bossRush"],
+    ["charged","Overcharged","bossHard",1,100,"Help defeat a boss on Fierce difficulty","typeBolt"]
   ].map(([id,name,metric,goal,xp,description,icon])=>({id,name,metric,goal,xp,description,icon}));
   // A numeric gate means a player level. A string means an achievement.
   const avatars=[
@@ -167488,7 +167717,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["Ghost","hauntingGhost","first"],["Alien","arcadeInvader",2],["Wizard","wizardHat","accurate"],
     ["Fox","profileFox",4],["Rocket","profileRocket","race"],["Dino","fossilPrint","survivor"],
     ["Crown","profileCrown",8],["Phoenix","profilePhoenix","destroy"],["Victory Cup","victoryCup",{cup:true}],
-    ["Disco Ball","discoBall","nightShift"]
+    ["Disco Ball","discoBall","nightShift"],["Bloomjaw","bossRush","breaker"]
   ];
   const colors=[
     ["Tangerine","#ff9967"],["Blueberry","#99c6ff"],["Mint","#9de4bc"],["Lilac","#c8b4ff"],
@@ -167500,7 +167729,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["Classic","classic"],["Double","double",2],["Checkered","checkered","team"],
     ["Orbit","orbit","ten"],["Gold","gold","perfect"],["Prism","prism",12],
     ["Bronze Laurel","laurel",{league:0}],["Silver Wings","wings",{league:1}],["Gold Crown","crown",{league:2}],
-    ["Knockout","knockout",{cup:true}],["Neon","neon","headliner"]
+    ["Knockout","knockout",{cup:true}],["Neon","neon","headliner"],["Thunder","thunder","charged"]
   ];
   const titles=[["Rookie",""],...badges.map(b=>[b.name,b.icon,b.id])];
   const options=[avatars,colors,frames,titles];
@@ -168166,11 +168395,16 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   // also handles simultaneous tabs, reloaded results and repeat server polls.
   function compute() {
     const s={xp:0,boards:0,perfect:0,guesses:0,daily:0,ranked:0,triples:0,races:0,raceWins:0,
-      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,nightWins:0,nightModes:0,earned:[]};
+      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,bossWins:0,bossHard:0,nightWins:0,nightModes:0,earned:[]};
     const prior=read(sv+"best")?.tiles;
     if(Number.isSafeInteger(prior)&&prior>0)s.survival=Math.floor(prior/9);
     const sets=new Map(), categories=new Map();
     for(const [id,[category,kind,moves,perfect,win,run]] of finished) {
+      if(kind==="boss") {
+        if(win){s.bossWins++;if(run===1)s.bossHard++;}
+        s.xp+=win?25:5;
+        continue;
+      }
       if(kind==="night") {
         s.nightModes=Math.max(s.nightModes,run);
         if(win)s.nightWins++;
@@ -168293,7 +168527,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const row=read(prefix+id);
     if(!Array.isArray(row)||(row.length!==6&&(row.length!==7||!K.isWeekly(row[6])))||
         (row[1]==="night"?row[0]!=="session":!options.themes.some(t=>t.id===row[0]))||
-        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party","night"].includes(row[1])||
+        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party","boss","night"].includes(row[1])||
         !row.slice(2).every(n=>Number.isSafeInteger(n)&&n>=0))return false;
     finished.set(id,row);
     return true;
@@ -168332,6 +168566,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     if(s.tiles!==9)return;
     return record("survival:"+s.seed+":"+s.round,board.theme.id,"survival",s.moves.length,s.perfect,false,s.round+1,false,
       !s.end||B.edition(Math.min(s.end,Date.now()))===B.edition());
+  }
+  function boss(id,receipt) {
+    const {game,category,win,hard}=receipt;
+    if(!Number.isInteger(game)||game<1)return;
+    return record("boss:"+id+":"+game,category,"boss",0,false,win,Number(!!hard),false,false);
   }
   function night(s) {
     const p=s.players.find(p=>p.id===s.me);
@@ -168432,7 +168671,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     checkWeek();
     globalThis.BWPlayerUI.open(options,trigger,frames);
   }
-  globalThis.BWPlayer=Object.freeze({init,reload,open,cupAward,leagueAwards,clear,night,party,race,survival,save,name,guestName,look,play,checkWeek,
+  globalThis.BWPlayer=Object.freeze({init,reload,open,cupAward,leagueAwards,clear,night,boss,party,race,survival,save,name,guestName,look,play,checkWeek,
     defaultAvatar:()=>profile.avatar,stats:()=>stats,tabOnly:()=>tabOnly,importing:()=>importing,
     listen(fn){listeners.add(fn);return ()=>listeners.delete(fn);}
   });
@@ -170944,6 +171183,343 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
 </script>
 <script>
+// Boss Rush artwork, shared raid HUD and player controls. Room state, moves
+// and reconnects travel through Game Night's existing session transport.
+(() => {
+  "use strict";
+  const R=globalThis.BWBossRules,E=globalThis.BoardwipeEngine,UI=globalThis.BWPlayerUI;
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,text)=>{
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(text!=null)n.textContent=text;
+    return n;
+  };
+  const title=kind=>R.creatures[kind].name;
+  const level=id=>R.levels[id][0];
+  const reduce=()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  // Each creature has its own silhouette and moving parts. Only static paths
+  // are used in the SVGs. Names and other room data are separate text nodes.
+  const twice=draw=>draw+'<g transform="translate(260 0) scale(-1 1)">'+draw+'</g>';
+  const faces=twice(`<g class="br-eyes">
+    <path fill="#fffce8" d="M83 75 Q77 99 94 103 Q113 107 119 90 Z"/>
+    <ellipse cx="103" cy="92" rx="6" ry="9" fill="#201b32" stroke="none"/>
+    <circle cx="101" cy="89" r="2" fill="white" stroke="none"/>
+  </g>`);
+  const artwork={
+    bloom:twice(`<g class="br-leaves">
+      <path fill="#45c879" d="M103 79Q55 77 35 36Q83 28 107 64Q65 32 104 10Q135 32 123 65Z"/>
+      <path fill="none" d="M58 47L99 66M105 31L117 61"/>
+      <path fill="#ff8061" d="M58 105Q20 124 30 76Q59 72 67 92Z"/>
+    </g>`)+`
+    <path fill="#2fa477" d="M48 110Q35 49 130 43Q225 49 212 110L202 131Q171 166 130 163Q89 166 58 131Z"/>
+    <path fill="#a2ed62" d="M48 110Q35 49 130 43Q225 49 212 110Q168 130 130 127Q92 130 48 110Z"/>
+    <path fill="#ff754b" d="M130 49Q101 40 118 16Q131 20 130 33Q137 16 151 21Q151 42 130 49Z"/>
+    <path fill="#45233c" d="M60 106Q130 119 200 106Q179 154 130 152Q81 154 60 106Z"/>
+    <path fill="#ff8596" d="M95 144Q130 118 165 144Q130 161 95 144Z"/>
+    `+twice(`<path fill="#fff8d0" d="M69 108L80 130L96 111M103 112L115 124L124 113"/>
+      <circle cx="67" cy="91" r="4" fill="#46b775" stroke="none"/>`)+faces,
+    prism:twice(`<g class="br-wing">
+      <path fill="#987bfa" d="M106 82Q77 27 14 21Q9 92 53 107Q24 133 57 161Q96 163 115 118Z"/>
+      <path fill="#ff96ca" d="M89 91L33 42L45 81L70 98Z"/>
+      <path fill="#ffe681" d="M68 115L53 137L75 143L92 118Z"/>
+      <path fill="#fff7cb" d="M60 58L69 40L79 59L70 76Z"/>
+    </g>`)+`
+    <path fill="#fa8ab8" d="M100 100Q75 132 130 166Q185 132 160 100Z"/>
+    <path fill="#ffe88f" d="M94 129Q130 138 166 129L153 146Q130 154 107 146Z"/>
+    <path fill="#d6b4ff" d="M77 62L101 67Q130 44 159 67L183 62L177 88Q192 121 130 127Q68 121 83 88Z"/>
+    `+twice(`<path d="M107 62Q98 26 79 22" fill="none"/><circle fill="#fff196" cx="76" cy="20" r="7"/>
+      <path fill="#ff7ba6" d="M95 111L101 112" stroke="#ff7ba6"/>`)+faces+`
+    <path fill="#fff19e" d="M130 47L144 67L130 84L116 67Z"/>
+    <path d="M119 108Q130 119 141 108" fill="none"/>`,
+    bolt:twice(`<g class="br-coils">
+      <path fill="#ffce4c" d="M91 69L29 14L42 60L20 54L66 110Z"/>
+      <rect fill="#679ffc" x="29" y="91" width="40" height="49" rx="15"/>
+      <path d="M32 109H45M32 122H45" fill="none"/>
+    </g>`)+`
+    <path fill="#ed8449" d="M60 85L77 54H183L200 85V127L164 156H96L60 127Z"/>
+    <path fill="#ffda57" d="M60 85L81 39H179L200 85V117L160 144H100L60 117Z"/>
+    <rect x="73" y="66" width="114" height="49" rx="15" fill="#29254b"/>
+    <path fill="#92fcef" stroke="none" d="M84 77L119 92V101L84 94ZM176 77L141 92V101L176 94Z"/>
+    <path fill="#fff6c0" d="M129 17L111 46H127L122 66L151 34H135L144 17Z"/>
+    <path fill="none" d="M111 124V132M123 124V132M137 124V132M149 124V132"/>`
+  };
+  function mascot(kind){
+    const art=el("div","br-mascot br-"+kind);
+    art.setAttribute("aria-hidden","true");
+    art.innerHTML=`<svg viewBox="0 0 260 180" fill="none" stroke="#231c36" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse class="br-shadow" cx="130" cy="169" rx="64" ry="7" fill="#151333" stroke="none" opacity=".32"/>
+      <g class="br-float">`+artwork[kind]+`</g></svg>`;
+    return art;
+  }
+  function home(intro,guide){
+    document.title="Boss Rush · Boardwipe";
+    intro.classList.add("br-poster");
+    intro.innerHTML=`<div class="race-kicker">2–32 players · Co-op · 90s</div>
+      <h1>Boss Rush</h1><p>Clear your boards together. Break the shields and beat the clock.</p>`;
+    const kind=R.weekly();
+    const badge=el("div","br-feature");
+    badge.append(mascot(kind),el("b","","This week · "+title(kind)),el("span","",R.creatures[kind].skill));
+    intro.append(badge);
+    guide.innerHTML=`<div><b>Deal damage</b><p>Each new tile deals 10 damage. Wipe all nine for a 30 damage bonus and a fresh board.</p></div>
+      <div><b>Break the shield</b><p>Everyone gets the same clue. Give different answers to break through and get your board back.</p></div>
+      <div><b>Earn new looks</b><p>Help win to unlock the Bloomjaw avatar. Beat Fierce difficulty for the Thunder frame.</p></div>`;
+  }
+  function settings(box,s,host,configure){
+    const panel=el(s.bossOnly?"div":"details","br-settings");
+    if(!s.bossOnly)panel.append(el("summary","","Boss Rush settings"));
+    const body=el("div","cup-fields");
+    if(host){
+      const opt=(label,id,values)=>{
+        const wrap=el("label","",label),select=el("select");select.id=id;
+        for(const [v,t] of values){
+          const option=el("option","",t);option.value=v;select.append(option);
+        }
+        select.addEventListener("change",async()=>{
+          const boss=$("boss-kind"),difficulty=$("boss-level");
+          boss.disabled=difficulty.disabled=true;
+          await configure({boss:boss.value,difficulty:difficulty.value});
+          boss.disabled=difficulty.disabled=false;
+        });
+        wrap.append(select);return wrap;
+      };
+      const controls=el("div","br-config");
+      const choices=[["weekly","Weekly · "+title(R.weekly(s.now))],...Object.keys(R.creatures).map(k=>[k,title(k)])];
+      controls.append(opt("Boss","boss-kind",choices),opt("Difficulty","boss-level",Object.keys(R.levels).map(v=>[v,level(v)])));
+      body.append(controls);
+    }
+    const info=el("div","br-info");info.id="boss-info";body.append(info);
+    panel.append(body);box.append(panel);box.hidden=false;
+  }
+  function settingsUpdate(s) {
+    const {kind,difficulty}=s.boss,key=kind==="weekly"?R.weekly(s.now):kind;
+    if($("boss-kind")){
+      $("boss-kind").value=kind;$("boss-level").value=difficulty;
+    }
+    const info=$("boss-info");
+    if(info.dataset.style===key+difficulty)return;
+    info.dataset.style=key+difficulty;
+    const desc=el("div");
+    desc.append(el("b","",title(key)+" · "+level(difficulty)),el("p","",R.creatures[key].skill+" "+R.levels[difficulty][1]+" HP per player."));
+    info.replaceChildren(mascot(key),desc);
+  }
+
+  function arena(){
+    const wrap=el("section","br-arena"),hp=el("div","br-health"),fill=el("div","br-fill");
+    const stage=el("div","br-stage"),caption=el("div","br-caption"),counter=el("b","br-hp"),
+      banner=el("div","br-banner"),label=el("strong"),desc=el("span"),bossName=el("b","br-name");
+    let art,last=-1;
+    hp.setAttribute("role","progressbar");hp.setAttribute("aria-label","Boss health");
+    hp.append(fill);caption.append(bossName,counter);
+    banner.append(label,desc);wrap.append(stage,caption,hp,banner);
+    function update(m) {
+      if(!art){
+        art=mascot(m.kind);stage.append(art);
+        bossName.textContent=title(m.kind)+" · "+level(m.difficulty);
+        for(const pct of R.creatures[m.kind].gates){
+          const notch=el("i");notch.style.left=pct+"%";hp.append(notch);
+        }
+      }
+      const sh=m.shield;
+      wrap.classList.toggle("br-protected",!!sh&&!m.finished);
+      wrap.classList.toggle("br-beaten",m.hp===0);
+      counter.textContent=m.hp+" / "+m.max+" HP";
+      hp.setAttribute("aria-valuenow",m.hp);hp.setAttribute("aria-valuemax",m.max);
+      fill.style.width=m.hp*100/m.max+"%";
+      if(m.finished){
+        label.textContent=m.hp?"Time’s up!":"Boss defeated!";
+        desc.textContent=m.hp?m.hp+" HP remaining":"Team victory";
+      }else if(sh){
+        label.textContent="Shield · "+sh.label;
+        desc.textContent=sh.count+" / "+sh.goal+" different answers";
+      }else{
+        label.textContent="10 per tile · +30 per wipe";
+        desc.textContent=R.creatures[m.kind].skill;
+      }
+      const fresh=m.events.filter(e=>e.seq>last);
+      if(last>=0&&fresh.length&&!reduce()){
+        const dmg=fresh.reduce((n,e)=>n+e.damage,0),broke=fresh.find(e=>e.broken);
+        const text=broke?(broke.heal?"Shield down · +"+broke.heal+" HP":"Shield down!"):
+          dmg?"−"+dmg+(fresh.some(e=>e.wipe)?" · Wipe!":""):"Shield +"+fresh.length;
+        const pop=el("b","br-hit",text);
+        stage.append(pop);
+        pop.addEventListener("animationend",()=>pop.remove?.());
+        setTimeout(()=>{if(pop.parentNode)pop.remove?.();},1300);
+        art.animate?.([{transform:"translateX(-4%) rotate(-4deg)"},{transform:"translateX(4%) rotate(4deg)"},{transform:"none"}],{duration:260});
+      }
+      last=m.events.at(-1)?.seq||0;
+    }
+    return {wrap,update};
+  }
+  function sorted(m) {
+    return m.scores.slice().sort((a,b)=>b.damage-a.damage||b.keys-a.keys||a.id-b.id);
+  }
+  function open({themes,makeTiles,preferences,now,play}) {
+    const root=$("race-scene"),hud=arena();
+    let m,board,progress,token,timer,pending=false,done=false,disposed=false;
+    const local=()=>m.scores.find(p=>p.id===m.me);
+    root.innerHTML=`
+      <div class="br-layout">
+        <aside class="br-sidebar" id="boss-side">
+          <section class="race-card br-team">
+            <h2>Team contributions</h2>
+            <div class="br-labels"><span>Player</span><span>Damage</span><span>Shield</span></div>
+            <div id="boss-team"></div>
+          </section>
+        </aside>
+        <section class="br-main" id="boss-main">
+          <div class="br-heading">
+            <div><span class="race-kicker" id="boss-round"></span><h1 id="boss-title"></h1></div>
+            <strong role="timer" id="boss-clock"></strong>
+          </div>
+          <div id="boss-ready" class="race-card" hidden><b>Get ready!</b><p>Clear tiles together. When the shield appears, give different answers to its clue.</p></div>
+          <div id="boss-play" hidden>
+            <ul id="boss-tiles" class="board" aria-label="Your Boss Rush board"></ul>
+            <section class="race-card" id="boss-challenge" hidden>
+              <b>Break the shield together</b><ul class="board" id="boss-clue"></ul>
+              <p id="boss-needed"></p>
+            </section>
+            <form id="boss-form" class="guess-row" autocomplete="off">
+              <input id="boss-guess" type="text" maxlength="160" required spellcheck="false" autocapitalize="words" aria-label="Your answer">
+              <button id="boss-submit" type="submit">Guess<span class="icon" id="boss-enter"></span></button>
+            </form>
+            <p id="boss-feedback" class="feedback" role="status"></p>
+          </div>
+          <div class="race-card" id="boss-result" hidden>
+            <b id="boss-outcome"></b><p id="boss-detail"></p>
+            <div id="boss-reward" class="xp-result" hidden></div>
+            <p id="boss-unlock" hidden></p>
+          </div>
+        </section>
+      </div>`;
+    const side=$("boss-side"),team=side.querySelector(".br-team");
+    side.replaceChildren(hud.wrap,team);
+    globalThis.BoardwipeIcons.paint($("boss-enter"),"enter");
+    const input=$("boss-guess"),button=$("boss-submit"),clock=$("boss-clock");
+    const msg=(text,bad=false)=>{
+      $("boss-feedback").textContent=text;
+      $("boss-feedback").classList.toggle("error",bad);
+    };
+    function tick(){
+      clearTimeout(timer);
+      if(disposed||!m||document.hidden)return;
+      const t=now(),before=t<m.start,left=Math.max(0,Math.ceil(((before?m.start:m.end)-t)/1000));
+      clock.textContent=m.finished?"":before?"In "+left+"s":Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+      clock.classList.toggle("urgent",!before&&left<=10);
+      $("boss-ready").hidden=!before||done;
+      const on=!done&&!before;
+      const starting=on&&$("boss-play").hidden;
+      $("boss-play").hidden=!on;
+      input.disabled=!on||!left;button.disabled=input.disabled||pending;
+      if(starting&&window.matchMedia?.("(pointer:fine)").matches&&!$("panel").open)input.focus();
+      if(!done&&left)timer=setTimeout(tick,140);
+    }
+    function drawTeam(s) {
+      const table=$("boss-team");
+      const key=JSON.stringify(m.scores);
+      if(table.dataset.score===key)return;
+      table.dataset.score=key;
+      table.replaceChildren(...sorted(m).map(score=>{
+        const person=s.players.find(p=>p.id===score.id);
+        const row=el("div","br-ally"+(person.id===m.me?" br-self":""));
+        const who=el("span");
+        who.append(UI.avatar(person.look),el("bdi","",person.name));
+        row.append(who,el("b","",score.damage),el("b","",score.keys));
+        return row;
+      }));
+    }
+    function update(s,reward) {
+      if(disposed)return;
+      const prev=m;
+      m=s.match;
+      hud.update(m);drawTeam(s);
+      const theme=themes.find(t=>t.id===m.category);
+      document.title=title(m.kind)+" · Boss Rush · Boardwipe";
+      if(m.finished){
+        if(!done){
+          done=true;
+          $("boss-round").textContent=theme.title+" · "+level(m.difficulty);
+          $("boss-title").textContent=m.hp?"Time’s up!":"Team victory!";
+          $("boss-result").hidden=false;
+          const me=local();
+          $("boss-outcome").textContent=m.hp?title(m.kind)+" held on with "+m.hp+" HP.":"Your team defeated "+title(m.kind)+" with "+Math.ceil((m.end-m.finished)/1000)+"s left.";
+          $("boss-detail").textContent="You dealt "+me.damage+" damage, wiped "+me.wipes+" board"+(me.wipes===1?"":"s")+" and gave "+me.keys+" shield answer"+(me.keys===1?"":"s")+".";
+          if(reward?.xp)UI.reward($("boss-reward"),reward);
+          if(reward?.items?.length){
+            $("boss-unlock").hidden=false;
+            $("boss-unlock").textContent="Unlocked in Profile · "+reward.items.join(", ");
+          }
+        }
+        tick();return;
+      }
+      if(!board||board.code!==m.board){
+        board={...E.roundForCode(m.board,themes),code:m.board};
+      }
+      const next=[m.board,m.step,m.moves.join(".")].join("-");
+      if(next!==token){
+        token=next;
+        const history=m.moves.map(i=>board.theme.answers[i].name);
+        progress=E.summarize(board,history);
+        const gained=prev?.board===m.board&&m.moves.length>prev.moves.length?progress.rows.at(-1).gained:[];
+        $("boss-round").textContent="Board "+(m.turn+1)+" · "+local().damage+" damage";
+        $("boss-title").textContent=theme.title;
+        $("boss-tiles").hidden=!!m.shield;
+        $("boss-challenge").hidden=!m.shield;
+        input.placeholder=m.shield?"Give a different answer":"Guess an answer";
+        if(m.shield){
+          const one={...board,clues:[m.shield.tag]};
+          $("boss-clue").replaceChildren(...makeTiles(one,E.summarize(one,[]),[],null,"boss-shield-"));
+        }else $("boss-tiles").replaceChildren(...makeTiles(board,progress,gained,null,"boss-info-"));
+        if(prev&&prev.step!==m.step){
+          input.value="";
+          msg(m.shield?"Shield up! Everyone has the same clue.":"Shield down! Back to your board.");
+        }
+      }
+      if(m.shield)$("boss-needed").textContent=m.shield.count+" / "+m.shield.goal+" different answers. Repeats don’t count.";
+      tick();
+    }
+
+    $("boss-form").addEventListener("submit",async e=>{
+      e.preventDefault();
+      if(pending||input.disabled||!input.value.trim()||done||now()<m.start||now()>=m.end)return;
+      const old=m,score=local(),raw=input.value.trim();
+      const b=m.shield?{...board,clues:[m.shield.tag]}:board;
+      const tried=m.shield?[]:progress.rows.map(r=>r.name);
+      const move=E.applyGuess(b,tried,raw,{autocorrect:preferences.autocorrect});
+      if(move.status!=="accepted"){
+        msg(move.status==="duplicate"?"Already used on this board.":move.status==="miss"?
+          (move.correction||move.history.at(-1))+(m.shield?" doesn’t fit the shield.":" doesn’t clear a new tile."):
+          "I don’t recognize that answer. Try another.",true);
+        input.select();return;
+      }
+      const answer=E.matchAnswer(b.theme,move.history.at(-1));
+      pending=true;button.disabled=true;input.value="";
+      msg("Checking "+answer.name+"…");
+      const next=await play({index:b.theme.answers.indexOf(answer),round:old.step,turn:old.turn});
+      pending=false;
+      if(disposed||done)return;
+      tick();
+      if(!next){
+        if(!input.value&&old.step===m.step)input.value=raw;
+        msg("Couldn’t confirm your answer. Reconnecting…",true);return;
+      }
+      const me=local();
+      if(old.shield){
+        if(me.keys>score.keys)msg(answer.name+(m.shield?" · Shield answer added!":" · Shield down!"));
+        else if(m.shield)msg(answer.name+" already counted. Try a different answer.",true);
+      }else if(me.damage>score.damage){
+        const wipe=me.wipes>score.wipes;
+        msg(answer.name+" · "+(wipe?"Board wipe! ":"")+(me.damage-score.damage)+" damage"+(m.shield?" · Shield up!":""));
+      }else if(m.step===old.step)msg("No new tiles. Try another answer.",true);
+      if(!$("panel").open)input.focus();
+    });
+    return {update,dispose(){disposed=true;clearTimeout(timer);root.replaceChildren();}};
+  }
+  globalThis.BWBoss=Object.freeze({home,settings,settingsUpdate,arena,open,sorted,title,level});
+})();
+
+</script>
+<script>
 // Projector view. The only network request from this controller is a room
 // code. It never creates a player identity, joins a round or submits a move.
 (() => {
@@ -170951,7 +171527,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const $=id=>document.getElementById(id);
   const modes={
     race:["Live Race","raceFlag"],teams:["Team Race","coopHandshake"],
-    party:["Party Mode","partyPop"],tournament:["Tournament","bracket"]
+    party:["Party Mode","partyPop"],tournament:["Tournament","bracket"],boss:["Boss Rush","bossRush"]
   };
   const art=key=>{
     const n=el("span","icon");
@@ -170973,13 +171549,26 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   function awards(container,s) {
     container.replaceChildren();
     if(!s.awards)return;
-    const defs=[
+    const awards={...s.awards};
+    if(s.bossOnly){
+      // Only Boss Rush battles occur in these rooms. Each contribution
+      // earns one point and a victory adds four more.
+      for(const [key,metric] of [["wins",p=>p.wins],["battles",p=>p.points-4*p.wins]]){
+        const value=Math.max(0,...s.players.map(metric));
+        awards[key]={value,ids:value?s.players.filter(p=>metric(p)===value).map(p=>p.id):[]};
+      }
+    }
+    const defs=s.bossOnly?[
+      ["wins","bossRush","Most victories","win","No bosses defeated"],
+      ["battles","coopHandshake","Most battles played","battle","No contributions"],
+      ["mvp","star","Top contributors","point","No points scored"]
+    ]:[
       ["mvp","trophy","MVP","point","No points scored"],
       ["comeback","raceFlag","Biggest comeback","place","No one moved up"],
       ["unique","uniquePick","Most unique answers","unique pick","No unique Party scores"]
     ];
     for(const [key,icon,label,unit,none] of defs){
-      const {ids,value}=s.awards[key];
+      const {ids,value}=awards[key];
       const card=el("div","night-award"),body=el("div");
       const metric=key==="comeback"?"Up "+plural(value,unit)+" in one game":plural(value,unit);
       body.append(el("small","",label));
@@ -170993,7 +171582,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
     let room="",state,version="",offset=0,lag=Infinity,ticker,poll,request;
     let audio,sound=false,lastCue="",closed=false,qr="",backoff=0;
-    let rows=new Map();
+    let rows=new Map(),raid;
     const now=()=>Date.now()+offset;
     const Audio=window.AudioContext||window.webkitAudioContext;
     root.innerHTML=`
@@ -171066,7 +171655,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     function entry(message=""){
       stop();
-      room=version=lastCue=qr="";state=null;rows.clear();setRoute("");
+      room=version=lastCue=qr="";state=null;raid=null;rows.clear();setRoute("");
       $("bs-code").hidden=$("bs-lunch").hidden=true;
       $("bs-back").textContent="Game Night";
       status(message);
@@ -171137,6 +171726,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           if(old){
             if(next.stage==="ended")chime(523,659,784,1047);
             else if(next.stage==="results"&&old.stage!=="results")chime(523,659,784);
+            else if(next.mode==="boss"&&next.live?.shield&&!old.live?.shield)chime(494,330);
+            else if(next.mode==="boss"&&old.live?.shield&&!next.live?.shield)chime(659,988,1318);
             else if(next.live?.phase==="reveal"&&old.live?.phase!=="reveal")chime(659,988);
             else if(old.live?.phase==="countdown"&&next.live?.phase==="play"&&lastCue!==next.live.start+"-0")chime(784,1047);
           }
@@ -171170,7 +171761,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       }
       box.append(el("strong","",room),el("b","",s.players.length>=32?"Room full":url?"Scan to join":"Join with this code"));
       const votes=el("div","bs-votes");
-      for(const [key,[label,icon]] of Object.entries(modes)){
+      if(s.bossOnly){
+        const k=s.boss.kind==="weekly"?globalThis.BWBossRules.weekly(s.now):s.boss.kind;
+        votes.classList.add("br-only");
+        votes.append(el("b","",globalThis.BWBoss.title(k)+" · "+globalThis.BWBoss.level(s.boss.difficulty)));
+      }
+      else for(const [key,[label,icon]] of Object.entries(modes)){
+        if(key==="boss"&&!s.boss)continue;
         const item=el("div",s.available.includes(key)?"":"bs-muted");
         item.append(art(icon),el("span","",label),el("b","",s.available.includes(key)?s.votes[key]||"0":"–"));
         votes.append(item);
@@ -171295,15 +171892,20 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(stage==="lobby"){
         icon="nightSky";title=game?"Vote for game "+(game+1):"Game Night";
         sub=s.players.length<2?"Waiting for players":autoAt?"Vote on your device":"Hosted by "+name(s,s.host);
+        if(s.bossOnly){title="Boss Rush";icon="bossRush";}
         if(autoAt)label="Next game";
       }else if(stage==="ended"){
         const wins=s.champions;
         icon="trophy";title=wins.length===1?name(s,wins[0])+" wins!":wins.length?"Shared victory!":"Game over";
         sub=(s.lunch?"Lunch Break":"Game Night")+" · "+plural(game,"game");
+        if(s.bossOnly){title="Boss Rush complete";sub="Team recap · "+plural(game,"battle");}
       }else{
         const [kind,artwork]=modes[mode];
         icon=artwork;sub="Game "+game+" · "+kind+" · "+category(live.category);
-        if(result){
+        if(mode==="boss"){
+          title=result?(live.hp?"Time’s up!":"Team victory!"):start?"Get ready":live.shield?"Break the shield!":globalThis.BWBoss.title(live.kind);
+          label=result?(s.back===s.until?"Final scores":s.bossOnly?"Lobby":"Next vote"):start?"Starts in":"Time left";
+        }else if(result){
           const ids=live.winners||[live.champion].filter(Boolean);
           const who=mode==="teams"?live.scores.find(t=>t.id===ids[0])?.name:name(s,ids[0]);
           title=ids.length===1?who+" wins!":ids.length?"Tie for first!":"Time’s up!";
@@ -171322,6 +171924,26 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       }
       return head;
     }
+    function renderBoss(s){
+      const B=globalThis.BWBoss;
+      if(!raid||raid.game!==s.game){
+        const board=el("div","bs-body bs-boss"),top=el("div","bs-boss-head");
+        const hud=B.arena(),right=el("div","bs-boss-team");
+        board.append(hud.wrap,right);scene.replaceChildren(top,board);
+        raid={game:s.game,hud,right,top};
+      }
+      raid.top.replaceChildren(heading(s));
+      raid.hud.update(s.live);
+      const team=panel("Contributions","Damage · Shield");
+      const list=grid(s.players.length);list.id="bs-boss-scores";
+      for(const score of B.sorted(s.live)){
+        const p=s.players.find(o=>o.id===score.id);
+        const row=line(p,"","","boss"+s.game+"-"+p.id);
+        row.append(el("strong","",score.damage),el("b","br-keys",score.keys));
+        list.append(row);
+      }
+      team.append(list);raid.right.replaceChildren(team);
+    }
     function render(s) {
       $("bs-lunch").hidden=!s.lunch||s.stage==="ended";
       const before=new Map();
@@ -171329,6 +171951,21 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         for(const [key,row] of rows)before.set(key,row.getBoundingClientRect?.());
       }
       rows.clear();
+      if(s.live&&s.mode==="boss")renderBoss(s);
+      else {
+        raid=null;
+        normal(s);
+      }
+      for(const [key,row] of rows){
+        const old=before.get(key);
+        if(!old)continue;
+        const to=row.getBoundingClientRect(),dy=old.top-to.top,dx=old.left-to.left;
+        if((dy||dx)&&Math.abs(old.width-to.width)<10)row.animate?.([
+          {transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}
+        ],{duration:440,easing:"cubic-bezier(.2,.7,.3,1)"});
+      }
+    }
+    function normal(s) {
       const body=el("div","bs-body bs-"+s.stage);
       if(s.stage==="lobby")body.append(lobby(s));
       else if(s.stage==="ended"){
@@ -171338,14 +171975,6 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(s.mode==="party"&&s.live?.reveal&&s.players.length>12)body.classList.add("bs-focus");
       body.append(standings(s));
       scene.replaceChildren(heading(s),body);
-      for(const [key,row] of rows){
-        const old=before.get(key);
-        if(!old)continue;
-        const to=row.getBoundingClientRect(),dy=old.top-to.top,dx=old.left-to.left;
-        if((dy||dx)&&Math.abs(old.width-to.width)<10)row.animate?.([
-          {transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}
-        ],{duration:440,easing:"cubic-bezier(.2,.7,.3,1)"});
-      }
     }
     function wake(){
       if(document.hidden){stop();return;}
@@ -171377,6 +172006,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const P=globalThis.BWPlayer,UI=globalThis.BWPlayerUI,cloud=globalThis.BWCloud;
   const prefix="boardwipe.night.v1.",fallback=new Map();
   const modes={
+    boss:["Boss Rush","bossRush",2],
     race:["Live Race","raceFlag",2],
     teams:["Team Race","coopHandshake",4],
     party:["Party Mode","partyPop",3],
@@ -171424,7 +172054,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     const root=$("race-scene"),strip=$("night-strip"),connection=$("race-connection");
     const controllers=new Set();
     const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
-    let short=!!config.lunch;
+    let short=!!config.lunch,rush=!!config.boss;
     let state,child,view="",epoch=0,busy=false,polling=false,offline=false;
     let offset=0,delay=Infinity,pollTimer,timer,tableKey="",barKey="",voteKey="";
     const now=()=>Date.now()+offset;
@@ -171451,10 +172081,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(window.scrollY>80)root.scrollIntoView?.({block:"start"});
     }
     function home(message="") {
-      reset();setRoute("",short);
+      reset();setRoute("",short,rush);
       screen("home","Play",`
         <div class="cup-home night-home">
-          <section class="cup-intro">
+          <section class="cup-intro" id="night-intro">
             <div class="race-kicker"><span data-art="nightSky"></span>2–32 players · Live</div>
             <h1>Game Night</h1>
             <p>One invite keeps everyone together. Vote on the next game and chase the top spot all night.</p>
@@ -171486,24 +172116,25 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
             <a class="night-display-link" href="#screen"><span data-art="bigScreen"></span>Open Big Screen Mode</a>
           </section>
         </div>
-        <section class="party-guide">
+        <section class="party-guide" id="night-guide">
           <div><span data-art="friendPair"></span><b>Invite your group</b><p>Friends can join before the first game or between games. No account needed.</p></div>
-          <div><span data-art="partyPop"></span><b>Everyone votes</b><p>Race with 2 players, play Party Mode with 3, or try teams and tournaments with 4 or more.</p></div>
+          <div><span data-art="partyPop"></span><b>Everyone votes</b><p>Race with 2 players, take on a boss together, play Party Mode with 3, or try teams and tournaments with 4 or more.</p></div>
           <div><span data-art="trophy"></span><b>Win the night</b><p>Build up points across games. The highest score wins when the session ends.</p></div>
         </section>`);
       $("night-look").append(UI.avatar("13.4.10.0"));
+      if(rush)globalThis.BWBoss.home($("night-intro"),$("night-guide"));
       $("night-name").value=P.name();
       function preset(value) {
         short=value;
-        setRoute("",short);
+        setRoute("",short,rush);
         $("night-lunch").setAttribute("aria-pressed",String(short));
         $("night-open").setAttribute("aria-pressed",String(!short));
         $("night-duration").textContent=short?"10 minutes from the first start. Vote between games or let the room pick and start the next one.":"The host starts each game and decides when to finish.";
-        $("night-enter").textContent=short?"Create Lunch Break":"Create Game Night";
+        $("night-enter").textContent=rush?"Create Boss Rush":short?"Create Lunch Break":"Create Game Night";
       }
       on("night-lunch",()=>preset(true));on("night-open",()=>preset(false));
       const tab=join=>{
-        $("night-preset").hidden=join;
+        $("night-preset").hidden=join||rush;
         $("night-name-box").hidden=join;$("night-code-box").hidden=!join;
         $("night-name").required=!join;$("night-code").required=join;
         $("night-host").setAttribute("aria-pressed",String(!join));$("night-join").setAttribute("aria-pressed",String(join));
@@ -171516,7 +172147,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       on("night-host",()=>tab(false));on("night-join",()=>tab(true));
       $("night-form").addEventListener("submit",e=>{
         e.preventDefault();
-        return $("night-name-box").hidden?enter($("night-code").value):send("create",{preset:short?"lunch":"open",name:$("night-name").value,look:P.look()});
+        return $("night-name-box").hidden?enter($("night-code").value):send("create",{preset:rush?"boss":short?"lunch":"open",boss:"weekly",name:$("night-name").value,look:P.look()});
       });
       const code=read("recent");
       if(valid(code))$("night-resume").append(button("night-return","race-secondary","Return to "+code,()=>enter(code)));
@@ -171530,7 +172161,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     function schedule(retry=false) {
       clearTimeout(pollTimer);
-      if(!state||document.hidden||state.stage==="ended"||child&&state.stage==="playing")return;
+      if(!state||document.hidden||state.stage==="ended")return;
+      if(child&&state.stage==="playing") {
+        if(state.mode==="boss")pollTimer=setTimeout(()=>send("sync"),retry?1700:Math.max(80,Math.min(850,state.match.end-now()+60)));
+        return;
+      }
       const at=state.stage==="results"?state.back:state.autoAt||state.until;
       const ms=at?Math.max(100,Math.min(state.stage==="results"?12000:1400,at-now()+60)):1400;
       pollTimer=setTimeout(()=>send("sync"),retry?2000:ms);
@@ -171539,7 +172174,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       clearTimeout(pollTimer);clearTimeout(timer);
       if(!document.hidden&&state&&state.stage!=="ended") {
         countdown();
-        if(!child||state.stage==="results")return send("sync");
+        if(!child||state.stage==="results"||state.mode==="boss")return send("sync");
       }
     }
     async function request(body,controller,timeout=9000) {
@@ -171570,6 +172205,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         }
         if(offline||!sync||state?.stage!==next.stage){notice();offline=false;}
         accept(next,start);
+        if(action==="play")return state;
       } catch(e) {
         if(serial!==epoch||closed(e))return;
         if(view==="loading")return home(e.message);
@@ -171598,7 +172234,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         }
         if(epoch!==serial)return;
         accept(next,start);
-        if(state?.stage==="results")schedule();
+        if(state?.stage==="results"||state?.mode==="boss"||!child)schedule();
         return state?.game===game?state.match:null;
       };
     }
@@ -171609,12 +172245,26 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         offset=next.now+elapsed/2-Date.now();delay=elapsed;
       }
       if(!state)setRoute(next.code);
-      short=!!next.lunch;
+      short=!!next.lunch;rush=!!next.bossOnly;
       if(next.me)save("recent",next.code);
       else if(read("recent")===next.code)save("recent","");
       if(child&&(!next.match||state.game!==next.game))endGame();
       state=next;
-      if(state.match) {
+      let reward;
+      for(const result of state.receipts||[]) {
+        const earned=P.boss(state.id,result);
+        if(result.game===state.game)reward=earned;
+      }
+      if(state.match&&state.mode==="boss"){
+        if(!child){
+          view="game";
+          if($("panel").open&&!cloud.switching())closePanel();
+          child=globalThis.BWBoss.open({...config,now,play:data=>send("play",data)});
+          if(window.scrollY>80)strip.parentNode.scrollIntoView?.({block:"start"});
+        }
+        child.update(state,reward);
+        gameBar();
+      }else if(state.match) {
         if(!child){
           view="game";
           const mode=state.mode==="party"?globalThis.BWParty:state.mode==="tournament"?globalThis.BWTournament:globalThis.BWRace;
@@ -171632,7 +172282,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       clearTimeout(timer);
       if(!state||state.stage==="ended"||document.hidden)return;
       const seconds=t=>Math.max(0,Math.ceil((t-now())/1000));
-      if($("night-time"))$("night-time").textContent=(state.back===state.until?"Final in ":"Vote in ")+seconds(state.back)+"s";
+      if($("night-time"))$("night-time").textContent=(state.back===state.until?"Final in ":rush?"Lobby in ":"Vote in ")+seconds(state.back)+"s";
       if($("night-lunch-clock")){
         const left=state.until?seconds(state.until):600;
         $("night-lunch-clock").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
@@ -171661,7 +172311,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       if(key===barKey)return;
       barKey=key;strip.hidden=false;
       const summary=el("div","night-bar-title");
-      summary.append(art("nightSky"),el("b","",(state.lunch?"Lunch Break":"Game Night")+" · "+state.game),el("span","",title(state.mode)));
+      summary.append(art("nightSky"),el("b","",(state.lunch?"Lunch Break":rush?"Battle":"Game Night")+" · "+state.game),el("span","",title(state.mode)));
       if(state.lunch){const time=el("b");time.id="night-lunch-clock";summary.append(time);}
       const total=button("night-table","night-score",me().points+" pts · Standings",()=>{
         openPanel("Game Night standings",content=>standings(content),$("night-table"));
@@ -171729,11 +172379,11 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           e.preventDefault();return send("join",{name:$("night-alias").value,look:P.look()});
         });
         on("night-other",()=>home());
-        $("night-message").textContent=waiting?title(state.mode)+" in progress":"Join the next vote";
+        $("night-message").textContent=waiting?title(state.mode)+" in progress":rush?"Join Boss Rush":"Join the next vote";
         $("night-about").textContent=waiting?"Stay here. You’ll be able to join when the game ends.":"Your friends will see your nickname, votes and points.";
       }
       $("night-seat").disabled=state.players.length>=32;
-      $("night-seat").textContent=state.players.length>=32?"Room full":"Join Game Night";
+      $("night-seat").textContent=state.players.length>=32?"Room full":rush?"Join Boss Rush":"Join Game Night";
       updateStandings();
     }
     function updateStandings(){
@@ -171776,7 +172426,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           <div class="night-lunch-banner" id="night-lunch-banner" hidden><strong>Lunch Break</strong><b id="night-lunch-clock"></b><span id="night-launch"></span></div>
           <div class="night-columns">
             <section class="race-card night-vote">
-              <div class="cup-line"><h2>Pick a game</h2><span id="night-votes"></span></div>
+              <div class="cup-line"><h2 id="night-prompt">Pick a game</h2><span id="night-votes"></span></div>
+              <div id="boss-settings" hidden></div>
               <div class="night-ballot" id="night-ballot" role="group" aria-label="Game vote"></div>
               <div class="cup-fields"><label>Category vote<select id="night-pool"></select></label></div>
               <div id="night-tally"></div>
@@ -171790,6 +172441,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
               <details class="night-history">
                 <summary>Scoring and prizes</summary>
                 <p>Winners get 5 points. Second place earns 3 in individual games. Other scorers get 1.</p>
+                <p>In Boss Rush, help clear a tile or break a shield for 5 points on a win or 1 on timeout.</p>
                 <p>Team Race splits players into two teams by score. Submit a valid guess to earn 5 for a team win or 1 otherwise. A tournament may give some players a first-round bye.</p>
                 <p>Score in three different modes to earn the Disco Ball avatar. Win the night after scoring in at least two games for the Neon frame. Prizes unlock at the end of the session.</p>
               </details>
@@ -171801,6 +172453,13 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         $("night-title").textContent=state.game?"Vote for game "+(state.game+1):"Game Night lobby";
         voteKey="";
         $("night-room").textContent=state.code;
+        if(rush){
+          $("night-title").textContent="Boss Rush";
+          $("night-prompt").textContent=state.game?"Next battle":"Team setup";
+          $("night-votes").hidden=$("night-ballot").hidden=true;
+          $("night-end").textContent="End session";
+        }
+        if(state.boss)globalThis.BWBoss.settings($("boss-settings"),state,host(),data=>send("configure",data));
         $("night-ticket").append(displayButton("race-secondary"));
         $("night-lunch-banner").hidden=!state.lunch;
         on("night-copy",()=>copyGameLink("night="+state.code,"night-note","Invite copied!","Share Game Night","Game Night link"));
@@ -171815,6 +172474,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           const b=button("night-"+mode,"night-choice","",()=>send("vote",{
             vote:me().vote===mode?null:mode,category:me().category}));
           b.append(art(icon),el("b","",label),el("small","",min+"+ players"));
+          if(mode==="boss"&&!state.boss)b.hidden=true;
           $("night-ballot").append(b);
         }
         const pool=$("night-pool");
@@ -171829,14 +172489,15 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
           button("night-claim","race-secondary","Take over as host",()=>send("claim")));
         on("night-leave",()=>send("leave"));
         $("night-end").hidden=!host()||!state.game;
-        on("night-end",()=>confirmAction("End night","Close voting and crown the player with the most points? Tied leaders share the title.","end"));
+        on("night-end",()=>confirmAction(rush?"End session":"End night",rush?"Finish Boss Rush and see the team recap?":"Close voting and crown the player with the most points? Tied leaders share the title.","end"));
         history($("night-log"));
       }
       if($("night-claim"))$("night-claim").hidden=!state.claim;
-      const key=JSON.stringify([state.players,state.available,state.autoAt]);
+      const key=JSON.stringify([state.players,state.available,state.autoAt,state.boss]);
       if(voteKey===key)return;
       voteKey=key;
-      $("night-default").textContent="Most votes wins. Ties are drawn at random. "+
+      if(state.boss)globalThis.BWBoss.settingsUpdate(state);
+      $("night-default").textContent=rush?"Vote for a category or leave it on Shuffle all. Everyone plays together for up to 90 seconds.":"Most votes wins. Ties are drawn at random. "+
         (state.suggestion?"Without votes, you’ll play "+title(state.suggestion)+" on Shuffle all.":"")+
         (state.until?" Only games that fit the clock are available.":"");
       if($("night-claim"))$("night-claim").parentNode.querySelector("p").textContent=state.autoAt?"Voting is open. The next game starts automatically.":"Waiting for the host to start…";
@@ -171854,7 +172515,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       for(const p of state.players)if(p.category)categories.set(p.category,1+(categories.get(p.category)||0));
       $("night-tally").replaceChildren(...[...categories].sort((a,b)=>b[1]-a[1]).map(([v,n])=>el("b","",category(v)+" · "+n)));
       if(host()){
-        $("night-start").textContent=n<2?"Invite another player":state.lunch?(state.game?"Start now":"Start Lunch Break"):"Start game "+(state.game+1);
+        $("night-start").textContent=n<2?"Invite another player":rush?"Start Boss Rush":state.lunch?(state.game?"Start now":"Start Lunch Break"):"Start game "+(state.game+1);
         manage();
       }
     }
@@ -171910,7 +172571,16 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       $("night-place").textContent=p?"You earned "+p.points+" points and won "+p.wins+(p.wins===1?" game.":" games."):"Game Night has ended.";
       globalThis.BWScreen.awards($("night-awards"),state);
       if(reward?.xp)UI.reward($("night-reward"),reward);
-      if(p&&(P.stats().nightModes>=3||P.stats().nightWins))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
+      if(p&&(P.stats().nightModes>=3||P.stats().nightWins||rush&&P.stats().bossWins))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
+      if(rush){
+        document.title="Team results · Boss Rush · Boardwipe";
+        $("night-winner").textContent="Boss Rush complete";
+        $("night-total").textContent=state.game+(state.game===1?" battle":" battles");
+        const recent=state.log.filter(r=>r.winners.length).length;
+        $("night-leaders").textContent=recent+(recent===1?" team win":" team wins")+
+          (state.game>state.log.length?" in the last "+state.log.length+" battles":"");
+        $("night-new").textContent="New Boss Rush";
+      }
       $("night-new").parentNode.append(displayButton("night-score"));
       on("night-new",()=>{if(read("recent")===state.code)save("recent","");home();});
       updateStandings();history($("night-log"));
@@ -175015,7 +175685,7 @@ globalThis.BWCloud.boot(() => {
     $("together-error").textContent="";
     together.showModal();
   });
-  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode"])
+  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode","boss-mode"])
     $(id).addEventListener("click",hideTogether);
   $("together-form").addEventListener("submit",e=>{
     e.preventDefault();
@@ -175027,6 +175697,7 @@ globalThis.BWCloud.boot(() => {
     }
     hideTogether();navigate(mode+"="+code);
   });
+  $("boss-mode").addEventListener("click",()=>navigate("boss"));
   $("night-mode").addEventListener("click",()=>navigate("night"));
   $("night-quick").addEventListener("click",()=>navigate("night"));
   $("teams-mode").addEventListener("click",()=>navigate("teams"));
@@ -175164,7 +175835,8 @@ globalThis.BWCloud.boot(() => {
     hideTogether();
     const lunch = location.hash === "#lunch";
     const big = location.hash === "#screen" || location.hash.startsWith("#screen=");
-    const night = lunch || location.hash === "#night" || location.hash.startsWith("#night=");
+    const boss = location.hash === "#boss";
+    const night = lunch || boss || location.hash === "#night" || location.hash.startsWith("#night=");
     const timed = survival || enteringRace || tournament || party || night || big;
     if (timed && !timedMode) beforeTimed = routeHash || "";
     timedMode?.dispose();
@@ -175193,11 +175865,11 @@ globalThis.BWCloud.boot(() => {
     if (night || tournament || party) {
       const mode = night ? "night" : party ? "party" : "tournament";
       timedMode = (night ? globalThis.BWNight : party ? globalThis.BWParty : globalThis.BWTournament).open({
-        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode), lunch,
+        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode), lunch, boss,
         themes, preferences, makeTiles, openPanel, closePanel, gameLink, copyGameLink,
-        setRoute(code,short=lunch) {
+        setRoute(code,short=lunch,rush=boss) {
           const url = new URL(location.href);
-          url.hash = code ? mode + "=" + code : short ? "lunch" : mode;
+          url.hash = code ? mode + "=" + code : rush ? "boss" : short ? "lunch" : mode;
           window.history.replaceState(null, "", url.href);
           routeHash = location.hash;
         }
