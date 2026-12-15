@@ -2,6 +2,8 @@
 
 ## [▶ Play Boardwipe](https://caleb-guyer.github.io/boardwipe/)
 
+**[Play Reverse Mode](https://caleb-guyer.github.io/boardwipe/#reverse)** · Solo or 2–32 players online. One answer, nine clues, 12 seconds. Tap every match and lock in for a perfect streak.
+
 **[Play Hot Seat](https://caleb-guyer.github.io/boardwipe/#hotseat)** · 2–12 players, one device or online. Answer before your clock runs out and pass the turn. Last player standing wins.
 
 **[Play Turf War](https://caleb-guyer.github.io/boardwipe/#turf)** · 4–32 players on 2–4 teams. Capture tiles, steal them back and score for every second you hold them.
