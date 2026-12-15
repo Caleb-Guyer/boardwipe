@@ -5251,6 +5251,219 @@ body.on-projector {
   }
 }
 
+
+/* Crew Wars */
+#together-menu #crew-mode {
+  grid-column:1/-1; min-height:60px; background:#ffe69b; flex-direction:row;
+  text-align:left; gap:12px; padding:9px 12px;
+}
+#together-menu #crew-mode .icon { background:#fffbe8; }
+#together-menu #crew-mode:hover,#together-menu #boss-mode:hover { background:#fff5ca; }
+.player-avatar.frame-crew-gold,.player-avatar.frame-dynasty {
+  box-shadow:0 0 0 2px #ffdd58,0 0 0 3px #493813,0 4px 0 2px #aa651b;
+}
+.player-avatar.frame-dynasty {
+  box-shadow:0 0 0 2px #eed490,0 0 0 4px #533399,0 3px 0 4px #302341;
+}
+.frame-crew-gold::before,.frame-dynasty::before {
+  inset:auto 7% -18%; height:27%; border:1px solid #403018; border-radius:1px;
+  background:linear-gradient(125deg,#f5af34 25%,#fff1a3 42%,#ffd044 50%); z-index:2;
+  clip-path:polygon(0 0,40% 0,50% 20%,60% 0,100% 0,89% 50%,100% 96%,50% 82%,0 96%,11% 50%);
+}
+.frame-dynasty::before { inset:-27% 15% auto; height:38%; clip-path:polygon(0 0,27% 40%,50% 0,73% 40%,100% 0,89% 95%,11% 95%); }
+.cw-crest {
+  --cut:polygon(50% 0,96% 15%,96% 63%,85% 80%,50% 100%,15% 80%,4% 63%,4% 15%);
+  display:inline-grid; place-items:center; width:2.7em; aspect-ratio:1; position:relative; flex:none;
+  color:var(--ink); background:#211e2d; clip-path:var(--cut);
+}
+.cw-crest::before {
+  content:""; position:absolute; inset:5.4%; background:linear-gradient(115deg,#ffffff2b 0 48%,transparent 48%),var(--crew);
+  clip-path:var(--cut);
+}
+.cw-crest .icon { position:relative; width:59%; height:59%; margin-top:-5%; }
+.cw-poster {
+  display:flex; align-items:center; justify-content:center; gap:2%;
+  background:radial-gradient(#ffffff21 1px,transparent 1px) 0 0/13px 13px,#302849;
+  margin:28px 3px; padding:8% 3%; border-radius:14px; border:2px solid;
+  box-shadow:3px 4px 0 var(--ink); transform:rotate(-2deg);
+}
+.cw-poster .cw-crest { width:27%; transform:rotate(-12deg); }
+.cw-poster .cw-crest:nth-child(2) { width:34%; transform:translateY(-6%) rotate(2deg); }
+.cw-poster .cw-crest:last-child { transform:rotate(15deg); }
+.cw-home .cup-fields { gap:13px; }
+#cw-saved { display:grid; gap:12px; }
+#race-screen #cw-saved h2 { font-size:1.1rem; }
+#cw-saved button { justify-content:flex-start; text-align:left; overflow-wrap:anywhere; }
+.cw-design-name { display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:center; }
+#cw-preview { display:flex; align-self:end; }
+#cw-preview .cw-crest { width:54px; }
+.cw-swatches { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
+#cw-emblems { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.cw-swatches button {
+  display:grid; place-items:center; background:white; min-width:0; height:38px;
+  border:1px solid #a8aa9c; border-radius:8px; padding:4px;
+}
+.cw-swatches button:hover { border-color:var(--ink); }
+.cw-swatches [aria-pressed=true] { background:#eee5ff; outline:2px solid; outline-offset:1px; border-color:var(--ink); }
+#cw-colors [aria-pressed=true]::after { content:"✓"; font-weight:900; }
+.cw-swatches .icon { width:24px; height:24px; }
+.cw-join { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:8px; padding-top:12px; border-top:1px solid var(--line); }
+#cw-invite-art .cw-crest { margin:24px 0; width:125px; transform:rotate(-6deg); }
+.cw-dialog { margin-top:14px; }
+.cw-dialog .night-qr-image { margin-block:0; width:min(47vw,200px); }
+.cw-invite-code { font:800 1.27rem var(--mono); letter-spacing:.045em; user-select:all; text-align:center; overflow-wrap:anywhere; }
+.cw-dialog a { text-decoration:none; }
+.cw-dialog .player-note { text-align:center; }
+.cw-dialog .player-note:empty { display:none; }
+.cw-dashboard .race-heading { align-items:center; }
+#race-screen #cw-cup { overflow-wrap:anywhere; }
+.cw-tools,.cw-foot,.cw-actions,.cw-identity,.cw-name,.cw-record,.cw-medal { display:flex; align-items:center; gap:10px; }
+.cw-foot,.cw-tools,.cw-actions { flex-wrap:wrap; }
+.cw-tools select { color:var(--ink); border:1.6px solid; background:white; padding:9px; border-radius:6px; font:inherit; max-width:100%; }
+.cw-foot { padding:10px 0; }
+#cw-leave { color:#9b371e; margin-left:auto; }
+.cw-banner {
+  margin:0 0 22px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  gap:24px; align-items:center; background:linear-gradient(115deg,transparent 0 18%,#ffffff07 18% 36%,transparent 36%),
+    radial-gradient(#ffffff15 1.3px,transparent 1.4px) 0 0/14px 14px,#312947;
+  padding:clamp(18px,2.7vw,32px); border-radius:16px; color:#fffbed;
+  border:2px solid #20192f; box-shadow:4px 5px 0 #20192f; position:relative; isolation:isolate;
+}
+.cw-banner.cw-gold {
+  box-shadow:inset 0 0 0 4px #ffdb67,4px 5px 0 #20192f;
+  background:repeating-linear-gradient(115deg,#ffffff0a 0 25px,transparent 25px 50px),
+    radial-gradient(ellipse at 4% 110%,#945b2a,transparent 58%),#2a2045;
+}
+.cw-banner.cw-gold .cw-meta small { color:#ffe083; }
+.cw-banner .cw-identity { gap:clamp(12px,2vw,24px); }
+.cw-banner .cw-crest { width:clamp(78px,10vw,115px); transform:rotate(-5deg); }
+.cw-meta { min-width:0; display:grid; gap:6px; }
+.cw-meta small { color:var(--crew); font:800 .9rem var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+#race-screen .cw-meta h2 { font-size:clamp(1.5rem,3.2vw,2.45rem); overflow-wrap:anywhere; }
+.cw-meta b { font:800 1rem var(--mono); }
+.cw-today-box { display:grid; gap:6px; overflow-wrap:anywhere; min-width:0; }
+.cw-today-box > b { font:1.16rem var(--display); letter-spacing:-.025em; }
+.cw-today-box > span { color:#f2ebff; font-size:.95rem; }
+.cw-actions { gap:10px; margin-top:8px; color:var(--ink); }
+.cw-actions:empty { display:none; }
+.cw-actions .primary { width:auto; flex:1; background:var(--crew); box-shadow:0 3px 0 #171527; }
+.cw-actions .primary:hover { filter:brightness(1.08); }
+#cw-double { background:#ffdb67; box-shadow:0 3px 0 #171527; }
+.cw-actions button:focus-visible { outline-color:#ffdf66; }
+.cw-card { padding:clamp(14px,2.2vw,26px); }
+.cw-tabbar { display:flex; gap:6px; flex-wrap:wrap; padding:4px; background:#edece3; border-radius:9px; margin-bottom:16px; }
+.cw-tabbar button { flex:auto; border:none; padding:10px; background:none; font-size:.96rem; color:var(--ink); font-weight:800; border-radius:7px; }
+.cw-tabbar button:hover { background:#fff9e2; }
+.cw-tabbar [aria-pressed=true],.cw-tabbar [aria-pressed=true]:hover { color:white; background:var(--ink); }
+#cw-content { min-width:0; }
+.cw-board { display:grid; gap:6px; min-width:0; }
+.cw-line {
+  display:grid; grid-template-columns:2.35em minmax(0,3.8fr) repeat(5,minmax(0,1fr)) minmax(0,1.2fr);
+  align-items:center; min-width:0; gap:.6em; padding:.54em .74em; border-radius:9px;
+  font-variant-numeric:tabular-nums; background:#f5f4ed; border:1.5px solid transparent;
+}
+.cw-line > span,.cw-rank,.cw-total { text-align:center; }
+.cw-own { background:#efeaff; border-color:#8261cb; }
+.cw-winner { background:#ffeb9e; border-color:var(--ink); }
+.cw-label { font:800 .89em var(--mono); background:none; color:var(--muted); }
+.cw-label > span:nth-child(2) { text-align:left; padding-left:.5em; }
+.cw-name { min-width:0; gap:.55em; font-weight:780; }
+.cw-name bdi,.cw-identity bdi { overflow-wrap:anywhere; }
+.cw-name .cw-crest { width:2.36em; }
+.cw-medal { flex-direction:row-reverse; gap:2px; font-size:.8em; color:var(--ink); background:#ffe477; border-radius:8px; padding:.24em .46em; }
+.cw-medal .icon { width:1.25em; height:1.25em; }
+.cw-total { font:1.15em var(--display); letter-spacing:-.035em; }
+.cw-day { font-weight:680; color:#535548; padding:.4em 0; }
+.cw-today { color:#302247; background:#e0d7fc; border-radius:6px; }
+.cw-boost { color:#251b32; background:#ffe282; border-radius:7px; font-weight:850; }
+.cw-boost small { font:900 .76em var(--mono); margin-left:.3em; }
+.cw-reserve { text-decoration:line-through; }
+#race-screen .cw-caption { margin:14px auto 8px; }
+#race-screen .cw-empty { padding:18px; background:#e9f6e8; margin:12px 0; font-weight:650; border-radius:9px; }
+.cw-record,.cw-week { border-bottom:1px solid var(--line); padding:13px 8px; font-weight:750; overflow-wrap:anywhere; }
+.cw-record strong { margin-left:auto; font:800 1rem var(--mono); flex:none; }
+.cw-week summary { cursor:pointer; }
+#race-screen .cw-week p { margin-top:10px; font-weight:600; }
+#cw-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; margin:14px 0 9px; }
+#cw-guess { min-height:48px; border:1.6px solid; font-size:1.05rem; }
+.cw-summary,#cw-result { display:grid; gap:14px; }
+#cw-result { background:#ffefb0; margin-top:18px; }
+.cw-summary .cw-identity { font:1.18rem var(--display); }
+#cw-log { display:grid; max-height:34vh; overflow:auto; }
+#cw-log div { padding:9px 0; border-top:1px solid var(--line); font-weight:750; overflow-wrap:anywhere; }
+
+#big-screen .cw-project { flex:1; gap:1vh; padding:1.8vmin; }
+.cw-project .cw-board { gap:.65vh; }
+.cw-project .cw-line {
+  background:#433b61; color:#fff9e8; min-height:6.75vh; padding:.25em .65em;
+  font-size:1.08em; border-radius:.55em;
+}
+.cw-project .cw-crest { width:2.02em; }
+.cw-project .cw-name bdi { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.cw-project .cw-label { color:#dbcaff; background:none; min-height:4vh; font-size:.91em; }
+.cw-project .cw-day { color:inherit; padding:.16em; }
+.cw-project .cw-today { background:#665b8c; }
+.cw-project .cw-winner,.cw-project .cw-boost { color:#251b32; background:#ffe282; }
+.cw-project .cw-total { color:#acf3cc; }
+.cw-project .cw-winner .cw-total { color:inherit; }
+#big-screen .cw-project .cw-caption { margin:auto 0 0; color:#e3dafa; text-align:center; font-weight:750; font-size:.89em; }
+@media(max-width:850px) {
+  .cw-banner { grid-template-columns:1fr; gap:15px; }
+  .cw-banner .cw-crest { width:72px; }
+  .cw-banner .cw-identity { gap:12px; }
+  .cw-tools { gap:7px; }
+  .cw-tools button { font-size:.87rem; }
+  .cw-line { gap:.2em; padding:.42em; grid-template-columns:2.2em minmax(0,3.5fr) repeat(5,minmax(0,1fr)) minmax(0,1.2fr); }
+  .cw-project .cw-line { min-height:44px; font-size:.95em; }
+  .cw-boost small { display:block; margin:0; }
+}
+@media(max-width:740px) {
+  .cw-card { padding:10px; }
+  .cw-tools .race-secondary { flex:auto; }
+  .cw-tabbar { margin-bottom:8px; gap:3px; }
+  .cw-tabbar button { font-size:.84rem; padding:9px 3px; }
+  .cw-line,.cw-project .cw-line {
+    grid-template-columns:2.4em repeat(5,minmax(0,1fr)) 3.1em;
+    row-gap:.3em; padding:.45em; font-size:.95rem;
+  }
+  .cw-line .cw-name { grid-column:2/7; grid-row:1; }
+  .cw-line .cw-total,.cw-line > span:last-child { grid-column:7; grid-row:1; }
+  .cw-line .cw-day { grid-row:2; color:inherit; font-size:.89rem; }
+  .cw-line .cw-day:nth-child(3) { grid-column:2; }
+  .cw-line .cw-day:nth-child(4) { grid-column:3; }
+  .cw-line .cw-day:nth-child(5) { grid-column:4; }
+  .cw-line .cw-day:nth-child(6) { grid-column:5; }
+  .cw-line .cw-day:nth-child(7) { grid-column:6; }
+  .cw-line .cw-day::before { display:block; font:700 .71rem var(--mono); opacity:.82; margin-bottom:3px; }
+  .cw-line .cw-day:nth-child(3)::before { content:"Mon"; }
+  .cw-line .cw-day:nth-child(4)::before { content:"Tue"; }
+  .cw-line .cw-day:nth-child(5)::before { content:"Wed"; }
+  .cw-line .cw-day:nth-child(6)::before { content:"Thu"; }
+  .cw-line .cw-day:nth-child(7)::before { content:"Fri"; }
+  .cw-line.cw-label { display:none; }
+  .cw-poster { margin:13px auto; padding:14px; }
+  .cw-poster .cw-crest { width:62px; }
+  .cw-poster .cw-crest:nth-child(2) { width:82px; }
+  .cw-record strong { font-size:.86rem; }
+  .cw-invite-code { font-size:1.05rem; }
+  .cw-actions button { min-height:42px; }
+  .cw-actions .primary { padding-inline:8px; }
+}
+@media(max-width:420px) {
+  .cw-tabbar { display:grid; grid-template-columns:1fr 1fr; }
+  .cw-line,.cw-project .cw-line { grid-template-columns:repeat(10,minmax(0,1fr)); }
+  .cw-line .cw-name { grid-column:2/9; }
+  .cw-line .cw-total { grid-column:9/11; }
+  .cw-line .player-avatar { --sz:23px; }
+  .cw-name .cw-crest { width:2em; }
+  .cw-line .cw-day:nth-child(3) { grid-column:1/3; }
+  .cw-line .cw-day:nth-child(4) { grid-column:3/5; }
+  .cw-line .cw-day:nth-child(5) { grid-column:5/7; }
+  .cw-line .cw-day:nth-child(6) { grid-column:7/9; }
+  .cw-line .cw-day:nth-child(7) { grid-column:9/11; }
+  #cw-colors { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+
 </style>
 </head>
 <body>
@@ -5406,6 +5619,7 @@ body.on-projector {
     <p id="together-error" role="status"></p>
     <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, five games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
     <div class="together-modes">
+      <button id="crew-mode" type="button"><span class="icon" data-icon="crewFlag" aria-hidden="true"></span><span><b>Crew Wars</b><small>Private weekly team championships</small></span></button>
       <button id="boss-mode" type="button"><span class="icon" data-icon="bossRush" aria-hidden="true"></span><span><b>Boss Rush</b><small>2–32 · Co-op against a weekly boss</small></span></button>
       <button id="race-mode" type="button"><span class="icon" data-icon="raceFlag" aria-hidden="true"></span><span><b>Live Race</b><small>2–32 · First to nine</small></span></button>
       <button id="teams-mode" type="button"><span class="icon" data-icon="coopHandshake" aria-hidden="true"></span><span><b>Team Race</b><small>2–4 teams · Shared tiles</small></span></button>
@@ -164343,6 +164557,7 @@ authorization of the copyright holder.
   const drawings = {
     cloudSave: "M6 18H5a4 4 0 0 1-.8-7.9A7.25 7.25 0 0 1 18.4 9 4.6 4.6 0 0 1 19 18h-1 M12 21V10 M8 14l4-4 4 4",
     discoBall: "M12 2v3 M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z M12 5c-5 5-5 11 0 16 5-5 5-11 0-16z M5 10h14 M5 16h14 M20 2v4 M18 4h4",
+    crewFlag: "M4 22V3 M4 4Q9 1 14 4T21 4V15Q18 18 13 15T4 15Z M12 6.8l.9 2.1 2.1.3-1.6 1.4.4 2.1-1.8-1-1.9 1 .4-2.1-1.6-1.4 2.2-.3Z",
     bossRush: "M4 10Q1 7 3 3l5 4Q12 5 16 7l5-4q2 4-1 7 3 2 2 6-2 5-10 5T2 16q-1-4 2-6Z M6 11l3 2 M18 11l-3 2 M7 16l2 2 3-2 3 2 2-2 M12 6Q7 0 6 4 M12 6q5-6 6-2",
     bigScreen: "M2 4h20v13H2z M12 17v4 M7 21h10 M6 13V9 M10 13V7 M14 13v-2 M18 13V8",
     screenSound: "M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14",
@@ -165513,7 +165728,7 @@ authorization of the copyright holder.
   const V=globalThis.BWVault, listeners=new Set();
   const fx="boardwipe.", games=fx+"v1.", xp=fx+"xp.v1.", profile=fx+"player.v1";
   const leagueFrames=fx+"leagues.frames.v1", survivor=fx+"survival.v1.best";
-  const privateFiles=new Set([fx+"night.v1.player",fx+"night.v1.recent",fx+"party.v1.player",fx+"party.v1.recent",fx+"tournament.v1.player",fx+"tournament.v1.recent",fx+"tournament.v1.prize",profile,leagueFrames,survivor,fx+"leagues.v1",fx+"friends.v1",fx+"ranked.profile.v1",
+  const privateFiles=new Set([fx+"crews.v1",fx+"crews.prize.v1",fx+"night.v1.player",fx+"night.v1.recent",fx+"party.v1.player",fx+"party.v1.recent",fx+"tournament.v1.player",fx+"tournament.v1.recent",fx+"tournament.v1.prize",profile,leagueFrames,survivor,fx+"leagues.v1",fx+"friends.v1",fx+"ranked.profile.v1",
     fx+"survival.v1.player",fx+"survival.v1.name",fx+"race.nickname",fx+"options.v1",fx+"unlimited.active.v1"]);
   const transferable=k=>typeof k==="string"&&(privateFiles.has(k)||k.startsWith(xp)||k.startsWith(fx+"bingo.v1.")||
     k.startsWith(fx+"daily.compare.")||k.startsWith(games)&&!k.startsWith(games+"duel-"));
@@ -165583,6 +165798,23 @@ authorization of the copyright holder.
         } else if(k===survivor) {
           const a=json(remote,{}),b=json(val,{});
           if(a.tiles>b.tiles||a.tiles===b.tiles&&a.guesses<=b.guesses)continue;
+        } else if(k===fx+"crews.prize.v1"){
+          if(Number(remote)>=Number(val))continue;
+        } else if(k===fx+"crews.v1"){
+          // A player can join or leave different cups on two devices.
+          // Apply only this device's edits to the list shared by that key.
+          const first=json(old,null),local=json(val,null),latest=json(remote,null);
+          if(latest&&local&&latest.key===local.key){
+            const before=new Map((first?.rooms||[]).map(r=>[r.id,r]));
+            const rooms=new Map(latest.rooms.map(r=>[r.id,r]));
+            for(const r of local.rooms){
+              if(!before.has(r.id)||rooms.has(r.id)&&JSON.stringify(before.get(r.id))!==JSON.stringify(r))rooms.set(r.id,r);
+              before.delete(r.id);
+            }
+            for(const id of before.keys())rooms.delete(id);
+            out.set(k,JSON.stringify({key:latest.key,rooms:[...rooms.values()]}));
+          }
+          continue;
         } else if(k===leagueFrames) {
           out.set(k,JSON.stringify(Array.from(new Set([...json(remote,[]),...json(val,[])])).sort()));continue;
         } else if(k.startsWith(fx+"daily.compare.")||k.endsWith(".player")) {
@@ -167729,7 +167961,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     ["Classic","classic"],["Double","double",2],["Checkered","checkered","team"],
     ["Orbit","orbit","ten"],["Gold","gold","perfect"],["Prism","prism",12],
     ["Bronze Laurel","laurel",{league:0}],["Silver Wings","wings",{league:1}],["Gold Crown","crown",{league:2}],
-    ["Knockout","knockout",{cup:true}],["Neon","neon","headliner"],["Thunder","thunder","charged"]
+    ["Knockout","knockout",{cup:true}],["Neon","neon","headliner"],["Thunder","thunder","charged"],
+    ["Crew Gold","crew-gold",{crew:1}],["Dynasty","dynasty",{crew:3}]
   ];
   const titles=[["Rookie",""],...badges.map(b=>[b.name,b.icon,b.id])];
   const options=[avatars,colors,frames,titles];
@@ -167751,6 +167984,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const decode=look=>valid(look)?look.split(".").map(Number):[0,0,0,0];
   function unlocked(option,stats) {
     const gate=option[2];
+    if(gate?.crew)return (stats.crewWins||0)>=gate.crew;
     if(gate?.cup)return !!stats.cupChampion;
     if(gate?.league!=null)return !!stats.leagueFrames?.includes(6+gate.league);
     if(gate?.edition)return !!stats.bingoFrames?.includes(gate.edition);
@@ -167758,7 +167992,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   }
   const available=(look,stats)=>decode(look).map((n,i)=>unlocked(option(i,n),stats)?n:0).join(".");
   const byId=id=>badges.find(b=>b.id===id);
-  const hint=opt=>opt[2]?.cup?"Win a tournament":opt[2]?.league!=null?"Win a Private League week in "+["Bronze","Silver","Gold"][opt[2].league]:opt[2]?.edition?"Complete this week’s Bingo card":!opt[2]?"Available now":typeof opt[2]==="number"?"Reach level "+opt[2]:byId(opt[2]).description;
+  const hint=opt=>opt[2]?.crew?(opt[2].crew===1?"Score for a Crew Wars champion":"Score in three winning weeks with one crew"):opt[2]?.cup?"Win a tournament":opt[2]?.league!=null?"Win a Private League week in "+["Bronze","Silver","Gold"][opt[2].league]:opt[2]?.edition?"Complete this week’s Bingo card":!opt[2]?"Available now":typeof opt[2]==="number"?"Reach level "+opt[2]:byId(opt[2]).description;
   globalThis.BWKit=Object.freeze({badges,options,avatars,colors,frames,titles,byId,valid,decode,available,unlocked,hint,
     firstWeek,firstFrame,weekId,weekOf,isWeekly,frame,option});
 })();
@@ -168324,6 +168558,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
   const localStorage=globalThis.BWCloud?.storage||globalThis.localStorage;
   const K=globalThis.BWKit, E=globalThis.BoardwipeEngine, league=globalThis.BWLeague;
   const community=globalThis.BWCommunity;
+  const crewPrize="boardwipe.crews.prize.v1";
   const cupPrize="boardwipe.tournament.v1.prize";
   const leaguePrizes="boardwipe.leagues.frames.v1";
   const profileKey="boardwipe.player.v1", prefix="boardwipe.xp.v1.", sv="boardwipe.survival.v1.";
@@ -168454,12 +168689,17 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     s.strongest=all.sort((a,b)=>b.perfect/b.boards-a.perfect/a.boards||most(a,b))[0];
     for(const b of K.badges)if(s[b.metric]>=b.goal) {s.earned.push(b.id);s.xp+=b.xp;}
     Object.assign(s,B.totals(finished,activity,week));
+    s.crewWins=Number(read(crewPrize))||0;
     s.cupChampion=read(cupPrize)===1;
     const frames=read(leaguePrizes);
     s.leagueFrames=Array.isArray(frames)?frames.filter(i=>[6,7,8].includes(i)):[];
     s.xp+=s.bingoXP;
     s.level=1+Math.floor(s.xp/100);
     return s;
+  }
+  function crewAward(wins) {
+    if(!Number.isSafeInteger(wins)||wins<=stats.crewWins)return;
+    store(crewPrize,wins);refresh();
   }
   function cupAward() {
     if(stats.cupChampion)return;
@@ -168663,7 +168903,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       else if(event.key?.startsWith(prefix)) {
         const id=event.key.slice(prefix.length);
         if(!loadRecord(id))finished.delete(id);
-      } else if(event.key!==cupPrize&&event.key!==leaguePrizes&&event.key!=="boardwipe.ranked.profile.v1"&&event.key!==sv+"best")return;
+      } else if(event.key!==crewPrize&&event.key!==cupPrize&&event.key!==leaguePrizes&&event.key!=="boardwipe.ranked.profile.v1"&&event.key!==sv+"best")return;
       refresh();
     });
   }
@@ -168671,7 +168911,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     checkWeek();
     globalThis.BWPlayerUI.open(options,trigger,frames);
   }
-  globalThis.BWPlayer=Object.freeze({init,reload,open,cupAward,leagueAwards,clear,night,boss,party,race,survival,save,name,guestName,look,play,checkWeek,
+  globalThis.BWPlayer=Object.freeze({init,reload,open,crewAward,cupAward,leagueAwards,clear,night,boss,party,race,survival,save,name,guestName,look,play,checkWeek,
     defaultAvatar:()=>profile.avatar,stats:()=>stats,tabOnly:()=>tabOnly,importing:()=>importing,
     listen(fn){listeners.add(fn);return ()=>listeners.delete(fn);}
   });
@@ -171520,6 +171760,558 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
 
 </script>
 <script>
+// Private, asynchronous championships. Only membership IDs and a player key
+// are saved on this device. Board state and scores come from the room service.
+(() => {
+  "use strict";
+  const P=globalThis.BWPlayer,UI=globalThis.BWPlayerUI,E=globalThis.BoardwipeEngine;
+  const cloud=globalThis.BWCloud,storage=cloud.storage,field="boardwipe.crews.v1";
+  const days=["Mon","Tue","Wed","Thu","Fri"];
+  const colors=[["Mint","#94e6bd"],["Gold","#ffda68"],["Orchid","#cab0ff"],["Berry","#ffaec6"],
+    ["Sky","#92d4ff"],["Coral","#ff986c"],["Lime","#c6eb76"],["Ice","#98ecea"]];
+  const marks=[["Pennant","crewFlag"],["Rocket","profileRocket"],["Ghost","hauntingGhost"],["Star","star"],
+    ["Lightning","typeBolt"],["Fox","profileFox"],["Crown","profileCrown"],["Planet","planet"],
+    ["Phoenix","profilePhoenix"],["Controller","controller"],["Invader","arcadeInvader"],["Disco","discoBall"]];
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,text)=>{
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(text!=null)n.textContent=text;
+    return n;
+  };
+  function icon(key){
+    const n=el("span","icon");n.setAttribute("aria-hidden","true");
+    globalThis.BoardwipeIcons.paint(n,key);return n;
+  }
+  function button(id,cls,text,fn){
+    const b=el("button",cls,text);
+    if(id)b.id=id;
+    b.type="button";b.addEventListener("click",fn);return b;
+  }
+  function crest(c){
+    const n=el("span","cw-crest");
+    n.style.setProperty("--crew",colors[c.color][1]);
+    n.append(icon(marks[c.emblem][1]));return n;
+  }
+  const summary=s=>s.closed?s.champions.length?"Champions · "+s.standings.filter(t=>s.champions.includes(t.id)).map(t=>t.name).join(" & "):
+    "Week complete · Next board Monday":days[s.index]+" · Day "+(s.index+1)+" of 5";
+  const own=s=>s.standings.find(c=>c.id===s.crew);
+  const rank=(s,t)=>1+s.standings.filter(c=>c.total>t.total).length;
+  const clean=value=>String(value).trim().split(/#crew=/i).pop().toUpperCase().replace(/[\s-]/g,"");
+  function boardTable(s){
+    const grid=el("div","cw-board");
+    const header=el("div","cw-line cw-label");
+    header.append(el("span","","#"),el("span","","Crew"));
+    for(const d of days)header.append(el("span","cw-day",d));
+    header.append(el("span","","Total"));grid.append(header);
+    for(const t of s.standings){
+      const row=el("div","cw-line"+(t.id===s.crew?" cw-own":"")+(s.champions.includes(t.id)?" cw-winner":""));
+      row.dataset.team=String(t.id);
+      const name=el("div","cw-name");
+      name.append(crest(t),el("bdi","",t.name));
+      if(t.crowns){
+        const medal=el("span","cw-medal","×"+t.crowns);
+        medal.append(icon("trophy"));medal.title=t.crowns+" championship wins";name.append(medal);
+      }
+      row.append(el("b","cw-rank",rank(s,t)),name);
+      t.days.forEach((d,i)=>{
+        const doubled=t.double===i;
+        const n=el("span","cw-day"+(doubled?" cw-boost":"")+(i===s.index?" cw-today":""),d.count?d.points:"–");
+        if(doubled)n.append(el("small","","2×"));
+        n.title=days[i]+" · "+d.count+" finished"+(doubled?" · Double Down":"");
+        row.append(n);
+      });
+      row.append(el("strong","cw-total",t.total));grid.append(row);
+    }
+    return grid;
+  }
+  function project(scene,s){
+    const before=new Map();
+    for(const r of scene.querySelectorAll(".cw-line"))if(r.dataset.team)before.set(r.dataset.team,r.getBoundingClientRect?.());
+    const head=el("div","bs-heading"),body=el("div","bs-title");
+    body.append(el("span","",summary(s)),el("h1","",s.title));head.append(icon("crewFlag"),body);
+    const table=el("div","bs-panel cw-project");
+    table.append(boardTable(s),el("p","cw-caption","Top three scores each day · 2× Double Down · Week of "+s.week));
+    scene.replaceChildren(head,table);
+    if(!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches){
+      for(const r of scene.querySelectorAll(".cw-line")){
+        const old=before.get(r.dataset.team);if(!old)continue;
+        const y=old.top-r.getBoundingClientRect().top;
+        if(y)r.animate?.([{transform:"translateY("+y+"px)"},{transform:"none"}],{duration:520,easing:"ease-out"});
+      }
+    }
+  }
+  function read(){
+    try{
+      const s=JSON.parse(storage.getItem(field));
+      if(/^[a-f0-9]{32}$/.test(s?.key)&&Array.isArray(s?.rooms))return s;
+    }catch{}
+    return null;
+  }
+  function save(account){
+    try{storage.setItem(field,JSON.stringify(account));}
+    catch{throw Error("Allow browser storage to save this crew membership.");}
+  }
+  function identity(){
+    const saved=read();
+    if(saved)return saved;
+    const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");
+    const a={key,rooms:[]};save(a);return a;
+  }
+  function designer(target,initial,submit,label,extras="") {
+    const form=el("form","cup-fields cw-editor");
+    form.id="cw-design";form.autocomplete="off";
+    form.innerHTML=extras+`
+      <div class="cw-design-name"><span id="cw-preview"></span>
+      <label>Crew name<input required maxlength="20" placeholder="Comets" id="cw-team"></label></div>
+      <div class="cw-swatches" id="cw-colors" role="group" aria-label="Crew color"></div>
+      <div class="cw-swatches" id="cw-emblems" role="group" aria-label="Crew emblem"></div>
+      <button type="submit" class="primary" id="cw-confirm"></button>`;
+    target.append(form);
+    const c={color:initial?.color??0,emblem:initial?.emblem??0};
+    const team=form.querySelector("#cw-team");team.value=initial?.name||"";
+    form.querySelector("#cw-confirm").textContent=label;
+    function options(field,items,container){
+      items.forEach(([label,style],i)=>{
+        const b=button("cw-"+field+"-"+i,"","",()=>{c[field]=i;paint();});
+        b.title=label;b.setAttribute("aria-label",label);
+        if(field==="color")b.style.background=style;else b.append(icon(style));
+        container.append(b);
+      });
+    }
+    const paints=form.querySelector("#cw-colors"),emblems=form.querySelector("#cw-emblems");
+    function paint(){
+      form.querySelector("#cw-preview").replaceChildren(crest(c));
+      for(const [group,value] of [[paints,c.color],[emblems,c.emblem]]){
+        Array.from(group.children).forEach((n,i)=>n.setAttribute("aria-pressed",String(value===i)));
+      }
+    }
+    options("color",colors,paints);options("emblem",marks,emblems);paint();
+    form.addEventListener("submit",e=>{e.preventDefault();return submit({team:team.value,...c});});
+  }
+  function open({code,themes,makeTiles,preferences,openPanel,closePanel,gameLink,copyGameLink,route}) {
+    let id,s,tab="table",page="",timer,epoch=0,busy=false,getting=false,disposed=false,board;
+    const root=$("race-scene"),notice=$("race-connection"),controllers=new Set();
+    const on=(id,fn)=>$(id).addEventListener("click",fn);
+    function note(msg=""){notice.hidden=!msg;notice.textContent=msg;}
+    function reset(){
+      epoch++;clearTimeout(timer);busy=getting=false;
+      for(const c of controllers)c.abort();
+      controllers.clear();note();board=null;
+    }
+    function show(view,html){
+      page=view;root.innerHTML=html;document.title="Crew Wars · Boardwipe";
+    }
+    function busyUI(value) {
+      for(const key of ["cw-confirm","cw-play","cw-double","cw-guess-submit","cw-join-btn","cw-accept"]){
+        if($(key))$(key).disabled=value;
+      }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if(disposed||!id||document.hidden||page!=="room"&&page!=="play")return;
+      timer=setTimeout(()=>send("sync"),page==="play"?22000:s?.closed?30000:9000);
+    }
+    function forget(){
+      const a=read();
+      if(a)save({...a,rooms:a.rooms.filter(r=>r.id!==id)});
+    }
+    function remember(){
+      const a=identity(),r={id:s.id,title:s.title,team:own(s).name};
+      if(!a.rooms.some(t=>t.id===r.id&&t.title===r.title&&t.team===r.team))
+        save({...a,rooms:[r,...a.rooms.filter(t=>t.id!==r.id)]});
+    }
+    async function send(action,extra={}){
+      if(disposed)return;
+      const sync=action==="sync",serial=epoch,ctrl=new AbortController();
+      if(sync?getting:busy)return;
+      if(sync)getting=true;else{busy=true;busyUI(true);}
+      controllers.add(ctrl);
+      try{
+        const body=action==="preview"?{action,...extra}:
+          {action,id,key:identity().key,day:s?.day,look:P.look(),...extra};
+        const next=await globalThis.BWCommunity.request("crews",body,12000,ctrl);
+        if(serial!==epoch)return;
+        note();
+        if(action==="preview")return join(next,extra.code);
+        if(next.left){forget();return home("You left the crew.");}
+        if(s&&s.id===next.id&&s.revision>next.revision)return;
+        const old=s;
+        id=next.id;
+        if(sync&&page==="play"&&old?.day===next.day){
+          if(!old.members.find(p=>p.id===old.me).days[old.index]&&next.members.find(p=>p.id===next.me).days[next.index])
+            return send("open");
+          return;
+        }
+        if(sync&&old?.revision===next.revision&&page==="room")return;
+        s=next;remember();P.crewAward(s.wins);
+        if(!sync&&$("panel").open&&!cloud.switching())closePanel();
+        if(next.play)return play(old?.play);
+        if(old&&old.day!==s.day){
+          if($("panel").open&&!cloud.switching())closePanel();
+          note("A new day has started. Standings are up to date.");
+        }
+        if(page!=="room")dashboard();
+        draw();
+      }catch(e){
+        if(serial!==epoch)return;
+        if(e.code==="crew_member"||e.code==="crew_missing"&&id){
+          forget();return home(e.message);
+        }
+        if(action==="preview"||page==="loading")return home(e.message);
+        if(e.code==="crew_day"||e.code==="weekend"||e.code==="crew_locked"){
+          if($("panel").open)closePanel();
+          page="loading";await send("sync");note(e.message);return;
+        }
+        if($("cw-error")&&$("panel").open)$("cw-error").textContent=e.message;
+        else note(e.message+(sync?" Retrying…":""));
+      }finally{
+        controllers.delete(ctrl);
+        if(serial===epoch){
+          if(sync)getting=false;else{busy=false;busyUI(false);}
+          schedule();
+        }
+      }
+    }
+    const nickname=`<label>Your nickname<input id="cw-name" maxlength="20" spellcheck="false" required></label>`;
+    function home(message=""){
+      reset();id=s=null;tab="table";route();
+      show("home",`<div class="cup-home cw-home">
+        <section class="cup-intro">
+          <div class="race-kicker">Private · Monday to Friday</div>
+          <h1>Crew Wars</h1>
+          <p>Build your crew. Challenge your friends to a week of trivia. Take home the championship banner.</p>
+          <div class="cw-poster" id="cw-poster" aria-hidden="true"></div>
+          <div id="cw-saved"></div>
+        </section>
+        <section class="race-card cup-fields">
+          <h2>Start a championship</h2>
+          <div id="cw-builder"></div>
+          <form class="cw-join" id="cw-join">
+            <label>Have an invite?<input id="cw-code" placeholder="Paste a link or code" required spellcheck="false" autocapitalize="characters"></label>
+            <button type="submit" class="race-secondary" id="cw-join-btn">Join</button>
+          </form>
+        </section>
+      </div>
+      <section class="party-guide">
+        <div><b>Build a team</b><p>Invite up to 8 friends. Give a rival invite to another captain. Up to 8 crews share a championship.</p></div>
+        <div><b>Win the week</b><p>Everyone gets the same board each weekday. Your best three scores each day count. Two scoring crews are needed to crown a champion.</p></div>
+        <div><b>Double Down</b><p>Once a week your captain can double a day’s points before anyone on your crew opens the board.</p></div>
+      </section>`);
+      for(const [color,emblem] of [[3,5],[1,6],[0,4]])$("cw-poster").append(crest({color,emblem}));
+      const list=$("cw-saved"),rooms=read()?.rooms||[];
+      if(rooms.length)list.append(el("h2","","My crews"));
+      for(const r of rooms){
+        list.append(button("cw-room-"+r.id,"race-secondary",r.team+" · "+r.title,()=>load(r.id)));
+      }
+      designer($("cw-builder"),null,design=>send("create",{title:$("cw-cup-name").value,name:$("cw-name").value,...design}),
+        "Create Crew Wars",`<label>Championship name<input id="cw-cup-name" required maxlength="20" placeholder="Lunch Cup"></label>`+nickname);
+      $("cw-name").value=P.name();
+      $("cw-join").addEventListener("submit",e=>{e.preventDefault();return preview($("cw-code").value);});
+      note(message);
+    }
+    function load(room){
+      reset();route();id=room;s=null;tab="table";
+      show("loading",'<div class="race-card race-loading" role="status">Loading your championship…</div>');
+      return send("sync");
+    }
+    function preview(input){
+      const code=clean(input);
+      if(!/^[CW][A-HJ-NP-Z2-9]{14}$/.test(code))return home("Enter a Crew Wars link or a 15-character invite code starting with C or W.");
+      show("loading",'<div class="race-card race-loading" role="status">Checking invite…</div>');
+      return send("preview",{code});
+    }
+    function join(data,code){
+      const member=read()?.rooms.some(r=>r.id===data.id);
+      show("join",`<div class="cup-home cw-home">
+        <section class="cup-intro"><div class="race-kicker">Crew Wars invite</div>
+        <h1 id="cw-cup"></h1><p id="cw-join-text"></p><div id="cw-invite-art"></div></section>
+        <section class="race-card cup-fields">
+          <h2 id="cw-question"></h2><div id="cw-register"></div>
+          <p class="race-fine">Players in your crew can see your nickname and scores. Leave out personal details.</p>
+          <button type="button" id="cw-cancel" class="race-text">Back to Crew Wars</button>
+        </section></div>`);
+      const t=data.team,box=$("cw-register");$("cw-cup").textContent=data.title;
+      $("cw-join-text").textContent=t?t.name+" · "+t.size+" / 9 players":"You’ve been invited to captain a rival crew.";
+      $("cw-invite-art").append(crest(t||{color:1,emblem:0}));
+      on("cw-cancel",()=>home());
+      $("cw-question").textContent=member?"You’re already playing":data.full?"This invite is full":t?"Join "+t.name:"Create a rival crew";
+      if(member){box.append(button("cw-existing","primary","Open my crew",()=>load(data.id)));return;}
+      if(data.full)return;
+      const register=design=>send("join",{name:$("cw-name").value,code,...design});
+      if(t){
+        box.innerHTML='<form class="cup-fields" id="cw-join-crew">'+nickname+'<button type="submit" class="primary" id="cw-confirm">Join crew</button></form>';
+        $("cw-join-crew").addEventListener("submit",e=>{e.preventDefault();return register({});});
+      }else designer(box,null,register,"Create rival crew",nickname);
+      $("cw-name").value=P.name();
+    }
+    function dialog(title,trigger,build){
+      openPanel(title,content=>{
+        const box=el("div","cw-dialog cup-fields");content.append(box);build(box);
+        const error=el("p","feedback error");error.id="cw-error";error.setAttribute("role","status");content.append(error);
+      },trigger);
+    }
+    function confirm(label,message,action,extra,trigger){
+      const day=s.day;
+      dialog(label,trigger,box=>{
+        box.append(el("p","",message),button("cw-accept","primary",label,()=>send(action,{...extra,day})),
+          button("cw-deny","race-text","Cancel",closePanel));
+      });
+    }
+    function invite(kind,trigger){
+      const code=kind==="league"?s.rivals:kind==="display"?s.display:s.invite;
+      const link=(kind==="display"?"screen=":"crew=")+code;
+      const url=gameLink(link),heading=kind==="display"?"Crew Wars on Big Screen":kind==="league"?"Invite rival captains":"Invite to "+own(s).name;
+      dialog(heading,trigger,box=>{
+        const note=el("p","player-note");note.id="cw-copy-note";note.setAttribute("role","status");
+        box.append(el("p","",kind==="league"?"Each recipient can create a rival crew in "+s.title+".":kind==="display"?
+          "Show live team totals on another screen. This link doesn’t let viewers join or play.":"Share this link with teammates. This invite is for your crew only."),
+          el("b","cw-invite-code",code));
+        if(url){
+          const qr=el("img","night-qr-image");qr.alt="Scan to open "+heading;qr.id="cw-qr";
+          qr.src=globalThis.BWInviteQR.dataURL(url);box.append(qr);
+        }
+        box.append(button("cw-copy","primary","Copy "+(kind==="display"?"display link":"invite"),()=>copyGameLink(link,"cw-copy-note","Link copied!",heading,"Crew Wars link")),note);
+        if(kind==="display"){
+          const a=el("a","race-secondary","Open display in a new tab");
+          a.target="_blank";a.rel="noopener noreferrer";a.href=url||"#"+link;box.append(a);
+        }
+        if(kind==="crew"?s.captain:s.host)box.append(button("cw-rotate","race-text","Replace link",()=>confirm("Replace link","The old link and QR code will stop working. Existing members keep their seats.","rotate",{target:kind},trigger)));
+      });
+    }
+    function dashboard(){
+      route();board=null;
+      show("room",`<div class="cw-dashboard">
+        <header class="race-heading">
+          <div><div class="race-kicker">Crew Wars · <span id="cw-week"></span></div><h1 id="cw-cup"></h1></div>
+          <div class="cw-tools">
+            <button class="race-secondary" id="cw-invite">Invite teammates</button>
+            <button class="race-secondary" id="cw-rivals">Invite rivals</button>
+            <button class="race-secondary" id="cw-screen">Big Screen</button>
+            <button class="race-text" id="cw-home">My crews</button>
+          </div>
+        </header>
+        <section id="cw-banner" class="cw-banner"></section>
+        <section class="race-card cw-card">
+          <div class="cw-tabbar" role="group" aria-label="Crew Wars">
+            <button id="cw-table">Standings</button><button id="cw-roster">My crew</button>
+            <button id="cw-records">Rivalries</button><button id="cw-history">History</button>
+          </div>
+          <div id="cw-content"></div>
+        </section>
+        <div class="cw-foot">
+          <button class="race-text" id="cw-rules">Scoring &amp; rewards</button>
+          <button class="race-text" id="cw-refresh">Refresh</button>
+          <button class="race-text" id="cw-leave">Leave crew</button>
+        </div>
+      </div>`);
+      $("cw-screen").append(icon("bigScreen"));
+      on("cw-home",()=>home());on("cw-refresh",()=>send("sync"));
+      for(const [key,kind] of [["invite","crew"],["rivals","league"],["screen","display"]])
+        on("cw-"+key,()=>invite(kind,$("cw-"+key)));
+      for(const k of ["table","roster","records","history"])on("cw-"+k,()=>{tab=k;content();});
+      on("cw-leave",()=>confirm("Leave crew","You can’t rejoin this championship until Monday. Your completed scores stay with your crew. If everyone leaves, the crew is deleted.","leave",{},$("cw-leave")));
+      on("cw-rules",()=>dialog("How Crew Wars works",$("cw-rules"),box=>{
+        for(const line of [
+          "Each championship has one shared board per weekday. Finish in the fewest possible guesses for 100 points. Each extra guess costs 15, down to 10.",
+          "The best three results per crew count each day. Once a week the captain can double that total before the first teammate opens the board.",
+          "Friday ends at midnight Central time. If at least two crews scored, the leader wins. Tied crews share the title. Scores reset Monday.",
+          "Champions get a gold banner. Score for a winning crew to unlock Crew Gold in Profile. Earn three winning weeks with one crew for Dynasty."
+        ])box.append(el("p","",line));
+      }));
+    }
+    function draw(){
+      const c=own(s),me=s.members.find(p=>p.id===s.me),score=me.days[s.index];
+      $("cw-cup").textContent=s.title;
+      $("cw-week").textContent="Week of "+s.week;
+      $("cw-rivals").hidden=!s.captain;
+      const banner=$("cw-banner"),who=el("div","cw-identity");
+      banner.classList.toggle("cw-gold",c.crowns>0);
+      banner.style.setProperty("--crew",colors[c.color][1]);
+      const meta=el("div","cw-meta");
+      meta.append(el("small","",c.crowns?"Champion · "+c.crowns+(c.crowns===1?" title":" titles"):s.captain?"Your crew · Captain":"Your crew"),
+        el("h2","",c.name),el("b","","#"+rank(s,c)+" of "+s.standings.length+" · "+c.total+" pts"));
+      who.append(crest(c),meta);
+      const today=el("div","cw-today-box"),actions=el("div","cw-actions");
+      let hint;
+      if(s.closed){
+        hint=s.champions.length?"Next championship starts Monday.":"Two scoring crews are needed for a title.";
+        if(s.wins)actions.append(button("cw-reward","race-secondary","View frames",()=>P.open($("cw-reward"),true)));
+      }else{
+        const double=c.double===s.index;
+        hint=double?"Double Down active · All three scores count twice.":c.double>=0?"Double Down used on "+days[c.double]+".":
+          s.opened?"Today’s multiplier is locked.":s.captain?"Double before anyone opens this board.":"Opening now locks today’s multiplier for your crew.";
+        const label=score?"Review · "+score.points+" pts":s.opened?"Play today’s board":"Open today’s board";
+        actions.append(button("cw-play","primary",label,()=>{
+          if(!s.opened&&c.double<0)return confirm("Open board","This locks today’s score at 1× for your entire crew. Only your captain can double before the board opens.","open",{},$("cw-play"));
+          return send("open");
+        }));
+        if(s.captain&&!s.opened&&c.double<0)actions.append(button("cw-double","race-secondary","Double Down",()=>
+          confirm("Double Down","Use the crew’s one weekly boost? Today’s best three scores will count twice, and the board will open now.","double",{},$("cw-double"))));
+      }
+      today.append(el("b","",summary(s)),el("span","",hint),actions);
+      banner.replaceChildren(who,today);
+      content();
+    }
+    function content(){
+      for(const k of ["table","roster","records","history"])$("cw-"+k).setAttribute("aria-pressed",String(tab===k));
+      const box=$("cw-content");box.replaceChildren();
+      if(tab==="table"){
+        box.append(boardTable(s),el("p","race-fine cw-caption","Best three scores per day · 2× Double Down · Resets Monday, Central time"));
+        if(s.standings.length===1)box.append(el("p","cw-empty",s.captain?"Send an invite to a rival captain to start the competition.":"Your captain can invite a rival crew."));
+        return;
+      }
+      if(tab==="records"){
+        const others=s.standings.filter(t=>t.id!==s.crew);
+        if(!others.length)box.append(el("p","cw-empty","A rivalry starts when another crew joins."));
+        for(const t of others){
+          const row=el("div","cw-record");
+          const [wins,losses,ties]=s.vs[t.id]||[0,0,0];
+          row.append(crest(t),el("bdi","",t.name),el("strong","",wins+" W · "+losses+" L · "+ties+" T"));
+          box.append(row);
+        }
+        box.append(el("p","race-fine cw-caption","Your all-time record against each rival. Only weeks when both crews scored count."));
+        return;
+      }
+      if(tab==="history"){
+        if(!s.history.length)box.append(el("p","cw-empty","Your first result will appear when Friday ends."));
+        for(const week of s.history){
+          const d=el("details","cw-week");
+          d.append(el("summary","",week.week+" · "+(week.winners.length?week.winners.join(" & "):"No title")+" · "+week.points+" pts"));
+          for(const r of week.entries)d.append(el("p","",r.name+" · "+r.total));
+          box.append(d);
+        }
+        box.append(el("p","race-fine cw-caption","Last 12 scored weeks · "+s.wins+" winning weeks you contributed to"));
+        return;
+      }
+      const roster=el("div","cw-board");
+      const label=el("div","cw-line cw-label");
+      label.append(el("span","",""),el("span","","Player"));
+      for(const d of days)label.append(el("span","cw-day",d));
+      label.append(el("span","","Total"));roster.append(label);
+      for(const [i,p] of s.members.entries()){
+        const row=el("div","cw-line"+(p.id===s.me?" cw-own":""));
+        const n=el("div","cw-name");
+        n.append(el("bdi","",p.name));if(!i)n.append(icon("profileCrown"));
+        row.append(UI.avatar(p.look),n);
+        let points=0;
+        p.days.forEach((d,j)=>{
+          const ignored=d&&!d.counted;
+          const cell=el("span","cw-day"+(ignored?" cw-reserve":"")+(j===s.index?" cw-today":""),d?d.points:"–");
+          if(ignored)cell.title="Outside today’s top three";
+          if(d?.counted)points+=d.points*(own(s).double===j?2:1);
+          row.append(cell);
+        });
+        row.append(el("strong","cw-total",points));roster.append(row);
+      }
+      box.append(roster,el("p","race-fine cw-caption",s.members.length+" / 9 players · Crossed-out scores are outside the top three. Totals include Double Down."));
+      if(s.captain){
+        const tools=el("div","cw-tools");
+        tools.append(button("cw-edit","race-secondary","Edit crew",()=>dialog("Edit crew",$("cw-edit"),box=>designer(box,own(s),fields=>send("design",fields),"Save changes"))));
+        if(s.members.length>1){
+          const picker=el("select");picker.id="cw-person";picker.setAttribute("aria-label","Teammate");
+          for(const p of s.members.slice(1)){
+            const o=el("option","",p.name);o.value=String(p.id);picker.append(o);
+          }
+          picker.value=String(s.members[1].id);
+          const manage=remove=>{
+            const p=s.members.find(p=>p.id===Number(picker.value));
+            if(!p)return;
+            confirm(remove?"Remove teammate":"Make captain",remove?"Remove "+p.name+" until Monday and replace your team link? Finished scores stay on the board.":
+              "Give "+p.name+" control of Double Down and team settings?",remove?"remove":"pass",{player:p.id},picker);
+          };
+          tools.append(picker,button("cw-pass","race-secondary","Make captain",()=>manage(false)),button("cw-remove","race-text","Remove",()=>manage(true)));
+        }
+        box.append(tools);
+      }
+    }
+    function play(previous){
+      const {code,moves,score}=s.play;
+      if(page!=="play"){
+        board=E.roundForCode(code,themes);
+        show("play",`<header class="race-heading">
+          <div><div class="race-kicker" id="cw-leg"></div><h1 id="cw-category"></h1></div>
+          <button type="button" class="race-secondary" id="cw-back">Standings</button>
+        </header>
+        <div class="race-play">
+          <section>
+            <ul class="board" id="cw-tiles" aria-label="Crew Wars board"></ul>
+            <form id="cw-form" autocomplete="off">
+              <input id="cw-guess" maxlength="160" placeholder="Guess an answer" aria-label="Your guess" spellcheck="false" required>
+              <button class="primary" type="submit" id="cw-guess-submit">Guess</button>
+            </form>
+            <p class="feedback" id="cw-feedback" role="status"></p>
+            <section class="race-card" id="cw-result" hidden>
+              <h2 id="cw-points"></h2><p id="cw-earned"></p>
+              <button class="primary" type="button" id="cw-finish">View standings</button>
+            </section>
+          </section>
+          <aside class="race-card cw-summary">
+            <div id="cw-playing-team" class="cw-identity"></div>
+            <h2 id="cw-moves"></h2><p>Each guess over the best possible costs 15 points. Only your first finish counts.</p>
+            <div id="cw-log"></div>
+          </aside>
+        </div>`);
+        $("cw-leg").textContent="Crew Wars · "+days[s.index]+(own(s).double===s.index?" · 2× points":"");
+        $("cw-category").textContent=board.theme.title;
+        $("cw-playing-team").append(crest(own(s)),el("bdi","",own(s).name));
+        const back=()=>{delete s.play;dashboard();draw();return send("sync");};
+        on("cw-back",back);on("cw-finish",back);
+        $("cw-form").addEventListener("submit",async e=>{
+          e.preventDefault();
+          if(busy||s.play?.score)return;
+          const input=$("cw-guess"),raw=input.value.trim();
+          if(!raw)return;
+          const names=s.play.moves.map(n=>board.theme.answers[n].name);
+          const move=E.applyGuess(board,names,raw,{autocorrect:preferences.autocorrect});
+          if(!["accepted","miss"].includes(move.status)){
+            $("cw-feedback").textContent=move.status==="duplicate"?"Already tried that answer.":"I don’t recognize that answer. Try another.";
+            input.select();return;
+          }
+          const answer=E.matchAnswer(board.theme,move.history.at(-1));
+          const old=s.play;
+          input.value="";
+          await send("guess",{turn:names.length,index:board.theme.answers.indexOf(answer)});
+          if(disposed||page!=="play"||s.play.score)return;
+          if(old===s.play&&!input.value)input.value=raw;
+          if(!$("panel").open)input.focus();
+        });
+      }
+      const progress=E.summarize(board,moves.map(n=>board.theme.answers[n].name)),last=progress.rows.at(-1);
+      $("cw-tiles").replaceChildren(...makeTiles(board,progress,previous&&last?last.gained:[],null,"cw-info-"));
+      $("cw-moves").textContent=progress.cleared.length+" / 9 tiles · "+moves.length+(moves.length===1?" guess":" guesses");
+      $("cw-log").replaceChildren(...progress.rows.slice().reverse().map(r=>el("div","",r.name+" · +"+r.gained.length)));
+      $("cw-feedback").textContent=!score&&last?last.name+(last.gained.length?" · +"+last.gained.length+(last.gained.length===1?" tile":" tiles"):" · No new tiles"):"";
+      $("cw-form").hidden=!!score;$("cw-result").hidden=!score;
+      if(score){
+        const counted=s.members.find(p=>p.id===s.me).days[s.index].counted,boost=own(s).double===s.index;
+        $("cw-points").textContent=score.points+" points · "+score.moves+(score.moves===1?" guess":" guesses");
+        $("cw-earned").textContent="Best possible · "+score.best+". "+(counted?
+          "Currently adds "+score.points*(boost?2:1)+" points to your crew"+(boost?" with Double Down.":"."):"Your crew already has three higher or equal scores.");
+        $("cw-finish").focus();
+      }
+    }
+    function wake(){
+      clearTimeout(timer);
+      if(!document.hidden&&id&&(page==="play"||page==="room"))return send("sync");
+    }
+    window.addEventListener("online",wake);
+    document.addEventListener("visibilitychange",wake);
+    const rooms=read()?.rooms;
+    if(code)preview(code);
+    else if(rooms?.length===1)load(rooms[0].id);
+    else home();
+    return {dispose(){
+      disposed=true;reset();root.replaceChildren();
+      document.removeEventListener("visibilitychange",wake);
+      window.removeEventListener("online",wake);
+    }};
+  }
+  globalThis.BWCrew=Object.freeze({open,project});
+})();
+
+</script>
+<script>
 // Projector view. The only network request from this controller is a room
 // code. It never creates a player identity, joins a round or submits a move.
 (() => {
@@ -171662,8 +172454,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       scene.innerHTML=`<form id="bs-form" class="bs-entry">
         <div id="bs-entry-icon"></div>
         <h1>Big Screen Mode</h1>
-        <p>Show the lobby, live scores and awards. Everyone plays on their own device.</p>
-        <label for="bs-input">Game Night code or invite link</label>
+        <p>Show Game Night scores and awards or the weekly Crew Wars standings.</p>
+        <label for="bs-input">Game Night code or Crew Wars display link</label>
         <input type="text" id="bs-input" required placeholder="NXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
         <button class="primary" type="submit">Show room</button>
       </form>`;
@@ -171674,10 +172466,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     function connect(raw) {
       const next=raw.split(/#(?:screen|night)=/i).pop().trim().toUpperCase().replace(/[\s-]/g,"");
-      if(!/^N[A-HJ-NP-Z2-9]{5}$/.test(next))return entry("Enter the six-character Game Night code starting with N.");
+      if(!/^N[A-HJ-NP-Z2-9]{5}$/.test(next)&&!/^S[A-HJ-NP-Z2-9]{14}$/.test(next))return entry("Enter a six-character Game Night code or a Crew Wars display code starting with S.");
       room=next;offset=backoff=0;lag=Infinity;
       setRoute(room);status();
-      $("bs-code").hidden=false;$("bs-code").textContent=room;
+      $("bs-code").hidden=false;$("bs-code").textContent=room.startsWith("S")?"Crew Wars":room;
       $("bs-back").textContent="Change room";
       scene.replaceChildren(el("p","bs-loading","Opening the display…"));
       return refresh();
@@ -171690,7 +172482,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
     }
     function tick() {
       clearTimeout(ticker);
-      if(!state||document.hidden||closed)return;
+      if(!state||document.hidden||closed||room.startsWith("S"))return;
       const {stage,lunch,until,live,autoAt}=state;
       const at=deadline(state),left=seconds(at-now());
       if(lunch)$("bs-lunch").textContent="Lunch Break · "+(until?clock(seconds(until-now())):"10:00");
@@ -171711,6 +172503,18 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       const ctrl=request=new AbortController(),start=Date.now();
       let ms=1000;
       try{
+        if(room.startsWith("S")){
+          const next=await globalThis.BWCommunity.request("crews",{action:"display",code:room},8000,ctrl);
+          if(request!==ctrl)return;
+          backoff=0;status();ms=next.closed?30000:5000;
+          if(version!==next.revision){
+            globalThis.BWCrew.project(scene,next);
+            if(state&&state.closed!==next.closed)chime(523,659,784);
+            else if(state&&state.standings[0]?.id!==next.standings[0]?.id)chime(587,784);
+            state=next;version=next.revision;
+          }
+          return;
+        }
         const next=await globalThis.BWCommunity.request("screen",{code:room},6000,ctrl);
         if(request!==ctrl)return;
         const elapsed=Date.now()-start;
@@ -171737,7 +172541,7 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         ms=Math.min(next.stage==="lobby"?1400:next.stage==="results"?4000:900,at?Math.max(80,at-now()+40):Infinity);
       }catch(e){
         if(request!==ctrl)return;
-        if(["expired","invalid","room"].includes(e.code))return entry(e.message);
+        if(["expired","invalid","room","crew_missing"].includes(e.code))return entry(e.message);
         status("Connection lost. Reconnecting to "+room+"…");
         ms=Math.min(8000,1000*2**backoff++);
       }finally{
@@ -175685,18 +176489,21 @@ globalThis.BWCloud.boot(() => {
     $("together-error").textContent="";
     together.showModal();
   });
-  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode","boss-mode"])
+  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode","boss-mode","crew-mode"])
     $(id).addEventListener("click",hideTogether);
   $("together-form").addEventListener("submit",e=>{
     e.preventDefault();
     const code=$("together-code").value.split("#").pop().split("=").pop().trim().toUpperCase().replace(/[\s-]/g,"");
+    if(/^[CW][A-HJ-NP-Z2-9]{14}$/.test(code)){hideTogether();navigate("crew="+code);return;}
+    if(/^S[A-HJ-NP-Z2-9]{14}$/.test(code)){hideTogether();navigate("screen="+code);return;}
     const mode=({N:"night",R:"race",P:"party",T:"tournament"})[code[0]];
     if(!mode||!/^.[A-HJ-NP-Z2-9]{5}$/.test(code)){
-      $("together-error").textContent="Enter a six-character Game Night, Race, Party or Tournament code.";
+      $("together-error").textContent="Enter a room code or a Crew Wars invite.";
       return;
     }
     hideTogether();navigate(mode+"="+code);
   });
+  $("crew-mode").addEventListener("click",()=>navigate("crews"));
   $("boss-mode").addEventListener("click",()=>navigate("boss"));
   $("night-mode").addEventListener("click",()=>navigate("night"));
   $("night-quick").addEventListener("click",()=>navigate("night"));
@@ -175837,7 +176644,8 @@ globalThis.BWCloud.boot(() => {
     const big = location.hash === "#screen" || location.hash.startsWith("#screen=");
     const boss = location.hash === "#boss";
     const night = lunch || boss || location.hash === "#night" || location.hash.startsWith("#night=");
-    const timed = survival || enteringRace || tournament || party || night || big;
+    const crews = location.hash === "#crews" || location.hash === "#crewwars" || location.hash.startsWith("#crew=");
+    const timed = survival || enteringRace || tournament || party || night || big || crews;
     if (timed && !timedMode) beforeTimed = routeHash || "";
     timedMode?.dispose();
     timedMode = null;
@@ -175847,9 +176655,20 @@ globalThis.BWCloud.boot(() => {
     $("normal-game").hidden = timed;
     $("race-screen").hidden = $("race-exit").hidden = !timed;
     $("survival-screen").hidden = !survival;
-    $("race-scene").hidden = !enteringRace && !tournament && !party && !night;
+    $("race-scene").hidden = !enteringRace && !tournament && !party && !night && !crews;
     document.body.classList.toggle("on-projector",big);
     $("big-screen").hidden=!big;
+    if(crews) {
+      timedMode=globalThis.BWCrew.open({
+        code:new URLSearchParams(routeHash.slice(1)).get("crew"),themes,makeTiles,preferences,
+        openPanel,closePanel,gameLink,copyGameLink,
+        route(){
+          const url=new URL(location.href);url.hash="crews";
+          window.history.replaceState(null,"",url.href);routeHash=location.hash;
+        }
+      });
+      return;
+    }
     if(big) {
       timedMode=globalThis.BWScreen.open({
         code:new URLSearchParams(routeHash.slice(1)).get("screen"),themes,gameLink,
