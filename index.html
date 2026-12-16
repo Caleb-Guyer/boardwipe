@@ -163720,6 +163720,11 @@ authorization of the copyright holder.
       allowCorrection(input, answer) {
         const norm = globalThis.BoardwipeEngine.normalize;
         const text = norm(input);
+        // Short TV codes can only come from a listed abbreviation. Require
+        // all three initials to match, never a fuzzy spelling of the code.
+        if (id === "tv" && /^[a-z]{3}$/.test(text)) {
+          return answer.name.split(/\s+/).map(word => norm(word)[0]).join("") === text;
+        }
         if (text.length < 4 || !/^[a-z0-9]+$/.test(text)) return false;
         if (text.length === 4 && !answer.spellings.some(s => norm(s)[0] === text[0])) return false;
         return true;
@@ -164455,6 +164460,11 @@ authorization of the copyright holder.
 
   // Build this index only on the first difficult multiword guess. One unchanged
   // word anchors the lookup, including when a neighboring word is out of order.
+  function phraseWords(input, isTitle, id) {
+    const dropLinks = isTitle || ["artists","tv","people","foods"].includes(id);
+    return splitWords(input).filter(word => !dropLinks || !linkingWords.has(word));
+  }
+
   function phraseIndex(theme, dated) {
     const index = indexFor(theme);
     const slot = dated ? "datedPhrases" : "phrases";
@@ -164465,7 +164475,7 @@ authorization of the copyright holder.
       for (const label of answer.spellings || [answer.name, ...(answer.aliases || [])]) {
         if (!/\s/.test(label) || label.length > 160) continue;
         if (isTitle && titleYear.test(label) !== dated) continue;
-        const words = splitWords(label).filter(word => !isTitle || !linkingWords.has(word));
+        const words = phraseWords(label, isTitle, theme.id);
         if (words.length < 2 || words.length > 12) continue;
         const entry = {words, label, answer: index.byName.get(normalize(label))};
         for (const word of new Set(words)) {
@@ -164481,7 +164491,7 @@ authorization of the copyright holder.
 
   function phraseCorrection(theme, input, identifiers, fixedSeries, rows) {
     const isTitle = theme.id === "games" || theme.id === "movies";
-    const words = splitWords(input).filter(word => !isTitle || !linkingWords.has(word));
+    const words = phraseWords(input, isTitle, theme.id);
     if (words.length < 2 || words.length > 12 || words.join("").length < 7) return null;
     const phrases = phraseIndex(theme, isTitle && titleYear.test(identifiers));
     const candidates = new Set(words.flatMap(word => phrases.get(word) || []));
@@ -164515,7 +164525,11 @@ authorization of the copyright holder.
           }
           errors++;
         }
-        if (errors <= 1) matches.add(entry.answer);
+        // One exact anchor and at most one typo in each other long word.
+        // Require more evidence for every additional error.
+        const budget = !identifiers && words.length >= 3 && changed.every(word => word.length >= 4)
+          ? Math.min(words.length - 1, 3) : 1;
+        if (errors <= budget) matches.add(entry.answer);
       }
       if (matches.size > 1 || matches.has(null)) return null;
     }
@@ -164633,16 +164647,6 @@ authorization of the copyright holder.
     return tied ? null : winner || null;
   }
 
-  const familiarGameTypos = new Map([
-    ["forntie", "Fortnite"], ["fortnight", "Fortnite"], ["forntnite", "Fortnite"],
-    ["forknite", "Fortnite"], ["fornitebr", "Fortnite"], ["roadblox", "Roblox"],
-    ["robloxs", "Roblox"], ["roblocks", "Roblox"], ["meincraft", "Minecraft"],
-    ["minekraft", "Minecraft"], ["minecrafte", "Minecraft"], ["mincraft", "Minecraft"],
-    ["eldernring", "Elden Ring"], ["eldenrign", "Elden Ring"], ["terarria", "Terraria"],
-    ["teraria", "Terraria"], ["leaugeoflegends", "League of Legends"],
-    ["valerant", "Valorant"], ["brawstars", "Brawl Stars"], ["overwacth", "Overwatch"]
-  ]);
-
   // Resolve common typing mistakes that otherwise tie with similar sports.
   // Real names, nicknames and abbreviations are handled by the exact index
   // first. These replacements only run if the player enables autocorrect.
@@ -164732,26 +164736,352 @@ authorization of the copyright holder.
       [/^(?:the\s+)?tv\s+(?:show|series)\s+|\s+tv\s+(?:show|series)$/i]
     ]
   };
-  const commonSpellings = {
-    games: {mencraft:"Minecraft", forknight:"Fortnite", fivenightsatfreddies:"Five Nights at Freddy's",
-      fivenitesatfreddys:"Five Nights at Freddy's", fivenitesatfreddies:"Five Nights at Freddy's"},
-    movies: {jurrasicparc:"Jurassic Park", ratatooie:"Ratatouille", rattatouie:"Ratatouille",
-      ratatui:"Ratatouille", ratatouillie:"Ratatouille", fivenightsatfreddies:"Five Nights at Freddy's"},
-    foods: {casadia:"Quesadilla", quesadeya:"Quesadilla", spagety:"Spaghetti", spageti:"Spaghetti",
-      brockoli:"Broccoli", guacamoli:"Guacamole"}
+  // Only submitted, non-exact guesses reach this layer. These are spelling
+  // aids, not aliases for saved moves. Resolve targets against the current
+  // edition, so a correction can never invent an answer or award a clue.
+  const shorthand = {
+    games: {
+      "God of War Ragnarök": "gowr|gow ragnorok|god of war ragnorock",
+      "Super Smash Bros. Ultimate": "smash ult|smash bros ult|super smash bros ult|super smash brothers ult|ssb ult",
+      "Grand Theft Auto: Vice City": "gta vice|grand theft auto vice",
+      "Grand Theft Auto: San Andreas": "gta san andres",
+      "Minecraft": "mencraft|meincraft|minekraft|minecrafte|mincraft|maincraft|mindcraft|mincraff|mincraf|mincarft|mincrft|minecr4ft|mineraft|mienkraft|minceraft|minercaft",
+      "Roblox": "roadblox|roblocks|rolbox|robolx|roblocs|robloks|robolocks|robloxs|rowblocks|robloxz|robolox|roadblocks",
+      "Fortnite": "forntie|fortnight|forntnite|forknite|fornitebr|forknight|fornighte|fourtnite|fortknight|fornight|fortnigt|fortnighte|fourtnight",
+      "Rocket League": "rocket leeg|roket leeg|rocket leauge|roket leage",
+      "League of Legends": "leaugeoflegends",
+      "Valorant": "valerant",
+      "Brawl Stars": "brawstars",
+      "Overwatch": "overwacth",
+      "Terraria": "terarria|teraria|tereria|terrerea|terrariea",
+      "Clash Royale": "clash royle|clash royall",
+      "Elden Ring": "eldernring|eldenrign|eldon reng|eldin rang|eldern rings",
+      "Elden Ring Nightreign": "elden ring nite reign|elden ring night rain|elden ring night reign",
+      "Five Nights at Freddy's": "fivenitesatfreddys|fivenitesatfreddies|five nights at fredys|five nights at freddies|five nites at freddy|5 nites at freddys",
+      "Counter-Strike 2": "csgo 2|counter strike go 2"
+    },
+    movies: {
+      "Spider-Man: No Way Home": "sm nwh|spider man n w h",
+      "Spider-Man: Far From Home": "sm ffh",
+      "Spider-Man: Homecoming": "sm homecoming",
+      "Avengers: Infinity War": "avengers infinity|infinity wars",
+      "The Lord of the Rings: The Fellowship of the Ring": "lotr fellowship|lotr fellowship of ring|lotr fotr|tlotr",
+      "The Lord of the Rings: The Two Towers": "lotr tt|lotr ttt",
+      "The Lord of the Rings: The Return of the King": "lotr rotk",
+      "Harry Potter and the Sorcerer's Stone": "harry potter sorcerers|hp sorcerers stone|hp philosophers stone",
+      "The Dark Knight Rises": "tdk rises|dkr",
+      "Jurassic Park": "jurrasicparc",
+      "Five Nights at Freddy's": "fivenightsatfreddies",
+      "The Lion King (2019)": "lion king live action 2019|the lion king live action 2019",
+      "Moana": "moanna|mowana|monaa|omana",
+      "Shrek": "sherk",
+      "Ratatouille": "ratatooie|rattatouie|ratatui|ratatouillie|ratatouee|ratatoulli|ratatooy|ratatouly|ratatwee"
+    },
+    animals: {
+      "Guinea pig": "gini pig|guiny pig|guinnie pig|ginnie pig",
+      "Hippopotamus": "hippotomus|hippatamus|hipopotamus|hippopotumus|hippopotamis",
+      "Rhinoceros": "rinosorus|rinasaurus|rhinocerous|rhinosaurus",
+      "Squirrel": "squerl|squiral|skwirrel|squerril",
+      "Cheetah": "cheata|cheetuh",
+      "Platypus": "platipouse|pladypus|platapuss|platapus",
+      "Crocodile": "crocadial|crokodile",
+      "Axolotl": "axalottal|axlotle|axalottle|axelottle",
+      "Dolphin": "dolfan|dollfin",
+      "Elephant": "elifant|elaphant|eliphant",
+      "Giraffe": "jiraf|jiraffe|girraf",
+      "Penguin": "pengwan|pengwen",
+      "Ocelot": "ocelto"
+    },
+    sports: {
+      "American football": "fball|am football",
+      "3x3 basketball": "bball 3x3|bball 3v3|3v3 bball|bball 3 on 3",
+      "Volleyball": "voleybol|volleybol|vollybol|volyball",
+      "Soccer": "soccour|socker|sokker",
+      "Gymnastics": "gymnasticss|gimnastix"
+    },
+    instruments: {
+      "Acoustic guitar": "gitaur|guitaree|geetar",
+      "Violin": "vilon|vyolin",
+      "Ukulele": "ukalee|ukulalee|youkalaylee|ukeley|yukalale",
+      "Piano": "peanoo|peeano",
+      "Saxophone": "saksofone|saksafone|saxaphon",
+      "Electric guitar": "elctric gitar|elektric gitar"
+    },
+    states: {
+      "Connecticut": "connneticutt|connetticutt|conetticut",
+      "Massachusetts": "massachusits|masachusettes|massachussetes|massachusets",
+      "Pennsylvania": "pensilvainya|pencilvania|pennslyvaina",
+      "Mississippi": "misissipi|missisipi|missisippi"
+    },
+    elements: {
+      "Oxygen": "oxigin|oxygin|oksigen",
+      "Calcium": "calsium|calseum",
+      "Phosphorus": "fosforous|fosphorus|phosforous",
+      "Hydrogen": "hidrojen|hydrojen"
+    },
+    countries: {
+      "Philippines": "phillipins|filipins|phillipeens|philipenes|filipenes",
+      "Kyrgyzstan": "kirgizstan|kyrgystan|kirgistan"
+    },
+    tv: {
+      "Teen Titans Go!": "ttg|tt go",
+      "Phineas and Ferb": "paf",
+      "Brooklyn Nine-Nine": "brooklyn nine 9|brooklyn 9 nine",
+      "The Office": "the office american|american office|office american"
+    },
+    people: {
+      "Nicolas Cage": "nick cage|nickolas cage",
+      "LeBron James": "lebraun jamse|lebraun james|labron james",
+      "Albert Einstein": "alburt einstine|albert einsteen",
+      "Cristiano Ronaldo": "christiano ronaldo|cristiano renaldo"
+    },
+    artists: {
+      "Kanye West": "kanye|kanye w",
+      "Beyoncé": "beyonsay|beyonsae|bee yonce|beyonsé",
+      "Billie Eilish": "billy eyelish|billie eyelash|billy eyelash|billy eilish|billie eyelish",
+      "Ariana Grande": "arianna granday|ariana granday",
+      "Rihanna": "rhiana|ryhanna",
+      "Lil Wayne": "lil weezy",
+      "Linkin Park": "lincoln park|linkin parc"
+    },
+    foods: {
+      "Pizza": "piza|pizaa|peetsa",
+      "French fries": "frys|french frys|french fryes",
+      "Cheeseburger": "chezburger|cheez burger|cheez burgur",
+      "Guacamole": "guacamoli",
+      "Quesadilla": "casadia|kesadila|quesadeya|quesidila|quesadia",
+      "Spaghetti": "spageti|spagiti|spagety|spagetti",
+      "Chocolate": "choclet|choclat|choklat|choklit",
+      "Broccoli": "brockly|brocily|brockoli|brocoli",
+      "Hot dog": "hot dawg|hot dogg",
+      "Sushi": "sushi roll|sushi rolls"
+    },
+    pokemon: {
+      "Pikachu": "peekachoo|peekacho|pikatcu|pickachoo",
+      "Charizard": "charzrd|charazard|charrizard"
+    }
   };
+  const shortForms = new Map();
+  for (const [id, entries] of Object.entries(shorthand)) {
+    const forms = new Map();
+    for (const [target, variants] of Object.entries(entries)) {
+      for (const name of variants.split("|")) {
+        const key = normalize(name);
+        forms.set(key, forms.has(key) && forms.get(key) !== target ? null : target);
+      }
+    }
+    shortForms.set(id, forms);
+  }
+
+  // Nonsense and category words can be only a letter away from obscure
+  // answers. The exact matcher still accepts a legitimate game or movie
+  // with one of these names. A failed guess never consumes a turn.
+  const filler = new Set("idk dunno testing justtesting abcde abcdef asdf asdfg asdfgh qwerty qwertyuiop nothing something maybe whatever random guess guesses answer answers noidea noclue skip pass unsure wrong really please placeholder boardwipe".split(" "));
+  const notGuesses = {
+    games: /^(?:games?|videogames?|mario|anime|person|multiplayer|single|openworld|large|small|sweet)$/,
+    movies: /^(?:movie|movies|film|sports|scary|anime|small|person|actor|actress|single)$/,
+    sports: /^(?:sports?|milk|country|sporting|team|individual|contact|olympic)$/,
+    countries: /^(?:games|countries|country|north|south|east|west)$/,
+    states: /^(?:state|states|scary|cole)$/,
+    instruments: /^(?:(?:bass|treble|alto|tenor|percussion|g|f|c)clef|clef|music|instrument|strings|bassline)$/,
+    pokemon: /^(?:horse|pokemon|pokeball|pokedex)$/
+  };
+
+  // Try alternate ways to write a sequel while keeping its actual number.
+  // Never remove a subtitle or translate the numeral when the exact form
+  // already belongs to a different edition (e.g. MW II and MW 2).
+  function titleShorthand(theme, input) {
+    const film = theme.id === "movies";
+    let text = titleDigits(input);
+    if (text !== input && indexFor(theme).byName.has(normalize(text))) return matchAnswer(theme, text);
+    const candidates = new Set();
+    const names = indexFor(theme).byName;
+    function add(label) {
+      const key = normalize(label);
+      if (names.has(key)) {
+        candidates.add(names.get(key));
+        return;
+      }
+      // A numbered title can also omit one small linking word. Look up
+      // every full expansion, so conflicting subtitles never get dropped.
+      const words = splitWords(label);
+      if (words.length < 3 || words.length > 14 || !words.some(word => /^\d+$/.test(word))) return;
+      for (let i = 1; i < words.length; i++) {
+        if (/^\d+$/.test(words[i]) || linkingWords.has(words[i])) continue;
+        const left = words.slice(0, i).join(""), right = words.slice(i).join("");
+        for (const link of linkingWords) {
+          const full = left + link + right;
+          if (names.has(full)) candidates.add(names.get(full));
+        }
+      }
+    }
+    if (film) {
+      text = text.replace(/^s\.?\s*w\.?(?=\s|\d)/i,"Star Wars ")
+        .replace(/^h\.?\s*p\.?(?=\s|\d)/i,"Harry Potter ")
+        .replace(/^f\s*&\s*f(?=\s|\d)/i,"Fast and Furious ")
+        .replace(/^lotr\s+/i,"Lord of the Rings ")
+        .replace(/^(?:harry potter\s+)(?:and )?(?:the )?deathly hallows\b/i,"Deathly Hallows")
+        .replace(/^(?:the )?hunger games\s*[:–-]?\s*mockingjay\b/i,"The Hunger Games Mockingjay")
+        .replace(/^(?:episode|ep\.?)\s+([1-9]|i{1,3}|iv|vi{0,3}|ix)\s+(?=.+)/i,"Star Wars Episode $1 ");
+    }
+    const marker = /\b(?:pt|part|chapter|ch|vol|volume|ep|episode)\.?\s*(?=\d|[ivx]+\b)/i;
+    const end = /(?:^|\s)([ivx]+|\d{1,2})\s*[.!?]*$/i;
+    const suffix = text.match(end);
+    if (text === input && !suffix && !marker.test(text)) return null;
+    const titles = [text];
+    if (suffix && suffix.index > 0) {
+      const n = romanNumber(suffix[1]);
+      if (n && Number(n) <= 20) titles.push(text.slice(0, suffix.index) + " " + n);
+    }
+    for (const label of titles) {
+      add(label);
+      if (marker.test(label)) {
+        const long = label.replace(marker, word =>
+          ({pt:"part ",ch:"chapter ",ep:"episode ",vol:"volume "})[normalize(word)] || word);
+        add(long);
+        if (/\bpart\s*\d+\s*$/i.test(long)) add(long.replace(marker, ""));
+      } else if (suffix && suffix.index > 0) {
+        add(label.replace(end, " Part $1"));
+      }
+      if (film) {
+        add(label.replace(/^(star wars) (?:ep(?:isode)?\.?\s*)?(\d+)\s+(.+)$/i,"$1 Episode $2 $3"));
+      }
+    }
+    return candidates.size === 1 ? [...candidates][0] : null;
+  }
+
+  // Expand words only within the relevant category, then require a real
+  // dictionary match. This also works for longer names, plurals and titles
+  // where the same misspelling occurs in more than one installment.
+  const spellingWords = {
+    games: {
+      mincraft:"minecraft", mincraf:"minecraft", minekraft:"minecraft", robloks:"roblox",
+      pokeman:"pokemon", pokemom:"pokemon", pokimon:"pokemon", warfaree:"warfare",
+      warfair:"warfare", fornite:"fortnite", fortknight:"fortnite", nites:"nights",
+      freddies:"freddys", brothers:"bros", ult:"ultimate", zleda:"zelda", leauge:"league"
+    },
+    movies: {
+      warrs:"wars", jurrasic:"jurassic", jurasic:"jurassic", jurrassic:"jurassic", avangers:"avengers",
+      harryy:"harry", hary:"harry", poter:"potter", secretes:"secrets", secrits:"secrets",
+      philosphers:"philosophers", sorcerors:"sorcerers", freddies:"freddys", brothers:"bros"
+    },
+    tv: {spunge:"sponge", sqaure:"square", thronse:"thrones", finneas:"phineas", phineus:"phineas"},
+    sports: {bball:"basketball", vball:"volleyball", hocky:"hockey", yrd:"yard", yrds:"yards", realy:"relay", feild:"field", volleball:"volleyball"},
+    instruments: {gitar:"guitar", gutar:"guitar", gutair:"guitar", electic:"electric", elctric:"electric",
+      eletric:"electric", accoustic:"acoustic", acustic:"acoustic", saxaphon:"saxophone", saxaphone:"saxophone", vilon:"violin"},
+    foods: {piza:"pizza", peperoni:"pepperoni", chese:"cheese", chiken:"chicken", nuggits:"nuggets",
+      ceaser:"caesar", choclate:"chocolate", frys:"fries", chees:"cheese", patato:"potato", patatos:"potatoes"},
+    artists: {tayler:"taylor", swfit:"swift", kayne:"kanye", arianna:"ariana", micheal:"michael", jakson:"jackson"},
+    people: {einstine:"einstein", einstien:"einstein", alburt:"albert", abe:"abraham", lincon:"lincoln", micheal:"michael", lebraun:"lebron", jamse:"james"},
+    countries: {dem:"democratic", rep:"republic", isls:"islands", fed:"federation", eq:"equatorial"}
+  };
+
+  function correctedWords(theme, source) {
+    const fixes = spellingWords[theme.id];
+    if (!fixes || !/\s/.test(source)) return null;
+    const corrected = source.toLowerCase().replace(/[a-z]+/g, word => Object.hasOwn(fixes, word) ? fixes[word] : word);
+    if (corrected === source.toLowerCase()) return null;
+    const answer = matchAnswer(theme, corrected);
+    if (answer) return answer;
+    if ((theme.id === "sports" || theme.id === "foods" || theme.id === "people") && !/\d/.test(corrected)) {
+      const parts = splitWords(corrected);
+      if (parts.length === 2 && parts.every(word => word.length >= 3)) {
+        return matchAnswer(theme, parts.reverse().join(" "));
+      }
+    }
+    return null;
+  }
+
+  // For the biggest catalogs, try one missing, extra or substituted letter
+  // against the exact index first. Do not construct a second catalog-sized
+  // index just to handle a simple typo. Return to the full scorer on a tie.
+  function singleEdit(theme, input) {
+    const text = normalize(input);
+    if (text.length < 5 || text.length > 32 || !/^[a-z]+$/.test(text)) return;
+    const titles = theme.id === "movies" || theme.id === "games";
+    if (titles && (/^(?:the|an?)\s/i.test(input) || spellingForm(input, theme).identifiers)) return;
+    const names = indexFor(theme).byName;
+    if (titles && ["the","a","an"].some(article => names.has(article + text))) return;
+    let result, tied = false;
+    function check(key) {
+      const owner = names.get(key);
+      if (owner === undefined || owner === result) return;
+      if (!owner) { tied = true; return; }
+      if (titles) {
+        // An exact-only acronym or hidden Roman numeral cannot qualify.
+        const labels = owner.spellings || [owner.name, ...(owner.aliases || [])];
+        if (!labels.some(label => {
+          if (normalize(label) !== key || (label !== owner.name && /^(?=.*[A-Z])[A-Z0-9]{2,8}$/.test(label))) return false;
+          const form = spellingForm(label, theme);
+          return form.forms[0].text === key && !form.identifiers;
+        })) return;
+      }
+      if (result && result !== owner) tied = true;
+      result = owner;
+    }
+    for (let i = 0; i <= text.length && !tied; i++) {
+      const left = text.slice(0, i), right = text.slice(i), rest = right.slice(1);
+      if (right) check(left + rest);
+      if (right.length > 1 && right[0] !== right[1]) check(left + right[1] + right[0] + right.slice(2));
+      for (let c = 97; c <= 122; c++) {
+        const letter = String.fromCharCode(c);
+        if (letter !== text[i-1]) check(left + letter + right);
+        if (right && letter !== right[0]) check(left + letter + rest);
+      }
+    }
+    return tied ? null : result;
+  }
+
+  // A phonetic retry is deliberately narrower than edit-distance search.
+  // Keep all vowel groups in place and every consonant in order. Only use
+  // full names, never short codes, and require a unique, nearby spelling.
+  const soundCategories = new Set(["foods","artists","people","tv","states","elements","countries","instruments","sports","pokemon"]);
+  function soundKey(text) {
+    return text.replace(/ph/g,"f").replace(/ck/g,"k").replace(/x/g,"ks")
+      .replace(/c(?=[eiy])/g,"s").replace(/c(?!h)/g,"k")
+      .replace(/([a-z])\1+/g,"$1").replace(/[aeiouy]+/g,".");
+  }
+  function soundCorrection(theme, typed, rows) {
+    if (!soundCategories.has(theme.id) || !/^[a-z]{6,28}$/.test(typed)) return null;
+    const key = soundKey(typed);
+    if (key.replace(/\./g,"").length < 3) return null;
+    const index = indexFor(theme);
+    if (!index.sounds) {
+      const sounds = new Map();
+      for (const answer of theme.answers) {
+        const name = normalize(answer.name);
+        if (!/^[a-z]{6,30}$/.test(name) || index.byName.get(name) !== answer) continue;
+        const code = soundKey(name);
+        sounds.set(code, sounds.has(code) ? null : answer);
+      }
+      index.sounds = sounds;
+    }
+    const match = index.sounds.get(key);
+    if (!match) return null;
+    const target = normalize(match.name);
+    const budget = typed.length >= 10 ? 3 : 2;
+    return Math.abs(typed.length-target.length) <= 1 &&
+      spellingDistance(typed, target, budget, rows) <= budget ? match : null;
+  }
 
   function correctSpelling(theme, input, qualified = false) {
     if (typeof input !== "string" || input.length > 160) return null;
     const names = indexFor(theme).byName;
     if (names.has(normalize(input))) return null;
     input = input.trim();
-    const familiar = commonSpellings[theme.id];
     const key = normalize(input);
-    if (familiar && Object.hasOwn(familiar, key)) return matchAnswer(theme, familiar[key]);
+    if (!key || filler.has(key) || notGuesses[theme.id]?.test(key) || /^([a-z])\1{3,}$/.test(key)) return null;
+    const known = shortForms.get(theme.id);
+    if (known?.has(key)) return known.get(key) ? matchAnswer(theme, known.get(key)) : null;
     if (!qualified) for (const [pattern, tag] of titleQualifiers[theme.id] || []) {
       const title = input.replace(pattern, "").trim();
-      if (title === input || normalize(title).length < 4) continue;
+      if (title === input) continue;
+      if (normalize(title).length < 4) {
+        // Very short movie names such as Up or It must match in full.
+        const short = matchAnswer(theme, title);
+        if (short && normalize(short.name) === normalize(title) && (!tag || short.tags.includes(tag))) return short;
+        continue;
+      }
       // Exact ownership wins, even outside the requested studio. Never
       // substitute a different film just to make the qualification fit.
       if (tag) {
@@ -164769,9 +165099,13 @@ authorization of the copyright holder.
       if (found) return found;
     }
     const isTitle = theme.id === "games" || theme.id === "movies";
+    if (isTitle) {
+      const numbered = titleShorthand(theme, input);
+      if (numbered) return numbered;
+    }
+    const phrase = correctedWords(theme, input);
+    if (phrase) return phrase;
     if (theme.id === "games") {
-      const common = familiarGameTypos.get(normalize(input));
-      if (common) return matchAnswer(theme, common);
       // "FIFA twenty-three" and "NBA 2K twenty five" refer to the
       // corresponding sports seasons. Keep sequels and other years intact.
       if (/^(?:nba|2k|ea |fifa|madden|nfl|nhl|mlb|the show|wwe|cfb|ncaa|college football|fc )/i.test(input)) {
@@ -164805,7 +165139,12 @@ authorization of the copyright holder.
       if (theme.id === "elements") input = input.replace(/^element\s+/i, "");
     }
     if (names.has(normalize(input))) return matchAnswer(theme, input);
-    if (isTitle || theme.id === "sports" || theme.id === "animals" || theme.countrySpelling || theme.instrumentSpelling || theme.studySpelling) {
+    // A run of three letters can also be one mistyped letter (ceeeal
+    // for cereal). Prefer a unique one-edit match before collapsing it.
+    const repeats = /(\p{L})\1{2,}/iu.test(input) && !(isTitle && /([ivxlcdm])\1{2,}/i.test(input));
+    const simple = theme.answers.length >= 10000 || repeats ? singleEdit(theme, input) : undefined;
+    if (simple) return simple;
+    if (simple !== null && (isTitle || theme.id === "sports" || theme.id === "animals" || theme.countrySpelling || theme.instrumentSpelling || theme.studySpelling)) {
       const transposed = swappedSpelling(theme, input);
       if (transposed) return transposed;
     }
@@ -164813,7 +165152,7 @@ authorization of the copyright holder.
       const singular = singularAnswer(theme, input);
       if (singular) return singular;
     }
-    if (/(\p{L})\1{2,}/iu.test(input) && !(isTitle && /([ivxlcdm])\1{2,}/i.test(input))) {
+    if (repeats) {
       const compressed = input.replace(/(\p{L})\1{2,}/giu, "$1");
       const doubled = input.replace(/(\p{L})\1{2,}/giu, "$1$1");
       const candidates = new Set([compressed, doubled].map(text => matchAnswer(theme, text)).filter(Boolean));
@@ -164862,7 +165201,7 @@ authorization of the copyright holder.
       if (wordMatch) return wordMatch;
       const phrase = phraseCorrection(theme, input, identifiers, fixedSeries, rows);
       if (phrase || identifiers) return phrase;
-      return doubledLetterCorrection(theme, forms[0].text);
+      return doubledLetterCorrection(theme, forms[0].text) || soundCorrection(theme, forms[0].text, rows);
     }
     let winner = null;
     for (const [answer, distance] of scores) {
