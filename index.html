@@ -6436,6 +6436,73 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.94rem,1.25vw,1.06rem
 #log-empty { padding:0; margin:7px 0 0; border:0; line-height:1.45; }
 #guess-log:has(#log-empty:not([hidden])) { background:transparent; border-color:transparent; padding:2px 4px; margin-top:22px; }
 #normal-game .tile-name { text-wrap:balance; }
+/* Only submitted guesses reveal a decision or a match summary. */
+.clarify-guess { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.guess-choice, .confirm-finish, .undo-correction, .match-close {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  min-height:38px;
+  border-radius:8px;
+  border:1.5px solid var(--ink);
+  padding:7px 12px;
+  line-height:1.25;
+  font-family:inherit;
+  font-weight:700;
+  font-size:.9375rem;
+  background:var(--paper);
+  color:var(--ink);
+}
+.guess-choice { flex:1 1 94px; min-width:0; overflow-wrap:anywhere; background:white; }
+.guess-choice:hover, .match-close:hover { background:#ffedaf; }
+.confirm-finish { margin:8px 6px 0 0; color:white; background:#21533d; }
+.confirm-finish:hover { background:#173725; }
+.undo-correction { margin:8px 10px 0 0; background:#fff3be; }
+.undo-correction:hover { background:#ffe489; }
+#guess-card .report-link { min-height:38px; vertical-align:middle; }
+#guess-card .undo-correction:not([hidden]) ~ .report-link { margin-top:8px; }
+#normal-game .replay-move[aria-pressed="true"] {
+  background:#fff0b9;
+  box-shadow:inset 3px 0 0 #784900;
+  border-radius:5px;
+  padding:9px 8px;
+}
+#tiles .tile.match-new {
+  outline:3px solid #086341;
+  outline-offset:2px;
+}
+#tiles .tile.match-prior {
+  outline:3px dashed #935300;
+  outline-offset:2px;
+}
+#tiles .match-new .tile-check, #tiles .match-prior .tile-check {
+  font-size:.925rem;
+  font-weight:800;
+  color:white;
+  background:#086341;
+}
+#tiles .match-prior .tile-check { background:#854900; }
+.match-detail {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:14px;
+  padding:12px 14px;
+  border:1px solid #c8cbbf;
+  border-radius:10px;
+  background:#fffef8;
+  line-height:1.45;
+}
+#match-summary { min-width:0; overflow-wrap:anywhere; }
+#match-summary span { display:block; margin-top:5px; font-size:.9375rem; }
+.match-fresh { color:#105636; border-left:3px solid #086341; padding-left:8px; }
+.match-previous { color:#744000; border-left:3px dashed #935300; padding-left:8px; }
+@media (max-width:760px) {
+  #tiles .tile:is(.match-new,.match-prior) { outline-offset:1px; outline-width:2px; }
+  .match-detail { gap:8px; padding:10px; margin-top:10px; }
+  .guess-choice, .undo-correction, .confirm-finish, .match-close { min-height:44px; }
+}
 #board-footer {
   margin:24px 0 16px;
   padding-top:12px;
@@ -6827,6 +6894,10 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.94rem,1.25vw,1.06rem
           <div class="progress-label"><span id="progress-text">0 / 9 cleared</span><span class="meter" id="meter" aria-hidden="true"></span></div>
         </div>
         <ul class="board" id="tiles" aria-label="Nine clue tiles"></ul>
+        <div id="match-detail" class="match-detail" hidden>
+          <div id="match-summary" role="status" aria-atomic="true"></div>
+          <button type="button" id="close-match" class="match-close" aria-label="Stop highlighting this guess">Done</button>
+        </div>
       </section>
       <aside class="sidebar" aria-label="Your game">
         <section class="guess-card" id="guess-card" aria-labelledby="guess-heading">
@@ -6837,6 +6908,9 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.94rem,1.25vw,1.06rem
             <button class="primary" type="submit">Play guess<span class="icon" data-icon="enter"></span></button>
           </form>
           <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div id="clarify-guess" class="clarify-guess" role="group" aria-label="Which answer did you mean?" hidden></div>
+          <button type="button" id="confirm-finish" class="confirm-finish" hidden>Finish board</button>
+          <button type="button" id="undo-correction" class="undo-correction" hidden>Undo</button>
         </section>
         <section class="finish-card" id="finish-card" hidden aria-labelledby="win-title">
           <div class="win-mark"><span class="icon" data-icon="flag"></span></div>
@@ -164371,7 +164445,7 @@ authorization of the copyright holder.
 
   function indexFor(theme) {
     if (indexes.has(theme)) return indexes.get(theme);
-    const byName = new Map();
+    const byName = new Map(), shared = new Map();
     const longNames = new Map();
     for (const answer of theme.answers) {
       const name = normalizedText(answer.name);
@@ -164388,11 +164462,14 @@ authorization of the copyright holder.
         } else {
           const owner = byName.get(name);
           // A canonical title outranks an alias. Shared aliases cannot choose a winner.
-          if (owner && owner !== answer && normalizedText(owner.name) !== name) byName.set(name, null);
+          if (owner && owner !== answer && normalizedText(owner.name) !== name) {
+            byName.set(name, null);
+            shared.set(name, new Set([owner, answer]));
+          } else if (!owner && shared.get(name)?.size === 2) shared.get(name).add(answer);
         }
       }
     }
-    const index = { byName, longNames };
+    const index = { byName, longNames, shared };
     indexes.set(theme, index);
     return index;
   }
@@ -164649,7 +164726,7 @@ authorization of the copyright holder.
     return phrases;
   }
 
-  function phraseCorrection(theme, input, identifiers, fixedSeries, rows) {
+  function phraseCorrection(theme, input, identifiers, fixedSeries, rows, choices) {
     const isTitle = theme.id === "games" || theme.id === "movies";
     const words = phraseWords(input, isTitle, theme.id);
     if (words.length < 2 || words.length > 12 || words.join("").length < 7) return null;
@@ -164691,9 +164768,9 @@ authorization of the copyright holder.
           ? Math.min(words.length - 1, 3) : 1;
         if (errors <= budget) matches.add(entry.answer);
       }
-      if (matches.size > 1 || matches.has(null)) return null;
+      if (matches.size > 2 || matches.has(null)) return null;
     }
-    return matches.size === 1 ? [...matches][0] : null;
+    return matches.size === 1 ? [...matches][0] : offerPair(theme, matches, choices);
   }
 
   // A misplaced double letter can use two edits on its own. Compare the
@@ -164762,7 +164839,7 @@ authorization of the copyright holder.
   // Reuse normalized keys already built for exact matching. With hundreds of
   // thousands of common and scientific names, full phrase and bigram indexes
   // would make the first miss expensive on a classroom laptop.
-  function nearAnimal(theme, source) {
+  function nearAnimal(theme, source, choices) {
     const text = normalize(source);
     if (text.length < 4 || text.length > 70 || /\d/.test(text)) return null;
     const index = indexFor(theme);
@@ -164773,7 +164850,7 @@ authorization of the copyright holder.
         const key = words.slice(i).concat(words.slice(0,i)).join("");
         if (index.byName.has(key)) rotations.add(index.byName.get(key));
       }
-      if (rotations.size) return rotations.size === 1 ? [...rotations][0] : null;
+      if (rotations.size) return rotations.size === 1 ? [...rotations][0] : offerPair(theme, rotations, choices);
     }
     if (!index.animalLengths) {
       const lengths = [];
@@ -164787,7 +164864,8 @@ authorization of the copyright holder.
     const chunks = [];
     const stride = Math.floor((text.length + 1) / (limit + 1));
     for (let i = 0; i <= limit; i++) chunks.push(text.slice(i*stride,(i+1)*stride-1));
-    let best = limit, winner, tied = false;
+    let best = limit;
+    const nearest = new Set();
     for (let diff=0; diff<=best; diff++) {
       for (const len of diff ? [text.length-diff,text.length+diff] : [text.length]) {
         next: for (const name of index.animalLengths[len] || []) {
@@ -164796,15 +164874,15 @@ authorization of the copyright holder.
           const cost = spellingDistance(text,name,best,rows);
           if (cost > best) continue;
           const candidate = index.byName.get(name);
-          if (winner === undefined || cost < best) {
+          if (cost < best) {
             best = cost;
-            winner = candidate;
-            tied = false;
-          } else if (candidate !== winner) tied = true;
+            nearest.clear();
+          }
+          if (nearest.size <= 2) nearest.add(candidate);
         }
       }
     }
-    return tied ? null : winner || null;
+    return nearest.size === 1 ? [...nearest][0] || null : offerPair(theme, nearest, choices);
   }
 
   // Resolve common typing mistakes that otherwise tie with similar sports.
@@ -165227,12 +165305,43 @@ authorization of the copyright holder.
       spellingDistance(typed, target, budget, rows) <= budget ? match : null;
   }
 
-  function correctSpelling(theme, input, qualified = false) {
+  // Resolve only two-way ties, after submission. Never use the board's
+  // clues, cleared tiles or score to select or order suggested answers.
+  function offerPair(theme, matches, choices) {
+    if (choices && matches?.size === 2) {
+      const cards = [...matches];
+      if (cards.every(a => a && a.name.length <= 160 && matchAnswer(theme, a.name) === a)) {
+        choices.splice(0, choices.length, ...cards.map(a => a.name).sort());
+      }
+    }
+    return null;
+  }
+
+  // These short forms deliberately have no single owner in their catalogs.
+  const ambiguousNames = {
+    countries: {
+      korea: ["North Korea","South Korea"],
+      congo: ["Republic of the Congo","Democratic Republic of the Congo"],
+      dominican: ["Dominica","Dominican Republic"],
+      virginislands: ["British Virgin Islands","U.S. Virgin Islands"]
+    },
+    states: {
+      dakota: ["North Dakota","South Dakota"],
+      carolina: ["North Carolina","South Carolina"]
+    },
+    instruments: {bass:["Bass guitar","Double bass"]},
+    pokemon: {nidoran:["Nidoran F","Nidoran M"]}
+  };
+
+  function correctSpelling(theme, input, choices, qualified = false) {
     if (typeof input !== "string" || input.length > 160) return null;
-    const names = indexFor(theme).byName;
-    if (names.has(normalize(input))) return null;
+    const {byName:names, shared} = indexFor(theme);
     input = input.trim();
     const key = normalize(input);
+    const short = theme.id === "states" ? key.replace(/^(sorth|nouth)(dakota|carolina)$/, "$2") : key;
+    const pair = ambiguousNames[theme.id]?.[short];
+    if (Array.isArray(pair)) return offerPair(theme, new Set(pair.map(label => matchAnswer(theme,label))), choices);
+    if (names.has(key)) return key.length >= 4 ? offerPair(theme, shared.get(key), choices) : null;
     if (!key || filler.has(key) || notGuesses[theme.id]?.test(key) || /^([a-z])\1{3,}$/.test(key)) return null;
     const known = shortForms.get(theme.id);
     if (known?.has(key)) return known.get(key) ? matchAnswer(theme, known.get(key)) : null;
@@ -165256,9 +165365,9 @@ authorization of the copyright holder.
         if (!index.collections.has(tag)) {
           index.collections.set(tag, {...theme, answers: theme.answers.filter(answer => answer.tags.includes(tag))});
         }
-        return correctSpelling(index.collections.get(tag), title, true);
+        return correctSpelling(index.collections.get(tag), title, choices, true);
       }
-      const found = matchAnswer(theme, title) || correctSpelling(theme, title, true);
+      const found = matchAnswer(theme, title) || correctSpelling(theme, title, choices, true);
       if (found) return found;
     }
     const isTitle = theme.id === "games" || theme.id === "movies";
@@ -165319,11 +165428,11 @@ authorization of the copyright holder.
       const compressed = input.replace(/(\p{L})\1{2,}/giu, "$1");
       const doubled = input.replace(/(\p{L})\1{2,}/giu, "$1$1");
       const candidates = new Set([compressed, doubled].map(text => matchAnswer(theme, text)).filter(Boolean));
-      if (candidates.size > 1) return null;
+      if (candidates.size > 1) return offerPair(theme, candidates, choices);
       if (candidates.size) return [...candidates][0];
       input = compressed;
     }
-    if (theme.id === "animals") return nearAnimal(theme, input);
+    if (theme.id === "animals") return nearAnimal(theme, input, choices);
     const {forms, identifiers, series} = spellingForm(input, theme);
     if (forms[0].text.length < 4) return null;
     const contentLength = forms[forms.length - 1].text.length;
@@ -165334,7 +165443,7 @@ authorization of the copyright holder.
     // fixed. A misspelled franchise like "Dark Solus 3" still gets a normal search.
     const fixedSeries = seriesNames.has(series) || indexFor(theme).byName.has(series) ? series : "";
     const words = wordCorrections(theme, input, identifiers, titles, fixedSeries);
-    if (words.size > 1 || words.has(null)) return null;
+    if (words.size > 1 || words.has(null)) return offerPair(theme, words, choices);
     const [wordMatch] = words;
     const scores = new Map();
     let closest = ceiling + 1;
@@ -165362,18 +165471,18 @@ authorization of the copyright holder.
     }
     if (closest > limit + 0.25) {
       if (wordMatch) return wordMatch;
-      const phrase = phraseCorrection(theme, input, identifiers, fixedSeries, rows);
-      if (phrase || identifiers) return phrase;
+      const phrase = phraseCorrection(theme, input, identifiers, fixedSeries, rows, choices);
+      if (phrase || identifiers || choices.length) return phrase;
       return doubledLetterCorrection(theme, forms[0].text) || soundCorrection(theme, forms[0].text, rows);
     }
-    let winner = null;
+    const nearest = new Set();
     for (const [answer, distance] of scores) {
       if (closest >= 3 && distance > closest && distance <= closest + 1) return null;
-      if (distance !== closest) continue;
-      if (winner) return null;
-      winner = answer;
+      if (distance === closest) nearest.add(answer);
     }
-    return wordMatch && wordMatch !== winner ? null : winner;
+    if (wordMatch && !nearest.has(wordMatch)) return null;
+    if (nearest.size !== 1) return offerPair(theme, nearest, choices);
+    return [...nearest][0];
   }
 
   function summarize(board, history) {
@@ -165408,15 +165517,23 @@ authorization of the copyright holder.
     const result = { history: progress.rows.map(row => row.name), gained: [] };
     if (progress.won) return { ...result, status: "complete" };
     const exact = matchAnswer(board.theme, input);
-    const answer = exact || (options?.autocorrect !== false && correctSpelling(board.theme, input));
-    if (!answer) return { ...result, status: "unknown" };
+    const choices = [];
+    const answer = exact || (options?.autocorrect !== false && correctSpelling(board.theme, input, choices));
+    // A tie is still an unplayed guess. The UI may resubmit a selected
+    // canonical name through the ordinary exact matcher.
+    if (!answer) {
+      if (choices.length === 2) result.choices = choices;
+      return { ...result, status: "unknown" };
+    }
     if (!exact && board.theme.allowCorrection && !board.theme.allowCorrection(input, answer)) {
       return { ...result, status: "unknown" };
     }
     if (!exact) result.correction = answer.name;
     if (result.history.includes(answer.name)) return { ...result, status: "duplicate" };
-    const gained = board.clues.filter(tag => !progress.cleared.includes(tag) && answer.tags.includes(tag));
-    return { ...result, status: gained.length ? "accepted" : "miss", history: [...result.history, answer.name], gained };
+    const matches = board.clues.filter(tag => answer.tags.includes(tag));
+    const gained = matches.filter(tag => !progress.cleared.includes(tag));
+    const overlap = matches.filter(tag => progress.cleared.includes(tag));
+    return { ...result, status: gained.length ? "accepted" : "miss", history: [...result.history, answer.name], gained, overlap };
   }
 
   function bestPossible(board) {
@@ -166500,6 +166617,73 @@ authorization of the copyright holder.
     boardFor, unlimitedBoard, parseRoundCode, roundForCode, themeForEdition, normalize, matchAnswer, summarize,
     applyGuess, bestPossible, bestSolution, encodeChallenge, decodeChallenge, encodeBoardScore, decodeBoardScore, mixedCategory, variedSeed, smartDay, scheduledSeed
   });
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+
+  function missText(board, prior) {
+    return prior.length ? "Already cleared · " + prior.map(tag => board.theme.clues[tag]).join(" · ")
+      : "No matching clues on this board.";
+  }
+
+  // In timed games a submitted move can immediately cost a life, take
+  // a tile or end another player's turn. Let the player check it locally.
+  const prompts = new WeakMap();
+  function review(input, move, status) {
+    const prior = prompts.get(input);
+    const typed = input.value;
+    const confirm = prior && prior.current() && prior.correction && prior.correction === move.correction;
+    prior?.clear();
+    if (confirm || (!move.choices && (!move.correction || move.status === "duplicate"))) return false;
+
+    const actions = document.createElement("span");
+    actions.className = "clarify-guess lock-choices";
+    const current = () => status.contains(actions) && input.value === typed && !input.disabled;
+    function clear() {
+      if (status.contains(actions)) status.replaceChildren();
+      prompts.delete(input);
+      input.removeEventListener("input", clear);
+    }
+    function action(label, fn) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "guess-choice";
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        if (current()) return fn();
+      });
+      actions.append(button);
+    }
+    status.classList.remove("error", "hs-error", "tw-error");
+    if (move.choices) {
+      status.textContent = "Which did you mean?";
+      for (const name of move.choices) action(name, () => {
+        clear();
+        input.value = name;
+        return input.closest("form").requestSubmit();
+      });
+    } else {
+      status.textContent = "Autocorrected to " + move.correction + ". Submit again to play.";
+      action("Confirm", () => input.closest("form").requestSubmit());
+      action("Undo", () => {
+        clear();
+        status.textContent = "Correction undone. Edit your guess.";
+        input.focus();
+        input.select();
+      });
+    }
+    status.append(actions);
+    prompts.set(input, {correction:move.correction, current, clear});
+    input.addEventListener("input", clear);
+    input.focus();
+    input.select();
+    return true;
+  }
+
+  globalThis.BWGuessClarity = Object.freeze({missText, review});
 })();
 
 </script>
@@ -172526,6 +172710,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const input=$("race-guess");
       if(input.disabled || !input.value.trim()) return;
       const move=E.applyGuess(board,history,input.value,{autocorrect:preferences.autocorrect});
+      if(globalThis.BWGuessClarity.review(input,move,$("race-feedback")))return;
       if(move.status==="unknown"||move.status==="duplicate") {
         const message=move.status==="duplicate"?"You already tried that.":board.theme.id==="pokemon" && E.normalize(input.value)==="nidoran" ?
           "Add F or M after Nidoran." : "Guess not recognized. Try another.";
@@ -172540,7 +172725,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const gained=move.gained.filter(tag=>!state.claims?.[board.clues.indexOf(tag)]);
       const progress=showOwn(gained);
       const label=move.correction?"Autocorrected to "+name:name;
-      feedback(progress.won?"All nine! Checking your finish…":label+(gained.length?" · +"+gained.length+" cleared":" · no new tiles"));
+      feedback(progress.won?"All nine! Checking your finish…":label+(gained.length?" · +"+gained.length+" cleared":" · "+globalThis.BWGuessClarity.missText(board,[...move.overlap,...move.gained])));
       if(!progress.won)input.focus();
       drawTable();
       return flush();
@@ -173414,6 +173599,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const input=$("race-guess"),feedback=$("race-feedback");
       if(!board||input.disabled||!input.value.trim()||now()>=state.end)return;
       const move=E.applyGuess(board,answers,input.value,{autocorrect:preferences.autocorrect});
+      if(globalThis.BWGuessClarity.review(input,move,feedback))return;
       if(move.status==="unknown"||move.status==="duplicate") {
         feedback.textContent=move.status==="duplicate"?"You already tried that.":
           board.theme.id==="pokemon"&&E.normalize(input.value)==="nidoran"?"Add F or M after Nidoran.":"Guess not recognized. Try another.";
@@ -173426,7 +173612,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const progress=showBoard(move.gained);
       P.play(board.theme.id,move.gained.length);
       feedback.textContent=progress.won?"All nine! Checking your finish…":
-        (move.correction?"Autocorrected to ":"")+name+(move.gained.length?" · +"+move.gained.length+" cleared":" · No new tiles");
+        (move.correction?"Autocorrected to ":"")+name+(move.gained.length?" · +"+move.gained.length+" cleared":" · "+globalThis.BWGuessClarity.missText(board,move.overlap));
       if(!progress.won)input.focus();
       return flush();
     }
@@ -173862,6 +174048,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const input=$("race-guess");
       if(!board||outbox||state.pick!=null||now()>=state.end||!input.value.trim())return;
       const move=E.applyGuess(board,[],input.value,{autocorrect:preferences.autocorrect});
+      if(globalThis.BWGuessClarity.review(input,move,$("race-feedback")))return;
       if(!move.history.length) {
         $("race-feedback").textContent=board.theme.id==="pokemon"&&E.normalize(input.value)==="nidoran"?
           "Add F or M after Nidoran.":"Guess not recognized. Try another.";
@@ -174342,9 +174529,10 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const b=m.shield?{...board,clues:[m.shield.tag]}:board;
       const tried=m.shield?[]:progress.rows.map(r=>r.name);
       const move=E.applyGuess(b,tried,raw,{autocorrect:preferences.autocorrect});
+      if(globalThis.BWGuessClarity.review(input,move,$("boss-feedback")))return;
       if(move.status!=="accepted"){
         msg(move.status==="duplicate"?"Already used on this board.":move.status==="miss"?
-          (move.correction||move.history.at(-1))+(m.shield?" doesn’t fit the shield.":" doesn’t clear a new tile."):
+          (move.correction||move.history.at(-1))+(m.shield?" doesn’t fit the shield.":" · "+globalThis.BWGuessClarity.missText(board,move.overlap)):
           "I don’t recognize that answer. Try another.",true);
         input.select();return;
       }
@@ -174880,6 +175068,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
           if(!raw)return;
           const names=s.play.moves.map(n=>board.theme.answers[n].name);
           const move=E.applyGuess(board,names,raw,{autocorrect:preferences.autocorrect});
+          if(globalThis.BWGuessClarity.review(input,move,$("cw-feedback")))return;
           if(!["accepted","miss"].includes(move.status)){
             $("cw-feedback").textContent=move.status==="duplicate"?"Already tried that answer.":"I don’t recognize that answer. Try another.";
             input.select();return;
@@ -174897,7 +175086,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       $("cw-tiles").replaceChildren(...makeTiles(board,progress,previous&&last?last.gained:[],null,"cw-info-"));
       $("cw-moves").textContent=progress.cleared.length+" / 9 tiles · "+moves.length+(moves.length===1?" guess":" guesses");
       $("cw-log").replaceChildren(...progress.rows.slice().reverse().map(r=>el("div","",r.name+" · +"+r.gained.length)));
-      $("cw-feedback").textContent=!score&&last?last.name+(last.gained.length?" · +"+last.gained.length+(last.gained.length===1?" tile":" tiles"):" · No new tiles"):"";
+      $("cw-feedback").textContent=!score&&last?last.name+(last.gained.length?" · +"+last.gained.length+(last.gained.length===1?" tile":" tiles"):" · "+globalThis.BWGuessClarity.missText(board,board.clues.filter(tag=>E.matchAnswer(board.theme,last.name).tags.includes(tag)))):"";
       $("cw-form").hidden=!!score;$("cw-result").hidden=!score;
       if(score){
         const counted=s.members.find(p=>p.id===s.me).days[s.index].counted,boost=own(s).double===s.index;
@@ -175887,6 +176076,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const input=$("hs-guess"),raw=input.value.trim();
       if(!raw||pending||!canPlay()||!board)return;
       const attempt=E.applyGuess(board,[],raw,{autocorrect:preferences.autocorrect});
+      if(globalThis.BWGuessClarity.review(input,attempt,$("hs-note")))return;
       // A spent answer may no longer match any tile after the refill.
       // Let the room check for duplicates before reporting a missed clue.
       if(attempt.status!=="accepted"&&attempt.status!=="miss"){
@@ -176381,6 +176571,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const raw=input.value.trim();
       if(!raw||!active()||!remaining()||pending||disposed||!board)return;
       const guess=E.applyGuess(board,[],raw,{autocorrect:preferences.autocorrect});
+      if(globalThis.BWGuessClarity.review(input,guess,note))return;
       if(guess.status!=="accepted"){
         message(guess.status==="miss"?(guess.correction||guess.history.at(-1))+" doesn’t match a tile.":"I don’t recognize that answer. Try another.",true);
         input.select();return;
@@ -176608,6 +176799,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         e.preventDefault();
         if(pending||!left()||!input.value.trim())return;
         const guess=E.applyGuess(board,[],input.value.trim(),{autocorrect:preferences.autocorrect});
+        if(globalThis.BWGuessClarity.review(input,guess,note))return;
         if(guess.status!=="accepted"){
           note.textContent=guess.status==="miss"?(guess.correction||guess.history.at(-1))+" doesn’t fit this clue. Try again.":"I don’t recognize that answer. Try again.";
           input.select();return;
@@ -178306,6 +178498,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       // Exact answers (including titles like Z) are always checked first.
       const heldKey=/^(\p{L})\1{2,}$/iu.test(E.normalize(guess));
       const move=E.applyGuess(board,S.names(s,board),guess,{autocorrect:preferences.autocorrect&&!heldKey});
+      if(globalThis.BWGuessClarity.review(input,move,$("sv-feedback")))return;
       if(move.status==="duplicate"||move.status==="unknown"){
         feedback(move.status==="duplicate"?"Already guessed. No life lost.":
           board.theme.id==="pokemon"&&E.normalize(guess)==="nidoran"?"Add F or M after Nidoran.":"Not recognized. No life lost.",true);
@@ -178325,7 +178518,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const label=(move.correction?"Autocorrected to ":"")+name;
       if(next.stage!=="active") lock(next.stage==="cleared"?"Board cleared!":"Run finished.");
       else {
-        feedback(label+(n?" · +"+tiles(n)+(n>=3?" · +5 seconds!":""):" · −1 life · "+S.livesWord(next.lives)+" left"),!n);
+        feedback(label+(n?" · +"+tiles(n)+(n>=3?" · +5 seconds!":""):" · −1 life · "+S.livesWord(next.lives)+" left · "+globalThis.BWGuessClarity.missText(board,move.overlap)),!n);
         input.focus();tick();
       }
       return flush();
@@ -180112,6 +180305,7 @@ globalThis.BWCloud.boot(() => {
   let returnFocus = null;
   // Rejected and corrected text stays in memory on this board only.
   let reportTrail = [];
+  let undoMove = null, pendingFinish = null, inspected = null;
   let rankedDay = null;
   const community = globalThis.BWCommunity;
   function showRanked(trigger = $("ranked-mode")) {
@@ -180512,20 +180706,69 @@ globalThis.BWCloud.boot(() => {
       element("i", index < progress.cleared.length ? "on" : "")));
   }
 
+  function clearInspection(restoreFocus = false) {
+    if (!inspected) return;
+    const {button, tiles} = inspected;
+    inspected = null;
+    button.setAttribute("aria-pressed", "false");
+    for (const {tile, label, badge} of tiles) {
+      tile.classList.remove("match-new", "match-prior");
+      if (label) tile.setAttribute("aria-label", label);
+      else tile.removeAttribute("aria-label");
+      if (badge) badge.textContent = "✓";
+    }
+    $("match-summary").replaceChildren();
+    $("match-detail").hidden = true;
+    if (restoreFocus) button.focus();
+  }
+
+  function inspectGuess(button, row, step, rival) {
+    const toggleOff = inspected?.button === button;
+    clearInspection();
+    if (toggleOff) return;
+    const legacy = rival && friend?.previousRows;
+    const tags = legacy ? row.gained : engine.matchAnswer(board.theme, row.name)?.tags || row.gained;
+    const prior = [], fresh = [], tiles = [];
+    const nodes = $("tiles").querySelectorAll(".tile");
+    board.clues.forEach((tag, i) => {
+      const gained = row.gained.includes(tag);
+      if (!gained && !tags.includes(tag)) return;
+      const tile = nodes[i], label = tile.getAttribute("aria-label"), badge = tile.querySelector(".tile-check");
+      tiles.push({tile, label, badge});
+      (gained ? fresh : prior).push(board.theme.clues[tag]);
+      tile.classList.add(gained ? "match-new" : "match-prior");
+      if (badge) badge.textContent = gained ? "+" : "✓";
+      tile.setAttribute("aria-label", (label || board.theme.clues[tag]) + (gained ? ", cleared by " : ", also matched by ") + row.name);
+    });
+    button.setAttribute("aria-pressed", "true");
+    inspected = {button, tiles, step, rival};
+    const summary = $("match-summary");
+    summary.replaceChildren(element("strong", "", (rival ? "Friend · " : "") + row.name));
+    if (fresh.length) summary.append(element("span", "match-fresh", "Cleared · " + fresh.join(" · ")));
+    if (prior.length) summary.append(element("span", "match-previous", "Already cleared · " + prior.join(" · ")));
+    if (!tiles.length) summary.append(element("span", "", legacy ? "No new tiles." : "No matching clues on this board."));
+    $("match-detail").hidden = false;
+    // Long logs and phone layouts can put the tiles above the viewport.
+    if ($("tiles").getBoundingClientRect?.().top < 0 || window.matchMedia("(max-width: 760px)").matches) {
+      $("match-detail").parentNode.scrollIntoView?.({block:"nearest"});
+    }
+  }
+
   function drawLog(target, rows, starter) {
     const rival = target.id === "friend-history";
     const items = rows.map((row, index) => {
       const item = element("li");
       const move = element("button", "replay-move");
       move.type = "button";
-      move.setAttribute("aria-haspopup", "dialog");
-      move.setAttribute("aria-controls", "panel");
+      move.setAttribute("aria-pressed", "false");
+      move.setAttribute("aria-controls", "tiles match-detail");
       const cleared = row.gained.length;
       const owner = starter === undefined ? "" : "P" + ((starter + index) % 2 + 1) + " · ";
       const result = owner + (cleared ? "+" + plural(cleared, "tile") : "0 tiles");
-      move.setAttribute("aria-label", "Replay " + (rival ? "friend’s " : "") + "guess " + (index + 1) + ", " + row.name + ", " + result);
+      move.setAttribute("aria-label", "Highlight matches for " + (rival ? "friend’s " : "") + "guess " + (index + 1) + ", " + row.name + ", " + result);
+      move.title = "Show matching clues";
       move.append(element("span", "move-name", row.name), element("span", "move-result" + (cleared ? "" : " miss"), result));
-      move.addEventListener("click", () => replayLog(move, index + 1, rival));
+      move.addEventListener("click", () => inspectGuess(move, row, index + 1, rival));
       item.append(move);
       return item;
     });
@@ -180585,6 +180828,7 @@ globalThis.BWCloud.boot(() => {
   }
 
   function render(newClues = []) {
+    clearInspection();
     progress = engine.summarize(board, history);
     const eligible = board.id.startsWith("u-") && progress.moves === history.length;
     if (eligible) stats.record(board, progress);
@@ -180659,7 +180903,7 @@ globalThis.BWCloud.boot(() => {
   function updateReportLink() {
     const link = $("report-guess");
     const last = reportTrail[0];
-    const specific = last && (!last.name || last.corrected || last.miss);
+    const specific = $("clarify-guess").hidden && last && (!last.name || last.corrected || last.miss);
     const target = $(specific && !progress.won ? "guess-card" : "guess-log");
     if (link.parentNode !== target) {
       link.remove();
@@ -180670,23 +180914,84 @@ globalThis.BWCloud.boot(() => {
       : last.corrected ? "Report autocorrect" : "Report a clue";
   }
 
-  function submit(event) {
-    event.preventDefault();
+  function closeUndoWindow(credit = true) {
+    const last = undoMove;
+    undoMove = null;
+    $("undo-correction").hidden = true;
+    // Bingo records firsts, so only award a combo once the guess is kept.
+    if (credit && last && !last.duel) globalThis.BWPlayer.play(last.category,last.count);
+  }
+
+  function resetPrompt() {
+    pendingFinish = null;
+    $("clarify-guess").replaceChildren();
+    $("clarify-guess").hidden = $("confirm-finish").hidden = true;
+    $("undo-correction").hidden = !undoMove;
+  }
+
+  function leaveGuess(credit = true) {
+    closeUndoWindow(credit);
+    resetPrompt();
+    clearInspection();
+  }
+
+  function undoCorrection() {
+    const last = pendingFinish || undoMove;
+    if (!last || last.board !== board || last.after !== history || progress.won) return;
+    const applied = Boolean(undoMove);
+    leaveGuess(false);
+    if (applied) {
+      history = last.before;
+      saveHistory(board.id, history);
+      render();
+    }
+    $("guess").value = last.typed;
+    $("guess").focus();
+    $("guess").select();
+    announce("Correction undone. Edit your guess and try again.");
+  }
+
+  function askWhich(choices, typed) {
+    const prompt = $("clarify-guess");
+    for (const name of choices) {
+      const option = element("button", "guess-choice", name);
+      option.type = "button";
+      option.addEventListener("click", () => {
+        if (prompt.hidden || !prompt.contains(option) || $("guess").value !== typed) return;
+        $("guess").value = name;
+        playGuess();
+      });
+      prompt.append(option);
+    }
+    prompt.hidden = false;
+    updateReportLink();
+    announce(board.theme.id === "pokemon" && engine.normalize(typed) === "nidoran"
+      ? "Which Nidoran? Add F or M to your guess."
+      : "Which did you mean? Choose one or edit your guess. No guess used.");
+    $("guess").focus();
+    $("guess").select();
+  }
+
+  function playGuess() {
     const input = $("guess");
-    if (!input.value.trim()) {
+    const typed = input.value;
+    if (!typed.trim()) {
       announce("Type a guess first.", true);
       input.focus();
       return;
     }
-    const move = engine.applyGuess(board, history, input.value, {autocorrect: preferences.autocorrect});
+    if (pendingFinish && pendingFinish.typed === typed) return confirmFinish();
+    leaveGuess();
+    const move = engine.applyGuess(board, history, typed, {autocorrect: preferences.autocorrect});
     if (move.status === "complete") return;
-    const matched = move.correction || engine.matchAnswer(board.theme, input.value)?.name || "";
-    const text = !matched || move.correction ? input.value.trim() : matched;
+    if (move.choices) return askWhich(move.choices, typed);
+    const matched = move.correction || engine.matchAnswer(board.theme, typed)?.name || "";
+    const text = !matched || move.correction ? typed.trim() : matched;
     const entry = {text, name: matched, corrected: Boolean(move.correction), miss: move.status === "miss"};
     reportTrail = [entry, ...reportTrail.filter(item => item.text !== text)].slice(0, 12);
     if (move.status === "unknown" || move.status === "duplicate") {
       updateReportLink();
-      const ambiguous = board.theme.id === "pokemon" && engine.normalize(input.value) === "nidoran";
+      const ambiguous = board.theme.id === "pokemon" && engine.normalize(typed) === "nidoran";
       const message = ambiguous ? "Which Nidoran? Add F or M to your guess."
         : move.status === "unknown" ? "Guess not recognized. Check the spelling and try again."
         : board.mode === "duel" ? "That answer has already been played. It’s still your turn." : "You’ve already played that answer.";
@@ -180695,22 +181000,49 @@ globalThis.BWCloud.boot(() => {
       input.select();
       return;
     }
+    if (move.correction) {
+      // A win can publish a Daily result, unlock a shared score and award XP.
+      // Ask before any of those effects become permanent.
+      if (progress.cleared.length + move.gained.length === board.clues.length) {
+        pendingFinish = {board, after:history, typed, move};
+        $("confirm-finish").hidden = $("undo-correction").hidden = false;
+        announce("Autocorrected to " + move.correction + ". Finish with this guess?");
+        updateReportLink();
+        $("confirm-finish").focus();
+        return;
+      }
+      undoMove = {board, before:history, after:move.history, typed, category:board.theme.id,
+        count:move.gained.length, duel:board.mode === "duel"};
+      $("undo-correction").hidden = false;
+    }
+    applyMove(move);
+  }
+
+  function confirmFinish() {
+    const last = pendingFinish;
+    if (!last || last.board !== board || last.after !== history || last.typed !== $("guess").value) return;
+    resetPrompt();
+    applyMove(last.move);
+  }
+
+  function applyMove(move) {
     history = move.history;
     saveHistory(board.id, history);
     const name = history[history.length - 1];
-    input.value = "";
-    if(board.mode!=="duel")globalThis.BWPlayer.play(board.theme.id,move.gained.length);
+    $("guess").value = "";
+    if (!undoMove && board.mode !== "duel") globalThis.BWPlayer.play(board.theme.id,move.gained.length);
     render(move.gained);
     const correction = move.correction ? "Autocorrected to " + name + ". " : "";
     if (progress.won) {
+      announce("");
       if (correction) $("win-summary").textContent = correction + $("win-summary").textContent;
       $("win-title").focus();
     } else {
-      const outcome = move.gained.length ? "cleared " + plural(move.gained.length, "tile") + "."
-        : "fits none of the remaining clues.";
-      announce(correction ? correction + (move.gained.length ? plural(move.gained.length, "tile") + " cleared." : "No new tiles.")
-        : name + " " + outcome);
-      input.focus();
+      const outcome = move.gained.length ? (correction ? plural(move.gained.length, "tile") + " cleared."
+        : name + " cleared " + plural(move.gained.length, "tile") + ".")
+        : (correction ? "" : name + " · ") + globalThis.BWGuessClarity.missText(board,move.overlap);
+      announce(correction + outcome);
+      $("guess").focus();
     }
   }
 
@@ -180848,7 +181180,7 @@ globalThis.BWCloud.boot(() => {
           element("p", "", "Open Together to join a room, play on one device, form teams or start a competition."));
         content.append(modes);
       }
-      content.append(element("p", "modal-note", "Tap a guess in the log to replay it. After finishing, compare your moves with Best possible or select a player in Group standings."));
+      content.append(element("p", "modal-note", "Tap a guess to highlight its new and previously cleared clues. Replay starts at the selected guess. Use Undo before your next guess to take back an autocorrection. Confirm a correction that would finish the board."));
       const playerHelp = element("details", "modal-note");
       const viewProfile = element("button", "player-link", "Open my profile");
       viewProfile.id = "help-profile";
@@ -180974,7 +181306,7 @@ globalThis.BWCloud.boot(() => {
     openPanel("Play options", content => {
       const list = element("div", "play-options-list");
       const settings = [
-        ["autocorrect", "Autocorrect guesses", "Play a close spelling match when the intended answer is clear."],
+        ["autocorrect", "Autocorrect guesses", "Undo a correction before your next guess. If two answers tie, choose one after submitting."],
         ["rotate", "Rotate through all categories", "In Unlimited’s Shuffle all, play each category once before any repeats."],
         ["largeClues", "Larger clue text", "Make the words on each tile easier to read."],
         ["dailyComparison", "Compare Daily scores", "Send your completed Daily guesses anonymously to see your rank and the average. Only the first finish counts."]
@@ -180994,6 +181326,10 @@ globalThis.BWCloud.boot(() => {
         label.append(input, caption);
         input.addEventListener("change", () => {
           preferences[key] = input.checked;
+          if (key === "autocorrect" && (pendingFinish || !$("clarify-guess").hidden)) {
+            resetPrompt();
+            announce("");
+          }
           if (key === "rotate") dealtCategories = [];
           if (key === "dailyComparison") updateDailyComparison();
           document.documentElement.classList.toggle("large-clues", preferences.largeClues);
@@ -181117,7 +181453,26 @@ globalThis.BWCloud.boot(() => {
     node.setAttribute("aria-hidden", "true");
     globalThis.BoardwipeIcons.paint(node, node.dataset.icon);
   });
-  $("guess-form").addEventListener("submit", submit);
+  $("guess-form").addEventListener("submit", event => { event.preventDefault(); playGuess(); });
+  $("undo-correction").addEventListener("click", undoCorrection);
+  $("confirm-finish").addEventListener("click", confirmFinish);
+  $("guess").addEventListener("input", () => {
+    if (pendingFinish || !$("clarify-guess").hidden) {
+      resetPrompt();
+      announce("");
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || $("panel").open || timedMode || moreMenu.open || together.open) return;
+    if (inspected) clearInspection(true);
+    else if (pendingFinish) undoCorrection();
+    else if (!$("clarify-guess").hidden) {
+      resetPrompt();
+      announce("");
+      $("guess").focus();
+    }
+  });
+  window.addEventListener("pagehide", () => { if (undoMove) closeUndoWindow(); });
   const together = $("together-menu"), moreMenu = $("more-menu");
   function hideTogether() { if (together.open) together.close(); }
   function chooseGroup(name) {
@@ -181190,7 +181545,8 @@ globalThis.BWCloud.boot(() => {
   $("report-guess").addEventListener("click", () => {
     openPanel("Report an issue", content => community.report(content,board,history,reportTrail), $("report-guess"));
   });
-  $("replay-log").addEventListener("click", () => replayLog($("replay-log")));
+  $("close-match").addEventListener("click", () => clearInspection(true));
+  $("replay-log").addEventListener("click", () => replayLog($("replay-log"), inspected?.step, inspected?.rival));
   $("replay-rounds").addEventListener("click", () => replayLog($("replay-rounds"), 1, false, true));
   $("best-possible").addEventListener("click", showBestSolution);
   $("share-button").addEventListener("click", share);
@@ -181249,6 +181605,10 @@ globalThis.BWCloud.boot(() => {
     if (event.key === null || event.key === optionsKey) {
       readOptions();
       if (event.key !== null) {
+        if (!preferences.autocorrect && (pendingFinish || !$("clarify-guess").hidden)) {
+          resetPrompt();
+          announce("");
+        }
         updateDailyComparison();
         return;
       }
@@ -181290,6 +181650,8 @@ globalThis.BWCloud.boot(() => {
       }
       updateNotice();
     }
+    leaveGuess(false);
+    reportTrail = [];
     history = readHistory(board.id);
     announce("");
     render();
@@ -181307,6 +181669,7 @@ globalThis.BWCloud.boot(() => {
 
   function loadRoute(force = false) {
     if (!force && routeHash === location.hash) return;
+    leaveGuess();
     groupLive?.dispose();
     groupLive = null;
     const enteringRace = location.hash === "#race" || location.hash === "#teams" || location.hash.startsWith("#race=");
@@ -181570,6 +181933,7 @@ globalThis.BWCloud.boot(() => {
   }
 
   function presentBoard() {
+    leaveGuess();
     const ranked = board.mode === "ranked";
     reportTrail = [];
     $("ranked-mode").setAttribute("aria-pressed", String(ranked));
@@ -181651,6 +182015,7 @@ globalThis.BWCloud.boot(() => {
   }
   globalThis.BWCloud.init({openPanel,closePanel,
     prepare(){
+      leaveGuess(false);
       reportTrail = [];
       memory.clear();
       tabOnly=false;lastUnlimitedCode=null;lastDuelCode=null;rankedDay=null;
