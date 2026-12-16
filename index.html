@@ -2754,6 +2754,18 @@ dialog:has(.replay-view) .dialog-head {
 }
 .report-link:hover, .league-link:hover { color:var(--ink); text-decoration:underline; }
 .report-link .icon { width:14px; height:14px; }
+.guess-card .report-link { margin-top:3px; color:var(--ink); }
+.report-fields { min-width:0; }
+.report-fields .community-field, .report-fields select { min-width:0; }
+.report-fields select { text-overflow:ellipsis; }
+.report-summary {
+  padding:10px 12px;
+  border-left:3px solid var(--ink);
+  margin:0 0 14px;
+  background:#fff4ce;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
 .community-field { display:block; font-weight:720; margin:0 0 15px; }
 .community-field select {
   display:block;
@@ -6856,7 +6868,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.94rem,1.25vw,1.06rem
           </div>
           <p class="log-empty" id="log-empty">Your guesses will appear here.</p>
           <ol id="history" class="history"></ol>
-          <button type="button" class="report-link" id="report-guess" aria-controls="panel" aria-haspopup="dialog" hidden><span class="icon" data-icon="flag"></span>Report an issue</button>
+          <button type="button" class="report-link" id="report-guess" aria-controls="panel" aria-haspopup="dialog" hidden><span class="icon" data-icon="flag" aria-hidden="true"></span><span id="report-label">Report an issue</span></button>
         </section>
         <section class="log-section" id="friend-section" hidden aria-labelledby="friend-heading">
           <div class="log-head"><h2 id="friend-heading">Friend’s guesses</h2><span id="friend-count" class="count"></span></div>
@@ -164047,8 +164059,85 @@ authorization of the copyright holder.
     }
   };
 
+  // Keep the preceding catalog available for replaying scores earned before
+  // the clue fixes. Append new answers to preserve existing answer indices.
+  const beforeFeedback = new WeakMap();
+  const foodFeedback = {
+    patch: {
+      "Ranch": ["","Ranch dip","Ranch sauce","Ranch dressing dip","Creamy ranch","Creamy ranch sauce","Garden herb ranch sauce","Buttermilk ranch"],
+      "Honey mustard": ["","Honey mustard sauce","Honey mustard dip","Honey mustard dressing"],
+      "Barbecue sauce": ["","Barbeque sauce","BBQ dip","Barbecue dipping sauce","Barbeque dipping sauce","Tangy BBQ sauce"],
+      "Buffalo sauce": ["","Buffalo wing sauce","Zesty buffalo sauce"],
+      "Pesto": ["","Pesto sauce","Basil pesto","Basil pesto sauce"],
+      "Marinara": ["","Marinara dip","Marinara dipping sauce"],
+      "Relish": ["","Pickle relish","Sweet pickle relish"],
+      "Tartar sauce": ["","Tartare sauce"],
+      "Hummus": ["","Hummus dip","Chickpea dip"],
+      "Queso": ["","Queso dip","Chile con queso","Chili con queso"],
+      "Salsa": ["","Salsa dip","Red salsa","Salsa roja"],
+      "Tzatziki": ["","Tzatziki sauce","Tzatziki dip"],
+      "Vinaigrette": ["","Vinaigrette dressing"],
+      "Fish and chips": ["potato","Fish n chips"],
+      "Fruit salad": ["fruit"],
+      "Peanut butter and jelly": ["nuts","Peanut butter and jelly sandwich","PBJ sandwich","PB and J sandwich"],
+      "Cheese curds": ["dairy"],
+      "Tortilla chips": ["snack"],
+      "Bagel bites": ["cheesy","Pizza bagel bites"],
+      "Lentil soup": ["plant"],
+      "Rice and beans": ["plant"],
+      "Falafel sandwich": ["plant"],
+      "Mozzarella sticks": ["","Mozzarella cheese sticks"],
+      "Chicken wings": ["","Barbecue wings","BBQ wings","Barbecue chicken wings","BBQ chicken wings"],
+      "Pepper Jack": ["","Pepper Jack cheese"],
+      "Monterey Jack": ["","Monterey Jack cheese"]
+    },
+    add: [
+      ["Chick-fil-A Sauce","sauce","CFA sauce","Chick fil A dipping sauce","CFA dipping sauce","Chick fil A signature sauce","Chick-fil-A original sauce","Original Chick-fil-A sauce"],
+      ["Polynesian Sauce","sauce","Chick-fil-A Polynesian Sauce","CFA Polynesian sauce"],
+      ["Cane’s Sauce","sauce","Raising Cane's Sauce","Cane sauce","Raising Cane's dipping sauce","Canes dipping sauce","Raising Cane sauce"],
+      ["Big Mac Sauce","sauce","McDonald's Big Mac Sauce","Mac sauce"],
+      ["French dressing","sauce","French salad dressing"],
+      ["Italian dressing","sauce","Italian salad dressing"],
+      ["Caesar dressing","sauce","Caesar salad dressing"],
+      ["Thousand Island dressing","sauce","Thousand Island","1000 island dressing","1000 island"],
+      ["Blue cheese dressing","sauce cheesy","Blue cheese dip","Bleu cheese dressing","Bleu cheese dip"],
+      ["Balsamic vinaigrette","sauce","Balsamic dressing"],
+      ["French onion dip","sauce","Onion dip","Sour cream and onion dip"],
+      ["Fry sauce","sauce","French fry sauce","French fries sauce"],
+      ["Cheese sauce","sauce cheesy","Nacho cheese sauce","Nacho cheese","Cheese dip","Cheddar cheese sauce","Nacho cheese dip"],
+      ["Spicy mayo","sauce","Spicy mayonnaise"],
+      ["Chipotle mayo","sauce","Chipotle mayonnaise"],
+      ["Sweet and sour sauce","sauce china","Sweet n sour sauce","Sweet 'n' sour dip"],
+      ["Tomato sauce","sauce","Tomato pasta sauce"],
+      ["Pizza sauce","sauce italy"],
+      ["Pasta sauce","sauce italy","Spaghetti sauce"],
+      ["Cocktail sauce","sauce","Shrimp cocktail sauce"],
+      ["Sweet chili sauce","sauce","Sweet chilli sauce","Thai sweet chili sauce"],
+      ["Chili sauce","sauce","Chilli sauce"],
+      ["Salsa verde","mex sauce","Green salsa"],
+      ["Taco sauce","mex sauce"],
+      ["Garlic butter","sauce dairy"],
+      ["Garlic mayo","sauce","Garlic mayonnaise"],
+      ["Hot honey","sauce seasoning"],
+      ["Peanut sauce","sauce nuts","Peanut dipping sauce","Satay sauce"],
+      ["Yum yum sauce","sauce","Hibachi yum yum sauce"],
+      ["Steak sauce","sauce","A1 sauce","A1 steak sauce"],
+      ["Buffalo chicken dip","sauce meat","Buffalo chicken wing dip"],
+      ["Spinach dip","sauce","Spinach and artichoke dip","Spinach artichoke dip"],
+      ["Chicken fries","meat snack","Chicken fry","Burger King chicken fries"],
+      ["Peanut butter cup","nuts sweet snack","Peanut butter cups","Reese's peanut butter cup","Reese's peanut butter cups","Reeses cups"]
+    ]
+  };
+
   function refineCatalog(theme) {
-    const review = boardReview[theme.id];
+    const prior = applyReview(theme, boardReview[theme.id]);
+    if (theme.id !== "foods") return prior;
+    const result = applyReview(prior, foodFeedback);
+    beforeFeedback.set(result, prior);
+    return result;
+  }
+
+  function applyReview(theme, review) {
     if (!review) return theme;
     const answers = theme.answers.slice();
     function card(answer, [edits, ...extra]) {
@@ -164916,6 +165005,8 @@ authorization of the copyright holder.
       "Linkin Park": "lincoln park|linkin parc"
     },
     foods: {
+      "Chick-fil-A Sauce": "chik fil a sauce|chic fil a sauce|chick filet sauce|chick fillet sauce|chick fil a sause|chik fil a sause|chic fil a sause|cfa sause|chickfila souce|chikfila souce",
+      "Cane’s Sauce": "caines sauce|raising cains sauce|canes sause|raising canes sause",
       "Pizza": "piza|pizaa|peetsa",
       "French fries": "frys|french frys|french fryes",
       "Cheeseburger": "chezburger|cheez burger|cheez burgur",
@@ -164954,6 +165045,7 @@ authorization of the copyright holder.
     sports: /^(?:sports?|milk|country|sporting|team|individual|contact|olympic)$/,
     countries: /^(?:games|countries|country|north|south|east|west)$/,
     states: /^(?:state|states|scary|cole)$/,
+    foods: /^(?:sauces?|dippingsauces?|dips?|condiments?|dressing|cfa|chi(?:c?k|c)fila|raisingcanes|canes|mcdonalds|burgerking)$/,
     instruments: /^(?:(?:bass|treble|alto|tenor|percussion|g|f|c)clef|clef|music|instrument|strings|bassline)$/,
     pokemon: /^(?:horse|pokemon|pokeball|pokedex)$/
   };
@@ -165040,7 +165132,7 @@ authorization of the copyright holder.
     sports: {bball:"basketball", vball:"volleyball", hocky:"hockey", yrd:"yard", yrds:"yards", realy:"relay", feild:"field", volleball:"volleyball"},
     instruments: {gitar:"guitar", gutar:"guitar", gutair:"guitar", electic:"electric", elctric:"electric",
       eletric:"electric", accoustic:"acoustic", acustic:"acoustic", saxaphon:"saxophone", saxaphone:"saxophone", vilon:"violin"},
-    foods: {piza:"pizza", peperoni:"pepperoni", chese:"cheese", chiken:"chicken", nuggits:"nuggets",
+    foods: {sause:"sauce", souce:"sauce", dresssing:"dressing", piza:"pizza", peperoni:"pepperoni", chese:"cheese", chiken:"chicken", nuggits:"nuggets",
       ceaser:"caesar", choclate:"chocolate", frys:"fries", chees:"cheese", patato:"potato", patatos:"potatoes"},
     artists: {tayler:"taylor", swfit:"swift", kayne:"kanye", arianna:"ariana", micheal:"michael", jakson:"jackson"},
     people: {einstine:"einstein", einstien:"einstein", alburt:"albert", abe:"abraham", lincon:"lincoln", micheal:"michael", lebraun:"lebron", jamse:"james"},
@@ -166394,7 +166486,7 @@ authorization of the copyright holder.
     // A corrected clue can make a previously valid history finish too early
     // or too late. Only replays may use the old proof, never a new submission.
     if (!allowPrevious) return null;
-    for (const previous of [priorCatalogs.get(board.theme), previousReviews.get(board.theme), previousThemes.get(board.theme)]) {
+    for (const previous of [beforeFeedback.get(board.theme), priorCatalogs.get(board.theme), previousReviews.get(board.theme), previousThemes.get(board.theme)]) {
       if (!previous) continue;
       const replay = summarize({...board, theme: previous}, history);
       if (replay.won && replay.moves === history.length) {
@@ -170563,48 +170655,94 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     update();
   }
 
-  function report(content, board, history, rejected) {
+  function report(content, board, history, trail) {
     const fields = el("div","report-fields");
     content.append(fields);
-    const answers = [...new Set([rejected, ...[...history].reverse()].filter(Boolean))];
-    const answer = select("report-answer","Your guess",answers.map(name => [name,name]),fields);
-    const missing = ["missing","My answer wasn’t recognized"];
-    const missed = ["missed","My answer should match a clue"];
-    const kind = select("report-kind","What went wrong?",[
-      ...(rejected ? [missing,missed] : [missed,missing]), ["extra","My answer matched the wrong clue"]
-    ],fields);
-    const clue = select("report-clue","Clue",[["","Choose a clue"], ...board.clues.map(tag=>[tag,board.theme.clues[tag]])],fields);
-    const toggle = () => {
-      clue.parentNode.hidden = kind.value === "missing";
-    };
-    kind.addEventListener("change",toggle);
-    answer.addEventListener("change", () => {
-      kind.value = answer.value === rejected ? "missing" : "missed";
-      toggle();
-    });
-    toggle();
+    const entries = new Map(trail.map(item => [item.text, item]));
+    const recent = new Set(trail.map(item => item.name));
+    for (const name of [...history].reverse()) {
+      if (!recent.has(name) && !entries.has(name)) entries.set(name, {text:name, name});
+    }
+    if (!entries.size) return;
+    const answer = select("report-answer","Your guess",[...entries.values()].map(item =>
+      [item.text, item.corrected ? item.text + " → " + item.name : item.text]),fields);
+    answer.parentNode.hidden = entries.size === 1;
+    const summary = el("p","report-summary");
+    summary.id = "report-summary";
+    summary.setAttribute("aria-live","polite");
+    fields.append(summary);
+    const placeholder = [["","Choose a clue"]];
+    const kind = select("report-kind","What went wrong?",[["",""]],fields);
+    const clue = select("report-clue","Clue",placeholder,fields);
     const status = el("p","feedback");
     status.id = "report-status";
     status.setAttribute("role","status");
+
+    function setChoices(input, choices) {
+      input.replaceChildren(...choices.map(([value,label]) => {
+        const option = el("option","",label);
+        option.value = value;
+        return option;
+      }));
+      input.value = choices[0][0];
+    }
+    let missed, extra;
+    function changeKind() {
+      const item = entries.get(answer.value);
+      const tags = kind.value === "missed" ? missed : kind.value === "extra" ? extra : [];
+      clue.parentNode.hidden = !tags.length;
+      setChoices(clue, [...placeholder, ...tags.map(tag => [tag, board.theme.clues[tag]])]);
+      if (tags.length === 1) clue.value = tags[0];
+      summary.hidden = entries.size > 1 && !item.corrected && !!item.name;
+      summary.textContent = kind.value === "autocorrect" ? "You typed “" + item.text + "”. Boardwipe chose “" + item.name + "”."
+        : !item.name ? "Boardwipe didn’t recognize “" + item.text + "”."
+        : "Report a clue for “" + item.name + "”.";
+      status.textContent = "";
+    }
+    function changeAnswer() {
+      const item = entries.get(answer.value);
+      const card = item.name && engine.matchAnswer(board.theme,item.name);
+      const kinds = [];
+      missed = [];
+      extra = [];
+      if (!card) kinds.push(["missing","My answer wasn’t recognized"]);
+      else {
+        if (item.corrected) kinds.push(["autocorrect","Autocorrect chose the wrong answer"]);
+        for (const tag of board.clues) (card.tags.includes(tag) ? extra : missed).push(tag);
+        if (missed.length) kinds.push(["missed","My answer should match a clue"]);
+        if (extra.length) kinds.push(["extra","My answer shouldn’t match a clue"]);
+      }
+      setChoices(kind,kinds);
+      kind.parentNode.hidden = kinds.length === 1;
+      changeKind();
+    }
+    answer.addEventListener("change",changeAnswer);
+    kind.addEventListener("change",changeKind);
+    clue.addEventListener("change",() => {status.textContent = "";});
+    changeAnswer();
     const send = button("report-send","primary","Send private report",async () => {
-      const tag = kind.value === "missing" ? "" : clue.value;
-      if (!tag && kind.value !== "missing") {
+      if (send.disabled) return;
+      const item = entries.get(answer.value);
+      const tag = clue.parentNode.hidden ? "" : clue.value;
+      if (!tag && !clue.parentNode.hidden) {
         status.textContent = "Choose the clue you want to report.";
         clue.focus();
         return;
       }
-      send.disabled = true;
+      const issue = {category:board.theme.id, kind:kind.value, clue:tag, answer:tag ? item.name : item.text};
+      if (kind.value === "autocorrect") issue.correction = item.name;
+      send.disabled = answer.disabled = kind.disabled = clue.disabled = true;
       status.textContent = "Sending…";
       try {
-        await request("reports",{category:board.theme.id,kind:kind.value,answer:answer.value,clue:tag});
+        await request("reports",issue);
         fields.hidden = send.hidden = true;
         status.textContent = "Report received. Thanks for helping improve this board!";
       } catch (error) {
         status.textContent = error.message;
-        send.disabled = false;
+        send.disabled = answer.disabled = kind.disabled = clue.disabled = false;
       }
     });
-    fields.append(el("p","community-note","Only the selected guess, category, issue and any selected clue go to the game owner. Leave out personal details. Your score stays the same."));
+    fields.append(el("p","community-note","Only the owner sees this report. It includes the category, issue and selected guess plus the correction or clue shown. Leave out personal details. Your score stays the same."));
     content.append(send,status);
   }
 
@@ -179972,7 +180110,8 @@ globalThis.BWCloud.boot(() => {
   let lastDuelCode = null;
   let tabOnly = false;
   let returnFocus = null;
-  let rejectedGuess = "";
+  // Rejected and corrected text stays in memory on this board only.
+  let reportTrail = [];
   let rankedDay = null;
   const community = globalThis.BWCommunity;
   function showRanked(trigger = $("ranked-mode")) {
@@ -180459,7 +180598,7 @@ globalThis.BWCloud.boot(() => {
     $("log-count").textContent = progress.moves;
     $("replay-log").hidden = !progress.moves;
     $("log-empty").hidden = progress.moves > 0;
-    $("report-guess").hidden = !progress.moves && !rejectedGuess;
+    updateReportLink();
     $("guess-card").hidden = progress.won;
     $("finish-card").hidden = !progress.won;
     if (!progress.won || $("xp-board").dataset.board !== board.id) $("xp-board").hidden = true;
@@ -180517,6 +180656,20 @@ globalThis.BWCloud.boot(() => {
     }
   }
 
+  function updateReportLink() {
+    const link = $("report-guess");
+    const last = reportTrail[0];
+    const specific = last && (!last.name || last.corrected || last.miss);
+    const target = $(specific && !progress.won ? "guess-card" : "guess-log");
+    if (link.parentNode !== target) {
+      link.remove();
+      target.append(link);
+    }
+    link.hidden = !progress.moves && !last;
+    $("report-label").textContent = !specific ? "Report an issue" : !last.name ? "Report missing answer"
+      : last.corrected ? "Report autocorrect" : "Report a clue";
+  }
+
   function submit(event) {
     event.preventDefault();
     const input = $("guess");
@@ -180526,11 +180679,13 @@ globalThis.BWCloud.boot(() => {
       return;
     }
     const move = engine.applyGuess(board, history, input.value, {autocorrect: preferences.autocorrect});
-    if (move.status === "unknown" || move.correction) {
-      rejectedGuess = input.value.trim();
-      $("report-guess").hidden = false;
-    } else if (move.status !== "duplicate") rejectedGuess = "";
+    if (move.status === "complete") return;
+    const matched = move.correction || engine.matchAnswer(board.theme, input.value)?.name || "";
+    const text = !matched || move.correction ? input.value.trim() : matched;
+    const entry = {text, name: matched, corrected: Boolean(move.correction), miss: move.status === "miss"};
+    reportTrail = [entry, ...reportTrail.filter(item => item.text !== text)].slice(0, 12);
     if (move.status === "unknown" || move.status === "duplicate") {
+      updateReportLink();
       const ambiguous = board.theme.id === "pokemon" && engine.normalize(input.value) === "nidoran";
       const message = ambiguous ? "Which Nidoran? Add F or M to your guess."
         : move.status === "unknown" ? "Guess not recognized. Check the spelling and try again."
@@ -180540,7 +180695,6 @@ globalThis.BWCloud.boot(() => {
       input.select();
       return;
     }
-    if (move.status === "complete") return;
     history = move.history;
     saveHistory(board.id, history);
     const name = history[history.length - 1];
@@ -180723,7 +180877,7 @@ globalThis.BWCloud.boot(() => {
       const more = element("details", "modal-note");
       more.append(element("summary", "", "Ranked and private reports"),
         element("p", "", "Choose Ranked under More to play a separate daily Ranked board. Post your result to join this week’s standings. All other modes are available without joining Ranked."),
-        element("p", "", "If a guess is missing or a clue looks wrong, use Report an issue in the guess log. You choose which guess to send privately for review."));
+        element("p", "", "Use the flag under your guess or in the guess log to report a missing answer, an incorrect correction or a clue. Only the report you choose to send goes to the owner."));
       content.append(more);
       const source = board.source || board;
       if (source.theme.id === "pokemon") {
@@ -181034,7 +181188,7 @@ globalThis.BWCloud.boot(() => {
   $("race-exit").addEventListener("click", () => navigate(beforeTimed.slice(1), true));
   $("ranked-mode").addEventListener("click", () => showRanked());
   $("report-guess").addEventListener("click", () => {
-    openPanel("Report an issue", content => community.report(content,board,history,rejectedGuess), $("report-guess"));
+    openPanel("Report an issue", content => community.report(content,board,history,reportTrail), $("report-guess"));
   });
   $("replay-log").addEventListener("click", () => replayLog($("replay-log")));
   $("replay-rounds").addEventListener("click", () => replayLog($("replay-rounds"), 1, false, true));
@@ -181417,7 +181571,7 @@ globalThis.BWCloud.boot(() => {
 
   function presentBoard() {
     const ranked = board.mode === "ranked";
-    rejectedGuess = "";
+    reportTrail = [];
     $("ranked-mode").setAttribute("aria-pressed", String(ranked));
     const custom = board.mode === "custom";
     const duel = board.mode === "duel";
@@ -181497,6 +181651,7 @@ globalThis.BWCloud.boot(() => {
   }
   globalThis.BWCloud.init({openPanel,closePanel,
     prepare(){
+      reportTrail = [];
       memory.clear();
       tabOnly=false;lastUnlimitedCode=null;lastDuelCode=null;rankedDay=null;
       community.resetPlayer();
