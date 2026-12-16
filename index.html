@@ -6384,6 +6384,201 @@ summary + .tw-options { margin-top:13px; }
   @keyframes rv-turn { from { transform:rotate(-155deg) scale(.6); } to { transform:rotate(-8deg); } }
 }
 
+/* Mystery Mode */
+#together-menu #mystery-mode {
+  grid-column:1/-1; min-height:60px; padding:9px 12px; flex-direction:row;
+  text-align:left; gap:12px; background:#9de5d3;
+}
+#together-menu #mystery-mode:hover { background:#c1f2df; }
+#together-menu #mystery-mode .icon,#night-mystery .icon { background:#ffdf75; }
+#night-mystery {
+  grid-column:1/-1; min-height:65px; grid-template-columns:auto 1fr auto;
+  gap:12px; align-items:center; padding:10px 14px;
+}
+#night-mystery[aria-pressed=true] { background:#afecdb; }
+#night-mystery[aria-pressed=true]::after { content:none; }
+#night-mystery[aria-pressed=true] b::after { content:" ✓"; }
+#race-screen .cup-intro:has(.my-poster) h1 { font-size:clamp(2.3rem,5vw,3.7rem); }
+#race-screen .cup-intro:has(.my-poster) .race-kicker { background:#ffdf77; }
+.my-poster {
+  display:grid; position:relative; isolation:isolate; grid-template-columns:28% minmax(0,1fr); align-items:center;
+  margin:23px 0; padding:24px 5%; gap:7%; border-radius:15px;
+  background:repeating-linear-gradient(132deg,#184f48,#184f48 13px,#1c584f 13px,#1c584f 26px);
+  border:2px solid var(--ink); box-shadow:3px 4px var(--ink);
+}
+.my-poster::before {
+  content:""; border:1.5px dashed #bae5cb7a; position:absolute; inset:7px; border-radius:9px; z-index:-1;
+}
+#my-sample {
+  position:relative; transform:rotate(-9deg); background:#ffde77; border:2px solid; box-shadow:3px 4px #152423;
+  border-radius:14%; aspect-ratio:.83; display:grid; place-items:center;
+}
+#my-sample b { font:clamp(3rem,7vw,5.5rem)/1 var(--display); }
+#my-sample .icon {
+  background:#baf0db; width:62%; height:auto; aspect-ratio:1; border-radius:50%; padding:8%;
+  position:absolute; right:-18%; bottom:-10%; border:2px solid; box-shadow:1px 2px var(--ink); transform:rotate(5deg);
+}
+#my-samples { display:grid; gap:8px; transform:rotate(3deg); }
+#my-samples > div {
+  display:flex; gap:9px; align-items:center; min-width:0; padding:7px 10px; background:#fff9e7; border-radius:8px;
+  border:1.5px solid var(--ink); box-shadow:1px 2px #152423; font-size:clamp(.83rem,1.25vw,1rem); font-weight:730; letter-spacing:-.02em;
+}
+#my-samples > div:nth-child(2) { background:#bdeedc; }
+#my-samples > div:nth-child(3) { background:#d7ccff; }
+#my-samples .icon { width:1.7em; height:1.7em; }
+#my-samples b { margin-left:auto; font:900 .92em var(--mono); }
+#my-looks { display:flex; }
+#my-looks .player-avatar { --sz:36px; transform:rotate(-7deg); }
+#my-looks .player-avatar + .player-avatar { transform:rotate(8deg); margin-left:-4px; }
+#my-quick { display:grid; gap:11px; }
+#my-quick label { gap:5px; font-size:.92rem; font-weight:750; }
+#my-solo,#my-daily {
+  min-height:52px; margin:0; padding-inline:14px; background:#a8e9d5; display:flex;
+  align-items:center; justify-content:flex-start; font:1.04rem var(--display); letter-spacing:-.035em; gap:10px;
+}
+#my-daily { background:#ffe294; margin-bottom:3px; border:1.7px solid; box-shadow:1px 2px var(--ink); }
+#my-daily small,#my-solo span:last-child { margin-left:auto; font:800 .8rem/1.2 var(--mono); white-space:nowrap; }
+#my-solo span:last-child { font-size:1.45rem; }
+#my-daily .icon,#my-solo .icon { width:26px; height:26px; }
+#my-daily:hover { background:#ffda69; }
+#my-solo:hover { background:#79e2c0; }
+.my-ready {
+  background:radial-gradient(#184f4821 1px,transparent 1.15px) 0 0/11px 11px,#b1edd8;
+}
+.my-ready .icon,.my-results #rv-medal .icon { background:#ffdd77; }
+.my-ready #my-clock { font:clamp(3rem,9vw,6rem)/1 var(--display); }
+#my-ready-pool,.my-top,.my-clockrow { font:800 .9rem/1.18 var(--mono); }
+.my-head {
+  border:2px solid var(--ink); border-radius:14px; box-shadow:2px 3px var(--ink);
+  background:#174d47; color:#fefbf1; padding:11px 13px 10px; display:grid; gap:9px;
+}
+.my-top,.my-clockrow,#my-streak,.my-foot,.my-clue,.my-steps {
+  display:flex; align-items:center; gap:10px; min-width:0;
+}
+.my-top,.my-clockrow { padding:0 3px; }
+#my-score { margin-left:auto; white-space:nowrap; color:#ffe191; }
+#my-streak { gap:5px; white-space:nowrap; }
+#my-streak .icon { width:1.46em; height:1.46em; border-radius:50%; background:#ddceff; padding:2px; }
+.my-list { display:grid; gap:5px; }
+.my-clue {
+  min-height:2.35em; padding:.32em .64em; color:#242921; border-radius:7px;
+  background:#c2e9d9; font-size:clamp(.95rem,1.6vw,1.15rem); border:1.4px solid var(--ink);
+}
+.my-clue b { font-weight:760; line-height:1.16; overflow-wrap:anywhere; }
+.my-clue .icon,.my-dot { width:1.56em; height:1.56em; }
+.my-value,.my-dot { font:800 .87em/1.05 var(--mono); }
+.my-value { margin-left:auto; flex-shrink:0; white-space:nowrap; }
+.my-dot { display:grid; place-items:center; border:1px solid; border-radius:50%; }
+.my-current { background:#ffdf7c; }
+.my-current .my-value { background:var(--ink); color:#fffdf8; border-radius:5px; padding:.33em .45em; }
+.my-sealed { background:#ffffff08; border:1.4px dashed #90bdb3; color:#cdede3; }
+.my-sealed b { font-weight:550; font-size:.91em; }
+#my-pace { font-size:.9em; }
+#my-clock { min-width:2em; text-align:right; font-size:1.1em; }
+#my-clock.my-last { color:#ffda83; }
+#my-meter { flex:1; overflow:hidden; height:7px; background:#0e3532; border-radius:6px; }
+#my-meter::before { content:""; display:block; height:100%; width:var(--my-left,100%); background:#ffd975; border-radius:6px; }
+.my-grid { display:grid; gap:11px; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:1fr; }
+.my-pick,#race-screen button.my-pick:disabled {
+  color:var(--ink); position:relative; isolation:isolate; min-width:0; display:grid; place-items:center;
+  min-height:clamp(82px,12vh,115px); padding:25px 9px 12px; border:2px solid var(--ink);
+  background:#fffef8; border-radius:12px; box-shadow:1px 3px var(--ink); opacity:1;
+  touch-action:manipulation; text-align:center;
+}
+.my-name { font:clamp(.94rem,1.6vw,1.22rem)/1.14 var(--display); overflow-wrap:anywhere; text-wrap:balance; letter-spacing:-.03em; max-width:100%; }
+.my-name.my-long { font-size:clamp(.82rem,1.35vw,1rem); line-height:1.15; }
+.my-num {
+  position:absolute; top:5px; left:6px; font:800 .77rem/1 var(--mono);
+  background:#e4ebe3; padding:3px 5px; border-radius:4px; color:#355049;
+}
+@media (hover:hover) {
+  .my-pick:not(:disabled):hover { background:#daf6ea; transform:translateY(-2px); }
+}
+button.my-pick:active { transform:translateY(2px); box-shadow:none; }
+#race-screen button.my-pick.my-held { background:#ffdf88; }
+#race-screen button.my-pick.my-wrong { background:#ffb49e; }
+#race-screen button.my-pick.my-right,.my-display .my-right { background:#8ceabd; box-shadow:inset 0 0 0 1.5px,1px 2px var(--ink); }
+#race-screen button.my-pick.my-dim,.my-display .my-dim { background:#eae9e0; color:#61675f; border-color:#a9a99a; box-shadow:none; }
+.my-held .my-num,.my-right .my-num,.my-wrong .my-num { color:white; background:var(--ink); }
+.my-foot { min-height:40px; justify-content:space-between; gap:10px; }
+#my-hint { font-weight:650; color:#44554a; min-width:0; overflow-wrap:anywhere; }
+#my-hint:only-child { flex:1; text-align:center; }
+#my-hint b { display:block; font:1.13rem/1.2 var(--display); }
+#my-hint span { font-size:.89rem; }
+#my-next { width:auto; flex:none; min-height:45px; font-size:1rem; background:#a4ebca; }
+#my-next:hover { background:#7ad6b5; }
+.my-results .rv-victory { background:#a8e8d2; }
+#race-screen #my-winner { font-size:clamp(1.7rem,3.5vw,2.5rem); }
+#my-review-last { margin-top:10px; width:100%; }
+#my-copy-note:empty { display:none; }
+.my-review .my-clue { font-size:.93rem; }
+.my-review .my-clue:nth-child(2) { background:#ffecb7; }
+.my-review .my-clue:nth-child(3) { background:#e7dfff; }
+.my-day { max-width:960px; margin:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:24px; }
+.my-day .race-kicker { color:#175649; }
+.my-steps { font:1.12rem/1 var(--display); }
+.my-steps b { border:1.7px solid; border-radius:8px; box-shadow:1px 2px var(--ink); padding:10px; flex:1; text-align:center; background:#ffda73; }
+.my-steps b:nth-child(2) { background:#aff0d2; }
+.my-steps b:nth-child(3) { background:#d7cdff; }
+.my-standings { min-width:0; display:grid; gap:12px; }
+.my-place { font:800 .96rem var(--mono); color:#204f42; background:#bdeedb; padding:10px; border-radius:8px; }
+.my-standings .rv-scores { max-height:52vh; overflow:auto; padding:1px 5px 5px 1px; }
+.my-display .my-grid { flex:1; min-height:0; grid-template-rows:repeat(3,minmax(0,1fr)); gap:.56em; }
+.my-display .my-pick { min-height:0; overflow:auto; padding:1.1em .32em .22em; }
+.my-display .my-name { font-size:1.14em; }
+.my-display .my-name.my-long { font-size:.94em; }
+.my-display .my-num { font-size:.71em; top:.2em; left:.3em; padding:.19em .35em; }
+.my-display .my-clue { font-size:.93em; padding:.24em .55em; min-height:2.06em; }
+.my-display .my-list { gap:.24em; }
+.my-display .rv-stage { gap:.52em; }
+#big-screen:has(.my-display) .bs-title h1 { overflow-wrap:anywhere; white-space:normal; font-size:clamp(1.35em,2.95vw,2.4em); }
+@media (max-height:775px) {
+  .my-head { gap:6px; padding:8px 10px; }
+  .my-clue { min-height:2.1em; font-size:1rem; padding:.21em .55em; }
+  .my-layout .rv-stage { gap:10px; }
+  .my-pick,#race-screen button.my-pick:disabled { min-height:79px; padding:22px 6px 7px; }
+  .my-grid { gap:9px; }
+  .my-num { font-size:.72rem; }
+}
+@media (max-width:800px), (max-aspect-ratio:1/1) {
+  .my-display .my-pick { min-height:5.8em; }
+  .my-display .my-name { font-size:1em; }
+  .my-day { grid-template-columns:minmax(0,1fr); }
+  .my-poster { margin:14px auto 18px; max-width:400px; padding:17px 5%; grid-template-columns:24% minmax(0,1fr); }
+  #my-samples { gap:5px; }
+  #my-samples > div { padding:6px; gap:6px; font-size:.84rem; }
+  #my-samples .icon { width:1.36em; height:1.36em; }
+  #night-mystery { padding:8px; gap:8px; }
+}
+@media (max-width:600px) {
+  #my-looks .player-avatar { --sz:31px; }
+  #my-sample b { font-size:2.75rem; }
+  #my-daily,#my-solo { font-size:1rem; gap:7px; padding-inline:10px; }
+  #my-daily small { font-size:.73rem; }
+  .my-top,.my-clockrow { font-size:clamp(.69rem,3.08vw,.81rem); gap:7px; }
+  .my-head { gap:7px; padding:9px 8px; }
+  .my-clue { font-size:clamp(.84rem,3.72vw,.97rem); gap:7px; padding:.3em .48em; }
+  .my-sealed { min-height:2.25em; }
+  .my-value { font-size:.82em; }
+  .my-grid { gap:8px; }
+  .my-pick,#race-screen button.my-pick:disabled { min-height:clamp(80px,11svh,105px); padding:21px 4px 7px; border-radius:10px; }
+  .my-num { padding:2px 4px; font-size:.68rem; top:4px; left:4px; }
+  .my-name { font-size:clamp(.79rem,3.62vw,1.03rem); }
+  .my-name.my-long { font-size:clamp(.72rem,3.11vw,.94rem); }
+  #my-hint { font-size:.86rem; }
+  #my-hint b { font-size:1rem; }
+  #my-next { font-size:.91rem; padding:9px; }
+  #race-screen #my-winner { font-size:1.48rem; }
+  .my-steps { gap:7px; }
+  .my-steps b { padding:9px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .my-pick { transition:background-color .13s,transform .13s; }
+  #my-meter::before { transition:width .1s linear; }
+  .my-current { animation:my-reveal .2s ease-out both; }
+  @keyframes my-reveal { from { opacity:.5; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+}
+
 </style>
 </head>
 <body>
@@ -6537,8 +6732,9 @@ summary + .tw-options { margin-top:13px; }
       <button type="submit" class="race-secondary">Join</button>
     </form>
     <p id="together-error" role="status"></p>
-    <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, nine games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
+    <button type="button" id="night-mode" class="night-feature"><span class="icon" data-icon="nightSky"></span><span><b>Game Night</b><small>One room, ten games and a shared scoreboard</small></span><b aria-hidden="true">→</b></button>
     <div class="together-modes">
+      <button id="mystery-mode" type="button"><span class="icon" data-icon="mystery" aria-hidden="true"></span><span><b>Mystery Mode</b><small>Daily, solo or 2–32 · One guess, three clues</small></span></button>
       <button id="reverse-mode" type="button"><span class="icon" data-icon="reverse" aria-hidden="true"></span><span><b>Reverse Mode</b><small>Solo or 2–32 · Tap every match</small></span></button>
       <button id="hotseat-mode" type="button"><span class="icon" data-icon="hotSeat" aria-hidden="true"></span><span><b>Hot Seat</b><small>2–12 · Pass &amp; play or online</small></span></button>
       <button id="turf-mode" type="button"><span class="icon" data-icon="turf" aria-hidden="true"></span><span><b>Turf War</b><small>4–32 · Steal tiles for your team</small></span></button>
@@ -165482,6 +165678,9 @@ authorization of the copyright holder.
     cloudSave: "M6 18H5a4 4 0 0 1-.8-7.9A7.25 7.25 0 0 1 18.4 9 4.6 4.6 0 0 1 19 18h-1 M12 21V10 M8 14l4-4 4 4",
     discoBall: "M12 2v3 M20 13a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z M12 5c-5 5-5 11 0 16 5-5 5-11 0-16z M5 10h14 M5 16h14 M20 2v4 M18 4h4",
     crewFlag: "M4 22V3 M4 4Q9 1 14 4T21 4V15Q18 18 13 15T4 15Z M12 6.8l.9 2.1 2.1.3-1.6 1.4.4 2.1-1.8-1-1.9 1 .4-2.1-1.6-1.4 2.2-.3Z",
+    mystery: "M9 8a3.2 3.2 0 1 1 5.4 2.3C13 11.5 12 11.6 12 14 M12 17h.05 M12 2l9 5v10l-9 5-9-5V7Z",
+    mysteryLens: "M10 2a8 8 0 1 0 0 16 8 8 0 1 0 0-16Z M6 10a4 4 0 0 1 4-4 M14 17l5 5 3-3-5-5",
+    mysteryOrb: "M8 18a8.4 8.4 0 1 1 8 0 M6 18h12l2 4H4Z M12 5l1.5 3.5L17 10l-3.5 1.5L12 15l-1.5-3.5L7 10l3.5-1.5Z M20 2v4 M18 4h4",
     reverse: "M3 10a9 9 0 0 1 15-4l2 2 M20 3v5h-5 M21 14a9 9 0 0 1-15 4l-2-2 M4 21v-5h5 M12 8l4 4-4 4-4-4Z",
     reverseMirror: "M5 8a7 7 0 1 0 14 0a7 7 0 1 0-14 0 M10 15v6a2 2 0 0 0 4 0v-6 M8 8l4-4 M10 11l5-5 M20 13v4 M18 15h4",
     reverseBolt: "M13 2 5 14h6l-1 8 9-13h-6Z M4 3v5 M1.5 5.5h5 M19 16v5 M16.5 18.5h5",
@@ -169091,6 +169290,173 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
 
 </script>
 <script>
+// Shared solo, daily and multiplayer rules. A round is dealt backwards from
+// a pair of facts. Five options share the first, two share both, one fits all.
+(() => {
+  "use strict";
+  const catalog=globalThis.BWReverseDeck,rounds=10,step=3000,limit=step*3,recap=4000;
+  const draw=n=>Math.floor(Math.random()*n);
+  const pick=(a,rand)=>a[rand(a.length)];
+  function shuffle(list,rand){
+    const a=list.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+  // Use discrete traits as dividers. Many other facts are positive evidence
+  // only, e.g. a missing genre or habitat isn't proof it doesn't apply.
+  const extra={
+    animals:"eggs bill flies flippers shell sonar tusks stripes pincers venom",
+    sports:"overNet doubles water pool wheels board ice snow race lanes judged combat distance target jump sTeam sIndividual sGoal sTimed",
+    games:"gRace gSport gPuzzle gPlatform gFight gFPS gShooter gArcade gHorror gMultiplayer gBattleRoyale",
+    instruments:"muElectric muMallet muPluck",
+    foods:"rice nuts bread veg dairy meat",
+    movies:"mSuperhero mMusical mWestern",
+    artists:"us canada uk",people:"us france canada uk",tv:"us uk japan korea nick cartoon"
+  };
+  const word=/^(?:one|two|double|short|long|a|s|vowel|.*(?:Short|Long|Double|Words?|Vowel|Digit|StartsS|Multi|EndsA)|startsThe|noSpaces|endsA|doubles|mName|newName|postalN|lastO)$/;
+  const cache=new Map();
+  function facts(id){
+    if(cache.has(id))return cache.get(id);
+    const t=catalog[id],allowed=new Set(t.wrong);
+    for(const k of (extra[id]||"").split(" "))if(t.tags.includes(k))allowed.add(t.tags.indexOf(k));
+    const cards=t.cards.map(([name,...tags])=>({name,tags:tags.filter(k=>allowed.has(k))}));
+    if(id==="animals")cards.push({name:"Bat",tags:["mammal","flies","sonar"].map(k=>t.tags.indexOf(k))});
+    const groups=new Map();
+    for(const k of allowed){
+      const inside=[],outside=[];
+      for(const card of cards)(card.tags.includes(k)?inside:outside).push(card);
+      if(inside.length>=5&&outside.length>=4)groups.set(k,{inside,outside});
+    }
+    const data={t,cards,groups};cache.set(id,data);return data;
+  }
+  function sample(list,n,rand){
+    const out=[];
+    while(out.length<n){
+      let i=rand(list.length);
+      while(out.includes(list[i]))i=(i+1)%list.length;
+      out.push(list[i]);
+    }
+    return out;
+  }
+  function finalClue(t,target,other,rand){
+    const options=target.tags.filter(k=>!other.tags.includes(k));
+    const facts=options.filter(k=>!word.test(t.tags[k]));
+    if(options.length){
+      const k=pick(facts.length?facts:options,rand);
+      return {tag:t.tags[k],label:t.labels[k]};
+    }
+    const letters=s=>Array.from(s.toUpperCase()).filter(c=>/[\p{L}\p{N}]/u.test(c));
+    const a=letters(target.name),b=letters(other.name),choices=[];
+    if(a[0]!==b[0])choices.push("Starts with "+a[0]);
+    if(a.at(-1)!==b.at(-1))choices.push("Last letter or digit is "+a.at(-1));
+    if(a.length!==b.length)choices.push(a.length+" letters or digits");
+    const diff=a.filter(x=>!b.includes(x));
+    if(diff.length)choices.push("Contains “"+pick(diff,rand)+"”");
+    if(!choices.length){
+      const i=a.findIndex((x,n)=>x!==b[n]);
+      choices.push(i>=0?"Letter or digit "+(i+1)+" is "+a[i]:"Spelled “"+target.name+"”");
+    }
+    return {tag:"reverseMirror",label:pick(choices,rand)};
+  }
+  function puzzle(id,used,rand){
+    const {t,cards,groups}=facts(id);
+    const start=rand(cards.length);
+    for(let j=0;j<cards.length;j++){
+      const target=cards[(start+j)%cards.length];
+      if(used.has(target.name))continue;
+      const ordered=shuffle(target.tags,rand).sort((a,b)=>Number(word.test(t.tags[a]))-Number(word.test(t.tags[b])));
+      for(const a of ordered){
+        const group=groups.get(a);
+        if(!group)continue;
+        for(const b of ordered){
+          if(b===a||word.test(t.tags[a])&&word.test(t.tags[b]))continue;
+          const both=[],one=[];
+          for(const card of group.inside)if(card!==target)(card.tags.includes(b)?both:one).push(card);
+          if(!both.length||one.length<3)continue;
+          const other=pick(both,rand);
+          const names=shuffle([target,other,...sample(one,3,rand),...sample(group.outside,4,rand)],rand).map(c=>c.name);
+          const clues=[a,b].map(k=>({tag:t.tags[k],label:t.labels[k]}));
+          clues.push(finalClue(t,target,other,rand));
+          used.add(target.name);
+          return {category:id,names,clues,solution:names.indexOf(target.name)};
+        }
+      }
+    }
+    throw Error("No remaining mystery puzzle for "+id);
+  }
+  function deal(pool,rand=draw){
+    const ids=pool==="mix"?shuffle(Object.keys(catalog),rand):null,used=new Set();
+    return Array.from({length:rounds},(_,i)=>puzzle(ids?ids[i]:pool,used,rand));
+  }
+  function create(ids,deck,start){
+    const players=ids.map(id=>({id,score:0,best:0,streak:0,correct:0,early:0,plays:0,history:[]}));
+    return {players,deck,round:1,start,end:start+limit,reveal:false,finished:0};
+  }
+  const stage=(game,now)=>Math.max(1,Math.min(3,1+Math.floor((now-game.start)/step)));
+  function lock(game,id,round,choice,now){
+    const p=game.players.find(p=>p.id===id);
+    if(!p||round!==game.round||game.reveal||game.finished||now<game.start||now>=game.end||p.choice!=null)return false;
+    if(!Number.isInteger(choice)||choice<0||choice>8)return false;
+    p.choice=choice;p.level=stage(game,now);p.plays++;
+    return true;
+  }
+  function score(game,at){
+    const {solution}=game.deck[game.round-1];
+    for(const p of game.players){
+      const hit=p.choice===solution;
+      if(hit){p.correct++;if(p.level===1)p.early++;}
+      p.streak=hit?p.streak+1:0;
+      p.best=Math.max(p.best,p.streak);
+      const bonus=hit?(p.streak-1)*10:0,gain=hit?100*(4-p.level)+bonus:0;
+      p.score+=gain;
+      p.history.push({choice:p.choice??null,level:p.level||0,bonus,gain});
+    }
+    game.reveal=true;
+    if(game.round===rounds)game.finished=at;
+    game.end=game.finished||at+recap;
+  }
+  function advance(game,now){
+    let changed=false;
+    while(!game.finished){
+      if(game.reveal){
+        if(now<game.end)break;
+        game.round++;game.start=game.end;game.end+=limit;game.reveal=false;
+        for(const p of game.players){delete p.choice;delete p.level;}
+      }else{
+        if(now<game.end&&!game.players.every(p=>p.choice!=null))break;
+        score(game,Math.min(now,game.end));
+      }
+      changed=true;
+    }
+    return changed;
+  }
+  const rank=(game,p)=>p.score?1+game.players.filter(q=>q.score>p.score).length:0;
+  function view(game,now,id){
+    const {round,start,end,finished,reveal}=game;
+    const phase=finished?"results":reveal?"reveal":now<start?"countdown":"play";
+    const scores=game.players.map(p=>({id:p.id,score:p.score,streak:p.streak,best:p.best,correct:p.correct,early:p.early,
+      locked:p.choice!=null,...(reveal?{gain:p.history.at(-1).gain}:{}),...(finished?{place:rank(game,p)}:{})}));
+    const v={round,start,end,phase,scores};
+    if(phase==="countdown")return v;
+    const {category,names,clues,solution}=game.deck[round-1];
+    const level=reveal?3:stage(game,now);
+    Object.assign(v,{category,names,clues:clues.slice(0,level),level,nextAt:reveal?end:start+step*level});
+    const p=game.players.find(p=>p.id===id);
+    if(p)v.mine=reveal?p.history.at(-1):{choice:p.choice??null,level:p.level||0};
+    if(reveal)v.solution=solution;
+    if(finished){
+      v.winners=scores.filter(p=>p.place===1).map(p=>p.id);
+      if(p)v.review=game.deck.map((c,i)=>({...c,...p.history[i]}));
+    }
+    return v;
+  }
+  globalThis.BWMysteryRules=Object.freeze({rounds,step,limit,recap,duration:rounds*limit+(rounds-1)*recap,deal,create,lock,advance,view,rank});
+})();
+
+</script>
+<script>
 // Stable cosmetic IDs shared by the game and public score service. Append
 // options to these lists to keep existing presets and leaderboard entries valid.
 (() => {
@@ -169126,7 +169492,9 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     ["clutch","Just in Time","hotClutch",1,50,"Answer with 5 seconds or less on your personal clock in online Hot Seat","hotGlass"],
     ["fireball","On Fire","hotCombo",3,75,"Clear three tiles in one online Hot Seat answer","hotBall"],
     ["mirror","Mirror Match","reversePerfect",1,50,"Get a perfect round in Reverse Mode","reverseMirror"],
-    ["lightning","Lightning Round","reverseBest",3,75,"Get three perfect rounds in a row in Reverse Mode","reverseBolt"]
+    ["lightning","Lightning Round","reverseBest",3,75,"Get three perfect rounds in a row in Reverse Mode","reverseBolt"],
+    ["firstClue","First Impression","mysteryEarly",1,50,"Solve a Mystery round on the first clue","mysteryLens"],
+    ["foresight","Foresight","mysteryBest",5,75,"Solve five Mystery rounds in a row","mysteryOrb"]
   ].map(([id,name,metric,goal,xp,description,icon])=>({id,name,metric,goal,xp,description,icon}));
   // A numeric gate means a player level. A string means an achievement.
   const avatars=[
@@ -169138,7 +169506,8 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     ["Detective","spyGlass","sleuth"],["Disguise","undercover","incognito"],
     ["Pennant","turfFlag","flagbearer"],["Paint Roller","turfRoller","colorThief"],
     ["Hourglass","hotGlass","clutch"],["Fireball","hotBall","fireball"],
-    ["Mirror","reverseMirror","mirror"],["Lightning","reverseBolt","lightning"]
+    ["Mirror","reverseMirror","mirror"],["Lightning","reverseBolt","lightning"],
+    ["Magnifying Glass","mysteryLens","firstClue"],["Crystal Ball","mysteryOrb","foresight"]
   ];
   const colors=[
     ["Tangerine","#ff9967"],["Blueberry","#99c6ff"],["Mint","#9de4bc"],["Lilac","#c8b4ff"],
@@ -169819,11 +170188,17 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
   // also handles simultaneous tabs, reloaded results and repeat server polls.
   function compute() {
     const s={xp:0,boards:0,perfect:0,guesses:0,daily:0,ranked:0,triples:0,races:0,raceWins:0,
-      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,bossWins:0,bossHard:0,detected:0,escaped:0,turfWins:0,turfBest:0,hotClutch:0,hotCombo:0,reversePerfect:0,reverseBest:0,nightWins:0,nightModes:0,earned:[]};
+      teamWins:0,pokemon:0,survival:0,partyWins:0,partyBest:0,bossWins:0,bossHard:0,detected:0,escaped:0,turfWins:0,turfBest:0,hotClutch:0,hotCombo:0,reversePerfect:0,reverseBest:0,mysteryEarly:0,mysteryBest:0,nightWins:0,nightModes:0,earned:[]};
     const prior=read(sv+"best")?.tiles;
     if(Number.isSafeInteger(prior)&&prior>0)s.survival=Math.floor(prior/9);
     const sets=new Map(), categories=new Map();
     for(const [id,[category,kind,moves,perfect,win,run]] of finished) {
+      if(kind==="mystery"){
+        if(perfect)s.mysteryEarly++;
+        s.mysteryBest=Math.max(s.mysteryBest,run);
+        s.xp+=5+2*moves+(win?10:0);
+        continue;
+      }
       if(kind==="reverse") {
         s.reversePerfect+=moves;
         s.reverseBest=Math.max(s.reverseBest,run);
@@ -169980,7 +170355,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     const row=read(prefix+id);
     if(!Array.isArray(row)||(row.length!==6&&(row.length!==7||!K.isWeekly(row[6])))||
         (row[1]==="night"?row[0]!=="session":!options.themes.some(t=>t.id===row[0]))||
-        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party","boss","undercover","turf","hotseat","reverse","night"].includes(row[1])||
+        !["daily","unlimited","triple","ranked","group","custom","survival","race","team","party","boss","undercover","turf","hotseat","reverse","mystery","night"].includes(row[1])||
         !row.slice(2).every(n=>Number.isSafeInteger(n)&&n>=0))return false;
     finished.set(id,row);
     return true;
@@ -170019,6 +170394,12 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     if(s.tiles!==9)return;
     return record("survival:"+s.seed+":"+s.round,board.theme.id,"survival",s.moves.length,s.perfect,false,s.round+1,false,
       !s.end||B.edition(Math.min(s.end,Date.now()))===B.edition());
+  }
+  function mystery(id,{game,category,correct,best,early,win}){
+    if(!Number.isInteger(game)||game<1||!Number.isInteger(correct)||correct<0||correct>10||
+      !Number.isInteger(best)||best<0||best>correct||!Number.isInteger(early)||early<0||early>correct||
+      !options.themes.some(t=>t.id===category))return;
+    return record("mystery:"+id+":"+game,category,"mystery",correct,early>0,win,best,false,false);
   }
   function reverse(id,{game,category,win,perfect,best}) {
     if(!Number.isInteger(game)||game<1||!Number.isInteger(perfect)||perfect<0||perfect>10||
@@ -170141,7 +170522,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     checkWeek();
     globalThis.BWPlayerUI.open(options,trigger,frames);
   }
-  globalThis.BWPlayer=Object.freeze({init,reload,open,crewAward,cupAward,leagueAwards,clear,night,boss,undercover,turf,hotseat,reverse,party,race,survival,save,name,guestName,look,play,checkWeek,
+  globalThis.BWPlayer=Object.freeze({init,reload,open,crewAward,cupAward,leagueAwards,clear,night,boss,undercover,turf,hotseat,reverse,mystery,party,race,survival,save,name,guestName,look,play,checkWeek,
     defaultAvatar:()=>profile.avatar,stats:()=>stats,tabOnly:()=>tabOnly,importing:()=>importing,
     listen(fn){listeners.add(fn);return ()=>listeners.delete(fn);}
   });
@@ -173632,7 +174013,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       const person=player(s,p.id);
       const row=el("div","rv-row"+(p.id===s.me?" rv-me":"")+(p.place===1?" rv-gold":""));
       const rank=p.score?sorted.findIndex(q=>q.score===p.score)+1:0;
-      const status=m.phase==="play"?(p.locked?"Locked":"Picking"):m.phase==="results"?p.perfect+" perfect":m.phase==="reveal"?"+"+p.gain:"Ready";
+      const status=m.phase==="play"?(p.locked?"Locked":"Picking"):m.phase==="results"?(p.correct!=null?p.correct+" correct":p.perfect+" perfect"):m.phase==="reveal"?"+"+p.gain:"Ready";
       const name=el("div","rv-player");
       name.append(el("bdi","",person.name+(p.id===s.me?" · You":"")),el("small","",status));
       row.append(el("span","rv-rank",rank?"#"+rank:"–"));
@@ -173915,7 +174296,425 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     begin();
     return {dispose(){disposed=true;match.dispose();clearTimeout(alarm);document.removeEventListener("visibilitychange",wake);}};
   }
-  globalThis.BWReverse=Object.freeze({home,rules,open,local,project,review});
+  globalThis.BWReverse=Object.freeze({home,rules,open,local,project,review,scoreboard});
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const deck=globalThis.BWReverseDeck,R=globalThis.BWMysteryRules,UI=globalThis.BWPlayerUI;
+  const $=id=>document.getElementById(id);
+  const el=(tag,cls,text)=>{
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(text!=null)node.textContent=text;
+    return node;
+  };
+  function art(key,category){
+    const n=el("span","icon");
+    n.setAttribute("aria-hidden","true");globalThis.BoardwipeIcons.paint(n,key,category);return n;
+  }
+  function button(id,cls,text,fn){
+    const b=el("button",cls,text);b.type="button";b.id=id;b.addEventListener("click",fn);return b;
+  }
+  const player=(s,id)=>s.players.find(p=>p.id===id);
+  const scoreboard=globalThis.BWReverse.scoreboard;
+  const points=level=>(4-level)*100;
+  const seconds=ms=>Math.ceil(Math.max(0,ms)/1000);
+  function home(intro,guide,start,daily){
+    document.title="Mystery Mode · Boardwipe";
+    intro.innerHTML=`<div class="race-kicker">Nine answers · One guess</div>
+      <h1>Mystery Mode</h1><p>A new clue drops every three seconds. Guess early for more points or wait for the next clue.</p>
+      <div class="my-poster" aria-hidden="true">
+        <div id="my-sample"><b>?</b></div>
+        <div id="my-samples"></div>
+      </div>
+      <div class="night-prizes"><span id="my-looks"></span><span>Earn the <b>Magnifying Glass</b> and <b>Crystal Ball</b> avatars.</span></div>`;
+    $("my-sample").append(art("mysteryLens"));
+    for(const [i,k] of ["mammal","sonar","flies"].entries()){
+      const row=el("div");
+      row.append(art(k,"animals"),el("span","",deck.animals.labels[deck.animals.tags.indexOf(k)]),el("b","",points(i+1)));
+      $("my-samples").append(row);
+    }
+    $("my-looks").append(UI.avatar("23.4.0.0"),UI.avatar("24.3.0.0"));
+    const quick=$("my-quick");quick.hidden=false;
+    const ranked=button("my-daily","race-secondary","",daily);
+    ranked.append(art("calendar"),el("b","","Daily Mystery"),el("small","","Global ranks →"));
+    const choice=el("label","cup-fields","Solo category");
+    const pool=el("select");pool.id="my-pool";
+    for(const [id,t] of Object.entries({mix:{title:"Shuffle all"},...deck})){
+      const option=el("option","",t.title);option.value=id;pool.append(option);
+    }
+    pool.value="mix";choice.append(pool);
+    const solo=button("my-solo","primary","",()=>start(pool.value));
+    solo.append(art("mystery"),el("span","","Play solo"),el("span","","→"));
+    quick.append(ranked,choice,solo,el("div","hs-or","Or play online · 2–32"));
+    $("night-host").textContent="Host online";
+    guide.replaceChildren();
+    for(const [key,title,copy] of [
+      ["mysteryLens","Narrow it down","Five answers fit the first clue. Two fit the first two. Only one fits all three."],
+      ["mystery","Make one guess","Tap an answer to lock it in. A correct guess earns 300, 200 or 100 points. A wrong guess ends your turn."],
+      ["mysteryOrb","Build a streak","Each correct round in a row adds 10 more bonus points. See all ten solutions after the match."]
+    ]){
+      const card=el("div");card.append(art(key),el("b","",title),el("p","",copy));guide.append(card);
+    }
+  }
+  function rules(box){
+    box.innerHTML=`<summary>Rules and prizes</summary>
+      <p>One guess per round. Tap an answer or press its number. Five fit the first clue, two fit both, and one fits all three. You have nine seconds.</p>
+      <p>Score 300, 200 or 100 for a correct guess. Each earlier solve in your streak adds 10. A miss or timeout scores zero and breaks your streak.</p>
+      <p>First place gets 5 session points, second gets 3 and other positive scores get 1. Ties share a place. Finish with a guess for 5 XP plus 2 per solve and 10 for a room win.</p>
+      <p>Solve on the first clue to unlock Magnifying Glass. Solve five in a row for Crystal Ball.</p>`;
+  }
+  function clueList(m){
+    const list=el("div","my-list");
+    for(let i=0;i<3;i++){
+      const clue=m.clues[i],active=i+1===m.level&&m.phase==="play";
+      const row=el("div","my-clue"+(active?" my-current":"")+(clue?"":" my-sealed"));
+      if(clue)row.append(art(clue.tag,m.category),el("b","",clue.label));
+      else row.append(el("span","my-dot",i+1),el("b","","Clue "+(i+1)));
+      row.append(el("span","my-value",points(i+1)+" pts"));
+      list.append(row);
+    }
+    return list;
+  }
+  function board(m,choose){
+    const grid=el("div","my-grid");grid.id=choose?"my-grid":"my-tv-grid";
+    grid.setAttribute("role","group");grid.setAttribute("aria-label","Nine possible answers");
+    for(const [i,name] of m.names.entries()){
+      const cell=choose?button("my-pick-"+i,"my-pick","",()=>choose(i)):el("div","my-pick");
+      const mark=el("span","my-num",i+1);
+      cell.append(mark,el("b",name.length>19?"my-name my-long":"my-name",name));
+      if(m.solution!=null){
+        const correct=m.solution===i,wrong=!correct&&m.mine?.choice===i;
+        mark.textContent=correct?"✓ Answer":wrong?"× Yours":i+1;
+        cell.classList.add(correct?"my-right":wrong?"my-wrong":"my-dim");
+        if(choose)cell.disabled=true;
+      }
+      grid.append(cell);
+    }
+    return grid;
+  }
+  function project(s){
+    const m=s.live,body=el("section","rv-display my-display");body.id="my-display";
+    const left=el("div","rv-stage");
+    if(m.phase==="countdown"){
+      const cover=el("div","rv-ready my-ready");
+      cover.append(art("mysteryLens"),el("b","","Nine answers · One guess"),el("span","","Tap an answer on your device. Each clue costs 100 points."));
+      left.append(cover);
+    }else{
+      const locked=m.scores.filter(p=>p.locked).length;
+      left.append(el("b","rv-tv-caption",m.solution!=null?"Answer · "+m.names[m.solution]:locked+" / "+m.scores.length+" locked in"),clueList(m),board(m));
+    }
+    body.append(left,scoreboard(s,m,true));return body;
+  }
+  function review(cards){
+    const list=el("div","rv-review my-review");
+    for(const [i,c] of cards.entries()){
+      const details=el("details"),line=el("summary");
+      line.append(el("span","",(i+1)+". "+c.names[c.solution]),el("b","",c.gain?"✓ +"+c.gain:"0 pts"));
+      const result=c.choice==null?"Time’s up":(c.gain?"Solved on clue "+c.level:"You chose "+c.names[c.choice]+" on clue "+c.level);
+      details.append(line,el("p","rv-answers",result+(c.bonus?" · +"+c.bonus+" streak":"")),clueList(c));
+      list.append(details);
+    }
+    return list;
+  }
+  function rankings(data){
+    const box=el("section","my-standings");box.id="my-standings";
+    const own=data.leaders.find(p=>p.own);
+    const title=el("h2","","Global rankings");
+    const rank=el("strong","my-place",own?"You ranked #"+own.rank+" of "+data.total:data.total?data.total+" finished":"No scores yet today");
+    rank.id="my-rank";box.append(title,rank);
+    const rows=el("div","rv-scores");
+    for(const p of data.leaders){
+      const row=el("div","rv-row"+(p.own?" rv-me":""));
+      const who=el("div","rv-player");
+      who.append(el("bdi","",p.name+(p.own?" · You":"")),el("small","",p.correct+" / 10 correct"));
+      row.append(el("b","rv-rank","#"+p.rank),UI.avatar(p.look||"0.0.0.0"),who,el("b","rv-total",p.score));
+      rows.append(row);
+    }
+    if(data.total)box.append(rows);
+    return box;
+  }
+  function finish(root,s,reward,{again,exit,reload,copyGameLink}){
+    const m=s.match,me=m.scores.find(p=>p.id===s.me),win=m.winners.includes(s.me);
+    const title=s.daily?"Daily Mystery":s.local?me.correct===10?"Perfect match!":"Match complete":m.winners.length===1?win?"You win!":player(s,m.winners[0]).name+" wins!":m.winners.length?"Tie for first!":"Time’s up!";
+    document.title="Results · Mystery Mode · Boardwipe";
+    root.innerHTML=`<section class="rv-results my-results">
+      <div class="rv-victory"><div id="rv-medal"></div>
+        <div><div class="race-kicker">Mystery Mode · 10 rounds</div><h1 id="my-winner"></h1></div>
+        <b id="rv-final-score"></b>
+      </div>
+      <div class="rv-stats" id="my-stats"></div><div id="my-xp"></div>
+      <div id="my-actions" class="rv-actions"></div><p id="my-copy-note" class="race-fine" role="status"></p>
+      <div class="rv-recap"><section id="rv-history"><h2>Round review</h2></section></div>
+    </section>`;
+    $("rv-medal").append(art(win&&!s.daily?"trophy":"mysteryLens"));
+    $("my-winner").textContent=title;
+    $("rv-final-score").textContent=me.score+" pts";
+    $("my-stats").append(el("b","",me.correct+" / 10 correct"),el("b","","Best streak · "+me.best),el("b","","First clue · "+me.early));
+    if(reward?.xp)UI.reward($("my-xp"),reward);else $("my-xp").hidden=true;
+    const controls=$("my-actions"),recap=root.querySelector(".rv-recap");
+    if(s.daily){
+      controls.append(button("my-refresh","race-secondary","Refresh ranks",reload),
+        button("my-copy","race-secondary","Share challenge",()=>copyGameLink("daily-mystery","my-copy-note","Link copied!","Daily Mystery","Play Daily Mystery")),
+        button("my-menu","primary","More mysteries",exit));
+      const right=el("div","rv-ranking");right.id="my-ranks";
+      right.append(rankings(s));recap.append(right);
+      if(!s.leaders.some(p=>p.own))$("my-copy-note").textContent="No guesses made. This run is unranked.";
+    }else if(s.local){
+      controls.append(button("my-again","primary","Play again",again),button("my-menu","race-secondary","Change category",exit));
+      if(me.early||me.best>=5)controls.append(button("my-style","race-secondary","Customize profile",()=>globalThis.BWPlayer.open($("my-style"))));
+    }else{
+      controls.hidden=true;
+      const table=el("section","rv-ranking");
+      table.append(el("h2","","Final scores"),scoreboard(s,m));recap.append(table);
+    }
+    const list=review(m.review);
+    list.lastElementChild.open=true;
+    $("rv-history").append(list);
+    if(window.scrollY>60)root.scrollIntoView?.({block:"start"});
+  }
+  function open(config){
+    const {now,play,next}=config,root=$("race-scene");
+    let m,s,screen="",level=0,boardKey="",selection=null,busy=false,disposed=false,timer;
+    const canPick=()=>!disposed&&m?.phase==="play"&&!busy&&m.mine.choice==null&&now()>=m.start&&now()<m.end;
+    function controls(){
+      if(disposed||m.phase!=="play")return;
+      const locked=m.mine.choice!=null,chosen=locked?m.mine.choice:selection;
+      const allowed=canPick();
+      for(const [i,tile] of Array.from($("my-grid").children).entries()){
+        tile.disabled=!allowed;
+        tile.classList.toggle("my-held",chosen===i);
+        tile.querySelector(".my-num").textContent=chosen===i?locked?"Locked":"Sending":i+1;
+      }
+      $("my-hint").textContent=locked?"Locked · "+m.scores.filter(p=>p.locked).length+" / "+m.scores.length+" answered":busy?"Locking in…":allowed?"One guess · Tap an answer or press 1–9":"Time’s up";
+    }
+    async function choose(i){
+      if(!canPick())return;
+      const old=screen;
+      selection=i;busy=true;controls();
+      try{await play({round:m.round,choice:i});}
+      finally{if(!disposed&&screen===old){busy=false;selection=null;controls();}}
+    }
+    function keys(event){
+      if(event.ctrlKey||event.altKey||event.metaKey||event.repeat||$("panel").open||!canPick())return;
+      if(/^[1-9]$/.test(event.key)){event.preventDefault();return choose(Number(event.key)-1);}
+    }
+    function tick(){
+      clearTimeout(timer);
+      if(disposed||document.hidden||!$("my-clock"))return;
+      const wait=m.phase==="countdown",reveal=m.phase==="reveal";
+      const left=(wait?m.start:m.nextAt)-now();
+      const total=seconds(m.end-now());
+      $("my-clock").textContent=wait?String(seconds(left)||"Go!"):reveal?"Next in "+seconds(left)+"s":total+"s";
+      if($("my-meter")){
+        $("my-meter").style.setProperty("--my-left",Math.max(0,Math.min(100,100*left/(reveal?R.recap:R.step)))+"%");
+        $("my-clock").classList.toggle("my-last",!reveal&&total<=3);
+        if(!reveal)$("my-pace").textContent=m.level===3?"Final clue":left>0?"Next clue in "+seconds(left)+"s":"Next clue…";
+      }
+      if(left>0)timer=setTimeout(tick,Math.min(100,Math.ceil(left)));
+      else if(!reveal&&total===0)controls();
+    }
+    function update(state,reward){
+      if(disposed)return;
+      s=state;m=s.match;
+      const me=m.scores.find(p=>p.id===s.me),key=m.round+"/"+m.phase;
+      if(key!==screen){
+        screen=key;selection=null;level=0;clearTimeout(timer);busy=false;boardKey="";
+        if(m.phase==="results"){finish(root,s,reward,config);return;}
+        document.title="Round "+m.round+" · "+(s.daily?"Daily Mystery":"Mystery Mode")+" · Boardwipe";
+        if(m.phase==="countdown"){
+          root.innerHTML=`<div class="rv-ready my-ready" role="status"><span id="my-ready-icon"></span>
+            <h1>One guess per round</h1><p>Tap once to lock in. Guess early for 300 points or wait for another clue.</p>
+            <b id="my-clock"></b><span id="my-ready-pool"></span></div>`;
+          $("my-ready-icon").append(art("mysteryLens"));
+          $("my-ready-pool").textContent=(s.daily?"Daily Mystery":deck[s.pool]?.title||"Shuffle all")+" · 10 rounds";
+          tick();return;
+        }
+        const reveal=m.phase==="reveal";
+        root.innerHTML=`<div class="rv-layout my-layout"><section class="rv-stage">
+          <div class="my-head"><div class="my-top"><b id="my-index"></b><span id="my-score"></span><span id="my-streak"></span></div>
+            <div id="my-clues" aria-live="polite"></div>
+            <div class="my-clockrow"><span id="my-pace"></span><div id="my-meter"></div><b id="my-clock" role="timer"></b></div>
+          </div>
+          <div id="my-answers"></div>
+          <div class="my-foot"><div id="my-hint" role="status"></div></div>
+        </section><aside id="rv-rivals"></aside></div>`;
+        $("my-index").textContent=m.round+" / 10 · "+deck[m.category].title;
+        $("my-score").textContent=me.score+" pts";
+        $("my-streak").append(art("mysteryOrb"),el("b","",me.streak+" streak"));
+        $("my-answers").append(board(m,choose));
+        if(s.local||s.daily){
+          $("rv-rivals").hidden=true;
+          root.querySelector(".rv-layout").classList.add("rv-single");
+        }
+        if(reveal){
+          const hit=!!m.mine.gain;
+          const verdict=hit?"Correct! +"+m.mine.gain:m.mine.choice==null?"Time’s up":"Missed it";
+          $("my-hint").append(el("b",hit?"rv-perfect":"rv-wrong",verdict),
+            el("span","",hit?"Clue "+m.mine.level+(m.mine.bonus?" · +"+m.mine.bonus+" streak":""):"Answer · "+m.names[m.solution]));
+          $("my-pace").textContent="Round "+m.round+" complete";
+          if(s.local){
+            $("my-meter").hidden=true;
+            $("my-clock").textContent="Review";
+            root.querySelector(".my-foot").append(button("my-next","primary","Next round →",next));
+          }
+        }
+        if(window.scrollY>60&&!reveal)root.scrollIntoView?.({block:"start"});
+      }
+      if(m.phase==="results"){
+        if(s.daily)$("my-ranks").replaceChildren(rankings(s));
+        return;
+      }
+      if(m.phase!=="countdown"){
+        if(level!==m.level){
+          level=m.level;$("my-clues").replaceChildren(clueList(m));
+        }
+        controls();
+        const newKey=JSON.stringify(m.scores);
+        if(!s.daily&&!s.local&&boardKey!==newKey){
+          boardKey=newKey;
+          $("rv-rivals").replaceChildren(el("h2","","Live scores"),scoreboard(s,m));
+        }
+      }
+      if(!s.local||m.phase!=="reveal")tick();
+    }
+    document.addEventListener("keydown",keys);
+    return {update,dispose(){disposed=true;clearTimeout(timer);document.removeEventListener("keydown",keys);}};
+  }
+  function reward(id,v){
+    if(v.phase!=="results"||!v.review.some(c=>c.choice!=null))return;
+    const {correct,best,early}=v.scores[0];
+    return globalThis.BWPlayer.mystery(id,{game:1,category:v.review[0].category,win:false,correct,best,early});
+  }
+  function local(config){
+    const {pool}=config,now=()=>Date.now();
+    let game,match,id,alarm,disposed=false;
+    function begin(){
+      match?.dispose();clearTimeout(alarm);
+      if($("panel").open)config.closePanel();
+      id="solo-"+now().toString(36)+"-"+Math.random().toString(36).slice(2);
+      game=R.create([1],R.deal(pool),now()+3000);
+      match=open({...config,now,play,next,again:begin});
+      if(window.scrollY>60)$("race-scene").scrollIntoView?.({block:"start"});
+      refresh();
+    }
+    function play({round,choice}){
+      R.lock(game,1,round,choice,now());refresh();
+    }
+    function next(){
+      if(!game.reveal||game.finished)return;
+      game.end=now();refresh(true);
+    }
+    function refresh(resume=false){
+      if(disposed)return;
+      clearTimeout(alarm);
+      const time=now();
+      if(!game.reveal||resume)R.advance(game,Math.min(time,game.end));
+      const v=R.view(game,time,1);
+      match.update({local:true,match:v,players:[{id:1,name:"You"}],me:1,pool},reward(id,v));
+      if(!game.reveal)alarm=setTimeout(refresh,Math.max(1,(time<game.start?game.start:v.nextAt)-now()));
+    }
+    const wake=()=>{if(!document.hidden)refresh();};
+    document.addEventListener("visibilitychange",wake);
+    begin();
+    return {dispose(){disposed=true;match.dispose();clearTimeout(alarm);document.removeEventListener("visibilitychange",wake);}};
+  }
+  function daily(config){
+    const root=$("race-scene"),banner=$("race-connection"),key=config.identity();
+    const controllers=new Set();
+    let match,day,revision=0,latest=0,offset=0,bestDelay=Infinity,alarm,disposed=false,playing=false;
+    const now=()=>Date.now()+offset;
+    function notice(message=""){banner.hidden=!message;banner.textContent=message;}
+    function setup(){
+      document.title="Daily Mystery · Boardwipe";
+      root.innerHTML=`<div class="my-day">
+        <section class="race-card cup-fields">
+          <div class="race-kicker" id="my-day-label">Today’s challenge</div>
+          <h1>Daily Mystery</h1>
+          <p>Everyone gets the same ten puzzles. Make one guess per round. Earlier correct guesses earn more points.</p>
+          <div class="my-steps"><b>300</b>→<b>200</b>→<b>100</b></div>
+          <p class="race-fine">One ranked run per day. The timer keeps going if you leave. A new challenge starts at midnight Central time.</p>
+          <form id="my-day-form" class="cup-fields" autocomplete="off">
+            <label>Public nickname (optional)<input id="my-alias" maxlength="20" placeholder="Leave blank for a random alias" spellcheck="false"></label>
+            <p class="race-fine">Your alias, avatar and score appear in the global rankings. Leave out personal details.</p>
+            <button type="submit" class="primary" id="my-start" disabled>Checking today’s game…</button>
+          </form>
+          <button id="my-back" type="button" class="race-secondary">Mystery Mode menu</button>
+        </section>
+        <section class="race-card" id="my-ranks" aria-live="polite">Loading today’s scores…</section>
+      </div>`;
+      $("my-back").addEventListener("click",config.exit);
+      $("my-day-form").addEventListener("submit",e=>{
+        e.preventDefault();
+        return day?send("start",{name:$("my-alias").value.trim(),look:globalThis.BWPlayer.look()}):send("status");
+      });
+      if(window.scrollY>60)root.scrollIntoView?.({block:"start"});
+    }
+    function schedule(at){
+      clearTimeout(alarm);
+      if(disposed||document.hidden)return;
+      alarm=setTimeout(()=>send("sync"),Math.max(60,at-now()+35));
+    }
+    async function send(action,extra={}){
+      if(disposed)return;
+      const start=Date.now(),controller=new AbortController();
+      controllers.add(controller);
+      if($("my-start"))$("my-start").disabled=true;
+      if($("my-refresh"))$("my-refresh").disabled=true;
+      try{
+        const data=await globalThis.BWCommunity.request("mystery",{key,action,day,...extra},5500,controller);
+        if(disposed||data.revision<revision||data.now<latest||match&&!data.match)return;
+        const elapsed=Date.now()-start;
+        if(elapsed<=bestDelay||Math.abs(now()-data.now)>elapsed+1100){
+          bestDelay=elapsed;offset=data.now+elapsed/2-Date.now();
+        }
+        day=data.day;latest=data.now;revision=data.revision||0;
+        notice();clearTimeout(alarm);
+        if(!data.match){
+          $("my-day-label").textContent="Global challenge · "+day;
+          $("my-ranks").replaceChildren(rankings(data));
+          $("my-start").textContent="Start Daily Mystery";
+          return;
+        }
+        const v=data.match;
+        if(!match)match=open({...config,now,play:info=>send("play",info),reload:()=>send("sync")});
+        playing=v.phase!=="results";
+        match.update({...data,daily:true,me:1,pool:"mix",players:[{id:1,name:"You"}]},reward("daily-"+day,v));
+        if(playing)schedule(v.phase==="countdown"?v.start:v.nextAt);
+      }catch(e){
+        if(disposed)return;
+        if(e.code==="midnight"||e.code==="missing"){
+          match?.dispose();match=null;day=undefined;playing=false;revision=latest=0;
+          clearTimeout(alarm);setup();return send("status");
+        }
+        notice(e.message+(playing?" Reconnecting…":""));
+        if(playing)schedule(now()+850);
+        else if($("my-start")){
+          $("my-start").textContent=day?"Start Daily Mystery":"Retry connection";
+          if(!day)$("my-ranks").textContent="Reconnect for today’s scores. Solo play is available offline.";
+        }
+      }finally{
+        controllers.delete(controller);
+        if(!disposed&&!controllers.size){
+          if($("my-start"))$("my-start").disabled=false;
+          if($("my-refresh"))$("my-refresh").disabled=false;
+        }
+      }
+    }
+    function wake(){if(!document.hidden&&!disposed)send(match?"sync":"status");}
+    document.addEventListener("visibilitychange",wake);
+    window.addEventListener("online",wake);
+    setup();send("status");
+    return {dispose(){
+      disposed=true;clearTimeout(alarm);match?.dispose();notice();
+      for(const c of controllers)c.abort();
+      document.removeEventListener("visibilitychange",wake);window.removeEventListener("online",wake);
+    }};
+  }
+  globalThis.BWMystery=Object.freeze({home,rules,open,local,daily,project,review});
 })();
 
 </script>
@@ -174904,7 +175703,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
   const $=id=>document.getElementById(id);
   const modes={
     race:["Live Race","raceFlag"],teams:["Team Race","coopHandshake"],
-    party:["Party Mode","partyPop"],tournament:["Tournament","bracket"],boss:["Boss Rush","bossRush"],undercover:["Undercover","undercover"],turf:["Turf War","turf"],hotseat:["Hot Seat","hotSeat"],reverse:["Reverse Mode","reverse"]
+    party:["Party Mode","partyPop"],tournament:["Tournament","bracket"],boss:["Boss Rush","bossRush"],undercover:["Undercover","undercover"],turf:["Turf War","turf"],hotseat:["Hot Seat","hotSeat"],reverse:["Reverse Mode","reverse"],mystery:["Mystery Mode","mystery"]
   };
   const art=key=>{
     const n=el("span","icon");
@@ -175079,7 +175878,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       if(s.stage==="ended")return 0;
       if(s.stage==="results")return s.back;
       if(s.stage==="lobby")return s.autoAt||s.until;
-      return s.live.phase==="countdown"?s.live.start:s.live.end;
+      return s.live.phase==="countdown"?s.live.start:s.live.nextAt||s.live.end;
     }
     function tick() {
       clearTimeout(ticker);
@@ -175126,7 +175925,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         }
         const old=state;state=next;
         backoff=0;status();
-        const key=[next.revision,next.stage,next.live?.phase,next.live?.round,next.live?.start].join("-");
+        const key=[next.revision,next.stage,next.live?.phase,next.live?.round,next.live?.level,next.live?.start].join("-");
         if(key!==version){
           render(next);
           version=key;
@@ -175171,7 +175970,10 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       }
       box.append(el("strong","",room),el("b","",s.players.length>=(s.hotOnly?12:s.undercoverOnly?16:32)?"Room full":url?"Scan to join":"Join with this code"));
       const votes=el("div","bs-votes");
-      if(s.reverseOnly){
+      if(s.mysteryOnly){
+        votes.classList.add("br-only");
+        votes.append(el("b","","Three clues · One guess"));
+      }else if(s.reverseOnly){
         votes.classList.add("br-only");
         votes.append(el("b","","10 rounds · 12 seconds each"));
       }else if(s.hotOnly){
@@ -175189,7 +175991,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         votes.append(el("b","",globalThis.BWBoss.title(k)+" · "+globalThis.BWBoss.level(s.boss.difficulty)));
       }
       else for(const [key,[label,icon]] of Object.entries(modes)){
-        if(key==="boss"&&!s.boss||key==="undercover"&&!s.undercover||key==="turf"&&!s.turf||key==="hotseat"&&!s.hotseat||key==="reverse"&&!s.reverse)continue;
+        if(key==="boss"&&!s.boss||key==="undercover"&&!s.undercover||key==="turf"&&!s.turf||key==="hotseat"&&!s.hotseat||key==="reverse"&&!s.reverse||key==="mystery"&&!s.mystery)continue;
         const item=el("div",s.available.includes(key)?"":"bs-muted");
         item.append(art(icon),el("span","",label),el("b","",s.available.includes(key)?s.votes[key]||"0":"–"));
         votes.append(item);
@@ -175314,6 +176116,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       if(stage==="lobby"){
         icon="nightSky";title=game?"Vote for game "+(game+1):"Game Night";
         sub=s.players.length<2?"Waiting for players":autoAt?"Vote on your device":"Hosted by "+name(s,s.host);
+        if(s.mysteryOnly){title="Mystery Mode";icon="mystery";sub=s.players.length<2?"Waiting for players":"Guess on your device";}
         if(s.reverseOnly){title="Reverse Mode";icon="reverse";sub=s.players.length<2?"Waiting for players":"Tap the matching clues on your device";}
         if(s.hotOnly){title="Hot Seat";icon="hotSeat";sub=s.players.length<2?"Waiting for players":"Last player standing wins";}
         if(s.turfOnly){title="Turf War";icon="turf";sub=s.players.length<4?"Waiting for 4 players":s.turf+" teams · Choose a side on your device";}
@@ -175324,6 +176127,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         const wins=s.champions;
         icon="trophy";title=wins.length===1?name(s,wins[0])+" wins!":wins.length?"Shared victory!":"Game over";
         sub=(s.lunch?"Lunch Break":"Game Night")+" · "+plural(game,"game");
+        if(s.mysteryOnly)sub="Mystery Mode · "+game+(game===1?" match":" matches");
         if(s.reverseOnly)sub="Reverse Mode · "+game+(game===1?" match":" matches");
         if(s.hotOnly)sub="Hot Seat · "+game+(game===1?" match":" matches");
         if(s.turfOnly)sub="Turf War · "+game+(game===1?" match":" matches");
@@ -175332,7 +176136,11 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       }else{
         const [kind,artwork]=modes[mode];
         icon=artwork;sub="Game "+game+" · "+kind+" · "+category(live.category);
-        if(mode==="reverse"){
+        if(mode==="mystery"){
+          title=result?(live.winners.length===1?name(s,live.winners[0])+" wins!":live.winners.length?"Tie for first!":"Time’s up!"):start?"Get ready":live.phase==="reveal"?live.names[live.solution]:live.clues.at(-1).label;
+          sub=kind+" · Round "+live.round+" / 10"+(start?"":" · "+category(live.category));
+          label=result?(s.back===s.until?"Final scores":s.mysteryOnly?"Lobby":"Next vote"):start?"Starts in":live.phase==="reveal"?"Next round":live.level===3?"Last chance":"Next clue";
+        }else if(mode==="reverse"){
           title=result?(live.winners.length===1?name(s,live.winners[0])+" wins!":live.winners.length?"Tie for first!":"Time’s up!"):start?"Get ready":live.name;
           sub=kind+" · Round "+live.round+" / 10"+(start?"":" · "+category(live.category));
           label=result?(s.back===s.until?"Final scores":s.reverseOnly?"Lobby":"Next vote"):start?"Starts in":live.phase==="reveal"?"Next round":"Lock in";
@@ -175401,7 +176209,8 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       if(s.live&&s.mode==="boss")renderBoss(s);
       else {
         raid=null;
-        if(s.live&&s.mode==="reverse")scene.replaceChildren(heading(s),globalThis.BWReverse.project(s));
+        if(s.live&&s.mode==="mystery")scene.replaceChildren(heading(s),globalThis.BWMystery.project(s));
+        else if(s.live&&s.mode==="reverse")scene.replaceChildren(heading(s),globalThis.BWReverse.project(s));
         else if(s.live&&s.mode==="hotseat")scene.replaceChildren(heading(s),globalThis.BWHotSeat.project(s));
         else if(s.live&&s.mode==="turf")scene.replaceChildren(heading(s),globalThis.BWTurf.project(s));
         else if(s.live&&s.mode==="undercover")scene.replaceChildren(heading(s),globalThis.BWUndercover.project(s));
@@ -175457,6 +176266,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
   const P=globalThis.BWPlayer,UI=globalThis.BWPlayerUI,cloud=globalThis.BWCloud;
   const prefix="boardwipe.night.v1.",fallback=new Map();
   const modes={
+    mystery:["Mystery Mode","mystery",2],
     reverse:["Reverse Mode","reverse",2],
     hotseat:["Hot Seat","hotSeat",2],
     turf:["Turf War","turf",4],
@@ -175509,9 +176319,9 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     const root=$("race-scene"),strip=$("night-strip"),connection=$("race-connection");
     const controllers=new Set();
     const category=id=>themes.find(t=>t.id===id)?.title||"Shuffle all";
-    let short=!!config.lunch,rush=!!config.boss,mystery=!!config.undercover,turf=!!config.turf,hot=!!config.hotseat,reverse=!!config.reverse;
-    const managed=mode=>["boss","undercover","turf","hotseat","reverse"].includes(mode);
-    let state,child,lastReverse,view="",epoch=0,busy=false,polling=false,offline=false;
+    let short=!!config.lunch,rush=!!config.boss,covert=!!config.undercover,turf=!!config.turf,hot=!!config.hotseat,reverse=!!config.reverse,mystery=!!config.mystery;
+    const managed=mode=>["boss","undercover","turf","hotseat","reverse","mystery"].includes(mode);
+    let state,child,lastReverse,lastMystery,view="",epoch=0,busy=false,polling=false,offline=false;
     let offset=0,delay=Infinity,pollTimer,timer,tableKey="",barKey="",voteKey="";
     const now=()=>Date.now()+offset;
     const me=()=>state.players.find(p=>p.id===state.me);
@@ -175526,7 +176336,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     function reset() {
       epoch++;endGame();clearTimeout(pollTimer);
       for(const c of controllers)c.abort();
-      controllers.clear();state=null;lastReverse=null;view=tableKey="";offset=0;delay=Infinity;
+      controllers.clear();state=null;lastReverse=lastMystery=null;view=tableKey="";offset=0;delay=Infinity;
       polling=busy=offline=false;notice();
     }
     function screen(id,heading,markup) {
@@ -175536,8 +176346,12 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       for(const node of root.querySelectorAll("[data-art]"))node.append(art(node.getAttribute("data-art")));
       if(window.scrollY>80)root.scrollIntoView?.({block:"start"});
     }
+    function daily(){
+      reset();view="daily";setRoute("",false,false,false,false,false,false,true,true);
+      child=globalThis.BWMystery.daily({...config,identity,exit:()=>home()});
+    }
     function home(message="") {
-      reset();setRoute("",short,rush,mystery,turf,hot,reverse);
+      reset();setRoute("",short,rush,covert,turf,hot,reverse,mystery);
       screen("home","Play",`
         <div class="cup-home night-home">
           <section class="cup-intro" id="night-intro">
@@ -175551,6 +176365,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
               <span>Unlock the <b>Disco Ball</b> avatar and <b>Neon</b> frame.</span></div>
           </section>
           <section class="race-card race-config">
+            <div id="my-quick" hidden></div>
             <div id="rv-quick" hidden></div>
             <div id="hs-quick" hidden></div>
             <div class="race-tabs" role="group" aria-label="Game Night setup">
@@ -175580,6 +176395,9 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
           <div><span data-art="trophy"></span><b>Win the night</b><p>Build up points across games. The highest score wins when the session ends.</p></div>
         </section>`);
       $("night-look").append(UI.avatar("13.4.10.0"));
+      if(mystery)globalThis.BWMystery.home($("night-intro"),$("night-guide"),pool=>{
+        reset();view="local";child=globalThis.BWMystery.local({...config,pool,exit:()=>home()});
+      },daily);
       if(reverse)globalThis.BWReverse.home($("night-intro"),$("night-guide"),pool=>{
         reset();view="local";child=globalThis.BWReverse.local({...config,pool,exit:()=>home()});
       });
@@ -175587,25 +176405,25 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         reset();view="local";child=globalThis.BWHotSeat.local({...config,exit:()=>home()});
       });
       if(turf)globalThis.BWTurf.home($("night-intro"),$("night-guide"));
-      if(mystery)globalThis.BWUndercover.home($("night-intro"),$("night-guide"));
+      if(covert)globalThis.BWUndercover.home($("night-intro"),$("night-guide"));
       if(rush)globalThis.BWBoss.home($("night-intro"),$("night-guide"));
       $("night-name").value=P.name();
       function preset(value) {
         short=value;
-        setRoute("",short,rush,mystery,turf,hot,reverse);
+        setRoute("",short,rush,covert,turf,hot,reverse,mystery);
         $("night-lunch").setAttribute("aria-pressed",String(short));
         $("night-open").setAttribute("aria-pressed",String(!short));
         $("night-duration").textContent=short?"10 minutes from the first start. Vote between games or let the room pick and start the next one.":"The host starts each game and decides when to finish.";
-        $("night-enter").textContent=reverse||hot?"Create online room":turf?"Create Turf War":mystery?"Create Undercover":rush?"Create Boss Rush":short?"Create Lunch Break":"Create Game Night";
+        $("night-enter").textContent=mystery||reverse||hot?"Create online room":turf?"Create Turf War":covert?"Create Undercover":rush?"Create Boss Rush":short?"Create Lunch Break":"Create Game Night";
       }
       on("night-lunch",()=>preset(true));on("night-open",()=>preset(false));
       const tab=join=>{
-        $("night-preset").hidden=join||rush||mystery||turf||hot||reverse;
+        $("night-preset").hidden=join||rush||covert||turf||hot||reverse||mystery;
         $("night-name-box").hidden=join;$("night-code-box").hidden=!join;
         $("night-name").required=!join;$("night-code").required=join;
         $("night-host").setAttribute("aria-pressed",String(!join));$("night-join").setAttribute("aria-pressed",String(join));
         if(join)$("night-enter").textContent="Open room";else preset(short);
-        $("night-hint").textContent=join?"Paste a Game Night link or a code starting with N.":mystery?"Use a nickname your friends know. Your clue and your vote stay private.":"Your friends see your nickname, game choices and score. Leave out personal details.";
+        $("night-hint").textContent=join?"Paste a Game Night link or a code starting with N.":covert?"Use a nickname your friends know. Your clue and your vote stay private.":"Your friends see your nickname, game choices and score. Leave out personal details.";
         if(join)$("night-code").focus();
         notice();
       };
@@ -175613,7 +176431,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       on("night-host",()=>tab(false));on("night-join",()=>tab(true));
       $("night-form").addEventListener("submit",e=>{
         e.preventDefault();
-        return $("night-name-box").hidden?enter($("night-code").value):send("create",{reverse:true,hotseat:true,turf:2,undercover:1,preset:reverse?"reverse":hot?"hotseat":turf?"turf":mystery?"undercover":rush?"boss":short?"lunch":"open",boss:"weekly",name:$("night-name").value,look:P.look()});
+        return $("night-name-box").hidden?enter($("night-code").value):send("create",{mystery:true,reverse:true,hotseat:true,turf:2,undercover:1,preset:mystery?"mystery":reverse?"reverse":hot?"hotseat":turf?"turf":covert?"undercover":rush?"boss":short?"lunch":"open",boss:"weekly",name:$("night-name").value,look:P.look()});
       });
       const code=read("recent");
       if(valid(code))$("night-resume").append(button("night-return","race-secondary","Return to "+code,()=>enter(code)));
@@ -175630,7 +176448,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       if(!state||document.hidden||state.stage==="ended")return;
       if(child&&state.stage==="playing") {
         if(managed(state.mode)){
-          const deadline=state.match.phase==="countdown"?state.match.start:state.match.end;
+          const deadline=state.match.phase==="countdown"?state.match.start:state.match.nextAt||state.match.end;
           pollTimer=setTimeout(()=>send("sync"),retry?1700:Math.max(80,Math.min(850,deadline-now()+60)));
         }
         return;
@@ -175670,7 +176488,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         if(serial!==epoch)return;
         if(next.left||action==="leave"&&!next.me) {
           if(read("recent")===state.code)save("recent","");
-          return home(reverse?"You left Reverse Mode.":hot?"You left Hot Seat.":turf?"You left Turf War.":mystery?"You left Undercover.":"You left Game Night.");
+          return home(mystery?"You left Mystery Mode.":reverse?"You left Reverse Mode.":hot?"You left Hot Seat.":turf?"You left Turf War.":covert?"You left Undercover.":"You left Game Night.");
         }
         if(offline||!sync||state?.stage!==next.stage){notice();offline=false;}
         accept(next,start);
@@ -175716,15 +176534,20 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         offset=next.now+elapsed/2-Date.now();delay=elapsed;
       }
       if(!state)setRoute(next.code);
-      short=!!next.lunch;rush=!!next.bossOnly;mystery=!!next.undercoverOnly;turf=!!next.turfOnly;hot=!!next.hotOnly;reverse=!!next.reverseOnly;
+      short=!!next.lunch;rush=!!next.bossOnly;covert=!!next.undercoverOnly;turf=!!next.turfOnly;hot=!!next.hotOnly;reverse=!!next.reverseOnly;mystery=!!next.mysteryOnly;
       if(next.me)save("recent",next.code);
       else if(read("recent")===next.code)save("recent","");
       if(child&&(!next.match||state.game!==next.game))endGame();
       state=next;
+      if(state.mode==="mystery"&&state.match?.review)lastMystery={game:state.game,cards:state.match.review};
       if(state.mode==="reverse"&&state.match?.review)lastReverse={game:state.game,cards:state.match.review};
       let reward;
       for(const result of state.receipts||[]) {
         const earned=P.boss(state.id,result);
+        if(result.game===state.game)reward=earned;
+      }
+      for(const result of state.mysteryResults||[]){
+        const earned=P.mystery(state.id,result);
         if(result.game===state.game)reward=earned;
       }
       for(const result of state.reverseResults||[]) {
@@ -175747,7 +176570,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         if(!child){
           view="game";
           if($("panel").open&&!cloud.switching())closePanel();
-          const mod={reverse:globalThis.BWReverse,hotseat:globalThis.BWHotSeat,turf:globalThis.BWTurf,undercover:globalThis.BWUndercover,boss:globalThis.BWBoss}[state.mode];
+          const mod={mystery:globalThis.BWMystery,reverse:globalThis.BWReverse,hotseat:globalThis.BWHotSeat,turf:globalThis.BWTurf,undercover:globalThis.BWUndercover,boss:globalThis.BWBoss}[state.mode];
           child=mod.open({...config,now,play:data=>send("play",data)});
           if(window.scrollY>80)strip.parentNode.scrollIntoView?.({block:"start"});
         }
@@ -175771,7 +176594,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       clearTimeout(timer);
       if(!state||state.stage==="ended"||document.hidden)return;
       const seconds=t=>Math.max(0,Math.ceil((t-now())/1000));
-      if($("night-time"))$("night-time").textContent=(state.back===state.until?"Final in ":rush||mystery||turf||hot||reverse?"Lobby in ":"Vote in ")+seconds(state.back)+"s";
+      if($("night-time"))$("night-time").textContent=(state.back===state.until?"Final in ":rush||covert||turf||hot||reverse||mystery?"Lobby in ":"Vote in ")+seconds(state.back)+"s";
       if($("night-lunch-clock")){
         const left=state.until?seconds(state.until):600;
         $("night-lunch-clock").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
@@ -175800,7 +176623,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       if(key===barKey)return;
       barKey=key;strip.hidden=false;
       const summary=el("div","night-bar-title");
-      summary.append(art("nightSky"),el("b","",(state.lunch?"Lunch Break":reverse||hot||turf||mystery?"Match":rush?"Battle":"Game Night")+" · "+state.game),el("span","",title(state.mode)));
+      summary.append(art("nightSky"),el("b","",(state.lunch?"Lunch Break":mystery||reverse||hot||turf||covert?"Match":rush?"Battle":"Game Night")+" · "+state.game),el("span","",title(state.mode)));
       if(state.lunch){const time=el("b");time.id="night-lunch-clock";summary.append(time);}
       const total=button("night-table","night-score",me().points+" pts · Standings",()=>{
         openPanel("Game Night standings",content=>standings(content),$("night-table"));
@@ -175842,6 +176665,12 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         details.append(line);
       }
       container.append(details);
+      if(lastMystery&&state.me){
+        const btn=button("my-review-last","race-secondary","Review Mystery Mode · Game "+lastMystery.game,()=>{
+          openPanel("Mystery Mode review",box=>box.append(globalThis.BWMystery.review(lastMystery.cards)),btn);
+        });
+        container.append(btn);
+      }
       if(lastReverse&&state.me){
         const btn=button("rv-review-last","race-secondary","Review Reverse Mode · Game "+lastReverse.game,()=>{
           openPanel("Reverse Mode review",box=>box.append(globalThis.BWReverse.review(lastReverse.cards)),btn);
@@ -175874,11 +176703,11 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
           e.preventDefault();return send("join",{name:$("night-alias").value,look:P.look()});
         });
         on("night-other",()=>home());
-        $("night-message").textContent=waiting?title(state.mode)+" in progress":reverse?"Join Reverse Mode":hot?"Join Hot Seat":turf?"Join Turf War":mystery?"Join Undercover":rush?"Join Boss Rush":"Join the next vote";
-        $("night-about").textContent=waiting?"Stay here. You’ll be able to join when the game ends.":reverse?"Everyone gets the same answer. Pick every matching clue and lock in before the timer runs out.":hot?"Take turns answering. Only your own clock runs on your turn. One skip per player.":turf?"Choose a team in the lobby. Keep your tiles to earn a point per second.":mystery?"Keep your clue to yourself. Compare answers out loud, then vote in private.":"Your friends will see your nickname, game choices and points.";
+        $("night-message").textContent=waiting?title(state.mode)+" in progress":mystery?"Join Mystery Mode":reverse?"Join Reverse Mode":hot?"Join Hot Seat":turf?"Join Turf War":covert?"Join Undercover":rush?"Join Boss Rush":"Join the next vote";
+        $("night-about").textContent=waiting?"Stay here. You’ll be able to join when the game ends.":mystery?"One guess per round. Watch for the next clue every three seconds or tap early for more points.":reverse?"Everyone gets the same answer. Pick every matching clue and lock in before the timer runs out.":hot?"Take turns answering. Only your own clock runs on your turn. One skip per player.":turf?"Choose a team in the lobby. Keep your tiles to earn a point per second.":covert?"Keep your clue to yourself. Compare answers out loud, then vote in private.":"Your friends will see your nickname, game choices and points.";
       }
-      $("night-seat").disabled=state.players.length>=(hot?12:mystery?16:32);
-      $("night-seat").textContent=state.players.length>=(hot?12:mystery?16:32)?"Room full":reverse?"Join Reverse Mode":hot?"Join Hot Seat":turf?"Join Turf War":mystery?"Join Undercover":rush?"Join Boss Rush":"Join Game Night";
+      $("night-seat").disabled=state.players.length>=(hot?12:covert?16:32);
+      $("night-seat").textContent=state.players.length>=(hot?12:covert?16:32)?"Room full":mystery?"Join Mystery Mode":reverse?"Join Reverse Mode":hot?"Join Hot Seat":turf?"Join Turf War":covert?"Join Undercover":rush?"Join Boss Rush":"Join Game Night";
       updateStandings();
     }
     function updateStandings(){
@@ -175938,6 +176767,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
               <details class="night-history" id="night-rules">
                 <summary>Scoring and prizes</summary>
                 <p>Winners get 5 points. Second place earns 3 in individual games. Other scorers get 1.</p>
+                <p>In Mystery Mode, pick one of nine answers. Three clues appear three seconds apart. An earlier correct guess earns more points.</p>
                 <p>In Reverse Mode, tap every clue that fits the answer and lock in within 12 seconds. Score for speed and perfect streaks across ten rounds.</p>
                 <p>In Hot Seat, keep your personal clock alive. One skip per player. The last two players have at most 10 seconds per turn.</p>
                 <p>In Turf War, take tiles and score a point per tile each second. Capture at least one to earn session points for your team’s result.</p>
@@ -175959,6 +176789,14 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
           $("night-prompt").textContent=state.game?"Next battle":"Team setup";
           $("night-votes").hidden=$("night-ballot").hidden=true;
           $("night-end").textContent="End session";
+        }
+        if(mystery){
+          document.title="Mystery Mode lobby · Boardwipe";
+          $("night-title").textContent="Mystery Mode";
+          $("night-prompt").textContent="Choose a category";
+          $("night-votes").hidden=$("night-ballot").hidden=true;
+          $("night-end").textContent="End session";
+          globalThis.BWMystery.rules($("night-rules"));
         }
         if(reverse){
           document.title="Reverse Mode lobby · Boardwipe";
@@ -175984,7 +176822,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
           $("night-end").textContent="End session";
           globalThis.BWTurf.rules($("night-rules"));
         }
-        if(mystery){
+        if(covert){
           document.title="Undercover lobby · Boardwipe";
           $("night-title").textContent="Undercover";
           $("night-prompt").textContent=state.game?"Next match":"Match setup";
@@ -176007,7 +176845,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
           const b=button("night-"+mode,"night-choice","",()=>send("vote",{
             vote:me().vote===mode?null:mode,category:me().category}));
           b.append(art(icon),el("b","",label),el("small","",min+"+ players"));
-          if(mode==="boss"&&!state.boss||mode==="undercover"&&!state.undercover||mode==="turf"&&!state.turf||mode==="hotseat"&&!state.hotseat||mode==="reverse"&&!state.reverse)b.hidden=true;
+          if(mode==="boss"&&!state.boss||mode==="undercover"&&!state.undercover||mode==="turf"&&!state.turf||mode==="hotseat"&&!state.hotseat||mode==="reverse"&&!state.reverse||mode==="mystery"&&!state.mystery)b.hidden=true;
           $("night-ballot").append(b);
         }
         const pool=$("night-pool");
@@ -176022,7 +176860,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
           button("night-claim","race-secondary","Take over as host",()=>send("claim")));
         on("night-leave",()=>send("leave"));
         $("night-end").hidden=!host()||!state.game;
-        on("night-end",()=>confirmAction(rush||mystery||turf||hot||reverse?"End session":"End night",reverse?"Finish Reverse Mode and show the standings?":hot?"Finish Hot Seat and show the session awards?":turf?"Finish Turf War and show the session standings?":mystery?"Finish Undercover and show the session standings?":rush?"Finish Boss Rush and see the team recap?":"Close voting and crown the player with the most points? Tied leaders share the title.","end"));
+        on("night-end",()=>confirmAction(rush||covert||turf||hot||reverse||mystery?"End session":"End night",mystery?"Finish Mystery Mode and show the standings?":reverse?"Finish Reverse Mode and show the standings?":hot?"Finish Hot Seat and show the session awards?":turf?"Finish Turf War and show the session standings?":covert?"Finish Undercover and show the session standings?":rush?"Finish Boss Rush and see the team recap?":"Close voting and crown the player with the most points? Tied leaders share the title.","end"));
         history($("night-log"));
       }
       if($("night-claim"))$("night-claim").hidden=!state.claim;
@@ -176032,13 +176870,13 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       if(state.boss)globalThis.BWBoss.settingsUpdate(state);
       if(state.undercover)globalThis.BWUndercover.settings($("uc-settings"),state,host(),agents=>send("agents",{agents}));
       if(state.turf)globalThis.BWTurf.settings($("tw-settings"),state,host(),send);
-      $("night-default").textContent=reverse?"Ten rounds. Tap every matching clue and lock in within 12 seconds. Everyone plays at once. Shuffle all deals a different category each round.":hot?"30 seconds per player. Answer to pass the turn. Each extra tile adds 2 seconds. One skip each. The final two get up to 10 seconds per turn.":turf?"90 seconds. Each tile your team holds scores one point per second. Each successful answer can only be used once.":mystery?"Five rounds. Keep your clue private. Talk about the answers, then vote for who got a different clue.":rush?"Vote for a category or leave it on Shuffle all. Everyone plays together for up to 90 seconds.":"Most votes wins. Ties are drawn at random. "+
+      $("night-default").textContent=mystery?"Ten rounds. Pick one of nine answers. A new clue appears every three seconds. Correct guesses earn 300, 200 or 100 points plus streak bonuses.":reverse?"Ten rounds. Tap every matching clue and lock in within 12 seconds. Everyone plays at once. Shuffle all deals a different category each round.":hot?"30 seconds per player. Answer to pass the turn. Each extra tile adds 2 seconds. One skip each. The final two get up to 10 seconds per turn.":turf?"90 seconds. Each tile your team holds scores one point per second. Each successful answer can only be used once.":covert?"Five rounds. Keep your clue private. Talk about the answers, then vote for who got a different clue.":rush?"Vote for a category or leave it on Shuffle all. Everyone plays together for up to 90 seconds.":"Most votes wins. Ties are drawn at random. "+
         (state.suggestion?"Without votes, you’ll play "+title(state.suggestion)+" on Shuffle all.":"")+
         (state.until?" Only games that fit the clock are available.":"");
       if($("night-claim"))$("night-claim").parentNode.querySelector("p").textContent=state.autoAt?"Voting is open. The next game starts automatically.":"Waiting for the host to start…";
       updateStandings();
       const n=state.players.length,votes=state.players.filter(p=>p.vote).length;
-      $("night-count").textContent=n+(hot?" / 12":mystery?" / 16":" / 32");
+      $("night-count").textContent=n+(hot?" / 12":covert?" / 16":" / 32");
       $("night-votes").textContent=votes+" of "+n+" voted";
       for(const [mode,[,,min]] of Object.entries(modes)) {
         const b=$("night-"+mode),total=state.players.filter(p=>p.vote===mode).length;
@@ -176050,7 +176888,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       for(const p of state.players)if(p.category)categories.set(p.category,1+(categories.get(p.category)||0));
       $("night-tally").replaceChildren(...[...categories].sort((a,b)=>b[1]-a[1]).map(([v,n])=>el("b","",category(v)+" · "+n)));
       if(host()){
-        $("night-start").textContent=turf||mystery?(n<4?"Invite "+(4-n)+" more "+(n===3?"player":"players"):turf?"Start Turf War":"Start Undercover"):n<2?"Invite another player":reverse?"Start Reverse Mode":hot?"Start Hot Seat":rush?"Start Boss Rush":state.lunch?(state.game?"Start now":"Start Lunch Break"):"Start game "+(state.game+1);
+        $("night-start").textContent=turf||covert?(n<4?"Invite "+(4-n)+" more "+(n===3?"player":"players"):turf?"Start Turf War":"Start Undercover"):n<2?"Invite another player":mystery?"Start Mystery Mode":reverse?"Start Reverse Mode":hot?"Start Hot Seat":rush?"Start Boss Rush":state.lunch?(state.game?"Start now":"Start Lunch Break"):"Start game "+(state.game+1);
         manage();
       }
     }
@@ -176106,7 +176944,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       $("night-place").textContent=p?"You earned "+p.points+" points and won "+p.wins+(p.wins===1?" game.":" games."):"Game Night has ended.";
       globalThis.BWScreen.awards($("night-awards"),state);
       if(reward?.xp)UI.reward($("night-reward"),reward);
-      if(p&&(P.stats().nightModes>=3||P.stats().nightWins||rush&&P.stats().bossWins||reverse&&P.stats().reversePerfect||hot&&(P.stats().hotClutch||P.stats().hotCombo>=3)||turf&&(P.stats().turfWins||P.stats().turfBest>=3)||mystery&&(P.stats().detected||P.stats().escaped)))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
+      if(p&&(P.stats().nightModes>=3||P.stats().nightWins||rush&&P.stats().bossWins||mystery&&(P.stats().mysteryEarly||P.stats().mysteryBest>=5)||reverse&&P.stats().reversePerfect||hot&&(P.stats().hotClutch||P.stats().hotCombo>=3)||turf&&(P.stats().turfWins||P.stats().turfBest>=3)||covert&&(P.stats().detected||P.stats().escaped)))$("night-style").append(button("night-customize","race-secondary","Customize profile",()=>P.open($("night-customize"))));
       if(rush){
         document.title="Team results · Boss Rush · Boardwipe";
         $("night-winner").textContent="Boss Rush complete";
@@ -176115,6 +176953,11 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         $("night-leaders").textContent=recent+(recent===1?" team win":" team wins")+
           (state.game>state.log.length?" in the last "+state.log.length+" battles":"");
         $("night-new").textContent="New Boss Rush";
+      }
+      if(mystery){
+        document.title="Mystery Mode results · Boardwipe";
+        $("night-winner").textContent=$("night-winner").textContent.replace("Game Night!","Mystery Mode!");
+        $("night-new").textContent="New Mystery Mode room";
       }
       if(reverse){
         document.title="Reverse Mode results · Boardwipe";
@@ -176131,7 +176974,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
         $("night-winner").textContent=$("night-winner").textContent.replace("Game Night!","Turf War!");
         $("night-new").textContent="New Turf War room";
       }
-      if(mystery){
+      if(covert){
         document.title="Undercover results · Boardwipe";
         $("night-winner").textContent=$("night-winner").textContent.replace("Game Night!","Undercover!");
         $("night-new").textContent="New Undercover room";
@@ -176142,7 +176985,8 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     }
     document.addEventListener("visibilitychange",wake);
     window.addEventListener("online",wake);
-    if(valid(codeOf(roomCode)))enter(roomCode);
+    if(config.dailyMystery)daily();
+    else if(valid(codeOf(roomCode)))enter(roomCode);
     else home(roomCode?"Enter a valid Game Night invite.":"");
     return {dispose(){
       reset();root.replaceChildren();
@@ -178980,7 +179824,7 @@ globalThis.BWCloud.boot(() => {
       const friendHelp=element("details","modal-note");
       friendHelp.append(element("summary","","Friends, Rivalries & Leagues"),
         element("p","","Open Big Screen from a Game Night lobby to show the QR code, live scores and reveals on another device. Choose Lunch Break when hosting for a ten-minute session with automatic starts."),
-        element("p","","Open Together to host Game Night or join a room. Vote on each game, bring friends in between games and earn points across Live Race, Team Race, Party Mode, Tournament, Boss Rush, Undercover, Turf War, Hot Seat and Reverse Mode. The host ends the night to crown the champion."),
+        element("p","","Open Together to host Game Night or join a room. Vote on each game, bring friends in between games and earn points across Live Race, Team Race, Party Mode, Tournament, Boss Rush, Undercover, Turf War, Hot Seat, Reverse Mode and Mystery Mode. The host ends the night to crown the champion."),
         element("p","","In Party Mode, 3–32 people vote on a category and play five boards. Lock in one answer in 20 seconds. If anyone else picks it you both score zero. A unique answer earns one point per matching clue."),
         element("p","","Tournament starts a live knockout bracket for 4, 8, 16 or 32 players. Share your code, ready up and clear nine clues before your opponent. Players who are knocked out can watch the bracket."),
         element("p","","Open Together and choose Leagues to create a private league or join with a code. Your best five Daily results count each week. The leaders earn champion frames at Monday’s reset."),
@@ -179240,7 +180084,7 @@ globalThis.BWCloud.boot(() => {
     $("together-error").textContent="";
     together.showModal();
   });
-  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode","boss-mode","reverse-mode","hotseat-mode","turf-mode","undercover-mode","crew-mode"])
+  for(const id of ["together-close","party-mode","tournament-mode","race-mode","group-launch","leagues-button","teams-mode","night-mode","boss-mode","mystery-mode","reverse-mode","hotseat-mode","turf-mode","undercover-mode","crew-mode"])
     $(id).addEventListener("click",hideTogether);
   $("together-form").addEventListener("submit",e=>{
     e.preventDefault();
@@ -179255,6 +180099,7 @@ globalThis.BWCloud.boot(() => {
     hideTogether();navigate(mode+"="+code);
   });
   $("crew-mode").addEventListener("click",()=>navigate("crews"));
+  $("mystery-mode").addEventListener("click",()=>navigate("mystery"));
   $("reverse-mode").addEventListener("click",()=>navigate("reverse"));
   $("hotseat-mode").addEventListener("click",()=>navigate("hotseat"));
   $("turf-mode").addEventListener("click",()=>navigate("turf"));
@@ -179400,9 +180245,11 @@ globalThis.BWCloud.boot(() => {
     const boss = location.hash === "#boss";
     const undercover = location.hash === "#undercover";
     const turf = location.hash === "#turf";
+    const dailyMystery = location.hash === "#daily-mystery";
+    const mystery = dailyMystery || location.hash === "#mystery";
     const reverse = location.hash === "#reverse";
     const hotseat = location.hash === "#hotseat";
-    const night = lunch || boss || undercover || turf || hotseat || reverse || location.hash === "#night" || location.hash.startsWith("#night=");
+    const night = lunch || boss || undercover || turf || hotseat || reverse || mystery || location.hash === "#night" || location.hash.startsWith("#night=");
     const crews = location.hash === "#crews" || location.hash === "#crewwars" || location.hash.startsWith("#crew=");
     const timed = survival || enteringRace || tournament || party || night || big || crews;
     if (timed && !timedMode) beforeTimed = routeHash || "";
@@ -179443,11 +180290,11 @@ globalThis.BWCloud.boot(() => {
     if (night || tournament || party) {
       const mode = night ? "night" : party ? "party" : "tournament";
       timedMode = (night ? globalThis.BWNight : party ? globalThis.BWParty : globalThis.BWTournament).open({
-        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode), lunch, boss, undercover, turf, hotseat, reverse,
+        roomCode: new URLSearchParams(routeHash.slice(1)).get(mode), lunch, boss, undercover, turf, hotseat, reverse, mystery, dailyMystery,
         themes, preferences, makeTiles, openPanel, closePanel, gameLink, copyGameLink,
-        setRoute(code,short=lunch,rush=boss,mystery=undercover,territory=turf,hot=hotseat,mirror=reverse) {
+        setRoute(code,short=lunch,rush=boss,covert=undercover,territory=turf,hot=hotseat,mirror=reverse,caseMode=mystery,daily=false) {
           const url = new URL(location.href);
-          url.hash = code ? mode + "=" + code : mirror ? "reverse" : hot ? "hotseat" : territory ? "turf" : mystery ? "undercover" : rush ? "boss" : short ? "lunch" : mode;
+          url.hash = code ? mode + "=" + code : daily ? "daily-mystery" : caseMode ? "mystery" : mirror ? "reverse" : hot ? "hotseat" : territory ? "turf" : covert ? "undercover" : rush ? "boss" : short ? "lunch" : mode;
           window.history.replaceState(null, "", url.href);
           routeHash = location.hash;
         }
