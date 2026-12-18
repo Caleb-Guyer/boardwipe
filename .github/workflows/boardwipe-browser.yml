@@ -1,0 +1,16 @@
+name: Boardwipe browser checks
+on:
+  push:
+    branches: [boardwipe-browser-checks]
+permissions:
+  contents: read
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test an isolated offline copy at phone and Chromebook sizes
+        run: python3 .github/boardwipe-browser.py

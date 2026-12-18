@@ -1,0 +1,96 @@
+"""Exercise the checkout on loopback only, in a fresh CI browser profile."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from urllib.request import Request,urlopen
+from urllib.error import HTTPError
+from threading import Thread
+from tempfile import TemporaryDirectory
+import json, time, subprocess, os, shutil, sys
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=ThreadingHTTPServer(("127.0.0.1",0),Quiet)
+Thread(target=server.serve_forever,daemon=True).start()
+site=f"http://127.0.0.1:{server.server_port}/"
+def request(path, data=None):
+    req=Request("http://127.0.0.1:9515"+path, data=json.dumps(data).encode() if data is not None else None,headers={"Content-Type":"application/json"})
+    try:
+        with urlopen(req,timeout=45) as response:return json.load(response)["value"]
+    except HTTPError as e:raise RuntimeError(json.load(e)["value"]["message"][:340])
+def call(p,d):return request(prefix+p,d)
+def js(script,*args):return call("/execute/sync",{"script":script,"args":args})
+def until(script):
+    for _ in range(150):
+        if js("return !!("+script+")"):return
+        time.sleep(.08)
+    raise AssertionError(script)
+def elem(selector):return call("/element",{"using":"css selector","value":selector})["element-6066-11e4-a52e-4f735466cecf"]
+def click(s):call("/element/"+elem(s)+"/click",{})
+def typeIn(s,text):call("/element/"+elem(s)+"/value",{"text":text})
+def size(w,h):
+    call("/goog/cdp/execute",{"cmd":"Emulation.setDeviceMetricsOverride","params":{"mobile":w<750,"width":w,"height":h,"deviceScaleFactor":1}})
+    call("/goog/cdp/execute",{"cmd":"Emulation.setTouchEmulationEnabled","params":{"enabled":w<750}})
+def show(route):
+    call("/url",{"url":site+"#"+route})
+    until("!document.body.classList.contains('opening-game') && !document.querySelector('#pack-status').open && document.querySelectorAll('#tiles .tile').length===9")
+    time.sleep(.12)
+def measure(label):
+    result=js("""
+    const shown=x=>x.getClientRects().length>0, r=x=>x.getBoundingClientRect();
+    const active=document.querySelector('dialog[open]')||document.body, q=s=>Array.from(active.querySelectorAll(s)).filter(shown);
+    const cut=q('.tile-name,.tile-credit,.move-name,button,form,.category-title,.dialog-head,.game-list,.feedback,.guess-card').filter(x=>x.scrollWidth>x.clientWidth+2&&x.clientWidth>0||x.scrollHeight>x.clientHeight+3&&getComputedStyle(x).overflowY==='hidden').map(x=>x.id||x.className);
+    const b=document.querySelector('#tiles'),f=document.querySelector('#guess-form button'),info=q('.clue-info');
+    return {width:innerWidth,page:document.documentElement.scrollWidth,modal:active!==document.body?[active.clientWidth,active.scrollWidth]:null,
+      gridEnd:Math.round(r(b).bottom),submitEnd:Math.round(r(f).bottom),info:info[0]?r(info[0]).width:0,cut:[...new Set(cut)].slice(0,6),scroll:Math.round(scrollY)};
+    """)
+    print("SCREEN",label,json.dumps(result,separators=(',',':')),flush=True)
+    assert result["page"]<=result["width"]+1
+    if result["modal"]:assert result["modal"][1]<=result["modal"][0]+2
+def test():
+    size(1366,768)
+    show("u=v12-states-3")
+    for w,h in [(1366,768),(1280,720),(1024,640),(768,1024),(390,844),(360,740),(320,568)]:
+        size(w,h)
+        js("scrollTo(0,0)")
+        time.sleep(.14)
+        measure(str(w))
+    for w,h in [(360,740),(1280,720)]:
+        size(w,h)
+        click("#more-button");measure("more");click("#more-close")
+        click("#together-mode");measure("together")
+        for tab in ["teams","compete","quick"]:
+            click("#show-"+tab);measure(tab)
+        click("#together-close")
+        click("#help-button");measure("help");click("#close-panel")
+    size(375,667)
+    typeIn("#guess","Califronia");click("#guess-form button")
+    until("!document.querySelector('#undo-correction').hidden")
+    measure("correction")
+    click("#undo-correction")
+    assert js("return document.querySelector('#log-count').textContent")=="0"
+    js("document.querySelector('#guess').value=''")
+    for name in js("return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode('v12-states-3',BWThemes))"):
+        typeIn("#guess",name+"\ue007")
+    until("!document.querySelector('#finish-card').hidden")
+    measure("finish")
+    click("#best-possible");measure("best");click("#close-panel")
+    click("#play-more");until("!document.querySelector('#guess-card').hidden")
+    click("#choose-category");measure("categories");click("#close-panel")
+    for cat in ["games","movies","artists","countries","animals","elements","instruments","foods","tv","people","pokemon","sports"]:
+        show("u=v12-"+cat+"-5")
+        until("document.title.includes('Unlimited')")
+        measure(cat)
+    print("Browser checks passed.",flush=True)
+if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
+    raise SystemExit("Run on the isolated Linux CI runner only.")
+with TemporaryDirectory() as tmp:
+    driver=subprocess.Popen(["chromedriver","--port=9515"],stdout=subprocess.DEVNULL)
+    try:
+        for _ in range(60):
+            try:request("/status");break
+            except OSError:time.sleep(.1)
+        opts={"binary":shutil.which("google-chrome"),"args":["--headless=new","--disable-background-networking","--disable-extensions","--disable-sync","--disable-dev-shm-usage","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost","--user-data-dir="+tmp]}
+        session=request("/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})
+        prefix="/session/"+session["sessionId"]
+        try:test()
+        finally:urlopen(Request("http://127.0.0.1:9515"+prefix,method="DELETE"),timeout=10).close()
+    finally:
+        driver.terminate();driver.wait(timeout=10);server.shutdown()
