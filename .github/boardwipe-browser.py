@@ -81,6 +81,9 @@ def first_steps():
     click("#help-button");click("#help-practice")
     until("document.querySelectorAll('#practice-grid .tile').length===9")
     click("#close-panel")
+    show("practice")
+    until("document.querySelector('#panel').open && location.hash===''")
+    click("#close-panel")
     click("#unlimited-mode")
     until("location.hash.startsWith('#u=v12-mix-') && !document.querySelector('#pack-status').open")
     assert js("""const n=BoardwipeEngine.parseRoundCode(location.hash.slice(3)).seed,cat=BoardwipeEngine.mixedCategory(n);

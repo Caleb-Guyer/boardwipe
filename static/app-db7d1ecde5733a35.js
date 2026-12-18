@@ -8096,6 +8096,22 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       cache.set(board.id, {log, value: summarize(board, result)});
     }
 
+    function savedScore(id,history) {
+      if (!Array.isArray(history) || !history.length || history.some(name=>typeof name!=="string")) {
+        cache.delete(id);
+        return null;
+      }
+      const log=JSON.stringify(history), prior=cache.get(id);
+      if (prior?.log===log) return prior;
+      const board=unlimited(id)?engine.roundForCode(id.slice(2),themes):engine.boardFor(id,themes);
+      const result=board && engine.summarize(board,history);
+      // A record counts only if every move survives replay. Unrecognized,
+      // repeated and post-win guesses cannot improve the player's score.
+      const item={log,value:result?.moves===history.length?summarize(board,result):null};
+      cache.set(id,item);
+      return item;
+    }
+
     function collect(ids, readHistory, progress, done) {
       const keys = [...new Set(ids)].filter(unlimited);
       const categories = themes.map(({id, title}) => ({
@@ -8141,24 +8157,10 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
         let rebuilt = 0;
         while (checked < keys.length) {
           const id = keys[checked++];
-          const history = readHistory(id);
-          if (!Array.isArray(history) || !history.length || history.some(name => typeof name !== "string")) {
-            cache.delete(id);
-            continue;
-          }
-          const log = JSON.stringify(history);
-          let item = cache.get(id);
-          if (item?.log !== log) {
-            const board = engine.roundForCode(id.slice(2), themes);
-            const result = board && engine.summarize(board, history);
-            // The game tolerates stale data by dropping unrecognized, repeated
-            // and post-win guesses. A record only counts if every move survives.
-            const value = result?.moves === history.length ? summarize(board, result) : null;
-            item = {log, value};
-            cache.set(id, item);
-            rebuilt++;
-          }
-          add(id, item.value);
+          const prior=cache.get(id), item=savedScore(id,readHistory(id));
+          if (!item) continue;
+          if (item!==prior) rebuilt++;
+          add(id,item.value);
           if (rebuilt >= 4 || (rebuilt && Date.now() - start >= 12)) break;
         }
         progress?.(checked, keys.length);
@@ -8185,17 +8187,8 @@ globalThis.BWStandingsOrigin = "https://boardwipe-standings-caleb-guyer.usgi.cha
       function batch() {
         const end=Math.min(keys.length,index+4);
         for(;index<end;index++) {
-          const id=keys[index],saved=readHistory(id);
-          if(!Array.isArray(saved)||!saved.length||saved.some(n=>typeof n!=="string"))continue;
-          const log=JSON.stringify(saved);
-          let entry=cache.get(id);
-          if(entry?.log!==log){
-            const prior=solo?engine.roundForCode(id.slice(2),themes):engine.boardFor(id,themes);
-            const result=prior&&engine.summarize(prior,saved);
-            entry={log,value:result?.moves===saved.length?summarize(prior,result):null};
-            cache.set(id,entry);
-          }
-          const value=entry.value;
+          const id=keys[index];
+          const value=savedScore(id,readHistory(id))?.value;
           if(!value||value.optimal===null||value.category!==category)continue;
           if(!better(score,value))return;
           if(better(value,best))best=value;
@@ -19802,7 +19795,7 @@ globalThis.BWCloud.boot(() => {
           const label=eligible?"Unlimited":"Daily";
           const oldGap=previous.moves-previous.optimal, gap=progress.moves-best;
           const improvement=gap<oldGap ? (gap===0?"Now perfect!":guesses(oldGap-gap)+" closer to perfect.")
-            : guesses(previous.moves-progress.moves)+" fewer.";
+            : previous.moves+" → "+guesses(progress.moves)+".";
           $("best-message").textContent="New personal best · "+board.theme.title+" ("+label+"). "+improvement;
           $("personal-best").hidden=false;
         });
@@ -20795,6 +20788,13 @@ globalThis.BWCloud.boot(() => {
       return;
     }
     if(force)globalThis.BWFriends.changed();
+    if (routeHash === "#practice") {
+      // The standard Daily pack is already ready. Closing or refreshing
+      // the lesson resumes the same board without reopening the dialog.
+      navigate("",true);
+      startPractice();
+      return;
+    }
     if (routeHash === "#unlimited") {
       navigate("u=" + (recentCode() ?? freshCode("mix", true)), true);
       return;
@@ -21022,7 +21022,7 @@ globalThis.BWCloud.boot(() => {
     else if (unlimited) modeLabel = "Unlimited";
     $("mode-label").textContent = modeLabel;
     const daily = !triple && !unlimited && !board.mode;
-    const offer=daily && !routeHash && !friend && !practiceSeen && !history.length &&
+    const offer=daily && (!routeHash || routeHash.startsWith("#daily=")) && !friend && !practiceSeen && !history.length &&
       !globalThis.BWPlayer.stats().boards && !savedBoardIds().size;
     $("practice-offer").hidden=!offer;
     $("board-goal").hidden=offer;
