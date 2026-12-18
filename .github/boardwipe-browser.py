@@ -47,7 +47,47 @@ def measure(label):
     return result if not result["modal"] else check_modal(result)
 def check_modal(result):
     if result["modal"]:assert result["modal"][1]<=result["modal"][0]+2
+def first_steps():
+    size(320,568)
+    show("")
+    assert js("return !document.querySelector('#practice-offer').hidden && !document.querySelector('dialog[open]')")
+    measure("welcome")
+    original=js("return document.querySelector('#tiles').innerText")
+    click("#practice-open")
+    until("document.querySelectorAll('#practice-grid .tile').length===9")
+    for w,h in [(320,568),(360,640),(390,844),(768,1024),(1024,640),(1366,768)]:
+        size(w,h)
+        time.sleep(.14)
+        measure("lesson-"+str(w))
+        assert js("""let el=document.querySelector('#panel');
+           return el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+2"""),str(w)
+    size(360,640)
+    click("#practice-pencil")
+    assert js("return document.querySelectorAll('#practice-grid .combo-pop').length") == 3
+    assert js("return getComputedStyle(document.querySelector('#practice-grid .combo-pop')).animationName")=="combo-clear"
+    typeIn("#practice-guess","Ruler\ue007")
+    call("/goog/cdp/execute",{"cmd":"Emulation.setEmulatedMedia","params":{"features":[{"name":"prefers-reduced-motion","value":"reduce"}]}})
+    click("#practice-scissors")
+    until("!document.getElementById('practice-done').hidden")
+    assert js("return getComputedStyle(document.querySelector('#practice-grid .combo-pop')).animationName")=="none"
+    measure("lesson-done")
+    click("#practice-done")
+    assert js("return document.querySelector('#tiles').innerText") == original
+    assert js("return document.querySelector('#log-count').textContent")=="0"
+    call("/goog/cdp/execute",{"cmd":"Emulation.setEmulatedMedia","params":{"features":[]}})
+    call("/refresh",{})
+    until("document.querySelectorAll('#tiles .tile').length===9")
+    assert js("return document.getElementById('practice-offer').hidden")
+    click("#help-button");click("#help-practice")
+    until("document.querySelectorAll('#practice-grid .tile').length===9")
+    click("#close-panel")
+    click("#unlimited-mode")
+    until("location.hash.startsWith('#u=v12-mix-') && !document.querySelector('#pack-status').open")
+    assert js("""const n=BoardwipeEngine.parseRoundCode(location.hash.slice(3)).seed,cat=BoardwipeEngine.mixedCategory(n);
+       return BWStarterBoards[cat].includes(BWBoardSets.index(cat,n))""")
+    print("PASS optional welcome, lesson, keyboard input, reduced motion, reload and Unlimited starter",flush=True)
 def test():
+    first_steps()
     size(1366,768)
     show("u=v12-states-3")
     for w,h in [(1366,768),(1280,720),(1024,640),(768,1024),(390,844),(360,740),(320,568)]:
@@ -100,6 +140,16 @@ def test():
         typeIn("#guess",name+"\ue007")
     until("!document.querySelector('#finish-card').hidden")
     measure("finish")
+    assert js("return !document.getElementById('copy-result').hidden")
+    for w,h in [(320,568),(768,1024),(1024,640)]:
+        size(w,h)
+        time.sleep(.12)
+        measure("score-"+str(w))
+    size(375,667)
+    js("""Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copied=text;}}})""")
+    click("#copy-result")
+    until("window.copied && window.copied.includes('#u=v12-states-3')")
+    assert js("return window.copied.includes('Boardwipe') && !window.copied.includes('#c=') && !window.copied.includes('California')")
     click("#best-possible");measure("best");click("#close-panel")
     click("#play-more");until("!document.querySelector('#guess-card').hidden")
     click("#choose-category");measure("categories");click("#close-panel")

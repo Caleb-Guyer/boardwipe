@@ -7,9 +7,9 @@
   <meta name="description" content="Clear nine clues in as few guesses as possible. Play the Daily board, try Unlimited or join friends with a room code.">
   <title>Boardwipe · Trivia puzzles</title>
   <link rel="icon" href="./static/icon-7b4828a54917365f.png" type="image/png">
-  <link rel="stylesheet" href="./static/board-8a8bee1f1c7e511e.css">
+  <link rel="stylesheet" href="./static/board-62bbccf76312dbff.css">
   <script defer src="./static/layouts-0f6fbe03062af3ba.js"></script>
-  <script defer src="./static/app-a083b67202402cf4.js"></script>
+  <script defer src="./static/app-01ba4eb8546f6d23.js"></script>
 </head>
 <body class="opening-game">
 <style>
@@ -65,6 +65,10 @@
         <div class="edition" id="edition"><span class="edition-label" id="mode-label">Daily board</span><span class="edition-number" id="board-number"></span></div>
         <h1 id="theme-title" tabindex="-1">Boardwipe</h1>
         <p id="board-goal">Clear all nine clues in as few guesses as possible.</p>
+        <div id="practice-offer" hidden>
+          <button type="button" id="practice-open" aria-controls="panel" aria-haspopup="dialog"><span class="icon" data-icon="startArrow"></span>Try a 20-sec practice</button>
+          <button type="button" id="practice-skip">Skip</button>
+        </div>
       </div>
       <button class="new-board-button" id="new-board" type="button" hidden>New board</button>
       <div class="hero-art" aria-hidden="true"><span class="hero-sun"></span><img src="./static/pencil-9a283b285b3bc1cc.webp" width="640" height="427" alt=""></div>
@@ -132,6 +136,7 @@
           <div class="win-mark"><span class="icon" data-icon="flag"></span></div>
           <h2 id="win-title" tabindex="-1">Board wiped!</h2>
           <p id="win-detail"><span id="win-summary"></span> <button class="solution-trigger" id="best-possible" type="button" aria-haspopup="dialog" aria-controls="panel" hidden>Best possible</button></p>
+          <div id="personal-best" role="status" hidden><span class="icon" data-icon="victoryCup"></span><span id="best-message"></span></div>
           <div id="xp-board" class="xp-result" aria-live="polite" hidden></div>
           <button type="button" class="perfect-link" id="perfect-progress" aria-haspopup="dialog" aria-controls="panel" hidden>
             <span class="icon" data-icon="trophy"></span><span id="perfect-credit"></span>
@@ -147,7 +152,10 @@
             </div>
             <ol class="triple-splits" id="triple-splits"></ol>
           </section>
-          <button class="primary" id="share-button" type="button"><span class="icon" data-icon="link"></span><span id="share-label">Copy challenge link</span></button>
+          <div id="share-actions">
+            <button class="primary" id="copy-result" type="button" title="Copy a spoiler-free result with a playable board link" hidden><span class="icon" data-icon="grid"></span>Copy result</button>
+            <button class="primary" id="share-button" type="button"><span class="icon" data-icon="link"></span><span id="share-label">Copy challenge link</span></button>
+          </div>
           <p id="share-status" class="feedback" role="status"></p>
           <button class="play-more-button" id="play-more" type="button">Play Unlimited</button>
         </section>
