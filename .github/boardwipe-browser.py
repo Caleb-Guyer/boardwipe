@@ -43,6 +43,9 @@ def measure(label):
     """)
     print("SCREEN",label,json.dumps(result,separators=(',',':')),flush=True)
     assert result["page"]<=result["width"]+1
+    assert not result["cut"],result["cut"]
+    return result if not result["modal"] else check_modal(result)
+def check_modal(result):
     if result["modal"]:assert result["modal"][1]<=result["modal"][0]+2
 def test():
     size(1366,768)
@@ -51,7 +54,24 @@ def test():
         size(w,h)
         js("scrollTo(0,0)")
         time.sleep(.14)
-        measure(str(w))
+        dimensions=measure(str(w))
+        assert dimensions["gridEnd"]<=h
+        assert dimensions["info"]>=32
+        if w>=360:assert dimensions["submitEnd"]<=h
+    size(360,640)
+    click("#tiles .clue-info")
+    until("document.querySelector('#panel').open")
+    measure("definition")
+    click("#close-panel")
+    assert js("return document.activeElement.matches('#tiles .clue-info')")
+    js("""const el=document.getElementById("guess");
+    el.value="California";
+    el.focus();el.dispatchEvent(new CompositionEvent("compositionstart",{bubbles:true}));
+    el.form.requestSubmit();el.dispatchEvent(new CompositionEvent("compositionend",{bubbles:true}));
+    el.value="";""")
+    assert js("return document.querySelector('#log-count').textContent")=="0"
+    assert js("""return !document.querySelector('#guess').dispatchEvent(new KeyboardEvent('keydown',
+      {key:'Enter',repeat:true,bubbles:true,cancelable:true}))""")
     for w,h in [(360,740),(1280,720)]:
         size(w,h)
         click("#more-button");measure("more");click("#more-close")
@@ -64,6 +84,15 @@ def test():
     typeIn("#guess","Califronia");click("#guess-form button")
     until("!document.querySelector('#undo-correction').hidden")
     measure("correction")
+    size(375,384)
+    js("document.getElementById('guess').focus()")
+    time.sleep(.25)
+    assert js("""return document.getElementById("guess").getBoundingClientRect().top>=0 &&
+      document.getElementById("undo-correction").getBoundingClientRect().bottom<=visualViewport.height+visualViewport.offsetTop+1""")
+    typeIn("#guess","zzzzz"+chr(0xe007))
+    until("document.querySelector('#undo-correction').textContent.includes('last')")
+    assert js("return document.querySelector('#log-count').textContent")=="1"
+    size(375,667)
     click("#undo-correction")
     assert js("return document.querySelector('#log-count').textContent")=="0"
     js("document.querySelector('#guess').value=''")
@@ -78,6 +107,19 @@ def test():
         show("u=v12-"+cat+"-5")
         until("document.title.includes('Unlimited')")
         measure(cat)
+        if cat=="games":
+            typeIn("#guess","a horror game"+chr(0xe007))
+            until("document.querySelector('#feedback').textContent.includes('not recognized')")
+            assert js("return document.querySelector('#log-count').textContent")=="0"
+            js("document.getElementById('guess').value=''")
+            typeIn("#guess","Recoil Foundry"+chr(0xe007))
+            until("document.querySelector('#history').textContent.includes('Recoil Foundry')")
+        if cat=="pokemon":
+            size(320,568)
+            js("document.documentElement.classList.add('large-clues')")
+            measure("large")
+            js("document.documentElement.classList.remove('large-clues')")
+            size(375,667)
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")
