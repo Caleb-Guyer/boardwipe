@@ -6844,6 +6844,12 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.94rem,1.25vw,1.06rem
   .board-intro .category-title { min-height:36px; }
   .board-intro h1:has(.category-title) { font-size:1.38rem; }
 }
+@media (max-width:740px) and (max-height:610px) {
+  /* Leave room for Play guess in Unlimited without shrinking clue type. */
+  .board-intro:has(#new-board:not([hidden])) #board-goal {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+}
 @media (min-width:741px) and (max-height:690px) {
   .game-header { padding-block:5px; min-height:55px; }
   .board-intro { margin:12px 0; padding-block:10px; }

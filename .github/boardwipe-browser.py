@@ -57,7 +57,7 @@ def test():
         dimensions=measure(str(w))
         assert dimensions["gridEnd"]<=h
         assert dimensions["info"]>=32
-        if w>=360:assert dimensions["submitEnd"]<=h
+        assert dimensions["submitEnd"]<=h
     size(360,640)
     click("#tiles .clue-info")
     until("document.querySelector('#panel').open")
