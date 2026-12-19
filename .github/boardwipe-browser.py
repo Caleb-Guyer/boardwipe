@@ -274,6 +274,10 @@ def test():
     print("PASS title guard, ambiguity, clue details, prior credit, report selection and movie feedback",flush=True)
     js("""window.testDebug=[];window.addEventListener("error",e=>testDebug.push(e.message+" "+e.lineno));
        document.getElementById("guess-form").addEventListener("submit",()=>testDebug.push("submitted"),true);
+       for(const t of ["input","focusin","focusout","keydown","submit","invalid"])document.addEventListener(t,e=>{
+         if(t==="keydown" && e.key!=="Enter")return;
+         if(t==="input"&&e.target.value?.length>1)return;
+         testDebug.push([t,e.target?.id,e.key||"",document.hasFocus()]);},true);
        window.addEventListener("hashchange",()=>testDebug.push(location.hash));""")
     # Input stays in this isolated browser. All count requests use the mock above.
     size(320,568)
@@ -286,7 +290,9 @@ def test():
     first=js("return Array.from(document.querySelectorAll('.tile-name'),x=>x.textContent).sort()")
     click("#school-skip")
     until("!document.querySelector('#panel').open")
+    click("#guess")
     typeIn("#guess","zzzzzbadguess"+chr(0xe007))
+    print("SCREEN school-skipped",js("return [testDebug,document.getElementById('feedback').textContent,document.getElementById('guess').value]"),flush=True)
     assert js("return !document.getElementById('school-strip') && samples.length===arguments[0]",count)
     show("playtest")
     until("document.querySelector('#panel').open && document.querySelector('#school-join')")
@@ -298,6 +304,7 @@ def test():
         time.sleep(.12)
         measure("school-rate-"+str(w))
     size(360,740)
+    click("#guess")
     typeIn("#guess","zzzzzbadguess"+chr(0xe007))
     time.sleep(.18)
     print("SCREEN school-attempt",js("""const f=id=>document.getElementById(id);
@@ -321,6 +328,7 @@ def test():
     click("#school-join")
     click("#school-stop")
     count=js("return samples.length")
+    click("#guess")
     typeIn("#guess","zzzzzbadguess"+chr(0xe007))
     show("u=v12-states-13")
     assert js("return !document.getElementById('school-strip') && samples.length===arguments[0]",count)
