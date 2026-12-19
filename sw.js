@@ -2,9 +2,9 @@
 // This worker handles public game resources in this repo only. Never intercept
 // score submissions, account data or other GitHub Pages projects on this host.
 const root=self.registration.scope, absolute=file=>new URL(file,root).href;
-const shell=["./static/ArchivoBlack-Regular-dd9a89a019b4849f.ttf","./static/icon-7b4828a54917365f.png","./static/pencil-9a283b285b3bc1cc.webp","./static/board-818af21ab581bfbc.css","./static/layouts-1df4997ae5336772.js","./static/app-86aa4a3842b89313.js"].map(absolute), categories=["./static/animals-fd90a2322665acf9.js","./static/sports-56b44cb3e2e8fcc7.js","./static/games-ef43070da34ae09e.js","./static/movies-51d1b1148809d963.js","./static/countries-c285f222f2320ab8.js","./static/instruments-c4f5e8fa8d638fa6.js","./static/pokemon-63c5317de542f827.js","./static/foods-2d96ab33c479163e.js","./static/artists-c2cf2d84a1b81cf5.js","./static/tv-88837c28df0348ec.js","./static/people-d25f6613a5d289f8.js"].map(absolute);
+const shell=["./static/ArchivoBlack-Regular-dd9a89a019b4849f.ttf","./static/icon-7b4828a54917365f.png","./static/pencil-9a283b285b3bc1cc.webp","./static/board-3809f27a4c9ac508.css","./static/layouts-1df4997ae5336772.js","./static/app-d684a0fda36ae9d0.js"].map(absolute), categories=["./static/animals-fd90a2322665acf9.js","./static/sports-56b44cb3e2e8fcc7.js","./static/games-ef43070da34ae09e.js","./static/movies-51d1b1148809d963.js","./static/countries-c285f222f2320ab8.js","./static/instruments-c4f5e8fa8d638fa6.js","./static/pokemon-63c5317de542f827.js","./static/foods-2d96ab33c479163e.js","./static/artists-c2cf2d84a1b81cf5.js","./static/tv-88837c28df0348ec.js","./static/people-d25f6613a5d289f8.js"].map(absolute);
 const index=absolute("./index.html"), assets=new Set([...shell,...categories]);
-const prefix="boardwipe:"+root+":", page=prefix+"b08ef088c9afa69c", shared=prefix+"static";
+const prefix="boardwipe:"+root+":", page=prefix+"1fef1187505c4a34", shared=prefix+"static";
 const pending=new Map();
 async function asset(url) {
   const cache=await caches.open(shared);
