@@ -91,6 +91,12 @@ def first_steps():
     print("PASS optional welcome, lesson, keyboard input, reduced motion, reload and Unlimited starter",flush=True)
 def test():
     first_steps()
+    js("""window.samples=[];const real=window.fetch;
+    window.fetch=async function(url,opts) {
+        if(!String(url).endsWith('/v1/play-counts'))return real.call(window,url,opts);
+        if(opts.credentials!=='omit'||opts.referrerPolicy!=='no-referrer')throw Error();
+        samples.push(JSON.parse(opts.body));return Response.json({received:true})
+    };""")
     size(1366,768)
     show("u=v12-states-3")
     for w,h in [(1366,768),(1280,720),(1024,640),(768,1024),(390,844),(360,740),(320,568)]:
@@ -143,6 +149,12 @@ def test():
         typeIn("#guess",name+"\ue007")
     until("!document.querySelector('#finish-card').hidden")
     measure("finish")
+    assert js("return !samples.length && !document.getElementById('testing-invite').hidden")
+    size(320,568)
+    click("#testing-invite summary")
+    measure("testing-consent")
+    click("#testing-yes")
+    assert js("return document.getElementById('testing-invite').hidden && !samples.length")
     assert js("return !document.getElementById('copy-result').hidden")
     for w,h in [(320,568),(768,1024),(1024,640)]:
         size(w,h)
@@ -205,6 +217,21 @@ def test():
     measure("calendar")
     click("#close-panel")
     print("PASS weekly calendar, streak, Daily preview and Unlimited resume",flush=True)
+    assert js("""return samples.filter(t=>t.type==='active').length===1 &&
+       samples.filter(t=>t.type==='unknown').length===1 && samples.some(t=>t.type==='finish') &&
+       !JSON.stringify(samples).includes('California') && !JSON.stringify(samples).includes('horror')""")
+    show("u=v12-states-11")
+    typeIn("#guess","Texas"+chr(0xe007))
+    until("samples.filter(t=>t.type==='next').length===1")
+    click("#more-button");click("#play-options")
+    measure("sharing-options")
+    assert js("return document.getElementById('option-play-testing').checked")
+    click("#option-play-testing");click("#close-panel")
+    count=js("return samples.length")
+    show("u=v12-states-13")
+    typeIn("#guess","Ohio"+chr(0xe007))
+    assert js("return samples.length") == count
+    print("PASS opt-in, mobile invite, privacy of payloads, follow-on play and opt-out",flush=True)
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")
