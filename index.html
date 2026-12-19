@@ -8,9 +8,9 @@
   <title>Boardwipe · Trivia puzzles</title>
   <link rel="icon" href="./static/icon-7b4828a54917365f.png" type="image/png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2042%2042'%3E%3Cg%20stroke%3D'%23222438'%20stroke-width%3D'2.6'%20transform%3D'rotate(-7%2021%2021)'%3E%3Crect%20x%3D'4'%20y%3D'5'%20width%3D'14'%20height%3D'14'%20rx%3D'3.7'%20fill%3D'%23ffda62'%2F%3E%3Crect%20x%3D'24'%20y%3D'4'%20width%3D'14'%20height%3D'14'%20rx%3D'3.7'%20fill%3D'%23ff8051'%20transform%3D'rotate(17%2031%2011)'%2F%3E%3Crect%20x%3D'4'%20y%3D'23'%20width%3D'14'%20height%3D'14'%20rx%3D'3.7'%20fill%3D'%23a9a2ff'%2F%3E%3Crect%20x%3D'22'%20y%3D'23'%20width%3D'14'%20height%3D'14'%20rx%3D'3.7'%20fill%3D'%2383e3bf'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-  <link rel="stylesheet" href="./static/board-3809f27a4c9ac508.css">
+  <link rel="stylesheet" href="./static/board-e0ad91688bb85dd5.css">
   <script defer src="./static/layouts-1df4997ae5336772.js"></script>
-  <script defer src="./static/app-d684a0fda36ae9d0.js"></script>
+  <script defer src="./static/app-f50c39aadfedbff7.js"></script>
 </head>
 <body class="opening-game">
 <style>
@@ -204,14 +204,6 @@
             <div id="week-stamps"></div>
             <p id="week-record"></p>
           </details>
-          <details id="testing-invite" hidden>
-            <summary>Share anonymous play counts?</summary>
-            <p id="testing-explain"></p>
-            <div>
-              <button type="button" id="testing-yes">Share counts</button>
-              <button type="button" id="testing-no">No thanks</button>
-            </div>
-          </details>
         </section>
         <section class="log-section" id="guess-log" aria-labelledby="log-heading">
           <div class="log-head">
@@ -222,6 +214,11 @@
           <ol id="history" class="history"></ol>
           <button type="button" class="report-link" id="report-guess" aria-controls="panel" aria-haspopup="dialog" hidden><span class="icon" data-icon="flag" aria-hidden="true"></span><span id="report-label">Report an issue</span></button>
         </section>
+        <div id="testing-invite" hidden>
+          <span id="testing-explain">Anonymous counts of starts and clears are on.</span>
+          <button type="button" id="testing-no">Turn off</button>
+          <button type="button" id="testing-dismiss" aria-label="Dismiss play counts notice">×</button>
+        </div>
         <section class="log-section" id="friend-section" hidden aria-labelledby="friend-heading">
           <div class="log-head"><h2 id="friend-heading">Friend’s guesses</h2><span id="friend-count" class="count"></span></div>
           <ol id="friend-history" class="history"></ol>

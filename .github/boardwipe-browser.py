@@ -239,7 +239,9 @@ def test():
     assert js("return !contours.length")
     print("PASS muted by default, optional audio, combo meter, perfect medal and mute",flush=True)
     measure("finish")
-    assert js("return !samples.length && !document.getElementById('testing-invite').hidden")
+    until("samples.some(x=>x.type==='finish')")
+    assert js("""return samples.length===2 && samples.map(x=>x.type).join(',')==='start,finish' &&
+         samples.every(x=>x.board==='u3' && x.category==='states' && Object.keys(x).length===4)""")
     size(1366,850)
     shot("finished")
     size(390,844)
@@ -265,10 +267,11 @@ def test():
     click("#close-panel")
     until("!document.getElementById('score-preview')")
     assert js("return document.activeElement.id==='score-card'")
-    click("#testing-invite summary")
-    measure("testing-consent")
-    click("#testing-yes")
-    assert js("return document.getElementById('testing-invite').hidden && !samples.length")
+    click("#more-button");click("#play-options")
+    measure("testing-choice")
+    assert js("return document.querySelector('#option-play-testing').checked && !document.querySelector('#option-extra-counts').checked")
+    click("#option-extra-counts");click("#close-panel")
+    assert js("return document.getElementById('testing-invite').hidden && samples.length===2")
     assert js("return !document.getElementById('copy-result').hidden")
     for w,h in [(320,568),(768,1024),(1024,640)]:
         size(w,h)
@@ -363,6 +366,7 @@ def test():
     measure("calendar")
     click("#close-panel")
     print("PASS weekly calendar, streak, Daily preview and Unlimited resume",flush=True)
+    until("samples.filter(x=>x.type==='finish').length===2")
     assert js("""return samples.filter(t=>t.type==='active').length===1 &&
        samples.filter(t=>t.type==='unknown').length===1 && samples.some(t=>t.type==='finish') &&
        !JSON.stringify(samples).includes('California') && !JSON.stringify(samples).includes('horror')""")
@@ -376,8 +380,9 @@ def test():
     count=js("return samples.length")
     show("u=v12-states-13")
     typeIn("#guess","Ohio"+chr(0xe007))
+    time.sleep(.4)
     assert js("return samples.length") == count
-    print("PASS opt-in, mobile invite, privacy of payloads, follow-on play and opt-out",flush=True)
+    print("PASS basic counts, extra opt-in, mobile settings, payload privacy, follow-on play and opt-out",flush=True)
     size(320,568)
     show("u=v12-games-2v")
     typeIn("#guess","Super Mario"+chr(0xe007))
@@ -713,6 +718,54 @@ def test():
     measure('standard-320')
     shot('standard-320')
     print("PASS difficulty settings, rating, keyboard, resume, draft isolation, saved choice and mobile widths",flush=True)
+    size(390,844)
+    click("#choose-category");click("#shuffle-edit")
+    until("document.querySelectorAll('.shuffle-row.included').length===13")
+    measure("shuffle-all");shot("shuffle-all")
+    click("#shuffle-none")
+    assert js("return ['play','save','copy'].every(k=>document.querySelector('#shuffle-'+k).disabled)")
+    for key in ['games','movies','sports']:
+        click("#shuffle-include-"+key)
+    click("#shuffle-star-games")
+    click("#shuffle-star-animals")
+    click("#difficulty-expert")
+    js("""Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>window.mixLink=text}})""")
+    click("#shuffle-copy")
+    until("window.mixLink && document.querySelector('#shuffle-status').innerText.includes('copied')")
+    link=js("return mixLink")
+    assert link==site+"#shuffle=1.expert.sports.movies.games",link
+    for w,h in [(1366,768),(390,844),(360,640),(320,568)]:
+        size(w,h);measure('shuffle-'+str(w));shot('shuffle-'+str(w))
+    size(390,844)
+    click("#shuffle-save")
+    until("document.querySelector('#pick-mix')?.textContent.includes('3')")
+    assert js("return [...document.querySelectorAll('.category-option')].slice(1,3).map(b=>b.id).join(',')==='pick-games,pick-animals'")
+    shot("pinned")
+    size(320,568);measure("pins");shot("pinned-small")
+    size(390,844)
+    cats=[]
+    for step in range(6):
+        previous=js("return location.hash")
+        click("#new-board" if step else "#pick-mix")
+        until("location.hash!="+json.dumps(previous)+" && !document.querySelector('#pack-status').open && document.querySelector('#mode-label').textContent==='Unlimited · Expert'")
+        cat=js("return BoardwipeEngine.mixedCategory(BoardwipeEngine.parseRoundCode(location.hash.slice(3)).seed)")
+        assert not cats or cat!=cats[-1]
+        cats.append(cat)
+        if step==1:
+            call("/refresh",{})
+            until("document.querySelector('#mode-label')?.textContent==='Unlimited · Expert'")
+    assert sorted(cats[:3])==sorted(cats[3:])==["games","movies","sports"],cats
+    pref=js("return localStorage.getItem('boardwipe.options.v1')")
+    show("shuffle=1.casual.foods.countries")
+    until("document.querySelector('#panel').open && document.querySelector('#difficulty-casual')?.checked")
+    assert js("return document.querySelectorAll('.shuffle-row.included').length===2 && document.querySelector('#shuffle-star-games').ariaPressed==='true'")
+    shot('shared-shuffle')
+    click('#close-panel')
+    assert js("return localStorage.getItem('boardwipe.options.v1')")==pref
+    show("shuffle=1.casual.foods.countries");click("#shuffle-play")
+    until("location.hash.startsWith('#u=v12-mix-') && document.querySelector('#mode-label').textContent==='Unlimited · Casual'")
+    assert js("return ['foods','countries'].includes(BoardwipeEngine.mixedCategory(BoardwipeEngine.parseRoundCode(location.hash.slice(3)).seed))")
+    print("PASS shuffle editor, pinned favorites, copy, cross-cycle rotation and refresh, cancel, shared link and play",flush=True)
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")
