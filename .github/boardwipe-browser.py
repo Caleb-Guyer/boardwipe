@@ -272,13 +272,6 @@ def test():
     measure("award-explanation")
     assert js("return samples.length")==count
     print("PASS title guard, ambiguity, clue details, prior credit, report selection and movie feedback",flush=True)
-    js("""window.testDebug=[];window.addEventListener("error",e=>testDebug.push(e.message+" "+e.lineno));
-       document.getElementById("guess-form").addEventListener("submit",()=>testDebug.push("submitted"),true);
-       for(const t of ["input","focusin","focusout","keydown","submit","invalid"])document.addEventListener(t,e=>{
-         if(t==="keydown" && e.key!=="Enter")return;
-         if(t==="input"&&e.target.value?.length>1)return;
-         testDebug.push([t,e.target?.id,e.key||"",document.hasFocus()]);},true);
-       window.addEventListener("hashchange",()=>testDebug.push(location.hash));""")
     # Input stays in this isolated browser. All count requests use the mock above.
     size(320,568)
     show("playtest")
@@ -292,7 +285,7 @@ def test():
     until("!document.querySelector('#panel').open")
     click("#guess")
     typeIn("#guess","zzzzzbadguess"+chr(0xe007))
-    print("SCREEN school-skipped",js("return [testDebug,document.getElementById('feedback').textContent,document.getElementById('guess').value]"),flush=True)
+    until("document.getElementById('feedback').textContent.includes('not recognized')")
     assert js("return !document.getElementById('school-strip') && samples.length===arguments[0]",count)
     show("playtest")
     until("document.querySelector('#panel').open && document.querySelector('#school-join')")
@@ -306,10 +299,6 @@ def test():
     size(360,740)
     click("#guess")
     typeIn("#guess","zzzzzbadguess"+chr(0xe007))
-    time.sleep(.18)
-    print("SCREEN school-attempt",js("""const f=id=>document.getElementById(id);
-    return {debug:testDebug,evt:samples.slice(arguments[0]),card:!!f('school-strip'),feedback:f('feedback').textContent,guess:f("guess").value,
-      dialog:f("panel").open,hash:location.hash,active:document.activeElement?.id};""",count),flush=True)
     until("samples.at(-1).action==='start'")
     click("#school-confusing")
     until("document.getElementById('school-status').textContent.includes('Thanks')")
@@ -333,6 +322,27 @@ def test():
     show("u=v12-states-13")
     assert js("return !document.getElementById('school-strip') && samples.length===arguments[0]",count)
     print("PASS school invitation, skip, timing, rating, finish, opt-out and cleanup",flush=True)
+    # Also exercise a cold link and a physical keyboard with no tap on the guess field.
+    # Chrome can suppress immediate text after a touchscreen dialog. Wait for focus
+    # and send real W3C keyboard actions to the active field on a desktop viewport.
+    size(1366,768)
+    call("/url",{"url":site+"?school-check#playtest"})
+    until("document.querySelector('#panel')?.open && document.querySelector('#school-join')")
+    measure("school-direct")
+    js("""window.samples=[];const real=window.fetch;
+    window.fetch=async function(url,opts){
+        if(!String(url).endsWith('/v1/play-counts'))return real.call(window,url,opts);
+        samples.push(JSON.parse(opts.body));return Response.json({received:true});
+    }""")
+    click("#school-join")
+    until("document.activeElement.id==='guess' && document.hasFocus() && !document.querySelector('#panel').open")
+    keys=[{"type":act,"value":k} for k in "zzzzzzz"+chr(0xe007) for act in ("keyDown","keyUp")]
+    call("/actions",{"actions":[{"type":"key","id":"kbd","actions":keys}]})
+    print("SCREEN school-keys",js("return [document.activeElement.id, document.getElementById('guess').value.length, samples.map(x=>x.action)]"),flush=True)
+    until("samples.map(x=>x.action).join(',')==='join,start'")
+    click("#school-fun")
+    until("document.getElementById('school-status').textContent.includes('Thanks')")
+    print("PASS school cold link, keyboard-only first submission and early rating",flush=True)
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")
