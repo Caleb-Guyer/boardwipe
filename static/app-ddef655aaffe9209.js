@@ -19837,9 +19837,7 @@ globalThis.BWEffects = (() => {
   }
   // Never schedule a board change or delay input to finish an animation.
   // This single decorative layer stays inside the card and ignores taps.
-  let burstTimer;
   function reset(card) {
-    clearTimeout(burstTimer);
     card.querySelector(".win-burst")?.remove();
     card.classList.remove("just-won");
   }
@@ -19860,8 +19858,12 @@ globalThis.BWEffects = (() => {
       bit.style.setProperty("--twist",(i%2?1:-1)*(120+i*19)+"deg");
       layer.append(bit);
     }
+    function complete(event) {
+      if(event.target===layer && card.contains(layer))reset(card);
+    }
+    layer.addEventListener("animationend",complete);
+    layer.addEventListener("animationcancel",complete);
     card.append(layer);
-    burstTimer=setTimeout(()=>reset(card),1500);
   }
   return Object.freeze({delay,init,deal,finish,reset,sound,soundOption,stop});
 })();
