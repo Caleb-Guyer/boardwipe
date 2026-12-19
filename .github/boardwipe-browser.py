@@ -272,6 +272,9 @@ def test():
     measure("award-explanation")
     assert js("return samples.length")==count
     print("PASS title guard, ambiguity, clue details, prior credit, report selection and movie feedback",flush=True)
+    js("""window.testDebug=[];window.addEventListener("error",e=>testDebug.push(e.message+" "+e.lineno));
+       document.getElementById("guess-form").addEventListener("submit",()=>testDebug.push("submitted"),true);
+       window.addEventListener("hashchange",()=>testDebug.push(location.hash));""")
     # Input stays in this isolated browser. All count requests use the mock above.
     size(320,568)
     show("playtest")
@@ -296,6 +299,10 @@ def test():
         measure("school-rate-"+str(w))
     size(360,740)
     typeIn("#guess","zzzzzbadguess"+chr(0xe007))
+    time.sleep(.18)
+    print("SCREEN school-attempt",js("""const f=id=>document.getElementById(id);
+    return {debug:testDebug,evt:samples.slice(arguments[0]),card:!!f('school-strip'),feedback:f('feedback').textContent,guess:f("guess").value,
+      dialog:f("panel").open,hash:location.hash,active:document.activeElement?.id};""",count),flush=True)
     until("samples.at(-1).action==='start'")
     click("#school-confusing")
     until("document.getElementById('school-status').textContent.includes('Thanks')")
