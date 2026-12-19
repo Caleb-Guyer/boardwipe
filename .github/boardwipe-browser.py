@@ -427,6 +427,25 @@ def test():
     typeIn("#guess","Michael B Jordan"+chr(0xe007))
     until("document.querySelector('#history').textContent.includes('Michael B. Jordan')")
     print("PASS submitted shorthand choices, conflicting symbols, number confirmation, undo and distinct actors",flush=True)
+    for category,typed,canonical in [
+        ("foods","pita chips","Pita chips"),("tv","SAO","Sword Art Online"),
+        ("people","Wemby","Victor Wembanyama"),("artists","Childish Gambino","Donald Glover"),
+        ("games","PVZ2","Plants vs. Zombies 2"),("sports","sim racing","Sim racing"),
+        ("animals","potoo","Potoo"),("pokemon","#025 Pikachu","Pikachu")]:
+        show("u=v12-"+category+"-h3")
+        until("document.querySelector('#log-count').textContent==='0'")
+        typeIn("#guess",typed)
+        assert js("return document.querySelector('#clarify-guess').hidden && document.querySelector('#log-count').textContent==='0'")
+        typeIn("#guess",chr(0xe007))
+        until("document.querySelector('#log-count').textContent==='1'")
+        assert js("return document.querySelector('#history').textContent.includes(arguments[0])",canonical),category
+    show("u=v12-people-h4")
+    typeIn("#guess","LBJ"+chr(0xe007))
+    until("!document.querySelector('#clarify-guess').hidden")
+    assert js("return document.querySelector('#log-count').textContent==='0' && document.querySelectorAll('#clarify-guess button').length===2")
+    click("#clarify-guess button")
+    until("document.querySelector('#history').textContent.includes('LeBron James')")
+    print("PASS coverage pack loads, aliases, distinct answers and no-turn initials",flush=True)
     show("u=v12-foods-m")
     typeIn("#guess","Cereal"+chr(0xe007))
     until("!document.querySelector('#clue-help').hidden && document.querySelector('#feedback').textContent.includes('No matching')")
