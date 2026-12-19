@@ -736,6 +736,10 @@ def test():
     assert link==site+"#shuffle=1.expert.sports.movies.games",link
     for w,h in [(1366,768),(390,844),(360,640),(320,568)]:
         size(w,h);measure('shuffle-'+str(w));shot('shuffle-'+str(w))
+        assert js("""return [...document.querySelectorAll('.shuffle-name')].every(label=>{
+            const range=document.createRange();range.selectNodeContents(label);
+            return range.getClientRects().length<=2 && label.scrollWidth<=label.clientWidth+1
+        })""")
     size(390,844)
     click("#shuffle-save")
     until("document.querySelector('#pick-mix')?.textContent.includes('3')")
@@ -766,6 +770,29 @@ def test():
     until("location.hash.startsWith('#u=v12-mix-') && document.querySelector('#mode-label').textContent==='Unlimited · Casual'")
     assert js("return ['foods','countries'].includes(BoardwipeEngine.mixedCategory(BoardwipeEngine.parseRoundCode(location.hash.slice(3)).seed))")
     print("PASS shuffle editor, pinned favorites, copy, cross-cycle rotation and refresh, cancel, shared link and play",flush=True)
+    # Make the counter network promise never settle and check both the
+    # immediate feedback and the ability to play another board.
+    size(1280,720)
+    show('u=v12-states-2vx')
+    js("""window.pausedPosts=[];const prior=window.fetch;
+        window.fetch=(url,opts)=>{
+          if(!String(url).endsWith('/v1/play-counts'))return prior.call(window,url,opts);
+          pausedPosts.push(JSON.parse(opts.body));
+          return new Promise(()=>{});
+        }""")
+    click("#more-button");click("#play-options")
+    assert js("return !document.querySelector('#option-play-testing').checked")
+    click("#option-play-testing");click("#close-panel")
+    assert js("""const input=document.querySelector('#guess');input.value='Ohio';
+        input.form.requestSubmit();
+        return document.querySelector('#log-count').textContent==='1' && !pausedPosts.length""")
+    until("pausedPosts.length===1")
+    typeIn("#guess","Texas"+chr(0xe007))
+    until("document.getElementById('log-count').textContent==='2'")
+    click("#new-board")
+    until("location.hash!=='#u=v12-states-2vx' && document.getElementById('log-count').textContent==='0'")
+    assert js("return pausedPosts.length===1 && pausedPosts[0].type==='start'")
+    print("PASS live input and new board while analytics fetch remains unresolved",flush=True)
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")

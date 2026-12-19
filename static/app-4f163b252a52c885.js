@@ -20636,8 +20636,8 @@ globalThis.BWShuffle=(()=>{
       let tier=shared?.level||level;
       const view=el("div","shuffle-editor");
       const about=el("p","shuffle-about",shared
-        ?"Review this mix before saving. Your favorites stay yours."
-        :"Choose what to play. Stars pin favorites to the top of the category picker.");
+        ?"Check the categories and difficulty before saving. Your stars stay private."
+        :"Pick your categories. Stars pin favorites to the top of the list.");
       const action=(id,text,handler,cls="")=>{
         const node=el("button",cls,text);
         node.type="button";node.id="shuffle-"+id;
@@ -20682,7 +20682,7 @@ globalThis.BWShuffle=(()=>{
       const buttons=el("div","shuffle-actions");
       const share=action("copy","Copy link",()=>{
         const token=encode([...selected],tier);
-        if(token)return copy(token,"shuffle-status","Mix link copied. It includes categories and difficulty.","Share your shuffle","Shuffle link");
+        if(token)return copy(token,"shuffle-status","Link copied with categories and difficulty.","Share your shuffle","Shuffle link");
       });
       function commit(play) {
         if(!selected.size)return;
@@ -20924,7 +20924,7 @@ globalThis.BWShuffle=(()=>{
   const write=data=>globalThis.localStorage.setItem(key,JSON.stringify(data));
   const blocked=()=>navigator.globalPrivacyControl===true || navigator.doNotTrack==="1" ||
     navigator.doNotTrack==="yes" || globalThis.doNotTrack==="1";
-  const available=()=>Boolean(globalThis.BWStandingsOrigin && globalThis.fetch);
+  const available=()=>location.protocol!=="file:" && Boolean(globalThis.BWStandingsOrigin && globalThis.fetch);
   // Old on:false includes people who declined or left the previous prompt unanswered.
   // Old on:true is an explicit opt-in to the extended set of counters.
   const modeFor=data=>data===null?"basic":data?.on!==true?"off":data.basic===true?"basic":"extra";

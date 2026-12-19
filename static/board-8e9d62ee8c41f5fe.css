@@ -7739,7 +7739,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
   width:13px; height:13px; text-align:center;
 }
 #panel:has(.shuffle-editor) {
-  width:min(550px,calc(100% - 20px)); scroll-padding-bottom:100px; padding-bottom:0;
+  width:min(550px,calc(100% - 18px)); max-width:calc(100% - 18px); scroll-padding-bottom:100px; padding-bottom:0;
 }
 #panel:has(.shuffle-editor) .dialog-head { margin-bottom:9px; }
 #panel-content .shuffle-about { margin:0; color:var(--muted); font-size:.92rem; line-height:1.35; }
@@ -7806,9 +7806,20 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
   .shuffle-include { font-size:.78rem; font-family:"Segoe UI",Arial,sans-serif; overflow-wrap:anywhere; }
   .shuffle-tools button { padding-inline:6px; }
   .shuffle-star { width:30px; }
-  .shuffle-actions #shuffle-play { font-size:.81rem; }
+  .shuffle-actions #shuffle-play,.shuffle-actions #shuffle-copy { font-size:.81rem; }
 }
-@media(max-height:510px) {
+@media(max-width:415px) {
+  .shuffle-include { font-family:"Segoe UI",Arial,sans-serif; }
+}
+@media(max-height:720px) and (max-width:600px) {
+  #panel:has(.shuffle-editor) .dialog-head { padding:7px 0; margin-bottom:6px; }
+  #panel-content .shuffle-about { font-size:.84rem; }
+  .shuffle-tools { margin:6px 0; }
+  .shuffle-row button { min-height:38px; }
+  .shuffle-editor .difficulty { margin-top:9px; }
+  .shuffle-footer { padding:7px 0 10px; }
+}
+@media(max-height:590px) {
   .shuffle-footer { position:static; }
   #panel:has(.shuffle-editor) { scroll-padding-bottom:10px; }
 }
