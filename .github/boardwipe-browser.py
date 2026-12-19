@@ -225,6 +225,7 @@ def test():
     for w,h in [(320,568),(390,844),(1366,850)]:
         size(w,h);measure("triple-combo-"+str(w))
         shot("combo-"+str(w))
+        assert js("return [...document.querySelectorAll('#tiles .tile-credit')].every(c=>c.offsetHeight<=Math.ceil(parseFloat(getComputedStyle(c).lineHeight))+1)")
     click("#more-button");click("#play-options")
     assert js("return document.querySelector('#option-sound').checked")
     shot('sound-option')

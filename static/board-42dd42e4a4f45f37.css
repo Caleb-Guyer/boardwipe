@@ -7043,7 +7043,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
   .board-intro .category-title { min-height:34px; }
   .board-intro { padding:10px 11px; gap:0 6px; margin:11px 0; }
   #tiles .tile { padding-block:7px; min-height:82px; }
-  #tiles .tile-credit { font-size:.7rem; letter-spacing:-.035em; }
+  #tiles .tile-credit { font-family:"Segoe UI",Arial,sans-serif; font-size:.72rem; letter-spacing:-.02em; }
   #normal-game .sidebar { margin-top:12px; }
   .game-picker .picker-tabs button { white-space:normal; padding-inline:2px; font-size:.81rem; letter-spacing:-.02em; }
   :is(#more-menu,#together-menu).game-picker .game-list > button {
@@ -7453,7 +7453,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
 #feedback:has(.combo-badge) {
   display:flex; align-items:center; gap:10px; min-width:0;
 }
-.combo-message { min-width:0; overflow-wrap:anywhere; }
+.combo-message { min-width:0; overflow-wrap:anywhere; text-wrap:balance; }
 .combo-badge {
   display:inline-block; flex:none; position:relative; transform:rotate(-3deg);
   font:normal .9rem/1.1 var(--display); letter-spacing:-.035em; color:var(--ink);
@@ -7497,7 +7497,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
 #finish-card.is-perfect #win-summary { font-weight:750; color:#63400d; }
 #finish-card.is-perfect #best-possible { color:#523900; }
 #finish-card .win-burst {
-  position:absolute; inset:0 0 auto; height:136px; overflow:hidden;
+  position:absolute; z-index:-1; inset:0 0 auto; height:136px; overflow:hidden;
   border-radius:inherit; pointer-events:none; user-select:none;
 }
 @media (max-width:760px) {
