@@ -63,6 +63,8 @@ def first_steps():
     size(390,844)
     shot("daily-phone")
     size(320,568)
+    shot("daily-small")
+    size(320,568)
     show("")
     assert js("return !document.querySelector('#practice-offer').hidden && !document.querySelector('dialog[open]')")
     measure("welcome")
@@ -126,7 +128,7 @@ def test():
         js("scrollTo(0,0)")
         time.sleep(.14)
         dimensions=measure(str(w))
-        if w in (320,390,1024):shot("narrow-"+str(w))
+        if w in (320,390,768,1024):shot("narrow-"+str(w))
         assert dimensions["gridEnd"]<=h
         assert dimensions["info"]>=32
         assert dimensions["submitEnd"]<=h
@@ -195,7 +197,7 @@ def test():
     assert js("return window.copied.includes('Boardwipe') && !window.copied.includes('#c=') && !window.copied.includes('California')")
     click("#best-possible");measure("best");click("#close-panel")
     click("#play-more");until("!document.querySelector('#guess-card').hidden")
-    click("#choose-category");measure("categories");click("#close-panel")
+    click("#choose-category");measure("categories");shot("categories");click("#close-panel")
     for cat in ["games","movies","artists","countries","animals","elements","instruments","foods","tv","people","pokemon","sports"]:
         show("u=v12-"+cat+"-5")
         until("document.title.includes('Unlimited')")
@@ -226,6 +228,8 @@ def test():
     assert js("return document.getElementById('week-title').textContent.includes('streak')")
     assert js("return document.getElementById('daily-next').textContent.startsWith('Tomorrow')")
     assert js("return document.getElementById('play-more').textContent.includes('Resume Unlimited')")
+    size(1366,900)
+    shot("daily-finish")
     click("#week-toggle")
     until("document.getElementById('week-goal').open")
     assert js("return document.querySelectorAll('#week-stamps .played').length===1")

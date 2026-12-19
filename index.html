@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
-  <meta name="theme-color" content="#faf8f0">
+  <meta name="theme-color" content="#faf8ef">
   <meta name="description" content="Clear nine clues in as few guesses as possible. Play the Daily board, try Unlimited or join friends with a room code.">
   <title>Boardwipe · Trivia puzzles</title>
   <link rel="icon" href="./static/icon-7b4828a54917365f.png" type="image/png">
-  <link rel="stylesheet" href="./static/board-ed865f1caac5857a.css">
+  <link rel="stylesheet" href="./static/board-8cfd7c41c47d669a.css">
   <script defer src="./static/layouts-0f6fbe03062af3ba.js"></script>
   <script defer src="./static/app-a823c7fec8bc1cec.js"></script>
 </head>
@@ -70,8 +70,24 @@
           <button type="button" id="practice-skip">Skip</button>
         </div>
       </div>
-      <button class="new-board-button" id="new-board" type="button" hidden>New board</button>
-      <div class="hero-art" aria-hidden="true"><span class="hero-sun"></span><img src="./static/pencil-9a283b285b3bc1cc.webp" width="640" height="427" alt=""></div>
+      <button class="new-board-button" id="new-board" type="button" hidden><span class="icon" data-icon="grid" aria-hidden="true"></span>New board</button>
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-sun"></span>
+        <svg class="hero-doodles" viewBox="0 0 400 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M16 95Q36 84 102 87M70 101l54-4M48 73l60 2M105 31l20 16M121 24l9 15"></path>
+          <path d="M320 42q25-4 40-15M325 51l17-1M318 123l17 9"></path>
+          <g transform="translate(59 34) rotate(-14)">
+            <rect x="-18" y="-16" width="36" height="36" rx="7" fill="currentColor"></rect>
+            <rect x="-18" y="-19" width="36" height="36" rx="7" fill="#81e1bb"></rect>
+            <path d="m-9-1 6 6 12-13" stroke-width="4"></path>
+          </g>
+          <path d="M356 65q0 20 19 21-19 1-19 22-1-21-20-22 19-1 20-21Z" fill="#fffdf4"></path>
+          <path d="M89 119q1 13 13 14-12 1-13 13-1-12-13-13 12-1 13-14Z" fill="#fffdf4" stroke-width="2.5"></path>
+          <path d="m296 21 2-12m3 16 9-6M27 123l21-4" stroke="#fffdf4" stroke-width="4"></path>
+          <ellipse cx="217" cy="145" rx="81" ry="5" fill="currentColor" stroke="none" opacity=".15"></ellipse>
+        </svg>
+        <img src="./static/pencil-9a283b285b3bc1cc.webp" width="640" height="427" alt="">
+      </div>
     </section>
     <div class="notice" id="account-start" role="status" hidden>Opening your account…</div>
     <div class="notice" id="notice" hidden></div>
@@ -121,11 +137,11 @@
       </section>
       <aside class="sidebar" aria-label="Your game">
         <section class="guess-card" id="guess-card" aria-labelledby="guess-heading">
-          <h2 id="guess-heading">Your guess</h2>
+          <div class="guess-title"><span class="icon" data-icon="pencil" aria-hidden="true"></span><h2 id="guess-heading">Your guess</h2></div>
           <form id="guess-form" autocomplete="off">
             <label id="input-label" for="guess">Name an answer that fits a clue.</label>
             <input type="text" id="guess" maxlength="160" enterkeyhint="send" aria-describedby="feedback" placeholder="Type an answer…" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" required>
-            <button class="primary" type="submit">Play guess<span class="icon" data-icon="enter"></span></button>
+            <button class="primary" type="submit">Play guess<span class="icon" data-icon="enter" aria-hidden="true"></span></button>
           </form>
           <p id="feedback" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
           <div id="clarify-guess" class="clarify-guess" role="group" aria-label="Which answer did you mean?" hidden></div>
@@ -134,25 +150,13 @@
           <button type="button" id="clue-help" aria-haspopup="dialog" aria-controls="panel" hidden>Clue help</button>
         </section>
         <section class="finish-card" id="finish-card" hidden aria-labelledby="win-title">
-          <div class="win-mark"><span class="icon" data-icon="flag"></span></div>
+          <div class="win-mark"><span class="icon" data-icon="victoryCup"></span></div>
           <h2 id="win-title" tabindex="-1">Board wiped!</h2>
           <p id="win-detail"><span id="win-summary"></span> <button class="solution-trigger" id="best-possible" type="button" aria-haspopup="dialog" aria-controls="panel" hidden>Best possible</button></p>
           <div id="personal-best" role="status" hidden><span class="icon" data-icon="victoryCup"></span><span id="best-message"></span></div>
-          <div id="xp-board" class="xp-result" aria-live="polite" hidden></div>
-          <button type="button" class="perfect-link" id="perfect-progress" aria-haspopup="dialog" aria-controls="panel" hidden>
-            <span class="icon" data-icon="trophy"></span><span id="perfect-credit"></span>
-          </button>
           <p class="result-comparison" id="comparison" hidden></p>
           <button id="friends-daily" class="player-link" type="button" aria-haspopup="dialog" hidden>Compare with friends</button>
           <button id="league-result" class="player-link" type="button" aria-haspopup="dialog" hidden>League standings</button>
-          <details id="week-goal" hidden>
-            <summary id="week-toggle">
-              <span class="week-label"><span class="icon" id="week-icon" aria-hidden="true"></span><span id="week-title"></span></span>
-              <span id="week-earned"></span>
-            </summary>
-            <div id="week-stamps"></div>
-            <p id="week-record"></p>
-          </details>
           <section id="daily-comparison" class="daily-comparison" aria-label="Daily results" aria-live="polite" aria-atomic="true" hidden></section>
           <section class="triple-results" id="triple-results" aria-labelledby="triple-results-heading" hidden>
             <div class="log-head">
@@ -172,6 +176,20 @@
             <span id="daily-next"></span>
             <button type="button" id="daily-ready" hidden>Play today’s board</button>
           </div>
+          <div class="win-rewards">
+            <div id="xp-board" class="xp-result" aria-live="polite" hidden></div>
+            <button type="button" class="perfect-link" id="perfect-progress" aria-haspopup="dialog" aria-controls="panel" hidden>
+              <span class="icon" data-icon="trophy"></span><span id="perfect-credit"></span>
+            </button>
+          </div>
+          <details id="week-goal" hidden>
+            <summary id="week-toggle">
+              <span class="week-label"><span class="icon" id="week-icon" aria-hidden="true"></span><span id="week-title"></span></span>
+              <span id="week-earned"></span>
+            </summary>
+            <div id="week-stamps"></div>
+            <p id="week-record"></p>
+          </details>
           <details id="testing-invite" hidden>
             <summary>Share anonymous play counts?</summary>
             <p id="testing-explain"></p>
@@ -183,10 +201,10 @@
         </section>
         <section class="log-section" id="guess-log" aria-labelledby="log-heading">
           <div class="log-head">
-            <h2 id="log-heading">Guess log</h2><span id="log-count" class="count">0</span>
+            <h2 id="log-heading"><span class="icon" data-icon="replay" aria-hidden="true"></span>Guess log</h2><span id="log-count" class="count">0</span>
             <button type="button" class="log-replay" id="replay-log" aria-controls="panel" aria-haspopup="dialog" hidden><span class="icon" data-icon="replay"></span>Replay</button>
           </div>
-          <p class="log-empty" id="log-empty">Your guesses will appear here.</p>
+          <p class="log-empty" id="log-empty">One guess can clear multiple tiles.</p>
           <ol id="history" class="history"></ol>
           <button type="button" class="report-link" id="report-guess" aria-controls="panel" aria-haspopup="dialog" hidden><span class="icon" data-icon="flag" aria-hidden="true"></span><span id="report-label">Report an issue</span></button>
         </section>
