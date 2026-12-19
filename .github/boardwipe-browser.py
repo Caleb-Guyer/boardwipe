@@ -272,6 +272,52 @@ def test():
     measure("award-explanation")
     assert js("return samples.length")==count
     print("PASS title guard, ambiguity, clue details, prior credit, report selection and movie feedback",flush=True)
+    # Input stays in this isolated browser. All count requests use the mock above.
+    size(320,568)
+    show("playtest")
+    until("document.querySelector('#panel').open && document.querySelector('#school-skip')")
+    assert js("return samples.length")==count
+    measure("school-invitation")
+    assert js("const d=document.getElementById('panel');return d.clientHeight+2>=d.scrollHeight")
+    assert js("return location.hash.startsWith('#u=v12-') && document.querySelector('.school-topic canvas')!=null")
+    first=js("return Array.from(document.querySelectorAll('.tile-name'),x=>x.textContent).sort()")
+    click("#school-skip")
+    until("!document.querySelector('#panel').open")
+    typeIn("#guess","zzzzzbadguess"+chr(0xe007))
+    assert js("return !document.getElementById('school-strip') && samples.length===arguments[0]",count)
+    show("playtest")
+    until("document.querySelector('#panel').open && document.querySelector('#school-join')")
+    assert js("return Array.from(document.querySelectorAll('.tile-name'),x=>x.textContent).sort()")==first
+    click("#school-join")
+    until("samples.at(-1).action==='join' && !document.getElementById('panel').open")
+    for w,h in [(320,568),(390,844),(768,1024),(1280,720)]:
+        size(w,h)
+        time.sleep(.12)
+        measure("school-rate-"+str(w))
+    size(360,740)
+    typeIn("#guess","zzzzzbadguess"+chr(0xe007))
+    until("samples.at(-1).action==='start'")
+    click("#school-confusing")
+    until("document.getElementById('school-status').textContent.includes('Thanks')")
+    js("document.getElementById('guess').value=''")
+    solution=js("""const themes=[BWAnimals,...BWThemes,BWSports,BWGames,BWMovies,BWCountries,BWInstruments,...BWVariety.themes];
+    return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode(location.hash.slice(3),themes));""")
+    for answer in solution:typeIn("#guess",answer+chr(0xe007))
+    until("samples.at(-1).action==='finish' && document.querySelector('#finish-card #school-strip')")
+    measure("school-finish")
+    assert js("""const a=samples.slice(arguments[0]);return a.every(x=>x.type==='school') &&
+      a.filter(x=>x.action==='start').length===1 && a.filter(x=>x.action==='confusing').length===1 &&
+      a.filter(x=>x.action==='finish').length===1 && a.reduce((m,x)=>m|(x.mask||0),0)===511 &&
+      document.querySelector('#testing-invite').hidden && !JSON.stringify(a).includes('zzzzzbadguess');""",count)
+    show("playtest")
+    until("document.querySelector('#panel').open && document.querySelector('#school-join')")
+    click("#school-join")
+    click("#school-stop")
+    count=js("return samples.length")
+    typeIn("#guess","zzzzzbadguess"+chr(0xe007))
+    show("u=v12-states-13")
+    assert js("return !document.getElementById('school-strip') && samples.length===arguments[0]",count)
+    print("PASS school invitation, skip, timing, rating, finish, opt-out and cleanup",flush=True)
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")
