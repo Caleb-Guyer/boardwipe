@@ -119,12 +119,39 @@ def test():
     size(1366,768)
     show("u=v12-states-3")
     shot("unlimited")
+    typeIn("#unlimited-mode","\ue012")
+    assert js("return document.activeElement.id==='daily-mode' && location.hash==='#u=v12-states-3'")
     click("#more-button")
     shot("more")
+    for w,h in [(390,844),(320,568)]:
+        size(w,h)
+        measure("more-"+str(w))
+        shot("more-"+str(w))
     click("#more-close")
+    size(1366,768)
     click("#together-mode")
     shot("together")
+    for w,h in [(390,844),(320,568)]:
+        size(w,h)
+        measure("together-"+str(w))
+        shot("together-"+str(w))
+    typeIn("#show-quick","\ue014")
+    assert js("return document.activeElement.id==='show-teams' && !document.getElementById('list-teams').hidden")
+    measure("invite-teams")
+    click("#show-compete")
+    measure("invite-compete")
     click("#together-close")
+    click("#profile-button")
+    until("document.querySelector('.profile-competition')")
+    measure("profile-320")
+    shot("profile-320")
+    size(390,844)
+    shot("profile")
+    assert js("return !document.querySelector('.profile-competition').open")
+    click(".profile-competition summary")
+    measure("competition")
+    assert js("return document.getElementById('profile-tournaments').offsetWidth>0")
+    click("#close-panel")
     for w,h in [(1366,768),(1280,720),(1024,640),(768,1024),(390,844),(360,740),(320,568)]:
         size(w,h)
         js("scrollTo(0,0)")
@@ -217,7 +244,10 @@ def test():
     assert js("return window.copied.includes('Boardwipe') && !window.copied.includes('#c=') && !window.copied.includes('California')")
     click("#best-possible");measure("best");click("#close-panel")
     click("#play-more");until("!document.querySelector('#guess-card').hidden")
-    click("#choose-category");measure("categories");shot("categories");click("#close-panel")
+    click("#choose-category");measure("categories");shot("categories")
+    size(320,568);measure("tiny-categories");shot("categories-small")
+    click("#close-panel")
+    size(375,667)
     for cat in ["games","movies","artists","countries","animals","elements","instruments","foods","tv","people","pokemon","sports"]:
         show("u=v12-"+cat+"-5")
         until("document.title.includes('Unlimited')")
@@ -254,6 +284,23 @@ def test():
     until("document.getElementById('save-card')")
     shot("card-daily")
     click("#close-panel")
+    # Exercise the mobile sharing branch with a stub. No real share target.
+    js("""window.sharedFiles=[];
+      Object.defineProperty(navigator,'canShare',{configurable:true,value:opts=>opts.files[0].type==='image/png'});
+      Object.defineProperty(navigator,'share',{configurable:true,value:async opts=>{window.sharedFiles.push(...opts.files)}});
+      const host=document.createElement("div");
+      window.cardHost=host;
+      window.releaseCard=BWScoreCard.preview(host,{mode:"Daily Triple",title:"2026-12-20",triple:true,
+        moves:11,cells:[4,3,4],url:"https://caleb-guyer.github.io/boardwipe/#triple=20261220"})""")
+    until("window.cardHost.querySelector('#share-card')")
+    assert js("""if (window.sharedFiles.length) return false;
+       window.cardHost.querySelector('#share-card').click();
+       const file=window.sharedFiles[0];
+       if (!file || file.type!=='image/png') return false;
+       const r=new FileReader(); r.onload=()=>window.shared=r.result; r.readAsDataURL(file);return true;""")
+    until("window.shared && window.shared.startsWith('data:image/png;base64,')")
+    Path("snapshots/triple-png.png").write_bytes(base64.b64decode(js("return window.shared.split(',')[1]")))
+    js("window.releaseCard();delete navigator.share;delete navigator.canShare")
     click("#week-toggle")
     until("document.getElementById('week-goal').open")
     assert js("return document.querySelectorAll('#week-stamps .played').length===1")

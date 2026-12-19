@@ -10864,17 +10864,21 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
   }
   function overview(host,config,go,trigger) {
     const s=P.stats(), numbers=el("div","player-stats");
+    const competition=el("details","profile-competition");
+    const games=el("div","player-stats"), records=el("div","profile-links");
+    competition.append(el("summary","","Leagues, tournaments & records"),records,games);
     const rewardDetail=trigger?.querySelector?.(".reward-detail");
     if(rewardDetail) {
       const result=el("div","profile-result");
       result.append(icon("trophy"),el("span","",trigger.querySelector("strong").textContent+rewardDetail.textContent));
       host.append(result);
     }
-    for(const [value,label] of [[s.boards,"Boards cleared"],[s.perfect,"Perfect clears"],[s.raceWins,"Race wins"],
-      [s.ranked,"Ranked wins"],[s.survival,"Best Survival"],[s.earned.length+" / "+K.badges.length,"Achievements"]]) {
+    for(const [value,label,section] of [[s.boards,"Boards cleared",numbers],[s.perfect,"Perfect clears",numbers],
+      [s.earned.length+" / "+K.badges.length,"Achievements",numbers],[s.raceWins,"Race wins",games],
+      [s.ranked,"Ranked wins",games],[s.survival,"Best Survival",games]]) {
       const tile=el("div");
       tile.append(el("strong","",value),el("small","",label));
-      numbers.append(tile);
+      section.append(tile);
     }
     const shortcuts=el("div","profile-links");
     const bingo=button("profile-bingo","profile-week","",()=>globalThis.BWBingoUI.open(trigger));
@@ -10888,9 +10892,9 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     for(const [id,mark,name,action] of links) {
       const link=button(id,"","",action);
       link.append(icon(mark),el("strong","",name));
-      shortcuts.append(link);
+      (id==="profile-leagues"||id==="profile-tournaments"?records:shortcuts).append(link);
     }
-    host.append(bingo,shortcuts,numbers);
+    host.append(numbers,bingo,shortcuts,competition);
     if(s.favorite) {
       const categories=el("div","player-categories");
       for(const [c,label,detail] of [[s.favorite,"Favorite",s.favorite.boards+" cleared"],
@@ -11068,9 +11072,12 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
           P.importing()?"Counting saved boards…":globalThis.BWCloud.state()?"Account Sync is on. Open Account to check your last save.":"Guest progress stays in this browser. Create an account to keep it across devices.";
         if(page===2)return;
         preview(P.name(),P.look());
+        const expanded=body.querySelector(".profile-competition")?.open;
         body.replaceChildren();
-        if(page===0)overview(body,config,go,trigger);
-        else achievements(body);
+        if(page===0) {
+          overview(body,config,go,trigger);
+          if (expanded) body.querySelector(".profile-competition").open=true;
+        } else achievements(body);
       }
       function go(i,note="") {
         page=i;
@@ -21086,7 +21093,7 @@ globalThis.BWCloud.boot(() => {
       $("perfect-credit").textContent = board.theme.title + " badge · View Perfect " + themes.length;
       $("perfect-progress").hidden = false;
     }
-    $("win-summary").textContent = "All 9 clues in " + guesses(progress.moves) + "." + (progress.moves === best ? " A perfect clear!" : "");
+    $("win-summary").textContent = (progress.moves === best ? "Perfect clear in " + guesses(progress.moves) + "!" : "All 9 clues in " + guesses(progress.moves) + ".");
     $("best-possible").textContent = "Best possible · " + guesses(best);
     if (board.mode === "ranked") {
       const result = globalThis.BWLeague.score(progress.moves,best);
@@ -21648,7 +21655,7 @@ globalThis.BWCloud.boot(() => {
   function showCategories() {
     openPanel("Choose a category", content => {
       const choices = element("div", "category-list");
-      const categories = [{id: "mix", title: "Shuffle all categories"}, ...themes];
+      const categories = [{id: "mix", title: "Shuffle all"}, ...themes];
       for (const category of categories) {
         const option = element("button", "category-option", category.title);
         option.type = "button";
@@ -21802,6 +21809,21 @@ globalThis.BWCloud.boot(() => {
   });
   window.addEventListener("pagehide", () => { if (undoMove) closeUndoWindow(); });
   const together = $("together-menu"), moreMenu = $("more-menu");
+  // Move focus without starting a new game. Enter or Space activates the choice.
+  function arrowKeys(ids,onFocus) {
+    const items=ids.map($);
+    items.forEach((button,index)=>button.addEventListener("keydown",event=>{
+      if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      const steps={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:items.length-1};
+      if (!Object.prototype.hasOwnProperty.call(steps,event.key)) return;
+      event.preventDefault();
+      const next=(steps[event.key]+items.length)%items.length;
+      items[next].focus();
+      onFocus?.(ids[next]);
+    }));
+  }
+  arrowKeys(["daily-mode","unlimited-mode","together-mode"]);
+  arrowKeys(["show-quick","show-teams","show-compete"],id=>chooseGroup(id.slice(5)));
   function hideTogether() { if (together.open) together.close(); }
   function chooseGroup(name) {
     for (const group of ["quick", "teams", "compete"]) {
