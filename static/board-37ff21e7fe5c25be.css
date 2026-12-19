@@ -7649,6 +7649,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
   #panel:has(.review) .dialog-head h2 { font-size:1.26rem; }
   .review { gap:10px; }
   .review-note { padding:9px; gap:9px; }
+  .review-trend h3 { font-size:.88rem; }
   .review-note>.icon { width:32px; height:32px; padding:4px; }
   .review-note h3 { font-size:1rem; }
   #panel-content .review-note p { font-size:.83rem; line-height:1.3; }
@@ -7658,6 +7659,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
   .review-grid .icon { width:17px; height:17px; }
   .review-answer { font-size:1.08rem; }
   .review-answers summary, .review-links #replay-best { font-size:.83rem; }
+  .review-links #replay-best { padding-inline:8px; }
   .review-trend { padding-top:10px; }
 }
 @media (max-width:370px) {
@@ -7665,6 +7667,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
   .review-note>.icon { display:none; }
   .review-links { gap:5px; }
   .review-links #replay-best { padding-inline:6px; }
+  .review-trend h3 { font-size:.86rem; }
   .review-answers summary,.review-links #replay-best { font-size:.78rem; }
   .review-controls { gap:5px; grid-template-columns:40px 1fr 40px; }
   .review-choices button { font-size:.87rem; }

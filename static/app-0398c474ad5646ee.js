@@ -8938,7 +8938,7 @@ globalThis.BWPostgameUI=(()=>{
 
   function allAnswers(board,rows,ways) {
     const details=el("details","review-answers");
-    const summary=el("summary","","All answers & clues");
+    const summary=el("summary","","Full solution");
     const list=el("ol","solution-list");
     for(const row of rows) {
       const step=el("li");
@@ -8965,9 +8965,9 @@ globalThis.BWPostgameUI=(()=>{
     const section=el("section","review-trend");
     section.id="review-trend";
     const n=gaps.length;
-    section.append(el("h3","",n===1?"Your "+key+" progress":"Last "+n+" "+key+" clears"));
+    section.append(el("h3","",n===1?"Your "+key+" progress":key+" · Last "+n+" clears"));
     if(!split) {
-      section.append(el("p","","Finish another "+key+" board to compare your distance from perfect."));
+      section.append(el("p","","Finish another "+key+" board to see if you’re getting closer to perfect."));
       return section;
     }
     const numbers=el("div","review-averages");
@@ -8981,12 +8981,12 @@ globalThis.BWPostgameUI=(()=>{
     const arrow=el("span","","→");
     arrow.setAttribute("aria-hidden","true");
     numbers.append(a,arrow,b);
-    const line=el("p","","Average extra guesses per board");
+    const line=el("p","","Avg. guesses over perfect");
     if(current<prior) {
-      line.textContent="Closer to perfect! Average extra guesses";
+      line.textContent="Avg. extra guesses fell by "+(prior-current).toFixed(1);
       numbers.classList.add("improving");
     }
-    if(current===0 && prior===0)line.textContent="Perfect every time. No extra guesses." ;
+    if(current===0 && prior===0)line.textContent="All perfect. No extra guesses.";
     section.append(line,numbers);
     return section;
   }
@@ -9006,9 +9006,15 @@ globalThis.BWPostgameUI=(()=>{
     if(turn) {
       const {index,actual,after,better}=turn;
       const note=el("p");
-      note.append("On guess "+(index+1)+", ",el("bdi","",actual.name),
-        " left at least "+guesses(after)+" to go. ",el("bdi","",rows[index].name),
-        better?" would have left "+better+".":" would have finished the board.");
+      const alt=rows[index];
+      note.append("On guess "+(index+1)+", ",el("bdi","",actual.name));
+      if(alt.gained.length>actual.gained.length) {
+        note.append(" cleared "+tiles(actual.gained.length)+". ",el("bdi","",alt.name),
+          better?" could have cleared "+alt.gained.length+" and left just "+guesses(better)+" to go.":" would have finished the board.");
+      } else {
+        note.append(" left at least "+guesses(after)+" to go. ",el("bdi","",alt.name),
+          " would have left only "+better+".");
+      }
       intro.append(note);
     } else intro.append(ways);
     banner.append(icon(turn?"bullseye":"trophy"),intro);
@@ -9090,8 +9096,9 @@ globalThis.BWPostgameUI=(()=>{
     if(trend)view.append(progress(trend));
     content.append(view);
     return globalThis.BWPostgame.count(board,total=>{
-      ways.textContent=total===1n?"Only one set of answers clears this board in "+guesses(best)+"."
-        :total.toLocaleString("en-US")+" different sets of answers work in "+guesses(best)+". Order doesn’t count.";
+      const sets=total.toLocaleString("en-US");
+      ways.textContent=total===1n?"Only one set of answers works in "+guesses(best)+"."
+        :sets+" different sets of answers "+(turn?"work in "+guesses(best):"can do it")+". Order doesn’t matter.";
     });
   }
   return Object.freeze({render});

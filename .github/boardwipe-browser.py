@@ -317,6 +317,12 @@ def test():
     assert js("return document.getElementById('play-more').textContent.includes('Resume Unlimited')")
     size(1366,900)
     shot("daily-finish")
+    click("#best-possible")
+    until("document.getElementById('review-ways') && !document.getElementById('review-ways').textContent.startsWith('Counting')")
+    assert js("return document.getElementById('review-trend').textContent.includes('Daily') && !document.getElementById('review-trend').textContent.includes('Unlimited')")
+    measure("review-daily")
+    shot("review-daily")
+    click("#close-panel")
     click("#score-card")
     until("document.getElementById('save-card')")
     shot("card-daily")
@@ -631,6 +637,11 @@ def test():
     for w,h in [(320,568),(375,667),(390,844),(768,900),(1366,850)]:
         size(w,h)
         measure("review-"+str(w))
+        assert js("""return ['.review-answers summary','#replay-best'].every(s=>{
+            const e=document.querySelector(s);
+            const r=document.createRange(); r.selectNodeContents(e);
+            return r.getBoundingClientRect().height<22;
+        })""")
         shot('review-'+str(w))
     click('#review-original')
     assert js("return document.querySelector('#review-answer').textContent==='Alaska' && document.querySelector('#review-original').ariaPressed==='true'")
