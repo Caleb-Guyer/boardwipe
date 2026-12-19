@@ -5860,8 +5860,41 @@ BWVariety.icons.pokemon={"type0":"leafIcon","type1":"venom","typing2":"partners"
   definitions.states.doubles=doubleLetter;
   definitions.countries={ctDouble:doubleLetter,ctStan:entry("Name ending","Use the country’s name in the log. Its last four letters must be S, T, A, N in that order.")};
   definitions.instruments={muDouble:doubleLetter};
+  // Give the rule without listing examples which themselves solve the tile.
+  const plainRules={
+    states:{southAtl:"This Census division follows the southeastern Atlantic coast. It also includes inland states in that region."},
+    elements:{
+      g13:"Use group 13, the vertical column immediately after group 12.",
+      g14:"Use group 14, the column between groups 13 and 15.",
+      g15:"Use group 15, the column between groups 14 and 16.",
+      g16:"Use group 16, the column immediately before the halogens.",
+      glass:"Read the two formulas one symbol at a time. A capital letter begins each element symbol. A lowercase letter continues it."
+    },
+    foods:{
+      potato:"Think of a type of potato or a dish built around it.",
+      salad:"Think of a dish usually served as a salad. Leafy greens are optional.",
+      side:"Think of something commonly served alongside a main dish.",
+      plant:"Think of a plant food that often supplies the protein in a meal.",
+      fruit:"Use the kitchen meaning. Think of produce usually served as fruit.",
+      veg:"Think of produce served with a savory meal. The kitchen category can differ from the botanical one.",
+      nuts:"Think of nuts and seeds in the kitchen, including their spreads.",
+      grain:"Think of a staple grain, a food cooked like one or a plain milled product. A prepared dish can have a different label.",
+      bread:"Think of something baked and served as bread, including flat or quick varieties.",
+      dairy:"Think of food made from animal milk, including frozen desserts made with it.",
+      meat:"Think of cuts and dishes named for the meat they use. Seafood has a separate tile.",
+      sea:"This includes animal foods from fresh water as well as the ocean.",
+      sandwich:"Think of a handheld filling with an outer layer that can be split, folded or rolled.",
+      italy:"An Italian or Italian American menu can include mains, baked goods or desserts.",
+      soup:"Think of a dish simmered and served with its cooking liquid. Thick versions can count too.",
+      rice:"Name a grain or a dish traditionally made with rice or its flour.",
+      noodle:"Shapes and dishes can both count. Think of what you would order from this part of a menu.",
+      cheesy:"Think of a kind of cheese or a dish that usually includes it."
+    }
+  };
   function get(themeId, tag) {
     const added = globalThis.BWVariety?.definitions?.[themeId];
+    if(added && Object.hasOwn(added,tag) && Object.hasOwn(plainRules[themeId]||{},tag))
+      return entry(added[tag].term,plainRules[themeId][tag]);
     if (added && Object.hasOwn(added, tag)) return added[tag];
     if (themeId === "countries" || themeId === "instruments") {
       const glossary = (themeId === "countries" ? globalThis.BWCountries : globalThis.BWInstruments)?.definitions;
@@ -5967,18 +6000,38 @@ BWVariety.icons.pokemon={"type0":"leafIcon","type1":"venom","typing2":"partners"
     artists:"Think of the name on a song credit. Try a band name or a solo artist’s stage name.",
     pokemon:"Think of one species at a time. Different stages in the same evolution line can have different traits."
   };
+  const focusTips={
+    sports:{
+      board:"Picture what the athlete stands on while moving. The board can travel over different surfaces.",
+      disc:"Think of sports where players throw a flat, round object to a teammate or toward a target.",
+      distance:"Think of a field event where the result is measured from the throwing area to the landing point.",
+      hoop:"Picture a raised ring with a net. Consider different versions of the sport, including adapted events.",
+      horse:"Think of equestrian events. A race, a judged event or a team game could involve a rider.",
+      lift:"Picture a competitor trying to raise a heavy load. Think beyond training exercises to named competitions.",
+      sBeach:"Think of a sport with a sand version. The surface matters more than being near the sea.",
+      sled:"Picture the vehicle a competitor rides on runners. Think about how it gets moving and who steers it.",
+      stick:"Look for sports played with a hockey stick. The playing surface can change.",
+      target:"Picture concentric rings. Think of a sport where players aim toward the center."
+    },
+    elements:{
+      liquid:"Think of an element that flows at room temperature under ordinary pressure. It must already be liquid at 20°C.",
+      gas:"Think of a pure element that is a gas at 20°C under ordinary pressure."
+    },
+    movies:{seuss:"Think back to rhyming picture books that became films. Give the movie title, even if the book’s title was different."},
+    foods:{spice:"Think of the leaves, seeds, bark or roots used in small amounts to flavor a dish."},
+    people:{france:"Think of someone known for their work in French culture, sport, science or public life. The clue checks nationality."}
+  };
   function guide(theme,tag) {
     const id=theme.id, label=theme.clues[tag]||"";
     const def=get(id,tag);
     if(def?.meaning)return def.meaning;
+    if(focusTips[id]?.[tag])return focusTips[id][tag];
     if(eras[id]?.includes(tag))return id==="tv"?"Use the year the series first aired, even if later seasons came out in another decade.":"Think of when this specific title first came out. A sequel can fall in a different decade.";
     if(/^(?:water|salt|co2|quartz)$/.test(tag)&&id==="elements")return "Think of the formula for this substance. Name one element in it, or type that element’s symbol.";
-    if(id==="elements" && /^sym|startsC/.test(tag))return "Use the first letter of the element’s chemical symbol. The English name can begin with a different letter.";
+    if(id==="elements" && /^(?:sym|startsC)/.test(tag))return "Use the first letter of the element’s chemical symbol. The English name can begin with a different letter.";
     if(/digit/i.test(label))return "Use the title shown in the log. Look for a written digit from 0 to 9. Roman numerals use letters.";
     if(/one.word|two.word|multiword|space/i.test(label))return "Count the parts separated by spaces in the full name shown in the log. A hyphen alone doesn’t add a word.";
     if(/letter|starts|begins|ends|under 6/i.test(label))return "Use the full name shown in the log. Count letters, skipping spaces and punctuation. Shortcuts still use the full name.";
-    if(id==="sports" && /^(disc|sled|board|stick|target|horse|hoop|lift|distance|bar)$/.test(tag))
-      return "Think of what the athlete actually uses or does to score. A specific discipline can fit even if the whole sport doesn’t.";
     if(id==="animals" && /^a[A-Z]/.test(tag))return "Think about where the animal regularly feeds, rests or breeds. Several habitats can fit the same animal.";
     if(id==="movies" && /^(pixar|disneyAnimation|ghibli|dreamworks|illumination)$/.test(tag))return "Picture the animation studio’s logo at the start of the movie. Where you streamed it doesn’t decide who made it.";
     if(id==="tv" && /^(us|uk|japan|korea)$/.test(tag))return "Use the country where the series was produced. The story can be set somewhere else.";
