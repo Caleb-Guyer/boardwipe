@@ -7,9 +7,9 @@
   <meta name="description" content="Clear nine clues in as few guesses as possible. Play the Daily board, try Unlimited or join friends with a room code.">
   <title>Boardwipe · Trivia puzzles</title>
   <link rel="icon" href="./static/icon-7b4828a54917365f.png" type="image/png">
-  <link rel="stylesheet" href="./static/board-61aaa26899ff6d7c.css">
+  <link rel="stylesheet" href="./static/board-97bb3a4ff5f9a036.css">
   <script defer src="./static/layouts-0f6fbe03062af3ba.js"></script>
-  <script defer src="./static/app-e60af1279657df96.js"></script>
+  <script defer src="./static/app-94ff16453c90bfdb.js"></script>
 </head>
 <body class="opening-game">
 <style>
@@ -171,6 +171,14 @@
             <span id="daily-next"></span>
             <button type="button" id="daily-ready" hidden>Play today’s board</button>
           </div>
+          <details id="testing-invite" hidden>
+            <summary>Share anonymous play counts?</summary>
+            <p id="testing-explain"></p>
+            <div>
+              <button type="button" id="testing-yes">Share counts</button>
+              <button type="button" id="testing-no">No thanks</button>
+            </div>
+          </details>
         </section>
         <section class="log-section" id="guess-log" aria-labelledby="log-heading">
           <div class="log-head">
