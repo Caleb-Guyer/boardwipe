@@ -64,6 +64,7 @@ def first_steps():
     shot("daily-phone")
     size(320,568)
     shot("daily-small")
+    assert measure("new-phone")["submitEnd"]<=568
     size(320,568)
     show("")
     assert js("return !document.querySelector('#practice-offer').hidden && !document.querySelector('dialog[open]')")
@@ -95,6 +96,7 @@ def first_steps():
     call("/refresh",{})
     until("document.querySelectorAll('#tiles .tile').length===9")
     assert js("return document.getElementById('practice-offer').hidden")
+    assert js("return document.getElementById('score-card').hidden")
     click("#help-button");click("#help-practice")
     until("document.querySelectorAll('#practice-grid .tile').length===9")
     click("#close-panel")
@@ -180,7 +182,25 @@ def test():
     shot("finished")
     size(390,844)
     shot("won-mobile")
+    click("#score-card")
+    until("document.getElementById('save-card')")
+    shot("card")
+    assert js("""const e=document.getElementById("score-preview"), desc=e.getAttribute("aria-label");
+    return e.width===1080 && e.height===1080 && desc.includes("3 guesses") && !/Dakota|Louisiana|Massachusetts/.test(desc) &&
+        document.getElementById("save-card").download.endsWith(".png")""")
+    import base64
+    from pathlib import Path
+    js("""const a=document.getElementById("save-card");
+       fetch(a.href).then(r=>r.blob()).then(b=>{const file=new FileReader();
+          file.onload=()=>window.scorePNG=file.result;file.readAsDataURL(b)})""")
+    until("window.scorePNG && window.scorePNG.startsWith('data:image/png;base64,')")
+    Path("snapshots/card-png.png").write_bytes(base64.b64decode(js("return window.scorePNG.split(',')[1]")))
     size(320,568)
+    measure("scorecard-small")
+    shot("card-small")
+    click("#close-panel")
+    until("!document.getElementById('score-preview')")
+    assert js("return document.activeElement.id==='score-card'")
     click("#testing-invite summary")
     measure("testing-consent")
     click("#testing-yes")
@@ -230,6 +250,10 @@ def test():
     assert js("return document.getElementById('play-more').textContent.includes('Resume Unlimited')")
     size(1366,900)
     shot("daily-finish")
+    click("#score-card")
+    until("document.getElementById('save-card')")
+    shot("card-daily")
+    click("#close-panel")
     click("#week-toggle")
     until("document.getElementById('week-goal').open")
     assert js("return document.querySelectorAll('#week-stamps .played').length===1")

@@ -6540,7 +6540,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
   color:#103f37; background:#a1edcf; border-color:#185849; box-shadow:0 2px #185849;
 }
 #tiles .tile.cleared:not(.duel-p1):not(.duel-p2) .clue-info { color:inherit; }
-#tiles .tile.cleared:not(.duel-p1):not(.duel-p2) .tile-check { background:#125c49; }
+#tiles .tile.cleared:where(:not(.duel-p1,.duel-p2,.match-prior,.match-new)) .tile-check { background:#125c49; }
 #tiles .tile-check { width:21px; height:21px; font-size:.86rem; line-height:21px; }
 #normal-game .sidebar, #normal-game .board-section { min-width:0; }
 #normal-game :is(.guess-card,.finish-card,.log-section) { border-radius:18px; }
@@ -6574,6 +6574,7 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
 #normal-game .log-head { justify-content:flex-start; }
 #normal-game .log-head h2 { font-size:1.08rem; letter-spacing:-.035em; }
 #guess-log .log-replay { margin-left:auto; }
+#guess-log .log-replay .icon { display:none; }
 #guess-log .count { border:0; background:#efeee6; border-radius:6px; }
 #log-empty { padding:0; margin:8px 0 0; border:0; line-height:1.45; font-size:.94rem; }
 #guess-log:has(#log-empty:not([hidden])) { border:1.5px dashed #b2b3b4; background:#fffefa99; }
@@ -7063,7 +7064,25 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
   .board-intro .category-title { min-height:36px; }
   .board-intro h1:has(.category-title) { font-size:1.38rem; }
 }
+@media(max-width:450px), (min-width:741px) and (max-width:900px) {
+  html:not(.large-clues) #tiles .tile-name.long-word {
+    font-family:"Segoe UI",Arial,sans-serif;
+    letter-spacing:-.035em;
+    hyphens:auto;
+  }
+}
+@media(max-width:355px) {
+  html:not(.large-clues) #tiles .tile-name.long-word { font-size:.82rem; }
+}
 @media (max-width:740px) and (max-height:610px) {
+  .game-header { padding-block:2px 4px; gap:0 5px; }
+  .game-header .play-tabs { padding:2px; }
+  .board-intro { margin:8px 0; padding-block:6px; }
+  .board-intro:has(#practice-offer:not([hidden])) .edition { position:absolute; clip-path:inset(50%); }
+  .board-intro h1 { font-size:1.38rem; }
+  #tiles .tile { min-height:68px; padding-block:3px; }
+  #normal-game .section-head { margin-bottom:4px; }
+  #guess-card { padding:8px; }
   /* Leave room for Play guess in Unlimited without shrinking clue type. */
   .board-intro:has(#new-board:not([hidden])) #board-goal {
     position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
@@ -7218,7 +7237,35 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
   #panel-content .practice-note { display:none; }
 }
 
-/* Progress stays immediate, with a short ripple only for fresh multi-tile clears. */
+/* Use compositor-only motion, triggered once per newly cleared tile. */
+@media(prefers-reduced-motion:no-preference) {
+  #tiles .tile.pop:not(.combo-pop) { animation:combo-clear .4s cubic-bezier(.22,.77,.27,1) backwards; }
+  #tiles .pop:not(.combo-pop) .tile-check { animation:combo-check .33s ease-out .05s backwards; }
+  #tiles .pop .tile-credit { animation:credit-arrive .3s ease-out calc(var(--hit-delay,0s) + .035s) backwards; }
+  #tiles .pop .tile-check::before, #tiles .pop .tile-check::after {
+    position:absolute; pointer-events:none; content:""; inset:0; margin:auto; width:13px; height:13px;
+    background:#ffb700; clip-path:polygon(50% 0,65% 36%,100% 50%,65% 63%,50% 100%,35% 63%,0 50%,35% 36%);
+    animation:clear-spark .52s ease-out calc(var(--hit-delay,0s) + .08s) both;
+    --offset:14px,-11px;
+  }
+  #tiles .pop .tile-check::after { --offset:-16px,-9px; width:10px; height:10px; }
+  #meter .fill { animation:meter-fill .34s ease-out var(--hit-delay) backwards; }
+  #finish-card:not([hidden]) .win-mark { animation:combo-check .36s cubic-bezier(.3,.8,.2,1.12) backwards; }
+  .game-header .brand:hover .brand-mark i:nth-child(2) { transform:translate(3px,-4px) rotate(32deg); }
+  .game-header .brand-mark i { transition:transform .2s ease; }
+  @keyframes credit-arrive { from { opacity:0; transform:translateY(4px); } }
+  @keyframes clear-spark {
+    0% { opacity:0; transform:scale(.3); }
+    40% { opacity:1; transform:translate(var(--offset)) scale(1); }
+    100% { opacity:0; transform:translate(var(--offset)) scale(.1) rotate(40deg); }
+  }
+  @keyframes meter-fill {
+    0% { transform:scale(.65); opacity:.2; }
+    55% { transform:scale(1.19); }
+    100% { transform:none; opacity:1; }
+  }
+}
+
 @media(prefers-reduced-motion:no-preference) {
   .board .tile.combo-pop { animation:combo-clear .41s cubic-bezier(.2,.75,.24,1) var(--hit-delay) backwards; }
   .board .combo-pop .tile-check { animation:combo-check .34s ease-out calc(var(--hit-delay) + 50ms) backwards; }
@@ -7245,27 +7292,81 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
 }
 #personal-best { display:flex; margin:10px 0; align-items:center; gap:9px; padding:9px 10px; background:#ffe599; color:#46310c; border-radius:8px; font-size:.91rem; line-height:1.35; font-weight:720; }
 #personal-best .icon { width:22px; height:22px; flex-shrink:0; }
-#share-actions:has(#copy-result:not([hidden])) { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
-#share-actions:has(#copy-result:not([hidden])) button { font-size:.89rem; min-height:44px; padding:8px 4px; gap:5px; border-radius:8px; }
-#copy-result:not([hidden]) + #share-button { background:#f8fff2; }
-#copy-result:not([hidden]) + #share-button:hover { background:white; }
-.result-fallback { font:inherit; line-height:1.45; width:100%; min-height:11em; margin-top:12px; padding:10px; border:1.5px solid; border-radius:8px; background:white; resize:vertical; }
-@media(max-width:360px), (min-width:741px) and (max-width:990px) {
-  #share-actions:has(#copy-result:not([hidden])) .icon { display:none; }
+/* Keep the next board one tap away. All three share formats are secondary. */
+#finish-card {
+  background:linear-gradient(#cff8e6,transparent 160px),var(--card);
+}
+#finish-card .win-mark {
+  background:var(--sun);
+  padding:7px;
+  border:1.5px solid;
+  border-radius:13px;
+  box-shadow:0 2px;
+  margin-left:6px;
+}
+#finish-card .win-mark .icon { width:25px; height:25px; }
+#win-detail { margin:8px 0 12px; font-size:.975rem; line-height:1.38; }
+#best-possible { display:block; text-align:left; margin:4px 0; min-height:30px; }
+#finish-card #play-more, #finish-card #share-button, .score-actions .primary {
+  margin:0; border-radius:11px; font-size:.96rem; font-weight:750; min-height:46px;
+}
+#finish-card #play-more {
+  display:block;
+  color:var(--ink);
+  background:var(--orange);
+  border:2px solid;
+  box-shadow:0 3px;
+  margin-bottom:14px;
+  clear:both;
+}
+#finish-card #play-more:hover { background:#ff996e; }
+#finish-card #play-more:active { transform:translateY(2px); box-shadow:0 1px; }
+#share-actions:has(#copy-result:not([hidden])) {
+  display:grid; grid-template-columns:1fr 1fr 1.1fr; gap:3px;
+}
+#share-actions:has(#copy-result:not([hidden])) :is(button,#share-button) {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+  color:var(--ink); background:transparent; border:0; box-shadow:none;
+  min-width:0; min-height:59px; padding:7px 2px; gap:5px; border-radius:9px;
+  font-size:.8rem; line-height:1.2; font-weight:680; text-wrap:balance; overflow-wrap:anywhere;
+}
+#share-actions:has(#copy-result:not([hidden])) :is(button,#share-button):hover { background:#f3f2ec; }
+#share-actions:has(#copy-result:not([hidden])) .icon { width:22px; height:22px; }
+#finish-card .win-rewards:has(> :not([hidden])) {
+  border-top:1px solid var(--line); margin-top:12px; padding-top:5px;
+}
+#finish-card #perfect-progress {
+  font-size:.85rem; background:#fff2cd; box-shadow:none; border:0; margin:0 0 10px; border-radius:9px;
+}
+#finish-card #perfect-progress:hover { background:#ffe38d; }
+#finish-card #week-goal { margin:6px 0 0; border-bottom:none; border-color:var(--line); }
+#finish-card #testing-invite { margin:6px 0 0; border-color:var(--line); color:var(--muted); }
+#finish-card #xp-board { margin:2px 0; }
+#finish-card #xp-board .xp-reward { width:100%; background:transparent; padding-inline:3px; border-radius:8px; }
+#finish-card #xp-board .xp-reward:hover { background:#dcf7eb; }
+#finish-card #xp-board .xp-reward span:last-child { margin-left:auto; border:0; padding-left:2px; }
+#panel:has(.score-art) { width:min(490px,calc(100% - 22px)); padding:17px; }
+#panel:has(.score-art) .dialog-head { border:0; padding:0; margin-bottom:13px; }
+#panel .score-art {
+  display:block; aspect-ratio:1; width:min(100%, max(168px, calc(100dvh - 225px)));
+  margin-inline:auto; border-radius:12px;
+}
+#panel-content .score-note { margin:11px 0; font-size:.9rem; line-height:1.35; color:var(--muted); text-align:center; }
+.score-actions { display:flex; gap:9px; }
+.score-actions .primary { flex:1; padding:10px 7px; text-align:center; text-decoration:none; }
+.score-actions button + #save-card { background:white; }
+.score-actions a:focus-visible { outline:3px solid #1853aa; }
+@media(max-width:375px) {
+  #panel:has(.score-art) { padding:12px; }
+  .score-actions .primary { font-size:.87rem; }
 }
 
+.result-fallback { font:inherit; line-height:1.45; width:100%; min-height:11em; margin-top:12px; padding:10px; border:1.5px solid; border-radius:8px; background:white; resize:vertical; }
+
+
 /* Keep the score and Best possible prominent, with reward details in Profile. */
-#xp-board { margin:7px 0; }
-#xp-board .xp-reward {
-  font-size:.9rem;
-  border:0;
-  padding:7px 9px;
-  box-shadow:none;
-  min-height:39px;
-  background:#ffffff91;
-  color:#22452f;
-}
-#xp-board .xp-reward:hover { background:#fff; }
+#xp-board .xp-reward { font-size:.9rem; border:0; box-shadow:none; min-height:39px; color:#22452f; }
 #xp-board .xp-reward::after { content:none; }
-#xp-board .xp-reward span:last-child { border-left-color:#95b49b; text-decoration:underline; text-underline-offset:3px; }
+#xp-board .xp-reward span:last-child { text-decoration:underline; text-underline-offset:3px; }
+
 .profile-result { display:flex; align-items:center; gap:10px; padding:12px; margin-bottom:12px; border-radius:9px; background:#d6f2da; font-weight:650; line-height:1.45; }
