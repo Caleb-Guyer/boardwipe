@@ -446,6 +446,27 @@ def test():
     click("#clarify-guess button")
     until("document.querySelector('#history').textContent.includes('LeBron James')")
     print("PASS coverage pack loads, aliases, distinct answers and no-turn initials",flush=True)
+    for code,typed,earned,kept in [
+        ("games-n","The Lego Movie Videogame","A LEGO game","A first-person shooter"),
+        ("games-4","3D PUZZLE - Modern House","A puzzle game","A shooter"),
+        ("movies-a","Venom","An action film","A comedy"),
+        ("tv-0","Monk","Mystery","Reality or game show"),
+        ("people-0","Larry Bird","Basketball player","Soccer player"),
+        ("animals-1u","Purple Shore Crab","Has pincers","Uses freshwater habitat"),
+        ("foods-2","wild rice","Made with rice","Meat or meat dish")]:
+        show("u=v12-"+code)
+        until("document.querySelector('#log-count').textContent==='0'")
+        typeIn("#guess",typed+chr(0xe007))
+        until("document.querySelector('#log-count').textContent==='1'")
+        state=js("return Object.fromEntries([...document.querySelectorAll('#tiles .tile')].map(t=>[t.querySelector('.tile-name').textContent,t.classList.contains('cleared')]))")
+        assert state.get(earned) is True and state.get(kept) is False,(code,typed,state)
+    show("u=v12-instruments-79")
+    typeIn("#guess","dulcimer"+chr(0xe007))
+    until("!document.querySelector('#clarify-guess').hidden")
+    assert js("return document.querySelector('#log-count').textContent==='0' && document.querySelectorAll('#clarify-guess button').length===2")
+    click("#clarify-guess button")
+    until("document.querySelector('#history').textContent.includes('Hammered dulcimer')")
+    print("PASS clue accuracy earned and unearned tiles, ambiguous instruments",flush=True)
     show("u=v12-foods-m")
     typeIn("#guess","Cereal"+chr(0xe007))
     until("!document.querySelector('#clue-help').hidden && document.querySelector('#feedback').textContent.includes('No matching')")
