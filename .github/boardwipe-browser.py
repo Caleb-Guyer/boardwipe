@@ -47,7 +47,21 @@ def measure(label):
     return result if not result["modal"] else check_modal(result)
 def check_modal(result):
     if result["modal"]:assert result["modal"][1]<=result["modal"][0]+2
+def shot(name):
+    import base64
+    from pathlib import Path
+    js("scrollTo(0,0)")
+    time.sleep(.3)
+    folder=Path('snapshots')
+    folder.mkdir(exist_ok=True)
+    (folder/(name+'.png')).write_bytes(base64.b64decode(call('/screenshot',None)))
 def first_steps():
+    size(1366,768)
+    show("")
+    until("!document.getElementById('practice-offer').hidden")
+    shot("daily")
+    size(390,844)
+    shot("daily-phone")
     size(320,568)
     show("")
     assert js("return !document.querySelector('#practice-offer').hidden && !document.querySelector('dialog[open]')")
@@ -71,6 +85,7 @@ def first_steps():
     until("!document.getElementById('practice-done').hidden")
     assert js("return getComputedStyle(document.querySelector('#practice-grid .combo-pop')).animationName")=="none"
     measure("lesson-done")
+    shot("lesson")
     click("#practice-done")
     assert js("return document.querySelector('#tiles').innerText") == original
     assert js("return document.querySelector('#log-count').textContent")=="0"
@@ -99,11 +114,19 @@ def test():
     };""")
     size(1366,768)
     show("u=v12-states-3")
+    shot("unlimited")
+    click("#more-button")
+    shot("more")
+    click("#more-close")
+    click("#together-mode")
+    shot("together")
+    click("#together-close")
     for w,h in [(1366,768),(1280,720),(1024,640),(768,1024),(390,844),(360,740),(320,568)]:
         size(w,h)
         js("scrollTo(0,0)")
         time.sleep(.14)
         dimensions=measure(str(w))
+        if w in (320,390,1024):shot("narrow-"+str(w))
         assert dimensions["gridEnd"]<=h
         assert dimensions["info"]>=32
         assert dimensions["submitEnd"]<=h
@@ -133,6 +156,7 @@ def test():
     typeIn("#guess","Califronia");click("#guess-form button")
     until("!document.querySelector('#undo-correction').hidden")
     measure("correction")
+    shot("played")
     size(375,384)
     js("document.getElementById('guess').focus()")
     time.sleep(.25)
@@ -150,6 +174,10 @@ def test():
     until("!document.querySelector('#finish-card').hidden")
     measure("finish")
     assert js("return !samples.length && !document.getElementById('testing-invite').hidden")
+    size(1366,850)
+    shot("finished")
+    size(390,844)
+    shot("won-mobile")
     size(320,568)
     click("#testing-invite summary")
     measure("testing-consent")
