@@ -2,15 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual, viewport-fit=cover">
   <meta name="theme-color" content="#faf8ef">
   <meta name="description" content="Clear nine clues in as few guesses as possible. Play the Daily board, try Unlimited or join friends with a room code.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./static/touch-a7d11bc79346c35a.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Boardwipe">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Boardwipe · Trivia puzzles</title>
   <link rel="icon" href="./static/icon-7b4828a54917365f.png" type="image/png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2042%2042'%3E%3Cg%20stroke%3D'%23222438'%20stroke-width%3D'2.6'%20transform%3D'rotate(-7%2021%2021)'%3E%3Crect%20x%3D'4'%20y%3D'5'%20width%3D'14'%20height%3D'14'%20rx%3D'3.7'%20fill%3D'%23ffda62'%2F%3E%3Crect%20x%3D'24'%20y%3D'4'%20width%3D'14'%20height%3D'14'%20rx%3D'3.7'%20fill%3D'%23ff8051'%20transform%3D'rotate(17%2031%2011)'%2F%3E%3Crect%20x%3D'4'%20y%3D'23'%20width%3D'14'%20height%3D'14'%20rx%3D'3.7'%20fill%3D'%23a9a2ff'%2F%3E%3Crect%20x%3D'22'%20y%3D'23'%20width%3D'14'%20height%3D'14'%20rx%3D'3.7'%20fill%3D'%2383e3bf'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-  <link rel="stylesheet" href="./static/board-0801b9376f478d2b.css">
+  <link rel="stylesheet" href="./static/board-83cf858a72463b0d.css">
   <script defer src="./static/layouts-258961996cf86cae.js"></script>
-  <script defer src="./static/app-003bc5947c5655df.js"></script>
+  <script defer src="./static/app-a19221b899b8e559.js"></script>
 </head>
 <body class="opening-game">
 <style>
@@ -22,8 +28,11 @@
     #pack-status::backdrop {background:rgb(21 29 35 / .34)}
     #pack-status p {margin:0 0 12px;font-weight:700}
     #pack-status button,#launch-retry {min-height:44px;padding:8px 18px;font:inherit;border:2px solid;border-radius:10px;background:white;cursor:pointer;color:#212123}
+    #pack-offline {display:block;width:100%;margin-top:12px;background:#ffda62!important}
+    #pack-offline[hidden] {display:none}
+    #launch-status .brand-mark {display:grid;width:48px;height:48px;margin:0 auto 18px}
   </style>
-  <div id="launch-status" role="status">Opening Boardwipe…
+  <div id="launch-status" role="status"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Opening Boardwipe…
     <button id="launch-retry" type="button" hidden>Reload</button>
     <noscript>Enable JavaScript to play.</noscript>
   </div>
@@ -31,6 +40,7 @@
     <p id="pack-message" role="status">Loading board…</p>
     <button id="pack-retry" type="button" hidden>Retry</button>
     <button id="pack-back" type="button">Back</button>
+    <button id="pack-offline" type="button" hidden>Play U.S. states offline</button>
   </dialog>
   <script>
     (() => {
@@ -253,6 +263,10 @@
       <button id="stats-button" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="stats" aria-hidden="true"></span>Your stats</button>
       <button id="play-options" type="button" aria-haspopup="dialog" aria-controls="panel"><span class="icon" data-icon="settings" aria-hidden="true"></span>Play options</button>
     </div>
+    <button type="button" id="app-tools" aria-haspopup="dialog" aria-controls="panel" hidden>
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="app-label">Install Boardwipe</span><span class="app-arrow" aria-hidden="true">›</span>
+    </button>
   </dialog>
   <dialog class="game-picker" id="together-menu" aria-labelledby="together-title">
     <div class="dialog-head"><h2 id="together-title">Together</h2><button class="close-button" id="together-close" type="button" aria-label="Close Together"><span class="icon" data-icon="close" aria-hidden="true"></span></button></div>
