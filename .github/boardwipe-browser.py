@@ -435,7 +435,9 @@ def pwa_checks():
             if path.startswith("/boardwipe/"):path=path[len("/boardwipe"):]
             return super().translate_path(path)
         def send_head(self):
-            if self.path.endswith(".js") and self.server.slow_start:time.sleep(1.8)
+            if self.path.endswith(".js") and self.server.preview:
+                self.send_error(503)
+                return None
             return super().send_head()
         def guess_type(self,path):
             if str(path).endswith(".webmanifest"):return "application/manifest+json"
@@ -454,11 +456,16 @@ def pwa_checks():
         cdp("Network.enable")
         ua("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1","iPhone")
         cdp("Emulation.setEmulatedMedia",features=[])
-        test_server.slow_start=True
-        cdp("Page.navigate",url=root+"#app")
+        # Inspect the immediately available shell without its deferred JS.
+        # WebDriver normally waits until all scripts have finished.
+        test_server.preview=True
+        call("/url",{"url":root+"index.html?launch-check"})
         until("location.href.startsWith("+json.dumps(root)+") && document.body?.classList.contains('opening-game') && document.getElementById('launch-status')?.getClientRects().length")
+        assert js("return getComputedStyle(document.querySelector('#launch-status i')).animationName==='launch-tile'")
+        time.sleep(.52)
         shot("app-opening")
-        test_server.slow_start=False
+        test_server.preview=False
+        visit("#app")
         until("navigator.serviceWorker.controller && document.querySelector('#app-storage')?.textContent.includes('categories saved')")
         until("document.querySelector('#panel').open && document.querySelector('#app-platform').textContent.includes('Home Screen')")
         assert js("return location.href===arguments[0]",root)
@@ -1337,7 +1344,7 @@ with TemporaryDirectory() as tmp:
         opts={"binary":shutil.which("google-chrome"),"args":["--headless=new","--disable-background-networking","--disable-extensions","--disable-sync","--disable-dev-shm-usage","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost","--user-data-dir="+tmp]}
         session=request("/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})
         prefix="/session/"+session["sessionId"]
-        try:test()
+        try:pwa_checks()
         finally:urlopen(Request("http://127.0.0.1:9515"+prefix,method="DELETE"),timeout=10).close()
     finally:
         driver.terminate();driver.wait(timeout=10);server.shutdown()
