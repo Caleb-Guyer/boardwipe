@@ -1344,7 +1344,7 @@ with TemporaryDirectory() as tmp:
         opts={"binary":shutil.which("google-chrome"),"args":["--headless=new","--disable-background-networking","--disable-extensions","--disable-sync","--disable-dev-shm-usage","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost","--user-data-dir="+tmp]}
         session=request("/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})
         prefix="/session/"+session["sessionId"]
-        try:pwa_checks()
+        try:test()
         finally:urlopen(Request("http://127.0.0.1:9515"+prefix,method="DELETE"),timeout=10).close()
     finally:
         driver.terminate();driver.wait(timeout=10);server.shutdown()
