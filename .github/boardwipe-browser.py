@@ -47,10 +47,10 @@ def measure(label):
     return result if not result["modal"] else check_modal(result)
 def check_modal(result):
     if result["modal"]:assert result["modal"][1]<=result["modal"][0]+2
-def shot(name):
+def shot(name,reset=True):
     import base64
     from pathlib import Path
-    js("scrollTo(0,0)")
+    if reset:js("scrollTo(0,0)")
     time.sleep(.3)
     folder=Path('snapshots')
     folder.mkdir(exist_ok=True)
@@ -108,6 +108,116 @@ def first_steps():
     assert js("""const n=BoardwipeEngine.parseRoundCode(location.hash.slice(3)).seed,cat=BoardwipeEngine.mixedCategory(n);
        return BWStarterBoards[cat].includes(BWBoardSets.index(cat,n))""")
     print("PASS optional welcome, lesson, keyboard input, reduced motion, reload and Unlimited starter",flush=True)
+def tap(selector):
+    # W3C touch events are sent directly to the isolated Linux browser.
+    x,y=js("const r=document.querySelector(arguments[0]).getBoundingClientRect(); return [Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]",selector)
+    call("/actions",{"actions":[{"type":"pointer","id":"finger","parameters":{"pointerType":"touch"},"actions":[
+        {"type":"pointerMove","origin":"viewport","duration":0,"x":x,"y":y},
+        {"type":"pointerDown","button":0},{"type":"pause","duration":70},{"type":"pointerUp","button":0}]}]})
+    time.sleep(.14)
+
+def mobile_checks():
+    failures=[]
+    def check(label,all_tiles=True):
+        time.sleep(.26)
+        shot(label,False)
+        measure(label)
+        result=js("""
+          const q=s=>document.querySelector(s), r=x=>x.getBoundingClientRect();
+          const a=visualViewport.offsetTop,b=a+visualViewport.height,tiles=[...document.querySelectorAll("#tiles .tile")];
+          const visible=e=>r(e).height&&r(e).top>=a-1&&r(e).bottom<=b+1;
+          const controls=[...document.querySelectorAll("#guess,#guess-form button,#undo-correction,#confirm-finish,.guess-choice,#feedback")].filter(el=>r(el).height>0);
+          const bad=tiles.filter(t=>{
+            const name=r(t.querySelector(".tile-name")),box=r(t),icon=t.querySelector(".clue-info span");
+            return name.left<box.left-1||name.right>box.right+1||name.top<box.top||name.bottom>box.bottom+1||
+              icon&&r(icon).bottom>name.top+1&&r(icon).right>name.left+1;
+          });
+          return {keyboard:q("#normal-game").classList.contains("typing"),focus:document.activeElement.id,
+            top:r(q("#tiles")).top, bottom:r(q("#tiles")).bottom, available:[a,b],
+            clues:tiles.filter(visible).length,overlaps:bad.map(t=>t.innerText),
+            controls:controls.filter(x=>!visible(x)).map(x=>x.id||x.className),
+            hit:[r(q("#guess")).height,r(q("#guess-form button")).height],font:getComputedStyle(q("#guess")).fontSize};
+        """)
+        print("KEYBOARD",label,json.dumps(result),flush=True)
+        if (all_tiles and result["clues"]!=9) or result["controls"] or result["overlaps"] or not result["keyboard"] or result["focus"]!="guess" or min(result["hit"])<44 or float(result["font"][:-2])<16:
+            failures.append(label)
+    size(390,844)
+    show("u=v12-states-8p")
+    js("scrollTo(0,0); window.lostFocus=0; document.getElementById('guess').addEventListener('blur',()=>lostFocus++)")
+    typeIn("#guess","Califronia")
+    for w,h in [(390,458),(360,370),(320,300),(667,230),(390,458)]:
+        size(w,h)
+        check("keys-"+str(w))
+    tap("#guess-form button")
+    until("!document.getElementById('undo-correction').hidden")
+    check("keys-undo")
+    assert js("return lostFocus===0 && document.querySelector('#log-count').textContent==='1'")
+    tap("#undo-correction")
+    check("keys-edit")
+    assert js("return lostFocus===0 && document.querySelector('#guess').value==='Califronia' && document.querySelector('#log-count').textContent==='0'")
+    tap("#hide-keyboard")
+    size(390,844)
+    until("!document.querySelector('#normal-game').classList.contains('typing')")
+    assert js("return document.activeElement.id!=='guess' && document.querySelector('#guess').value==='Califronia'")
+    shot("after-keyboard",False)
+    # A resizes-visual keyboard keeps the page height and can pan the viewport.
+    show("u=v12-movies-9y")
+    js("""scrollTo(0,0);document.getElementById('guess').focus();
+        Object.defineProperties(visualViewport,{height:{value:400,configurable:true},offsetTop:{value:35,configurable:true}});
+        visualViewport.dispatchEvent(new Event('resize'));""")
+    check("visual-viewport")
+    typeIn("#guess","ZZZUNKNOWN"+chr(0xe007))
+    until("document.querySelector('#feedback.error')")
+    check("visual-error")
+    js("""delete visualViewport.height; delete visualViewport.offsetTop; visualViewport.dispatchEvent(new Event('resize'))""")
+    until("!document.querySelector('#normal-game').classList.contains('typing')")
+    assert js("return document.getElementById('guess').value==='ZZZUNKNOWN'")
+    show("u=v12-people-1j")
+    size(375,405)
+    typeIn("#guess","LBJ"+chr(0xe007))
+    until("!document.querySelector('#clarify-guess').hidden")
+    check("keys-choices")
+    tap("#clarify-guess button")
+    until("document.getElementById('log-count').textContent==='1'")
+    check("keys-chosen")
+    js("document.documentElement.classList.add('large-clues');BWPerformance.keepVisible()")
+    check("keys-large",False)
+    js("document.documentElement.classList.remove('large-clues')")
+    size(320,568)
+    show("u=v12-movies-6")
+    time.sleep(.2)
+    js("scrollTo(0,0)")
+    if measure("short-movie")["submitEnd"]>568:failures.append("short movie")
+    typeIn("#guess","Action")
+    size(320,322)
+    check("keys-compact")
+    typeIn("#guess",chr(0xe00c))
+    until("!document.getElementById('normal-game').classList.contains('typing')")
+    assert js("return document.querySelector('#guess').value==='Action'")
+    size(375,667)
+    show("u=v12-states-3k")
+    click("#guess")
+    size(375,375)
+    names=js("return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode('v12-states-3k',BWThemes))")
+    for i,name in enumerate(names):
+        typeIn("#guess",name+chr(0xe007))
+        until("document.querySelector('#log-count').textContent==='"+str(i+1)+"'")
+        if i<len(names)-1:check("keys-combo"+str(i))
+    size(375,667)
+    until("!document.getElementById('normal-game').classList.contains('typing') && !document.getElementById('finish-card').hidden")
+    assert js("return document.activeElement.id==='win-title'")
+    shot("keys-finish",False)
+    for w,h in [(1024,580),(1280,620),(1366,650)]:
+        size(w,h);show("u=v12-games-1j")
+        js("scrollTo(0,0);document.getElementById('guess').focus()")
+        time.sleep(.15)
+        result=measure("laptop-"+str(w))
+        assert js("return !document.getElementById('normal-game').classList.contains('typing')")
+        if max(result["gridEnd"],result["submitEnd"])>h or result["scroll"]>1:failures.append("laptop "+str(w))
+        if w==1024:shot("short-chromebook",False)
+    assert not failures,failures
+    print("PASS phone keyboards, touch submission, drafts, undo, choices, combo, win and short laptops",flush=True)
+
 def test():
     first_steps()
     js("""window.samples=[];const real=window.fetch;
@@ -830,6 +940,7 @@ def test():
     click("#more-button");click("#play-options")
     measure('balance-options');shot('balance-options');click('#close-panel')
     print("PASS balanced fresh deals, mobile labels, info, movie and sauce aliases",flush=True)
+    mobile_checks()
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")
