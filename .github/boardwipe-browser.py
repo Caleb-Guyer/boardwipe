@@ -435,6 +435,18 @@ def pwa_checks():
             if path.startswith("/boardwipe/"):path=path[len("/boardwipe"):]
             return super().translate_path(path)
         def send_head(self):
+            if self.server.upgrade and self.path in ("/boardwipe/index.html","/boardwipe/","/boardwipe/sw.js"):
+                # Simulate the following deployment using the very same test code.
+                import io
+                from pathlib import Path
+                script=self.path.endswith("sw.js")
+                data=Path("sw.js" if script else "index.html").read_bytes().replace(self.server.upgrade,b"0123456789abcdef")
+                self.send_response(200)
+                self.send_header("Content-Type","application/javascript" if script else "text/html; charset=utf-8")
+                self.send_header("Content-Length",str(len(data)))
+                self.send_header("Cache-Control","no-store")
+                self.end_headers()
+                return io.BytesIO(data)
             if self.path.endswith(".js") and self.server.preview:
                 self.send_error(503)
                 return None
@@ -443,6 +455,7 @@ def pwa_checks():
             if str(path).endswith(".webmanifest"):return "application/manifest+json"
             return super().guess_type(path)
     test_server=ThreadingHTTPServer(("127.0.0.1",0),Publish)
+    test_server.upgrade=None
     Thread(target=test_server.serve_forever,daemon=True).start()
     root=f"http://127.0.0.1:{test_server.server_port}/boardwipe/"
     def cdp(cmd,**args):return call("/goog/cdp/execute",{"cmd":cmd,"params":args})
@@ -510,13 +523,25 @@ def pwa_checks():
         measure("app-controls");shot("app-controls")
         click("#close-panel")
         assert js("return pulses.length===1")
-        for answer in ["Louisiana","Massachusetts","North Dakota"]:
+        typeIn("#guess","Lou")
+        old_build=js("return document.querySelector('#boardwipe-release').content")
+        test_server.upgrade=old_build.encode("ascii")
+        js("""navigator.serviceWorker.addEventListener('controllerchange',()=>{window.changed=true},{once:true});
+            navigator.serviceWorker.getRegistration().then(r=>r.update())""")
+        until("window.changed")
+        time.sleep(.4)
+        assert js("return document.querySelector('#guess').value==='Lou' && document.querySelector('#boardwipe-release').content===arguments[0]",old_build)
+        for answer in ["isiana","Massachusetts","North Dakota"]:
             typeIn("#guess",answer+chr(0xe007))
         until("!document.querySelector('#finish-card').hidden")
         assert js("return pulses.length===4 && pulses.at(-1).length===3 && document.querySelector('#result-label').textContent==='Share result'")
         shot("app-share",False)
         click("#copy-result")
         assert js("return shares.length===1 && shares[0].gesture && shares[0].url===location.href && !/Louisiana|https?:/.test(shares[0].text)")
+        click("#play-more")
+        until("document.querySelector('#boardwipe-release')?.content==='0123456789abcdef' && location.hash!=='#u=v12-states-3' && document.querySelectorAll('#tiles .tile').length===9")
+        assert js("return JSON.parse(localStorage.getItem('boardwipe.v1.u-v12-states-3')).length===3 && !window.pulses")
+        print("PASS new worker activated during a draft, kept all moves, loaded at next board",flush=True)
         cdp("Emulation.setEmulatedMedia",features=[{"name":"prefers-reduced-motion","value":"reduce"}])
         click("#choose-category")
         until("document.querySelector('#pick-states')?.dataset.offline==='saved'")
@@ -529,7 +554,38 @@ def pwa_checks():
         until("document.getElementById('app-storage').textContent.includes('All 14')")
         assert js("return BWPacks.all.filter(id=>BWPacks.missing(id)).length>=11")
         measure("app-saved");shot("app-saved",False)
+        click("#app-protection");measure("save-safety");shot("save-safety",False)
+        click("#app-protection")
+        js("""window.testReports=[];const real=window.fetch;
+            window.fetch=async function(url,opts) {
+              if(!String(url).endsWith('/v1/play-counts'))return real.call(window,url,opts);
+              const event=JSON.parse(opts.body);
+              if(event.type==='app-issue')testReports.push(event);
+              return Response.json({received:true})
+            }""")
+        click("#app-report")
+        js("""const s=document.querySelector('#app-issue');s.value='typing';s.dispatchEvent(new Event('change'))""")
+        size(320,568);measure("mobile-report");shot("mobile-report",False)
+        click("#app-submit")
+        until("document.querySelector('#app-report-status').textContent.includes('received')")
+        assert js("return testReports.length===1 && testReports[0].issue==='typing' && Object.keys(testReports[0]).length===4")
+        size(390,844)
         click("#close-panel")
+        click("#daily-mode")
+        until("document.querySelector('#daily-mode').getAttribute('aria-pressed')==='true' && !document.querySelector('#pack-status').open")
+        answers=js("""const now=new Date(),d=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+            const themes=[BWAnimals,...BWThemes,BWSports,BWGames,BWMovies,BWCountries,BWInstruments,...BWVariety.themes];
+            return BoardwipeEngine.bestSolution(BoardwipeEngine.boardFor(d,themes));""")
+        for answer in answers:typeIn("#guess",answer+chr(0xe007))
+        until("!document.querySelector('#daily-remind').hidden")
+        js("document.getElementById('daily-preview').scrollIntoView({block:'center'})")
+        time.sleep(.3)
+        measure("daily-reminder");shot("daily-reminder",False)
+        click("#daily-remind")
+        until("document.querySelector('#app-ics')?.href && document.querySelector('#app-google')?.href")
+        size(320,568);measure("quick-reminder");shot("quick-reminder",False)
+        click("#close-panel");size(390,844)
+        print("PASS app issue report control and post-game calendar actions",flush=True)
         click("#more-button");measure("app-menu");shot("app-menu")
         click("#app-tools");until("document.querySelector('#app-storage')?.textContent.includes('All 14')")
         click("#close-panel")
@@ -1344,7 +1400,7 @@ with TemporaryDirectory() as tmp:
         opts={"binary":shutil.which("google-chrome"),"args":["--headless=new","--disable-background-networking","--disable-extensions","--disable-sync","--disable-dev-shm-usage","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost","--user-data-dir="+tmp]}
         session=request("/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})
         prefix="/session/"+session["sessionId"]
-        try:test()
+        try:pwa_checks()
         finally:urlopen(Request("http://127.0.0.1:9515"+prefix,method="DELETE"),timeout=10).close()
     finally:
         driver.terminate();driver.wait(timeout=10);server.shutdown()
