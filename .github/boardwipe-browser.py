@@ -315,6 +315,69 @@ def smart_hint_checks():
     shot("hint-movie",False)
     print("PASS smart hints, no guesses spent, free explanations, saved steps, assisted score and review",flush=True)
 
+def insights_checks():
+    size(390,844)
+    if js("return document.getElementById('panel').open"):click("#close-panel")
+    show("daily=2026-12-18")
+    assert js("return !document.querySelector('#community-insights') && document.querySelector('#daily-comparison').hidden")
+    solution=js("""const E=BoardwipeEngine;
+        const themes=[BWAnimals,...BWThemes,BWSports,BWGames,BWMovies,BWCountries,BWInstruments,...BWVariety.themes];
+        const board=E.boardFor('2026-12-18',themes), answers=E.bestSolution(board);
+        const best=answers.length, minePeak=Math.max(...E.summarize(board,answers).rows.map(r=>r.gained.length));
+        const record=Math.max(5,minePeak), prior=window.fetch;
+        window.insightRequests=0;
+        window.fetch=(url,opts)=>{
+          if(!String(url).endsWith('/v1/daily'))return prior(url,opts);
+          const p=JSON.parse(opts.body);
+          if(p.day!==board.id || !p.proof || !p.key)throw Error("Test needs a matching Daily");
+          const n=++insightRequests;
+          const results={best,perfect:5,closeCount:11,tracked:20,minePeak,record,peakSum:minePeak+62,
+             last:[1,2,3,1,8,2,2,3,1]};
+          if(n===2)results.last[1]=8;
+          const first={best,perfect:1,closeCount:1,tracked:1,minePeak,record:minePeak,peakSum:minePeak,last:[1,0,0,0,0,0,0,0,0]};
+          return Promise.resolve(Response.json({day:board.id,moves:best,rank:1,tied:n>2?1:5,total:n>2?1:20,
+             average:n>2?best:best+1.7,insights:n>2?first:results}));
+        };
+        return answers;""")
+    for answer in solution:
+        assert js("return !window.insightRequests && !document.querySelector('#community-insights')")
+        typeIn("#guess",answer+chr(0xe007))
+    until("document.querySelector('#community-insights:not([hidden])')")
+    time.sleep(.95)
+    assert js("return !document.querySelector('#community-insights').open && window.insightRequests===1")
+    js("document.querySelector('#daily-comparison').scrollIntoView({block:'center'})")
+    shot("insights-closed",False)
+    click("#community-insights summary")
+    until("document.querySelector('#community-insights').open")
+    assert js("""return window.insightRequests===1 && document.querySelectorAll('.insight').length===4 &&
+       document.querySelector('.insight-perfect strong').innerText==='25%' &&
+       document.querySelector('.insight-level strong').innerText==='Moderate' &&
+       document.querySelector('.insight-clue strong').innerText===document.querySelectorAll('#tiles .tile-name')[4].innerText &&
+       document.querySelector('.insight-combo').textContent.includes('Others averaged 3.3')""")
+    for w,h in [(390,844),(320,568),(1024,640),(1366,768)]:
+        size(w,h)
+        time.sleep(.2)
+        js("document.querySelector('#community-insights').scrollIntoView({block:'center'})")
+        measure("insights-"+str(w))
+        assert js("return [...document.querySelectorAll('.daily-insights,.insight,.insight strong')].every(x=>x.scrollWidth<=x.clientWidth+1)")
+        shot("insights-"+str(w),False)
+    size(320,568)
+    click('#daily-refresh')
+    until("document.querySelector('.insight-clue').textContent.includes('tie')")
+    assert js("return document.querySelector('#community-insights').open && window.insightRequests===2")
+    js("document.querySelector('.insight-clue').scrollIntoView({block:'center'})")
+    measure("insights-tie")
+    shot("insights-tie",False)
+    size(390,844)
+    click('#daily-refresh')
+    until("document.querySelector('.daily-note').innerText.includes('first to finish')")
+    assert js("return document.querySelectorAll('.insight').length===1 && !document.querySelector('.insight-clue')")
+    js("document.querySelector('#daily-comparison').scrollIntoView({block:'center'})")
+    shot("insights-first",False)
+    click('#unlimited-mode')
+    until("document.querySelector('#daily-comparison').hidden && !document.querySelector('#community-insights')")
+    print("PASS Community Insights, no spoilers, refresh, ties, small groups and narrow screens",flush=True)
+
 def test():
     first_steps()
     js("""window.samples=[];const real=window.fetch;
@@ -1039,6 +1102,7 @@ def test():
     print("PASS balanced fresh deals, mobile labels, info, movie and sauce aliases",flush=True)
     mobile_checks()
     smart_hint_checks()
+    insights_checks()
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")
