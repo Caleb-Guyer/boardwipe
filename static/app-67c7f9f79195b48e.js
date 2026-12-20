@@ -9961,7 +9961,7 @@ globalThis.BWPostgameUI=(()=>{
     n=Math.imul(n^(n>>>15),0x846ca68b);
     return (n^(n>>>16))>>>0;
   }
-  function code(seed,round,edition=4) {
+  function pickCode(seed,round,edition,priorMoves) {
     // Keep already-issued boards reproducible. Old challenges replay their
     // original categories with the specialist slot replaced by a general one.
     const order=edition>=4?pools.slice():[...pools,"pokemon"];
@@ -9970,10 +9970,14 @@ globalThis.BWPostgameUI=(()=>{
       [order[i],order[j]]=[order[j],order[i]];
     }
     const original=order[round%order.length];
-    const pool=original==="pokemon"?order[(round+6)%order.length]:original;
+    const pool=original==="pokemon"&&!priorMoves?order[(round+6)%order.length]:original;
     const start=mix(seed+Math.imul(round+1,0x85ebca6b));
     return edition>=3?league.dealCode(pool,start):league.roundCode(pool,start,edition===1);
   }
+  const code=(seed,round,edition=4)=>pickCode(seed,round,edition,false);
+  // Old answers are integer positions in the original catalog. Only preserve a
+  // pre-update leg that already recorded moves. No fresh deal uses that slot.
+  const currentCode=s=>pickCode(s.seed,s.round,s.edition??1,!s.general && s.moves.length>0);
   function deal(seed,round,lives,prior,perfects,now) {
     return {seed,round,lives,initial:lives,prior,perfects,stage:"active",reason:"",
       started:now,end:now+duration(round)*1000,bonus:0,moves:[],tiles:0,perfect:false};
@@ -10011,7 +10015,7 @@ globalThis.BWPostgameUI=(()=>{
     }
     const perfect=progress.won && progress.moves===E.bestPossible(board);
     if(perfect)lives=Math.min(maxLives,lives+1);
-    const result={...s,lives,tiles:progress.cleared.length,moves:ids.slice(),bonus,perfect,
+    const result={...s,general:s.general??!s.moves.length,lives,tiles:progress.cleared.length,moves:ids.slice(),bonus,perfect,
       end:s.started+(duration(s.round)+bonus)*1000,stage:progress.won?"cleared":"active"};
     return lives?result:stop(result,"lives",now);
   }
@@ -10034,7 +10038,7 @@ globalThis.BWPostgameUI=(()=>{
        guesses>tiles+Math.floor(tiles/9)+3||challenge(seed,{tiles,guesses},edition)!==str) return null;
     return {seed,tiles,guesses,edition};
   }
-  globalThis.BWSurvival=Object.freeze({code,duration,maxLives,extra,score,compare,livesWord,start,next,play,expire,stop,names,challenge,parse});
+  globalThis.BWSurvival=Object.freeze({code,currentCode,duration,maxLives,extra,score,compare,livesWord,start,next,play,expire,stop,names,challenge,parse});
 })();
 
 ;
@@ -11324,7 +11328,8 @@ onepiece: {"title":"One Piece","tags":["opLand","opCity","opRealm","opEast","opP
     ["animals","animal","cat"],["games","video game","controller"],["movies","movie","clapper"],
     ["sports","sports","gameBall"],["countries","country","planet"],["pokemon","Pokémon","dexBook"],
     ["foods","food","appleIcon"],["states","U.S. state","map"],["instruments","instrument","musicNote"],
-    ["tv","TV","tvIcon"],["elements","element","flask"],["artists","music artist","musicMedal"],["people","people","star"]
+    ["tv","TV","tvIcon"],["elements","element","flask"],["artists","music artist","musicMedal"],["people","people","star"],
+    ["onepiece","One Piece","sailboat"]
   ];
   const lineMasks=[7,56,448,73,146,292,273,84]; // horizontal, vertical, diagonal
   const lines=mask=>lineMasks.filter(bits=>(mask&bits)===bits);
@@ -18505,7 +18510,7 @@ onepiece: {"title":"One Piece","tags":["opLand","opCity","opRealm","opEast","opP
       attachLeaders();
     }
     function prepareBoard() {
-      const s=current(),id=S.code(s.seed,s.round,s.edition??1);
+      const s=current(),id=S.currentCode(s);
       if(roundKey!==id) {
         board=E.roundForCode(id,themes);
         if(!board)throw Error("Unknown board.");
@@ -24372,7 +24377,7 @@ globalThis.BWCloud.boot(() => {
       $("guess").placeholder = "Type a Pokémon name…";
     } else if (board.theme.id === "onepiece") {
       $("input-label").textContent = "Name a One Piece place, crew, ship, item or power.";
-      $("guess").placeholder = "Type a One Piece term…";
+      $("guess").placeholder = "One Piece term…";
     }
     const titleMode = triple?.date ? "Daily Triple" : unlimited ? "Unlimited" : board.mode ? modeLabel : "";
     document.title = [board.theme.title, titleMode, "Boardwipe"].filter(Boolean).join(" · ");
