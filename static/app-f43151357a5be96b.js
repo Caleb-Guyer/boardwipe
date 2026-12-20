@@ -22053,10 +22053,12 @@ globalThis.BWShuffle=(()=>{
     });
   }
   globalThis.BWPacks=Object.freeze({provide,ensure,defer,missing,check,cancel,route,room,forSave,ranked,all:Object.keys(files),offline,supportsOffline});
-  if("serviceWorker" in navigator && (location.protocol==="https:" || window.isSecureContext)){
-    worker=navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"})
-      .then(()=>navigator.serviceWorker.ready).then(reg=>reg.active).catch(()=>null);
-  }
+  try{
+    if("serviceWorker" in navigator && (location.protocol==="https:" || window.isSecureContext)){
+      worker=navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"})
+        .then(()=>navigator.serviceWorker.ready).then(reg=>reg.active).catch(()=>null);
+    }
+  }catch{worker=null;} // Guest and embedded contexts can restrict device storage.
 })();
 
 ;
@@ -22211,7 +22213,7 @@ globalThis.BWShuffle=(()=>{
   for(const event of ["online","offline","pageshow"])window.addEventListener(event,()=>{
     if(panel){progress();check();}
   });
-  navigator.serviceWorker?.addEventListener?.("controllerchange",()=>{if(panel)check();});
+  if(packs.supportsOffline())navigator.serviceWorker.addEventListener?.("controllerchange",()=>{if(panel)check();});
 
   // A floating local start keeps the wall-clock time over daylight saving.
   // The player adds the event and manages alerts in their own calendar.

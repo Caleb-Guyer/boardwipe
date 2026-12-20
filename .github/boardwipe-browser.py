@@ -505,11 +505,20 @@ def pwa_checks():
         cdp("Network.emulateNetworkConditions",offline=True,latency=0,downloadThroughput=0,uploadThroughput=0)
         # Shut down the loopback origin, too, so the worker cannot fetch
         # anything from the server during the offline reload and new deal.
-        test_server.shutdown()
+        test_server.shutdown();test_server.server_close()
+        def diagnostic(label):
+            print("PWA",label,js("""return [location.href,document.title,
+              navigator.serviceWorker?.controller?.scriptURL||'no controller',navigator.onLine,
+              document.querySelector('#log-count')?.textContent,document.body.innerText.slice(0,195),
+              performance.getEntriesByType('navigation')[0]?.workerStart]"""),flush=True)
+        diagnostic("before-offline")
         call("/refresh",{})
+        time.sleep(.7);diagnostic("after-offline")
+        shot("app-restart")
         until("document.querySelector('#log-count')?.textContent==='1' && !document.querySelector('#pack-status').open")
         assert js("return document.getElementById('history').textContent.includes(arguments[0])",answer)
-        visit("index.html#category=animals")
+        call("/url",{"url":root+"index.html#category=animals"})
+        time.sleep(.8);diagnostic("after-animal")
         until("document.querySelector('#theme-title').textContent.includes('Animal')")
         measure("app-offline");shot("app-offline")
         click("#more-button");click("#app-tools")
@@ -1258,7 +1267,7 @@ with TemporaryDirectory() as tmp:
         opts={"binary":shutil.which("google-chrome"),"args":["--headless=new","--disable-background-networking","--disable-extensions","--disable-sync","--disable-dev-shm-usage","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost","--user-data-dir="+tmp]}
         session=request("/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})
         prefix="/session/"+session["sessionId"]
-        try:test()
+        try:pwa_checks()
         finally:urlopen(Request("http://127.0.0.1:9515"+prefix,method="DELETE"),timeout=10).close()
     finally:
         driver.terminate();driver.wait(timeout=10);server.shutdown()
