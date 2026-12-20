@@ -434,6 +434,9 @@ def pwa_checks():
         def translate_path(self,path):
             if path.startswith("/boardwipe/"):path=path[len("/boardwipe"):]
             return super().translate_path(path)
+        def send_head(self):
+            if self.path.endswith(".js") and self.server.slow_start:time.sleep(1.8)
+            return super().send_head()
         def guess_type(self,path):
             if str(path).endswith(".webmanifest"):return "application/manifest+json"
             return super().guess_type(path)
@@ -450,7 +453,12 @@ def pwa_checks():
         size(390,844)
         cdp("Network.enable")
         ua("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1","iPhone")
-        visit("#app")
+        cdp("Emulation.setEmulatedMedia",features=[])
+        test_server.slow_start=True
+        cdp("Page.navigate",url=root+"#app")
+        until("location.href.startsWith("+json.dumps(root)+") && document.body?.classList.contains('opening-game') && document.getElementById('launch-status')?.getClientRects().length")
+        shot("app-opening")
+        test_server.slow_start=False
         until("navigator.serviceWorker.controller && document.querySelector('#app-storage')?.textContent.includes('categories saved')")
         until("document.querySelector('#panel').open && document.querySelector('#app-platform').textContent.includes('Home Screen')")
         assert js("return location.href===arguments[0]",root)
@@ -471,6 +479,45 @@ def pwa_checks():
         assert "RRULE:FREQ=DAILY" in data and "BEGIN:VALARM" in data and "T072500" in data and "URL:"+root in data
         assert js("return new URL(document.getElementById('app-google').href).searchParams.get('recur')==='RRULE:FREQ=DAILY'")
         measure("app-remind");shot("app-remind",False)
+        click("#close-panel")
+        visit("#u=v12-states-3")
+        until("location.hash==='#u=v12-states-3' && document.getElementById('choose-category')")
+        click("#choose-category")
+        until("document.querySelector('#pick-states')?.dataset.offline==='saved'")
+        assert js("return document.querySelectorAll('.category-option[data-offline=online]').length>=11 && document.querySelector('#pick-mix').dataset.offline==='online'")
+        for w,h in [(390,844),(320,568)]:
+            size(w,h);measure("app-picker-"+str(w));shot("app-picker-"+str(w))
+        size(390,844)
+        click("#close-panel")
+        # No device feedback or external shares. The test records the exact
+        # requests in memory and confirms that the player initiated them.
+        js("""window.pulses=[];window.shares=[];
+          Object.defineProperties(navigator,{
+            vibrate:{configurable:true,value:p=>{pulses.push(p);return true}},
+            canShare:{configurable:true,value:p=>!!p.text&&!!p.url},
+            share:{configurable:true,value:async p=>{shares.push({...p,gesture:navigator.userActivation.isActive})}}
+          });""")
+        click("#more-button");click("#play-options")
+        assert js("return !document.querySelector('#option-haptics').checked && !document.querySelector('#option-sound').checked")
+        click("#option-haptics")
+        measure("app-controls");shot("app-controls")
+        click("#close-panel")
+        assert js("return pulses.length===1")
+        for answer in ["Louisiana","Massachusetts","North Dakota"]:
+            typeIn("#guess",answer+chr(0xe007))
+        until("!document.querySelector('#finish-card').hidden")
+        assert js("return pulses.length===4 && pulses.at(-1).length===3 && document.querySelector('#result-label').textContent==='Share result'")
+        shot("app-share",False)
+        click("#copy-result")
+        assert js("return shares.length===1 && shares[0].gesture && shares[0].url===location.href && !/Louisiana|https?:/.test(shares[0].text)")
+        cdp("Emulation.setEmulatedMedia",features=[{"name":"prefers-reduced-motion","value":"reduce"}])
+        click("#choose-category")
+        until("document.querySelector('#pick-states')?.dataset.offline==='saved'")
+        assert js("return !document.getElementById('panel-content').getAnimations().length")
+        click("#offline-manage")
+        until("document.querySelector('#app-storage')?.textContent.includes('categories saved')")
+        cdp("Emulation.setEmulatedMedia",features=[])
+        print("PASS offline markers, preferences, combo vibrations, spoiler-free native share, reduced motion and storage shortcuts",flush=True)
         click("#app-save")
         until("document.getElementById('app-storage').textContent.includes('All 14')")
         assert js("return BWPacks.all.filter(id=>BWPacks.missing(id)).length>=11")
@@ -521,6 +568,20 @@ def pwa_checks():
         shot("app-restart")
         until("document.querySelector('#log-count')?.textContent==='1' && !document.querySelector('#pack-status').open")
         assert js("return document.getElementById('history').textContent.includes(arguments[0])",answer)
+        # A cold start from the installed icon gets the actual unfinished board,
+        # without its hash. Explicit board links still take priority.
+        call("/url",{"url":root+"index.html#app"})
+        until("document.querySelector('#app-resume')?.checked")
+        click("#close-panel")
+        visit("")
+        until("location.hash==='#u=v12-games-1j' && document.querySelector('#log-count').textContent==='1'")
+        assert js("return document.getElementById('history').textContent.includes(arguments[0])",answer)
+        shot("app-resumed")
+        click("#choose-category")
+        until("document.querySelectorAll('.category-option[data-offline=saved]').length===15")
+        assert js("return document.querySelector('.offline-key').textContent.includes('All 14')")
+        measure("app-picker-offline");shot("app-picker-offline")
+        click("#close-panel")
         call("/url",{"url":root+"index.html#category=animals"})
         time.sleep(.8);diagnostic("after-animal")
         until("document.querySelector('#theme-title').textContent.includes('Animal')")
