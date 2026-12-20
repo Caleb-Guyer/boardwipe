@@ -378,6 +378,48 @@ def insights_checks():
     until("document.querySelector('#daily-comparison').hidden && !document.querySelector('#community-insights')")
     print("PASS Community Insights, no spoilers, refresh, ties, small groups and narrow screens",flush=True)
 
+def fan_checks():
+    size(390,844)
+    show("u=v12-states-72i")
+    click("#choose-category")
+    assert js("return document.querySelector('#pick-onepiece') && !!document.querySelector('#pick-pokemon')")
+    measure("fan-picker")
+    shot("fan-picker",False)
+    click("#pick-onepiece")
+    until("location.hash.startsWith('#u=v12-onepiece-') && document.querySelector('#theme-title').textContent.includes('One Piece') && !document.querySelector('#pack-status').open")
+    for w,h in [(320,568),(390,844),(1366,768)]:
+        size(w,h)
+        time.sleep(.25)
+        measure("onepiece-"+str(w));shot("onepiece-"+str(w))
+        assert js("return document.querySelectorAll('#tiles .tile-name').length===9 && document.querySelectorAll('#tiles .clue-info').length===9")
+    size(390,844)
+    click("#tiles .clue-info")
+    until("document.getElementById('panel').open")
+    measure("onepiece-info")
+    shot("onepiece-info",False)
+    click("#close-panel")
+    typeIn("#guess","Thosand Sunny"+chr(0xe007))
+    until("document.querySelector('#history').textContent.includes('Thousand Sunny')")
+    typeIn("#guess","Mera Mera no Mi"+chr(0xe007))
+    until("document.querySelector('#history').textContent.includes('Flame-Flame Fruit')")
+    show("category=onepiece")
+    until("location.hash.startsWith('#u=v12-onepiece-') && document.querySelector('#log-count').textContent==='0'")
+    answer=js("return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode(location.hash.slice(3),BWVariety.themes))")
+    for a in answer:typeIn("#guess",a+chr(0xe007))
+    until("!document.querySelector('#finish-card').hidden")
+    js("document.querySelector('#finish-card').scrollIntoView()")
+    measure("onepiece-win");shot("onepiece-win",False)
+    click("#play-more")
+    until("location.hash.startsWith('#u=v12-onepiece-') && document.querySelector('#log-count').textContent==='0'")
+    show("category=pokemon")
+    until("location.hash.startsWith('#u=v12-pokemon-') && !document.querySelector('#pack-status').open")
+    assert js("""const E=BoardwipeEngine,S=BWSurvival,restricted=['onepiece','pokemon'];
+      for(let i=0;i<120;i++){
+        for(let slot=0;slot<5;slot++)if(restricted.includes(E.scheduledCategory(E.fairDay+i,slot)))return false;
+        if(restricted.includes(E.categoryForCode(S.code(1264,i))))return false;
+      }return true;""")
+    print("PASS One Piece category, info, guesses, next board, Pokémon shortcut, Daily and Survival exclusions",flush=True)
+
 def test():
     first_steps()
     js("""window.samples=[];const real=window.fetch;
@@ -990,7 +1032,7 @@ def test():
     print("PASS difficulty settings, rating, keyboard, resume, draft isolation, saved choice and mobile widths",flush=True)
     size(390,844)
     click("#choose-category");click("#shuffle-edit")
-    until("document.querySelectorAll('.shuffle-row.included').length===13")
+    until("document.querySelectorAll('.shuffle-row.included').length===14")
     measure("shuffle-all");shot("shuffle-all")
     click("#shuffle-none")
     assert js("return ['play','save','copy'].every(k=>document.querySelector('#shuffle-'+k).disabled)")
@@ -1103,6 +1145,7 @@ def test():
     mobile_checks()
     smart_hint_checks()
     insights_checks()
+    fan_checks()
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")
