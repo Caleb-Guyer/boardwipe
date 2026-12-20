@@ -173,6 +173,9 @@ def mobile_checks():
     typeIn("#guess","zzzzzzzqwqwq"+chr(0xe007))
     until("document.querySelector('#feedback.error')")
     check("visual-error")
+    js("""Object.defineProperty(visualViewport,'offsetTop',{value:360,configurable:true});
+        visualViewport.dispatchEvent(new Event('resize'))""")
+    check("visual-panned")
     js("""delete visualViewport.height; delete visualViewport.offsetTop; visualViewport.dispatchEvent(new Event('resize'))""")
     until("!document.querySelector('#normal-game').classList.contains('typing')")
     assert js("return document.getElementById('guess').value==='zzzzzzzqwqwq'")
@@ -207,9 +210,16 @@ def mobile_checks():
     size(375,375)
     names=js("return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode('v12-states-3k',BWThemes))")
     for i,name in enumerate(names):
-        typeIn("#guess",name+chr(0xe007))
+        if i==len(names)-1:
+            typeIn("#guess",name[:-2]+name[-1]+name[-2]+chr(0xe007))
+            until("!document.getElementById('confirm-finish').hidden")
+            check("keys-finish-confirmation")
+            assert js("return document.querySelector('#finish-card').hidden && document.querySelector('#log-count').textContent===arguments[0]",str(i))
+            tap("#confirm-finish")
+        else:
+            typeIn("#guess",name+chr(0xe007))
+            check("keys-combo"+str(i))
         until("document.querySelector('#log-count').textContent==='"+str(i+1)+"'")
-        if i<len(names)-1:check("keys-combo"+str(i))
     size(375,667)
     until("!document.getElementById('normal-game').classList.contains('typing') && !document.getElementById('finish-card').hidden")
     assert js("return document.activeElement.id==='win-title'")

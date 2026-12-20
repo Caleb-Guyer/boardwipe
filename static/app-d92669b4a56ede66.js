@@ -20071,6 +20071,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
   const game=byId("normal-game"), tiles=byId("tiles"), guess=byId("guess");
   const touch=window.matchMedia("(pointer:coarse), (any-pointer:coarse)");
   let idleHeight=viewport.height, idleWidth=viewport.width;
+  let lastResize=0, pan=0;
 
   function endTyping(restore=false){
     if(!typing)return;
@@ -20078,6 +20079,8 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     game.classList.remove("typing","typing-wide");
     tiles.classList.remove("dense","short");
     tiles.style.removeProperty("--board-space");
+    if(pan)game.style.removeProperty("--keyboard-pan");
+    pan=0;
     if(restore)window.scrollTo({top:returnY,behavior:"instant"});
   }
   function controlEnd(field,rect){
@@ -20101,6 +20104,12 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
       typing=true;
       game.classList.add("typing");
     }
+    // iOS can pan the visual viewport even after the resize. Give it
+    // room above the board if the page is already at its scroll limit.
+    if(viewport.offsetTop!==pan){
+      pan=viewport.offsetTop;
+      game.style.setProperty("--keyboard-pan",Math.max(0,pan)+"px");
+    }
     const wide=viewport.width>=600;
     game.classList.toggle("typing-wide",wide);
     const head=byId("board-heading").parentElement.getBoundingClientRect();
@@ -20123,7 +20132,8 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     const last=Math.max(actual.bottom+6,controlEnd(guess,rect)+12);
     // On very short screens let the heading move out first, then favour
     // the field and any pending choice. Everything remains reachable by swipe.
-    scroll(Math.min(rect.top-top,Math.max(head.top-top,last-bottom)));
+    const start=last-head.top>height-3?actual.top:head.top;
+    scroll(Math.min(rect.top-top,Math.max(start-top,last-bottom)));
   }
 
   function position(){
@@ -20156,15 +20166,25 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
     frame=true;
     requestAnimationFrame(position);
   }
-  viewport.addEventListener("resize",keepVisible,{passive:true});
+  // Follow only the keyboard's settling motion. A manual swipe should
+  // still let a player look at the guess log while the field has focus.
+  viewport.addEventListener("scroll",()=>{
+    if(typing&&viewport.offsetTop!==pan&&Date.now()-lastResize<450)keepVisible();
+  },{passive:true});
+  viewport.addEventListener("resize",()=>{lastResize=Date.now();keepVisible();},{passive:true});
   document.addEventListener("focusin",event=>{
     if(event.target===guess&&!typing)returnY=window.scrollY;
     keepVisible();
   });
-  document.addEventListener("focusout",()=>{if(typing)keepVisible();});
+  document.addEventListener("focusout",()=>{
+    if(!typing)return;
+    if(viewport.scale!==1)endTyping();
+    else keepVisible();
+  });
   // Let the native click submit exactly once. Suppress only the intervening
   // touch focus transfer, so the keyboard doesn't close and reopen on each tap.
   game?.addEventListener("pointerdown",event=>{
+    lastResize=0;
     if(document.activeElement!==guess||event.pointerType==="mouse"||!event.isPrimary||event.button!==0)return;
     if(event.target.closest("#guess-form button,.guess-choice,#undo-correction,#confirm-finish,#hide-keyboard,#tiles .clue-info")){
       event.preventDefault();

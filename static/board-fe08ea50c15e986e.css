@@ -7832,7 +7832,10 @@ html:not(.large-clues) #tiles .tile-name { font-size:clamp(.95rem,1.28vw,1.12rem
    Keep the familiar cards in normal flow so the log, clue help and menus
    remain a scroll away. Only the live board gets a height budget. */
 #typing-category, #hide-keyboard { display:none; }
-#normal-game.typing .game-columns { min-height:100vh; overflow-anchor:none; align-items:start; }
+#normal-game.typing .game-columns {
+  min-height:100vh; overflow-anchor:none; align-items:start;
+  padding-top:var(--keyboard-pan,0px);
+}
 #normal-game.typing .section-head { margin:0 0 5px; min-height:36px; gap:8px; }
 .typing #board-heading { min-width:0; font-size:1.04rem; gap:6px; line-height:1.1; }
 .typing #board-heading .icon { width:17px; height:17px; flex-shrink:0; }
@@ -7891,6 +7894,14 @@ html:not(.large-clues) .typing #tiles.dense .tile-name {
   margin:7px 1px 0; font-size:.875rem; line-height:1.22; gap:7px;
 }
 .typing #feedback .combo-badge { font-size:.8rem; padding:4px 6px; }
+#normal-game.typing:not(.typing-wide) .log-section { margin-top:42px; }
+/* An inline Undo keeps a two-line correction from displacing a clue row. */
+.typing:not(.typing-wide) #guess-card:has(#undo-correction:not([hidden])):has(#confirm-finish[hidden]) {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:8px; align-items:center;
+}
+.typing #guess-card > :not(#feedback,#undo-correction) { grid-column:1/-1; }
+.typing #guess-card :is(.report-link,#clue-help) { justify-self:start; }
+.typing #guess-card #undo-correction { margin-right:0; max-width:96px; }
 .typing #guess-card :is(.clarify-guess,.undo-correction,.confirm-finish) { margin-top:6px; }
 .typing #guess-card :is(.guess-choice,.undo-correction,.confirm-finish) {
   min-height:40px; margin-right:4px; font-size:.875rem; padding:5px 8px;
@@ -7908,6 +7919,7 @@ html:not(.large-clues) .typing #tiles.dense .tile-name {
   .typing #board-heading { font-size:.95rem; }
   .typing #guess-form .primary { padding-inline:8px; font-size:.875rem; }
   .typing #guess-form input { padding-inline:8px; }
+  #guess-form input::placeholder { font-size:.9rem; }
   html:not(.large-clues) .typing #tiles.dense .tile-name { font-size:.855rem; }
 }
 @media (any-pointer:coarse) {
