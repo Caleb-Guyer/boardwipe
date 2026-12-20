@@ -8166,7 +8166,7 @@ dialog[open] {
   width:22px; height:22px; border-radius:7px; font:800 .8rem/1 var(--mono);
 }
 .app-sync { font-size:.86rem; color:var(--muted); margin:4px 0 7px; }
-.app-sync .app-link { display:inline; border:none; padding:8px 0; background:none; color:#364994; font:inherit; font-weight:760; text-decoration:underline; text-underline-offset:2px; }
+.app-sync .app-link,.app-protect .app-link { display:inline; border:none; padding:8px 0; background:none; color:#364994; font:inherit; font-weight:760; text-decoration:underline; text-underline-offset:2px; }
 .app-offline { padding:15px 0; border-block:1px solid var(--line); }
 .app-offline h3,.app-remind summary { display:flex; align-items:center; gap:10px; font-size:1.02rem; letter-spacing:-.02em; line-height:1.25; font-weight:850; }
 .app-offline h3 { margin:0 0 9px; }

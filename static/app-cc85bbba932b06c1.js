@@ -7715,6 +7715,7 @@ BWVariety.icons.onepiece={"opLand":"beachParasol","opCity":"colony","opRealm":"p
     const saved=await api("create",id,generated.fields);
     const s=make(user,generated.account,saved,values);
     await remember(s,trusted);
+    globalThis.BWRecovery?.transferred(values);
     // Remove only the guest records already confirmed in the encrypted save.
     // A different guest used to sign into an existing account is never moved.
     for(const [k,v] of values)try {
@@ -22158,7 +22159,7 @@ globalThis.BWRecovery=(()=>{
   "use strict";
   const key="boardwipe.safety.v1", log="boardwipe.v1.", hints="boardwipe.hints.v1.", xp="boardwipe.xp.v1.";
   const pending=new Map();
-  let recovered=0;
+  const recovered=new Set();
   function kind(id){
     if(typeof id!=="string")return "";
     if(/^\d{4}-\d\d-\d\d$/.test(id))return "daily";
@@ -22207,13 +22208,13 @@ globalThis.BWRecovery=(()=>{
           localStorage.setItem(hints+id,JSON.stringify(help));
         if(missing && moves.length){
           localStorage.setItem(log+id,JSON.stringify(moves));
-          recovered++;
+          recovered.add(id);
         }
         const type=kind(id);
         if(award && validAward(award,type) && award[2]===moves.length &&
             !validAward(decode(localStorage.getItem(xp+id)),type)){
           localStorage.setItem(xp+id,JSON.stringify(award));
-          recovered++;
+          recovered.add(id);
         }
       }
     } catch {}
@@ -22233,6 +22234,21 @@ globalThis.BWRecovery=(()=>{
       pending.delete(id);
     } catch {}
   }
+  // Once a guest has moved into an account, signing out must leave an
+  // empty guest slot. Keep any separate game saved concurrently in a tab.
+  function transferred(values){
+    pending.clear();
+    recovered.clear();
+    try{
+      const keep=records().filter(({id})=>{
+        const k=log+id;
+        return !values.has(k) && !values.has(xp+id) && !values.has(hints+id) ||
+          localStorage.getItem(k)!==null && localStorage.getItem(k)!==values.get(k);
+      });
+      if(keep.length)localStorage.setItem(key,JSON.stringify(keep));
+      else localStorage.removeItem(key);
+    }catch{try{localStorage.removeItem(key);}catch{}}
+  }
   function start(){
     repair();
     window.addEventListener("pagehide",retry);
@@ -22244,7 +22260,7 @@ globalThis.BWRecovery=(()=>{
     });
   }
   return Object.freeze({start,backup,failed,saved:id=>pending.delete(id),reset:()=>pending.clear(),
-    recovered:()=>recovered,pending:()=>pending.size>0});
+    transferred,recovered:id=>recovered.has(id),pending:()=>pending.size>0});
 })();
 
 ;
@@ -23299,7 +23315,7 @@ globalThis.BWCloud.boot(() => {
     else if (invalidLink && /(?:v10-(?:pokemon|mix)-|1-pokemon-)/.test(routeHash)) message = "This board is no longer available. Choose another category in Unlimited.";
     else if (invalidLink) message = "This board link is incomplete. You can play today’s board here.";
     else if (oldDay) message = triple ? "You’re playing the Daily Triple for " + boardDateText(tripleDate()) + "." : "A new daily board is ready. You can finish this round or open today’s board below.";
-    if(!message && !globalThis.BWCloud.state() && recovery?.recovered())message="Boardwipe recovered saved progress on this device.";
+    if(!message && !globalThis.BWCloud.state() && recovery?.recovered(board.id))message="Boardwipe recovered saved progress on this device.";
     $("notice").textContent = message;
     $("notice").hidden = !message;
   }

@@ -565,7 +565,9 @@ def pwa_checks():
             }""")
         click("#app-report")
         js("""const s=document.querySelector('#app-issue');s.value='typing';s.dispatchEvent(new Event('change'))""")
-        size(320,568);measure("mobile-report");shot("mobile-report",False)
+        size(320,568)
+        js("document.querySelector('#app-submit').scrollIntoView({block:'end',behavior:'instant'})")
+        measure("mobile-report");shot("mobile-report",False)
         click("#app-submit")
         until("document.querySelector('#app-report-status').textContent.includes('received')")
         assert js("return testReports.length===1 && testReports[0].issue==='typing' && Object.keys(testReports[0]).length===4")
@@ -1400,7 +1402,7 @@ with TemporaryDirectory() as tmp:
         opts={"binary":shutil.which("google-chrome"),"args":["--headless=new","--disable-background-networking","--disable-extensions","--disable-sync","--disable-dev-shm-usage","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost","--user-data-dir="+tmp]}
         session=request("/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})
         prefix="/session/"+session["sessionId"]
-        try:pwa_checks()
+        try:test()
         finally:urlopen(Request("http://127.0.0.1:9515"+prefix,method="DELETE"),timeout=10).close()
     finally:
         driver.terminate();driver.wait(timeout=10);server.shutdown()
