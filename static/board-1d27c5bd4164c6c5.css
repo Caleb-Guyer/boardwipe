@@ -7982,14 +7982,26 @@ html:not(.large-clues) .typing #tiles.dense .tile-name {
 .hint-action:active { transform:translateY(1px); box-shadow:0 1px var(--ink); }
 #smart-hints .hint-list { margin:0; padding:0; list-style:none; display:grid; gap:0; }
 #smart-hints .hint-step {
-  display:grid; grid-template-columns:minmax(74px,.9fr) minmax(0,1.9fr);
+  display:grid; grid-template-columns:minmax(5.4rem,.9fr) minmax(0,1.9fr);
   gap:8px; align-items:center; margin:0; padding:7px 0; border-top:1px solid #c1d3e9;
   font-size:.96rem; line-height:1.22;
 }
 .hint-step span { font-size:.825rem; color:#475577; font-weight:620; }
 .hint-step:last-child strong { color:#204693; }
 #smart-hints.revealed .hint-note { font-size:.81rem; }
-#panel:has(.hint-box) #guide-resume { margin:0; }
+#panel:has(.hint-box) #guide-resume { margin:0; border-radius:10px; }
+/* Keep the bulb in reach above the keyboard, without moving the input
+   or covering feedback, choices or Undo. */
+.typing:not(.typing-wide) #guess-card:has(#clue-help:not([hidden])) { position:relative; }
+.typing:not(.typing-wide) #guess-card:has(#clue-help:not([hidden])) #guess-form { padding-inline-end:51px; }
+.typing:not(.typing-wide) #clue-help {
+  position:absolute; right:8px; top:7px; width:44px; height:44px; padding:0;
+  margin:0; justify-content:center; border-radius:11px;
+}
+.typing:not(.typing-wide) #clue-help .icon { width:24px; height:24px; }
+.typing:not(.typing-wide) #clue-help-label {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+}
 @media(max-height:660px), (max-width:350px) {
   #panel:has(.hint-box) { padding:12px; }
   #panel:has(.hint-box) .clue-guide { gap:7px; }
@@ -7998,6 +8010,10 @@ html:not(.large-clues) .typing #tiles.dense .tile-name {
   #panel:has(.hint-box) .guide-step { padding-inline:8px; }
   #panel:has(.hint-box) .guide-title { font-size:.98rem; gap:8px; }
   #smart-hints { gap:6px; }
+  .hint-label { font-size:.94rem; }
+  .hint-pips { gap:3px; }
+  .hint-pips i { width:12px; height:8px; }
+  .hint-step span { font-size:.78rem; }
   #smart-hints .hint-step { padding:5px 0; font-size:.9rem; }
   #panel-content .hint-note { font-size:.82rem; }
 }

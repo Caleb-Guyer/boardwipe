@@ -20428,7 +20428,7 @@ pokemon: {"title":"Pokémon","tags":["type0","type1","typing2","gen3","weak5","w
   game?.addEventListener("pointerdown",event=>{
     lastResize=0;
     if(document.activeElement!==guess||event.pointerType==="mouse"||!event.isPrimary||event.button!==0)return;
-    if(event.target.closest("#guess-form button,.guess-choice,#undo-correction,#confirm-finish,#hide-keyboard,#tiles .clue-info")){
+    if(event.target.closest("#guess-form button,.guess-choice,#undo-correction,#confirm-finish,#clue-help,#hide-keyboard,#tiles .clue-info")){
       event.preventDefault();
     }
   });

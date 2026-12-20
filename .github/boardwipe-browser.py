@@ -246,7 +246,14 @@ def smart_hint_checks():
     draft=js("return document.getElementById('guess').value")
     assert js("return document.getElementById('log-count').textContent==='0'")
     shot("hint-trigger",False)
-    click("#clue-help")
+    size(390,415)
+    time.sleep(.4)
+    shot("hint-keyboard",False)
+    assert js("""const b=document.getElementById('clue-help').getBoundingClientRect(),input=document.getElementById('guess').getBoundingClientRect();
+        return b.width>=40 && b.height>=40 && b.bottom<=visualViewport.height && b.left>input.right &&
+            document.querySelector('#tiles').getBoundingClientRect().top>=0""")
+    tap("#clue-help")
+    size(390,844)
     until("document.getElementById('smart-hints')")
     measure('hint-offer')
     shot("hint-offer",False)
@@ -283,7 +290,7 @@ def smart_hint_checks():
     assert js("return document.querySelectorAll('.hint-step').length===3")
     click("#guide-resume")
     js("document.getElementById('guess').value=''")
-    for name in js("return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode('v12-games-3',BWThemes))"):
+    for name in js("return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode('v12-games-3',[BWGames,...BWThemes]))"):
         typeIn("#guess",name+chr(0xe007))
     until("!document.querySelector('#finish-card').hidden")
     assert js("""return document.querySelector('#win-summary').innerText.includes('Assisted') &&
