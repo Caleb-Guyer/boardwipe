@@ -235,6 +235,79 @@ def mobile_checks():
     assert not failures,failures
     print("PASS phone keyboards, touch submission, drafts, undo, choices, combo, win and short laptops",flush=True)
 
+def smart_hint_checks():
+    size(390,844)
+    show("u=v12-games-3")
+    until("document.querySelector('#log-count').textContent==='0'")
+    assert js("return document.querySelector('#clue-help').hidden")
+    for word in ("qzxqqqqqxxpp","zzqzxqwzqzzx"):
+        typeIn("#guess",word+chr(0xe007))
+    until("!document.querySelector('#clue-help').hidden")
+    draft=js("return document.getElementById('guess').value")
+    assert js("return document.getElementById('log-count').textContent==='0'")
+    shot("hint-trigger",False)
+    click("#clue-help")
+    until("document.getElementById('smart-hints')")
+    measure('hint-offer')
+    shot("hint-offer",False)
+    assert js("""return document.getElementById('hint-steps').children.length===0 &&
+        !localStorage.getItem('boardwipe.hints.v1.u-v12-games-3')""")
+    click("#guide-next");click("#guide-prev")
+    click("#reveal-hint")
+    assert js("return document.querySelectorAll('.hint-step').length===1")
+    first=js("return document.getElementById('hint-steps').innerText")
+    shot("hint-first",False)
+    click("#guide-next")
+    assert js("return document.querySelectorAll('.hint-step').length===0")
+    click("#guide-prev")
+    assert first==js("return document.getElementById('hint-steps').innerText")
+    click("#reveal-hint")
+    assert js("return document.querySelectorAll('.hint-step').length===2")
+    for w,h in [(320,568),(390,844),(1280,620)]:
+        size(w,h)
+        measure("hint-two-"+str(w))
+        shot("hint-two-"+str(w),False)
+    size(320,568)
+    click("#reveal-hint")
+    measure("hint-final")
+    shot("hint-final",False)
+    assert js("""return document.querySelectorAll('.hint-step').length===3 && document.querySelector('#reveal-hint').hidden &&
+       document.querySelector('#guide-resume').getBoundingClientRect().bottom<=innerHeight+1""")
+    click("#guide-resume")
+    until("document.activeElement.id==='guess'")
+    assert js("return document.getElementById('guess').value===arguments[0] && document.querySelector('#log-count').textContent==='0'",draft)
+    size(390,844)
+    show("u=v12-states-47")
+    show("u=v12-games-3")
+    click("#clue-help")
+    assert js("return document.querySelectorAll('.hint-step').length===3")
+    click("#guide-resume")
+    js("document.getElementById('guess').value=''")
+    for name in js("return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode('v12-games-3',BWThemes))"):
+        typeIn("#guess",name+chr(0xe007))
+    until("!document.querySelector('#finish-card').hidden")
+    assert js("""return document.querySelector('#win-summary').innerText.includes('Assisted') &&
+       !document.getElementById('finish-card').classList.contains('is-perfect') &&
+       document.querySelector('#perfect-progress').hidden && document.querySelector('#personal-best').hidden &&
+       document.querySelector('#daily-comparison').hidden && document.querySelector('#share-label').innerText==='Board link'""")
+    js("document.querySelector('#finish-card').scrollIntoView()")
+    measure("hint-clear");shot("hint-clear",False)
+    click("#score-card")
+    until("document.querySelector('#score-preview')")
+    assert js("return document.getElementById('score-preview').getAttribute('aria-label').includes('Assisted')")
+    shot("hint-score",False)
+    click("#close-panel")
+    click("#best-possible")
+    until("document.querySelector('#review-summary')?.innerText.includes('Assisted')")
+    measure("hint-review");click("#close-panel")
+    show("u=v12-movies-95")
+    for word in ("qzxqqqqqxxpp","zzqzxqwzqzzx"):
+        typeIn("#guess",word+chr(0xe007))
+    click("#clue-help")
+    click("#reveal-hint");click("#reveal-hint")
+    shot("hint-movie",False)
+    print("PASS smart hints, no guesses spent, free explanations, saved steps, assisted score and review",flush=True)
+
 def test():
     first_steps()
     js("""window.samples=[];const real=window.fetch;
@@ -958,6 +1031,7 @@ def test():
     measure('balance-options');shot('balance-options');click('#close-panel')
     print("PASS balanced fresh deals, mobile labels, info, movie and sauce aliases",flush=True)
     mobile_checks()
+    smart_hint_checks()
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")
