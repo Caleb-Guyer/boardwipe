@@ -427,6 +427,86 @@ def fan_checks():
       }return true;""")
     print("PASS One Piece category, info, guesses, next board, Pokémon shortcut, Daily and Survival exclusions",flush=True)
 
+def break_checks():
+    # This origin is distinct from both the ordinary and PWA test profiles.
+    # Simulated dates and response bodies never leave this loopback fixture.
+    server=ThreadingHTTPServer(("127.0.0.1",0),Quiet)
+    Thread(target=server.serve_forever,daemon=True).start()
+    root=f"http://127.0.0.1:{server.server_port}/"
+    def cdp(cmd,**args):return call("/goog/cdp/execute",{"cmd":cmd,"params":args})
+    def visit(route):
+        call("/url",{"url":root+route})
+        until("!document.body.classList.contains('opening-game') && !document.querySelector('#pack-status').open && document.querySelectorAll('#tiles .tile').length===9")
+    clock=cdp("Page.addScriptToEvaluateOnNewDocument",source="""
+      if(location.origin===new URL("""+json.dumps(root)+""").origin){
+        const Real=Date;
+        const start=Real.parse("2026-12-21T15:00:00Z");
+        globalThis.Date=class extends Real{
+          constructor(...args){super(...(args.length?args:[Date.now()]))}
+          static now(){return start+Number(localStorage.shiftDay||0)*86400000}
+        };
+        const realFetch=window.fetch;
+        window.fetch=async (url,opts)=>{
+          if(!String(url).endsWith("/v1/play-counts"))return realFetch(url,opts);
+          const event=JSON.parse(opts.body);
+          if(event.type==="break"){
+            if(opts.credentials!=="omit"||opts.referrerPolicy!=="no-referrer")throw Error();
+            const got=JSON.parse(localStorage.fixture||"[]");got.push(event);localStorage.fixture=JSON.stringify(got);
+          }
+          return Response.json({received:true})
+        };
+      }""")
+    try:
+        cdp("Emulation.setEmulatedMedia",features=[])
+        size(390,844);visit("#break")
+        until("document.querySelector('#break-join')")
+        for w,h in [(390,844),(320,568),(1280,800)]:
+            size(w,h);measure("break-"+str(w));shot("break-"+str(w))
+        size(390,844)
+        click("#break-skip")
+        assert js("return !localStorage.fixture && !document.querySelector('#panel').open")
+        visit("#break")
+        until("document.querySelector('#break-join')")
+        click("#break-install")
+        until("document.querySelector('#app-platform')")
+        click("#close-panel")
+        cdp("Emulation.setEmulatedMedia",features=[{"name":"display-mode","value":"standalone"}])
+        click("#more-button");click("#play-options")
+        click("#break-options")
+        until("document.querySelector('#break-join')")
+        shot("break-join-app")
+        click("#break-join")
+        until("JSON.parse(localStorage.fixture||'[]').some(x=>x.event==='joined')")
+        visit("#u=v12-states-3")
+        until("document.getElementById('choose-category')")
+        for name in ["Louisiana","Massachusetts","North Dakota"]:typeIn("#guess",name+chr(0xe007))
+        until("!document.querySelector('#break-rate').hidden")
+        click("#break-rate")
+        size(320,568);measure("break-feedback");shot("break-feedback")
+        click("#break-maybe");measure("break-reasons");shot("break-reasons")
+        click("#break-answers")
+        until("document.querySelector('#break-poll').textContent.includes('Thanks')")
+        click("#break-continue")
+        until("JSON.parse(localStorage.fixture).some(x=>x.event==='answers')")
+        assert js("return document.querySelector('#break-rate').hidden")
+        for day in [1,2,3]:
+            js("localStorage.shiftDay=arguments[0]",day)
+            visit(("index.html" if day%2 else "")+"#u=v12-states-"+str(day+3))
+            until("document.getElementById('choose-category')")
+            typeIn("#guess","California"+chr(0xe007))
+            time.sleep(.45)
+        rows=js("return JSON.parse(localStorage.fixture)")
+        events=[r["event"] for r in rows]
+        assert sorted(events)==sorted(["joined","app","played1","played2","played3","clear1","returned","allthree","maybe","answers"]),events
+        assert len({r["receipt"] for r in rows})==len(rows) and all(len(r)==4 for r in rows)
+        visit("#break");until("document.querySelector('#break-done')")
+        shot("break-done")
+        print("PASS three local days, browser and installed entries, optional joining, feedback, one return, independent receipts, no fourth-day counts",flush=True)
+    finally:
+        cdp("Page.removeScriptToEvaluateOnNewDocument",identifier=clock["identifier"])
+        cdp("Emulation.setEmulatedMedia",features=[])
+        server.shutdown();server.server_close()
+
 def pwa_checks():
     # Serve the real project subpath on a fresh loopback origin. Chromium
     # considers loopback secure so this exercises a real controlling worker.
@@ -1389,6 +1469,7 @@ def test():
     smart_hint_checks()
     insights_checks()
     fan_checks()
+    break_checks()
     pwa_checks()
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
@@ -1402,7 +1483,7 @@ with TemporaryDirectory() as tmp:
         opts={"binary":shutil.which("google-chrome"),"args":["--headless=new","--disable-background-networking","--disable-extensions","--disable-sync","--disable-dev-shm-usage","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost","--user-data-dir="+tmp]}
         session=request("/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})
         prefix="/session/"+session["sessionId"]
-        try:test()
+        try:break_checks()
         finally:urlopen(Request("http://127.0.0.1:9515"+prefix,method="DELETE"),timeout=10).close()
     finally:
         driver.terminate();driver.wait(timeout=10);server.shutdown()
