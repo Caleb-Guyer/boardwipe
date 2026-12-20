@@ -8314,7 +8314,8 @@ dialog[open] {
 .break-status:empty { display:none; }
 .break-answers { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0; }
 .break-answers button { padding:7px 3px; font-size:.925rem; }
-.break-answers button:first-child { background:#bbefd9; }
+.break-answers button:focus-visible { background:#bbefd9; }
+.break-install .break-text { min-height:40px; margin:-9px 0; }
 @media(max-width:365px) {
   #panel:has(.break-box) { padding:13px; }
   .break-box { gap:11px; }
@@ -8323,4 +8324,13 @@ dialog[open] {
   .break-gift { width:47px; height:45px; }
   .break-answers:has(button:nth-child(4)) { grid-template-columns:1fr 1fr; }
   .break-actions > button { font-size:.94rem; }
+}
+@media(max-height:600px) {
+  #panel:has(.break-box) .dialog-head { margin-bottom:9px; }
+  .break-box { gap:10px; }
+  .break-hero { padding:10px 17px 10px 12px; min-height:70px; }
+  .break-hero small { display:none; }
+  .break-gift { width:47px; height:45px; }
+  #panel-content .break-box p,.break-install { line-height:1.32; }
+  .break-install { padding:10px; }
 }

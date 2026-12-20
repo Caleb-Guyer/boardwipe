@@ -22811,7 +22811,7 @@ globalThis.BWBreak=(()=>{
   function start(){
     if(!allowed() || active())return false;
     const existing=read();
-    if(existing && !existing.left){state=existing;return false;}
+    if(existing){state=existing;return false;}
     const ids=Object.fromEntries(events.map(e=>[e,makeReceipt()]));
     if(!write({day:today(),ids,done:["joined"],sent:[]}))return false;
     schedule();refresh();
@@ -22821,6 +22821,8 @@ globalThis.BWBreak=(()=>{
     if(!active() || list.every(has))return;
     const latest=read();
     if(!latest || latest.ids?.joined!==state.ids.joined){load();return;}
+    if([votes,reasons].some(group=>list.some(e=>Object.hasOwn(group,e)) &&
+      latest.done.some(e=>Object.hasOwn(group,e)))){state=latest;return;}
     const done=Array.from(new Set([...latest.done,...list]));
     if(done.includes("played1") && (done.includes("played2") || done.includes("played3"))){
       if(!done.includes("returned"))done.push("returned");
@@ -22934,11 +22936,11 @@ globalThis.BWBreak=(()=>{
       content.append(box);
       if(!state){
         box.append(hero("Three days. Your pace."),
-          elem("p","break-lead","Try a Daily or Unlimited board today. Play as you normally would. No reminders or daily requirements."));
+          elem("p","break-lead","Try Daily or Unlimited today. Play whenever you like. No reminders."));
         if(!app.standalone()){
           const guide=elem("div","break-install");
           guide.append(button("break-install","Install first","break-text",()=>app.open()),
-            elem("span",""," Then open More → Play options → Christmas Break in the app to join. Or play here in this browser."));
+            elem("span",""," and join in the app via More → Play options → Christmas Break. Or play here."));
           box.append(guide);
         }
         const join=button("break-join","Join & play","break-primary",()=>{
@@ -22953,7 +22955,7 @@ globalThis.BWBreak=(()=>{
         });
         join.disabled=!allowed();
         note.textContent=join.disabled?"Sharing is unavailable or off. Check your browser’s privacy settings and Share anonymous play counts in Play options.":
-          "For three local days, share anonymous counts of days played, clears, app use and optional feedback. No names or guess text. Leave in More → Play options.";
+          "Share anonymous play days, clears, app use and optional feedback for three days. No names or guesses. Leave in Play options.";
         const actions=elem("div","break-actions");
         actions.append(join,button("break-skip","Just play","break-secondary",back));
         box.append(note,actions);
@@ -22978,7 +22980,8 @@ globalThis.BWBreak=(()=>{
   }
   function option(list){
     const now=new Date();
-    const winter=now.getMonth()===11 || (now.getMonth()===0 && now.getDate()<=10);
+    const winter=(now.getFullYear()===2026 && now.getMonth()===11) ||
+      (now.getFullYear()===2027 && now.getMonth()===0 && now.getDate()<=10);
     if(!seen && !active() && !(app.standalone() && winter))return;
     const buttonEl=button("break-options","Christmas Break playtest","break-link",()=>show($("play-options")));
     buttonEl.setAttribute("aria-haspopup","dialog");

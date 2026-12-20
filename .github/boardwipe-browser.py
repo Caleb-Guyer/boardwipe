@@ -441,6 +441,7 @@ def break_checks():
       if(location.origin===new URL("""+json.dumps(root)+""").origin){
         const Real=Date;
         const start=Real.parse("2026-12-21T15:00:00Z");
+        if(localStorage.testInstalled==="yes")Object.defineProperty(navigator,'standalone',{get:()=>true});
         globalThis.Date=class extends Real{
           constructor(...args){super(...(args.length?args:[Date.now()]))}
           static now(){return start+Number(localStorage.shiftDay||0)*86400000}
@@ -462,6 +463,7 @@ def break_checks():
         until("document.querySelector('#break-join')")
         for w,h in [(390,844),(320,568),(1280,800)]:
             size(w,h);measure("break-"+str(w));shot("break-"+str(w))
+            assert js("return document.querySelector('#break-join').getBoundingClientRect().bottom<=document.querySelector('#panel').getBoundingClientRect().bottom")
         size(390,844)
         click("#break-skip")
         assert js("return !localStorage.fixture && !document.querySelector('#panel').open")
@@ -470,11 +472,13 @@ def break_checks():
         click("#break-install")
         until("document.querySelector('#app-platform')")
         click("#close-panel")
-        cdp("Emulation.setEmulatedMedia",features=[{"name":"display-mode","value":"standalone"}])
+        js("localStorage.testInstalled='yes'")
+        visit("index.html")
         click("#more-button");click("#play-options")
         click("#break-options")
         until("document.querySelector('#break-join')")
         shot("break-join-app")
+        assert js("return !document.querySelector('#break-install')")
         click("#break-join")
         until("JSON.parse(localStorage.fixture||'[]').some(x=>x.event==='joined')")
         visit("#u=v12-states-3")
@@ -1483,7 +1487,7 @@ with TemporaryDirectory() as tmp:
         opts={"binary":shutil.which("google-chrome"),"args":["--headless=new","--disable-background-networking","--disable-extensions","--disable-sync","--disable-dev-shm-usage","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost","--user-data-dir="+tmp]}
         session=request("/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})
         prefix="/session/"+session["sessionId"]
-        try:break_checks()
+        try:test()
         finally:urlopen(Request("http://127.0.0.1:9515"+prefix,method="DELETE"),timeout=10).close()
     finally:
         driver.terminate();driver.wait(timeout=10);server.shutdown()
