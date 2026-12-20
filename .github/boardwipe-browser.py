@@ -458,7 +458,9 @@ def pwa_checks():
         assert manifest["url"]==root+"manifest.webmanifest" and not any(x.get("critical") for x in manifest["errors"]),manifest["errors"]
         info=json.loads(manifest["data"])
         assert info["scope"]=="./" and info["start_url"]=="./" and info["display"]=="standalone"
-        print("PWA installation diagnostics",cdp("Page.getInstallabilityErrors"),flush=True)
+        errors=cdp("Page.getInstallabilityErrors")["installabilityErrors"]
+        print("PWA installation diagnostics",errors,flush=True)
+        assert not errors,errors
         for w,h in [(390,844),(320,568)]:
             size(w,h);measure("app-guide-"+str(w));shot("app-guide-"+str(w))
         size(390,844)
@@ -500,6 +502,8 @@ def pwa_checks():
         answer=js("return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode('v12-games-1j',[BWGames]))[0]")
         typeIn("#guess",answer+chr(0xe007))
         until("document.querySelector('#log-count').textContent==='1'")
+        # Simulate the iOS standalone signal in the isolated test profile.
+        cdp("Page.addScriptToEvaluateOnNewDocument",source="Object.defineProperty(navigator,'standalone',{get:()=>true})")
         cdp("Emulation.setEmulatedMedia",features=[{"name":"display-mode","value":"standalone"}])
         cdp("Network.setCacheDisabled",cacheDisabled=True)
         cdp("Network.emulateNetworkConditions",offline=True,latency=0,downloadThroughput=0,uploadThroughput=0)
@@ -523,7 +527,12 @@ def pwa_checks():
         measure("app-offline");shot("app-offline")
         click("#more-button");click("#app-tools")
         until("document.querySelector('#app-storage')?.textContent.includes('All 14')")
+        assert js("return document.getElementById('app-label').textContent==='App settings' && !document.querySelector('#app-install,.app-scan,.app-steps')")
         measure("app-settings");shot("app-settings")
+        click("#close-panel")
+        visit("")
+        until("document.querySelector('#daily-mode').getAttribute('aria-pressed')==='true'")
+        measure("app-daily")
         print("PASS project subpath, app manifest, mobile install controls, calendar reminder, all category downloads, offline cold restart and saved guess",flush=True)
     finally:
         test_server.shutdown();test_server.server_close()
@@ -1267,7 +1276,7 @@ with TemporaryDirectory() as tmp:
         opts={"binary":shutil.which("google-chrome"),"args":["--headless=new","--disable-background-networking","--disable-extensions","--disable-sync","--disable-dev-shm-usage","--no-first-run","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost","--user-data-dir="+tmp]}
         session=request("/session",{"capabilities":{"alwaysMatch":{"browserName":"chrome","goog:chromeOptions":opts}}})
         prefix="/session/"+session["sessionId"]
-        try:pwa_checks()
+        try:test()
         finally:urlopen(Request("http://127.0.0.1:9515"+prefix,method="DELETE"),timeout=10).close()
     finally:
         driver.terminate();driver.wait(timeout=10);server.shutdown()

@@ -8150,12 +8150,13 @@ dialog[open] {
 }
 .app-intro strong { display:block; font:1.21rem/1.14 var(--display); letter-spacing:-.055em; margin:0 0 4px; }
 .app-intro img { border:1.6px solid var(--ink); border-radius:13px; box-shadow:0 2px var(--ink); transform:rotate(-5deg); }
-.app-intro p,.app-scan p { font-size:.88rem; font-weight:550; }
+#panel-content .app-intro p,#panel-content .app-scan p { font-size:.9rem; font-weight:520; line-height:1.35; }
 .app-intro.app-here { background-color:var(--mint); }
 .app-scan { margin:-1px 0 12px; }
 .app-scan img { border-radius:6px; border:1px solid var(--line); }
 .app-steps { list-style:none; margin:14px 0 10px; padding:0; counter-reset:appsteps; }
-.app-steps li {
+#panel-content .app-steps li {
+  font-size:inherit;
   counter-increment:appsteps; display:flex; gap:10px; align-items:flex-start;
   margin:0 0 9px; font-weight:610; line-height:1.4; text-wrap:pretty;
 }
@@ -8164,7 +8165,7 @@ dialog[open] {
   background:#e5e0ff; border:1px solid var(--edge);
   width:22px; height:22px; border-radius:7px; font:800 .8rem/1 var(--mono);
 }
-.app-sync { font-size:.82rem; color:var(--muted); margin:4px 0 7px; }
+.app-sync { font-size:.86rem; color:var(--muted); margin:4px 0 7px; }
 .app-sync .app-link { display:inline; border:none; padding:8px 0; background:none; color:#364994; font:inherit; font-weight:760; text-decoration:underline; text-underline-offset:2px; }
 .app-offline { padding:15px 0; border-block:1px solid var(--line); }
 .app-offline h3,.app-remind summary { display:flex; align-items:center; gap:10px; font-size:1.02rem; letter-spacing:-.02em; line-height:1.25; font-weight:850; }
@@ -8175,7 +8176,7 @@ dialog[open] {
 .app-offline #app-storage { font-size:.9rem; font-weight:680; }
 .app-track { height:9px; overflow:hidden; margin:8px 0 10px; border:1px solid var(--edge); border-radius:8px; background:#efeee7; }
 .app-track span { display:block; height:100%; background:#60d8ac; border-right:1px solid var(--edge); }
-.app-setup .app-note { color:var(--muted); font-size:.82rem; line-height:1.42; margin-top:10px; }
+#panel-content .app-setup .app-note { color:var(--muted); font-size:.86rem; line-height:1.42; margin-top:10px; }
 .app-setup :is(.app-primary,.app-save), .app-calendar a {
   display:flex; align-items:center; justify-content:center;
   text-align:center; border-radius:11px; min-height:46px;
@@ -8192,7 +8193,7 @@ dialog[open] {
 .app-remind[open] summary::after { content:"−"; }
 .app-remind[open] { padding-bottom:10px; }
 .app-remind label { display:flex; justify-content:space-between; align-items:center; font-weight:680; margin-bottom:12px; gap:8px; flex-wrap:wrap; }
-.app-remind input { min-width:0; max-width:100%; border:1px solid var(--ink); font-size:16px; min-height:44px; border-radius:10px; padding:6px 9px; background:white; }
+.app-remind input[type="time"] { min-width:0; width:9.5rem; max-width:100%; border:1px solid var(--ink); font-size:16px; min-height:44px; border-radius:10px; padding:6px 9px; background:white; }
 .app-calendar { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
 .app-calendar a { background:#fff0b8; font-size:.88rem; padding:7px 4px; }
 .app-calendar a:last-child { background:#f6f5f0; }
@@ -8202,7 +8203,7 @@ dialog[open] {
   .app-intro { padding:11px; gap:12px; margin-bottom:12px; }
   .app-intro img { width:47px; height:47px; }
   .app-intro strong { font-size:1.07rem; }
-  .app-intro p,.app-scan p { font-size:.82rem; }
+  #panel-content .app-intro p,#panel-content .app-scan p { font-size:.865rem; }
   .app-steps { font-size:.9rem; }
   .app-offline { padding-block:12px; }
 }

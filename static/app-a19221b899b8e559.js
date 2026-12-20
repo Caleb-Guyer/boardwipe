@@ -22141,7 +22141,7 @@ globalThis.BWShuffle=(()=>{
     }
     if(dismissed)slot.append(node("p","You can still play here and install later.","app-note"));
     const note=node("div",null,"app-sync");
-    note.append(node("span","Keeping your progress? "),button("Account & sync","app-account",()=>hooks.openAccount(),"app-link"));
+    note.append(node("span","Keep your stats with "),button("Account & sync","app-account",()=>hooks.openAccount(),"app-link"));
     slot.append(note);
   }
   async function install(){
