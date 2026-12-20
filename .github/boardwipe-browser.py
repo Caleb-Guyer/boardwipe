@@ -427,6 +427,98 @@ def fan_checks():
       }return true;""")
     print("PASS One Piece category, info, guesses, next board, Pokémon shortcut, Daily and Survival exclusions",flush=True)
 
+def pwa_checks():
+    # Serve the real project subpath on a fresh loopback origin. Chromium
+    # considers loopback secure so this exercises a real controlling worker.
+    class Publish(Quiet):
+        def translate_path(self,path):
+            if path.startswith("/boardwipe/"):path=path[len("/boardwipe"):]
+            return super().translate_path(path)
+        def guess_type(self,path):
+            if str(path).endswith(".webmanifest"):return "application/manifest+json"
+            return super().guess_type(path)
+    test_server=ThreadingHTTPServer(("127.0.0.1",0),Publish)
+    Thread(target=test_server.serve_forever,daemon=True).start()
+    root=f"http://127.0.0.1:{test_server.server_port}/boardwipe/"
+    def cdp(cmd,**args):return call("/goog/cdp/execute",{"cmd":cmd,"params":args})
+    def visit(route):
+        call("/url",{"url":root+route})
+        until("!document.body.classList.contains('opening-game') && !document.querySelector('#pack-status').open && document.querySelectorAll('#tiles .tile').length===9")
+    def ua(s,platform):
+        cdp("Network.setUserAgentOverride",userAgent=s,platform=platform)
+    try:
+        size(390,844)
+        cdp("Network.enable")
+        ua("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1","iPhone")
+        visit("#app")
+        until("navigator.serviceWorker.controller && document.querySelector('#app-storage')?.textContent.includes('categories saved')")
+        until("document.querySelector('#panel').open && document.querySelector('#app-platform').textContent.includes('Home Screen')")
+        assert js("return location.href===arguments[0]",root)
+        manifest=cdp("Page.getAppManifest")
+        assert manifest["url"]==root+"manifest.webmanifest" and not any(x.get("critical") for x in manifest["errors"]),manifest["errors"]
+        info=json.loads(manifest["data"])
+        assert info["scope"]=="./" and info["start_url"]=="./" and info["display"]=="standalone"
+        print("PWA installation diagnostics",cdp("Page.getInstallabilityErrors"),flush=True)
+        for w,h in [(390,844),(320,568)]:
+            size(w,h);measure("app-guide-"+str(w));shot("app-guide-"+str(w))
+        size(390,844)
+        click("#app-reminder")
+        js("const t=document.querySelector('#app-time');t.value='07:25';t.dispatchEvent(new Event('input'));fetch(document.querySelector('#app-ics').href).then(r=>r.text()).then(s=>window.calendarData=s)")
+        until("window.calendarData")
+        data=js("return window.calendarData")
+        assert "RRULE:FREQ=DAILY" in data and "BEGIN:VALARM" in data and "T072500" in data and "URL:"+root in data
+        assert js("return new URL(document.getElementById('app-google').href).searchParams.get('recur')==='RRULE:FREQ=DAILY'")
+        measure("app-remind");shot("app-remind",False)
+        click("#app-save")
+        until("document.getElementById('app-storage').textContent.includes('All 14')")
+        assert js("return BWPacks.all.filter(id=>BWPacks.missing(id)).length>=11")
+        measure("app-saved");shot("app-saved",False)
+        click("#close-panel")
+        click("#more-button");measure("app-menu");shot("app-menu")
+        click("#app-tools");until("document.querySelector('#app-storage')?.textContent.includes('All 14')")
+        click("#close-panel")
+        ua("Mozilla/5.0 (Linux; Android 14; Pixel) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36","Linux armv8l")
+        visit("index.html#app")
+        until("document.querySelector('#app-platform')")
+        js("""const event=new Event('beforeinstallprompt',{cancelable:true});
+            event.prompt=()=>{window.installCalled=true;return Promise.resolve({outcome:'dismissed'})};
+            window.dispatchEvent(event);""")
+        until("document.getElementById('app-install')")
+        measure("app-android");shot("app-android")
+        click("#app-install")
+        until("window.installCalled && document.querySelector('#app-platform').textContent.includes('install later')")
+        js("window.dispatchEvent(new Event('appinstalled'))")
+        until("document.getElementById('app-label').textContent==='App settings'")
+        click("#close-panel")
+        ua("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140.0.0.0 Safari/537.36","Linux x86_64")
+        size(1366,768);visit("#app")
+        until("document.querySelector('.app-scan img')?.naturalWidth>0")
+        measure("app-qr");shot("app-qr")
+        click("#close-panel")
+        size(390,844)
+        visit("#u=v12-games-1j")
+        answer=js("return BoardwipeEngine.bestSolution(BoardwipeEngine.roundForCode('v12-games-1j',[BWGames]))[0]")
+        typeIn("#guess",answer+chr(0xe007))
+        until("document.querySelector('#log-count').textContent==='1'")
+        cdp("Emulation.setEmulatedMedia",features=[{"name":"display-mode","value":"standalone"}])
+        cdp("Network.setCacheDisabled",cacheDisabled=True)
+        cdp("Network.emulateNetworkConditions",offline=True,latency=0,downloadThroughput=0,uploadThroughput=0)
+        # Shut down the loopback origin, too, so the worker cannot fetch
+        # anything from the server during the offline reload and new deal.
+        test_server.shutdown()
+        call("/refresh",{})
+        until("document.querySelector('#log-count')?.textContent==='1' && !document.querySelector('#pack-status').open")
+        assert js("return document.getElementById('history').textContent.includes(arguments[0])",answer)
+        visit("index.html#category=animals")
+        until("document.querySelector('#theme-title').textContent.includes('Animal')")
+        measure("app-offline");shot("app-offline")
+        click("#more-button");click("#app-tools")
+        until("document.querySelector('#app-storage')?.textContent.includes('All 14')")
+        measure("app-settings");shot("app-settings")
+        print("PASS project subpath, app manifest, mobile install controls, calendar reminder, all category downloads, offline cold restart and saved guess",flush=True)
+    finally:
+        test_server.shutdown();test_server.server_close()
+
 def test():
     first_steps()
     js("""window.samples=[];const real=window.fetch;
@@ -1153,6 +1245,7 @@ def test():
     smart_hint_checks()
     insights_checks()
     fan_checks()
+    pwa_checks()
     print("Browser checks passed.",flush=True)
 if os.getenv("GITHUB_ACTIONS")!="true" or not sys.platform.startswith("linux"):
     raise SystemExit("Run on the isolated Linux CI runner only.")

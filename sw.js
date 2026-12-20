@@ -2,19 +2,21 @@
 // This worker handles public game resources in this repo only. Never intercept
 // score submissions, account data or other GitHub Pages projects on this host.
 const root=self.registration.scope, absolute=file=>new URL(file,root).href;
-const shell=["./static/ArchivoBlack-Regular-dd9a89a019b4849f.ttf","./static/icon-7b4828a54917365f.png","./static/pencil-9a283b285b3bc1cc.webp","./static/board-0801b9376f478d2b.css","./static/layouts-258961996cf86cae.js","./static/app-003bc5947c5655df.js"].map(absolute), categories=["./static/animals-fd90a2322665acf9.js","./static/sports-eddcd831ad4b48c8.js","./static/games-32d0f8babc2abe91.js","./static/movies-81578d5753170bbb.js","./static/countries-c285f222f2320ab8.js","./static/instruments-c4f5e8fa8d638fa6.js","./static/pokemon-63c5317de542f827.js","./static/onepiece-6cb479ef81e70622.js","./static/foods-2d96ab33c479163e.js","./static/artists-c2cf2d84a1b81cf5.js","./static/tv-88837c28df0348ec.js","./static/people-d25f6613a5d289f8.js"].map(absolute);
+const shell=["./static/ArchivoBlack-Regular-dd9a89a019b4849f.ttf","./static/icon-7b4828a54917365f.png","./static/pencil-9a283b285b3bc1cc.webp","./static/touch-a7d11bc79346c35a.png","./static/boardwipe-192-any-fbdeaff8a7b26f7c.png","./static/boardwipe-512-any-9d82d250300122dd.png","./static/boardwipe-512-maskable-cbf445587ab39d6e.png","./manifest.webmanifest","./static/board-18b20c465ba141b8.css","./static/layouts-258961996cf86cae.js","./static/app-8acd22e09c22c317.js"].map(absolute), categories=["./static/animals-fd90a2322665acf9.js","./static/sports-eddcd831ad4b48c8.js","./static/games-32d0f8babc2abe91.js","./static/movies-81578d5753170bbb.js","./static/countries-c285f222f2320ab8.js","./static/instruments-c4f5e8fa8d638fa6.js","./static/pokemon-63c5317de542f827.js","./static/onepiece-6cb479ef81e70622.js","./static/foods-2d96ab33c479163e.js","./static/artists-c2cf2d84a1b81cf5.js","./static/tv-88837c28df0348ec.js","./static/people-d25f6613a5d289f8.js"].map(absolute);
 const index=absolute("./index.html"), assets=new Set([...shell,...categories]);
-const prefix="boardwipe:"+root+":", page=prefix+"d300236b1ef2a201", shared=prefix+"static";
+const prefix="boardwipe:"+root+":", page=prefix+"556fd44ff7c6c856", shared=prefix+"static";
+const manifest=absolute("./manifest.webmanifest");
 const pending=new Map();
+const keyFor=url=>url.replace(/-[a-f0-9]{16}\.js$/,".js");
 async function asset(url) {
-  const cache=await caches.open(shared);
+  const cache=await caches.open(url===manifest?page:shared);
   const hit=await cache.match(url);
   if(hit)return hit;
   let request=pending.get(url);
   if(!request) {
     request=(async()=>{
-      const r=await fetch(url,{cache:"force-cache"});
-      if(r.ok&&!r.redirected)await cache.put(url,r.clone()).catch(()=>{});
+      const r=await fetch(url,{cache:url===manifest?"reload":"force-cache"});
+      if(r.ok&&!r.redirected)await cache.put(url,r.clone());
       return r;
     })().finally(()=>pending.delete(url));
     pending.set(url,request);
@@ -28,6 +30,16 @@ self.addEventListener("install",event=>{
     if(!html.ok||html.redirected||files.some(file=>!file.ok))throw Error("Incomplete release");
     const source=await html.clone().text();
     if(!shell.filter(file=>file.endsWith(".js")).every(url=>source.includes(url.split("/").pop())))throw Error("Waiting for release");
+    const meta=await files[shell.indexOf(manifest)].clone().json();
+    if(!meta.icons?.every(icon=>assets.has(absolute(icon.src))))throw Error("Waiting for app icons");
+    // Only refresh packs already saved on this device. If the upgrade is
+    // interrupted, keep the previous working offline release in control.
+    const stored=new Set((await (await caches.open(shared)).keys()).map(r=>keyFor(r.url)));
+    for(const url of categories){
+      if(!stored.has(keyFor(url)))continue;
+      const r=await asset(url);
+      if(!r.ok||r.redirected)throw Error("Waiting for category update");
+    }
     await cache.put(index,html);
     await self.skipWaiting();
   })());
@@ -42,6 +54,23 @@ self.addEventListener("activate",event=>{
   })());
 });
 self.addEventListener("message",event=>{
+  const port=event.ports?.[0];
+  if(port && event.data?.type==="boardwipe-offline"){
+    // Only expose the current public category assets to the requesting app.
+    event.waitUntil((async()=>{
+      const cache=await caches.open(shared);
+      const file=event.data.file;
+      if(file!==undefined){
+        const url=absolute(file);
+        if(!categories.includes(url))throw Error("Unknown pack");
+        const r=await asset(url);
+        if(!r.ok||r.redirected)throw Error("Pack unavailable");
+      }
+      const saved=new Set((await cache.keys()).map(r=>r.url));
+      port.postMessage({files:categories,saved:categories.filter(url=>saved.has(url))});
+    })().catch(()=>port.postMessage({failed:true})));
+    return;
+  }
   const url=event.data?.asset;
   if(typeof url==="string"&&categories.includes(absolute(url)))event.waitUntil(asset(absolute(url)).catch(()=>{}));
 });
@@ -49,7 +78,7 @@ async function navigate(req) {
   // Never replace the offline copy with a mixed or partially published release.
   const fallback=caches.open(page).then(cache=>cache.match(index)).catch(()=>null);
   const fresh=fetch(req).catch(()=>null);
-  const response=await Promise.race([fresh,new Promise(resolve=>setTimeout(()=>resolve(null),3000))]);
+  const response=await Promise.race([fresh,new Promise(resolve=>setTimeout(()=>resolve(null),1000))]);
   return response?.ok?response:(await fallback)||(await fresh)||Response.error();
 }
 self.addEventListener("fetch",event=>{
